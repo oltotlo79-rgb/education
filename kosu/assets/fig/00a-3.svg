@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>ページの住所の読み方</title><defs></defs><rect x="0" y="0" width="720" height="300" fill="#ffffff"/><text x="360" y="34.0" font-size="15" fill="#1d3557" text-anchor="middle" font-weight="700">http://localhost:8000/kosu-new を 4 つに分けると</text>
+<rect x="12" y="60" width="160" height="130" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="92.0" y="113.4" font-size="20" font-weight="700" fill="#374151" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">http://</text>
+<text x="92.0" y="138.5" font-size="12.5" fill="#4b5563" text-anchor="middle">やり取りの決まりの</text>
+<text x="92.0" y="156.6" font-size="12.5" fill="#4b5563" text-anchor="middle">名前（暗号なし）</text>
+<rect x="190" y="60" width="160" height="130" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="270.0" y="113.4" font-size="20" font-weight="700" fill="#1d4f86" text-anchor="middle">localhost</text>
+<text x="270.0" y="138.5" font-size="12.5" fill="#4b5563" text-anchor="middle">自分のパソコン自身</text>
+<text x="270.0" y="156.6" font-size="12.5" fill="#4b5563" text-anchor="middle">（よそのパソコンでなく）</text>
+<rect x="368" y="60" width="160" height="130" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="448.0" y="113.4" font-size="20" font-weight="700" fill="#8a5a12" text-anchor="middle">:8000</text>
+<text x="448.0" y="138.5" font-size="12.5" fill="#4b5563" text-anchor="middle">窓口番号</text>
+<text x="448.0" y="156.6" font-size="12.5" fill="#4b5563" text-anchor="middle">（中のどの係に届けるか）</text>
+<rect x="546" y="60" width="160" height="130" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="626.0" y="113.4" font-size="20" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">/kosu-new</text>
+<text x="626.0" y="138.5" font-size="12.5" fill="#4b5563" text-anchor="middle">その中のどのページか</text>
+<text x="626.0" y="156.6" font-size="12.5" fill="#4b5563" text-anchor="middle">（ここでは工数入力）</text>
+<text x="181" y="132.0" font-size="18" fill="#475569" text-anchor="middle" font-weight="700">+</text>
+<text x="359" y="132.0" font-size="18" fill="#475569" text-anchor="middle" font-weight="700">+</text>
+<text x="537" y="132.0" font-size="18" fill="#475569" text-anchor="middle" font-weight="700">+</text>
+<text x="360" y="236.0" font-size="13" fill="#1f2937" text-anchor="middle">本番では、localhost:8000 の所が「本番の住所」に変わります。</text>
+<text x="360" y="262.0" font-size="13" fill="#1f2937" text-anchor="middle">/kosu-new のような後ろの部分は、手元でも本番でも同じです。</text></svg>

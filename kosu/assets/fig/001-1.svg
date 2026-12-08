@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>フォルダの地図</title><defs></defs><rect x="0" y="0" width="760" height="560" fill="#ffffff"/><rect x="10" y="10" width="740" height="540" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#374151">kosu_react フォルダ（前任者のパソコンの置き場所）</text>
+<rect x="30" y="50" width="700" height="420" rx="16" fill="#e9eef5" fill-opacity="0.55" stroke="#1d3557" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="44" y="71" font-size="13" font-weight="700" fill="#1d3557">hozen-kosu-React（保管庫。GitHub と同じ中身）</text>
+<rect x="50" y="95" width="210" height="150" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="155.0" y="147.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">frontend/</text>
+<text x="155.0" y="171.1" font-size="12.5" fill="#4b5563" text-anchor="middle">画面側</text>
+<text x="155.0" y="189.2" font-size="12.5" fill="#4b5563" text-anchor="middle">（ブラウザの中で動く）</text>
+<text x="155.0" y="207.3" font-size="12.5" fill="#4b5563" text-anchor="middle">画面 49 個・部品 16 個</text>
+<circle cx="59" cy="104" r="13" fill="#2b6cb0"/>
+<text x="59" y="108.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="275" y="95" width="210" height="150" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="380.0" y="147.7" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/</text>
+<text x="380.0" y="171.1" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側の本体</text>
+<text x="380.0" y="189.2" font-size="12.5" fill="#4b5563" text-anchor="middle">窓口の処理・表の形</text>
+<text x="380.0" y="207.3" font-size="12.5" fill="#4b5563" text-anchor="middle">裏で動く仕事・確かめ</text>
+<circle cx="284" cy="104" r="13" fill="#2f855a"/>
+<text x="284" y="108.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="500" y="95" width="210" height="150" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="605.0" y="147.7" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">hozen_another/</text>
+<text x="605.0" y="171.1" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側の全体の設定</text>
+<text x="605.0" y="189.2" font-size="12.5" fill="#4b5563" text-anchor="middle">（秘密の設定の読み方・</text>
+<text x="605.0" y="207.3" font-size="12.5" fill="#4b5563" text-anchor="middle">データの置き場など）</text>
+<circle cx="509" cy="104" r="13" fill="#0f8b7d"/>
+<text x="509" y="108.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="50" y="265" width="325" height="90" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="212.5" y="296.8" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">一番上のファイル</text>
+<text x="212.5" y="320.1" font-size="12.5" fill="#4b5563" text-anchor="middle">manage.py・requirements.txt・</text>
+<text x="212.5" y="338.2" font-size="12.5" fill="#4b5563" text-anchor="middle">.github/（本番に出す手順）・CLAUDE.md など</text>
+<circle cx="59" cy="274" r="13" fill="#6b46c1"/>
+<text x="59" y="278.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="390" y="265" width="320" height="90" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="550.0" y="296.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">自動でできた物・道具の物</text>
+<text x="550.0" y="320.1" font-size="12.5" fill="#4b5563" text-anchor="middle">staticfiles/・frontend/build/・</text>
+<text x="550.0" y="338.2" font-size="12.5" fill="#4b5563" text-anchor="middle">node_modules/・.vs/ など（手で直さない）</text>
+<circle cx="399" cy="274" r="13" fill="#64748b"/>
+<text x="399" y="278.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="50" y="370" width="660" height="80" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="380.0" y="405.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">手元にだけある物（保管庫には入らない）</text>
+<text x="380.0" y="429.2" font-size="12.5" fill="#4b5563" text-anchor="middle">.env（秘密の設定）・media/（バックアップの Excel）・frontend/node_modules/（画面側の部品）</text>
+<circle cx="59" cy="379" r="13" fill="#b7791f"/>
+<text x="59" y="383.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="30" y="482" width="700" height="56" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="380.0" y="514.4" font-size="13.5" font-weight="700" fill="#1f2937" text-anchor="middle">venv/（保管庫の外。このアプリ専用の Python の部品の箱）</text></svg>
