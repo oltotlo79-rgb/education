@@ -209,211 +209,1156 @@ li, tr { page-break-inside: avoid; }
 </style>
 </head>
 <body>
-<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/00a_%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E6%96%B9%E3%81%B8_%E8%B6%85%E5%85%A5%E9%96%80.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><h1 id="00a-はじめての方へ超入門-パソコン操作の基礎から">00a. はじめての方へ（超入門）― パソコン操作の基礎から</h1>
-<p>この章は、<strong>「プログラミングはおろか、パソコンの操作にもあまり自信がない」</strong> という方のための、いちばん最初の一歩です。ここで出てくる言葉は、後の章でずっと使います。急がず、知っている所は飛ばしながら読んでください。</p>
-<blockquote>
-<p>この章のゴール：「フォルダ」「パス」「ターミナル」「コマンド」という4つの言葉に、こわさを感じなくなること。これだけで十分です。</p>
-</blockquote>
-<hr>
-<h2 id="1-まず深呼吸--これから何を学ぶの">1. まず深呼吸 ― これから何を学ぶの？</h2>
-<p>あなたがこれから引き継ぐのは、<strong>「業務工数システム」というWebアプリ</strong> を作り・動かし・直し続ける仕事です。</p>
-<p>最初に知っておいてほしいことが3つあります。</p>
-<ol>
-<li><strong>最初は意味が分からなくて当たり前</strong> です。専門用語が次々出てきますが、全部を一度に理解する必要はありません。「そういう名前のものがあるんだな」で先に進んでOKです。</li>
-<li><strong>手を動かすと分かってきます</strong>。読むだけより、実際にコマンドを打ち、画面を触ると、ぐっと理解が進みます。</li>
-<li><strong>壊しても大丈夫な場所（自分のPCの中）で練習します</strong>。本番（みんなが使っている環境）にいきなり触ることはありません。安心してください。</li>
-</ol>
-<hr>
-<h2 id="2-パソコンの中の住所を理解するファイルフォルダパス">2. パソコンの中の「住所」を理解する：ファイル・フォルダ・パス</h2>
-<p>プログラムは、たくさんの <strong>ファイル</strong> からできています。まずファイルとフォルダの関係を整理しましょう。</p>
-<h3 id="ファイルとは">ファイルとは</h3>
-<p>データの「1つのまとまり」。文書・画像・プログラムなど。名前が付いています。
-- 例：<code>Login.tsx</code>、<code>models.py</code>、<code>data.xlsx</code></p>
-<h3 id="拡張子かくちょうしとは">拡張子（かくちょうし）とは</h3>
-<p>ファイル名の最後、ドット（<code>.</code>）以降の部分。<strong>そのファイルの種類</strong> を表します。
-- <code>.txt</code> → ふつうの文字ファイル
-- <code>.py</code> → Python（パイソン）のプログラム
-- <code>.tsx</code> / <code>.ts</code> → TypeScript（タイプスクリプト）のプログラム
-- <code>.css</code> → 見た目を決めるファイル
-- <code>.md</code> → マークダウン（この教育資料の形式）
-- <code>.xlsx</code> → Excelファイル</p>
-<blockquote>
-<p>Windowsは初期設定で拡張子を隠していることがあります。エクスプローラー（フォルダを見る画面）の「表示」メニューで「ファイル名拡張子」にチェックを入れると表示されます。プログラムを扱うときは表示しておくのがおすすめです。</p>
-</blockquote>
-<h3 id="フォルダディレクトリとは">フォルダ（ディレクトリ）とは</h3>
-<p>ファイルを整理して入れておく「箱」。箱の中にさらに箱（フォルダ）を入れられます。
-- 「フォルダ」と「ディレクトリ」は <strong>同じ意味</strong> です。プログラムの世界では「ディレクトリ」と呼ぶことが多いです。</p>
-<div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>hozen-kosu-React        ← いちばん外側のフォルダ（このプロジェクト全体）
-├─ frontend             ← フォルダ（画面側のコード一式）
-│   └─ src              ← フォルダ
-│       └─ MainPage     ← フォルダ
-│           └─ Login.tsx  ← ファイル（ログイン画面のコード）
-├─ kosu                 ← フォルダ（裏側の処理一式）
-│   └─ models.py        ← ファイル
-└─ manage.py            ← ファイル
-</code></pre></div></div>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/00a_%E3%81%AF%E3%81%98%E3%82%81%E3%81%A6%E3%81%AE%E6%96%B9%E3%81%B8_%E8%B6%85%E5%85%A5%E9%96%80.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div class="kosu-style" hidden><link rel="stylesheet" href="../assets/kosu.css"></div>
 
-<h3 id="パスpathとは--ファイルの住所">パス（path）とは ― ファイルの「住所」</h3>
-<p>あるファイルが「どのフォルダの、どのフォルダの中にあるか」を表した文字列を <strong>パス</strong> と言います。住所のようなものです。</p>
-<ul>
-<li>Windowsでは、フォルダの区切りに <strong><code>\</code>（円マーク／バックスラッシュ）</strong> を使います。</li>
-<li>例：<code>C:\Users\あなた\Documents\git-projects\hozen-kosu-React\manage.py</code></li>
-<li>プログラムの世界（このアプリのコードの中）では <strong><code>/</code>（スラッシュ）</strong> を使うことも多いです。</li>
-<li>例：<code>frontend/src/MainPage/Login.tsx</code></li>
-<li>どちらも「フォルダをたどっていく道順」を表している、と理解すればOKです。</li>
-</ul>
-<blockquote>
-<p><strong>絶対パスと相対パス</strong>
-- <strong>絶対パス</strong>：<code>C:\</code> から始まる「完全な住所」。どこから見ても同じ場所を指す。
-- <strong>相対パス</strong>：「今いる場所から見た道順」。<code>./</code> は「今いるフォルダ」、<code>../</code> は「1つ上のフォルダ」を表す。
-後の章でコードを読むときに <code>../api/axios</code> のような書き方が出てきますが、これは相対パスです。</p>
-</blockquote>
-<hr>
-<h2 id="3-ターミナルpowershell-文字でpcに命令する黒い画面">3. ターミナル（PowerShell）― 文字でPCに命令する黒い画面</h2>
-<p>ふだんは、アイコンをクリックしてアプリを動かしますよね。プログラミングでは、それに加えて <strong>文字で命令を打ち込む</strong> 操作をよく使います。そのための画面を <strong>ターミナル</strong> と呼びます。</p>
-<p>Windowsの標準ターミナルが <strong>PowerShell（パワーシェル）</strong> です。</p>
-<h3 id="powershellの開き方">PowerShellの開き方</h3>
-<ol>
-<li>キーボードの <strong>Windowsキー</strong> を押す（または画面左下のスタートボタン）。</li>
-<li><code>PowerShell</code> と入力する。</li>
-<li>出てきた「Windows PowerShell」をクリック。</li>
-<li>黒い（または青い）画面が開きます。これがターミナルです。</li>
-</ol>
-<p>開くと、こんな表示が出ます：</p>
-<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>PS C:\Users\あなた&gt;
-</code></pre></div></div>
-
-<ul>
-<li><code>PS</code> は PowerShell の印。</li>
-<li><code>C:\Users\あなた</code> は <strong>今いるフォルダ（カレントディレクトリ）</strong> ＝「今あなたが立っている場所」。</li>
-<li><code>&gt;</code> の右側に、命令（コマンド）を打ち込みます。</li>
-</ul>
-<hr>
-<h2 id="4-コマンド--命令の言葉">4. コマンド ― 命令の言葉</h2>
-<p>ターミナルに打ち込む命令を <strong>コマンド</strong> と言います。コマンドは「<strong>コマンド名 + 追加の指定</strong>」という形が基本です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">Documents</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>cd</code></strong>（PowerShell）: 「change directory（フォルダを移る）」の略。<code>cd Documents</code> で、今いるフォルダの中の <code>Documents</code> へ移ります。<code>cd ..</code> は 1 つ上のフォルダへ、<code>cd ~</code> はホームフォルダ（<code>C:\Users\あなたの名前</code>）へ戻ります。今いる場所は、行の頭の <code>PS C:\Users\…&gt;</code> の部分に表示されます。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-<ul>
-<li><code>cd</code> がコマンド名（change directory ＝フォルダを移動せよ、の意味）。</li>
-<li><code>Documents</code> が「どこへ移動するか」の指定。</li>
-<li>打ち込んだら、最後に <strong>Enterキー</strong> を押して実行します。</li>
-</ul>
-<h3 id="最初に覚えると便利なコマンド3つ">最初に覚えると便利なコマンド3つ</h3>
-<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">フォルダ名</span>
-</code></pre></div></div>
-
-<p>今いる場所から、指定したフォルダへ <strong>移動</strong> する。<code>cd ..</code> で1つ上のフォルダへ戻る。</p>
-<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">ls</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>ls</code></strong>（PowerShell）: フォルダの中の一覧を見るコマンド（正式な名前は <code>Get-ChildItem</code>）。<code>Mode</code> の列の <code>d</code> はフォルダ、<code>a</code> はファイルです。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-<p>今いるフォルダの中身（ファイル・フォルダ）の <strong>一覧を表示</strong> する。「今どこに何があるか」を確認できる。</p>
-<div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">pwd</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>pwd</code></strong>（コマンド）: 今いるフォルダを表示するコマンド（print working directory）。bash（WSL）では <code>/home/you</code> のような Linux の形で、PowerShell では <code>C:\Users\you</code> のような形で出ます。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-<p>今いるフォルダの <strong>住所（パス）を表示</strong> する。「自分が今どこにいるか」が分かる。</p>
-<h3 id="コマンドを打つときのコツ">コマンドを打つときのコツ</h3>
-<ul>
-<li><strong>コピー＆貼り付けが使えます</strong>：この資料のコマンドをコピーし、PowerShellの画面で <strong>右クリック</strong>（または <code>Ctrl + V</code>）すると貼り付けられます。打ち間違い防止に有効。</li>
-<li><strong>Tabキーで補完</strong>：フォルダ名を途中まで打って <code>Tab</code> キーを押すと、続きを自動入力してくれます。</li>
-<li><strong>↑キーで前のコマンド</strong>：上矢印キーで、前に打ったコマンドを呼び出せます。</li>
-<li><strong>大文字小文字・スペースに注意</strong>：コマンドは正確に。とくに半角スペースの有無は意味が変わります。</li>
-<li><strong>エラーが出ても壊れません</strong>：間違ったコマンドを打っても、たいていは赤い文字で「できませんでした」と出るだけです。落ち着いて読み、打ち直しましょう。</li>
-</ul>
-<blockquote>
-<p><strong>「コマンドが見つかりません」と出たら？</strong>
-そのコマンド（プログラム）がまだインストールされていない、または「PATH」に登録されていない、というサインです。<code>01_環境構築.md</code> でインストールを進めると解決します。</p>
-</blockquote>
-<hr>
-<h2 id="5-インターネットとサーバーの超ざっくり理解">5. インターネットとサーバーの超ざっくり理解</h2>
-<p>Webアプリを理解するうえで、最低限のイメージを持っておきましょう。</p>
-<ul>
-<li>あなたがブラウザ（Chrome等）でURLを開くと、ブラウザは <strong>インターネットを通じて「サーバー」というコンピュータにお願い</strong> を送ります。</li>
-<li>サーバーは、お願いに応じて画面やデータを <strong>返事</strong> します。</li>
-<li>ブラウザはその返事を受け取って、画面に表示します。</li>
-</ul>
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-00a-2-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="40" y="30" width="200" height="90" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="140" y="69" font-size="14" fill="#1e40af" text-anchor="middle" font-weight="800">ブラウザ</text>
-<text x="140" y="91" font-size="12" fill="#0f172a" text-anchor="middle">あなたの手元のパソコン</text>
-<rect x="480" y="30" width="200" height="90" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="580" y="69" font-size="14" fill="#047857" text-anchor="middle" font-weight="800">サーバー</text>
-<text x="580" y="91" font-size="12" fill="#0f172a" text-anchor="middle">どこかにあるコンピューター</text>
-<line x1="244" y1="60" x2="476" y2="60" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-00a-2-475569)"/>
-<text x="360" y="53" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">「この画面をください」</text>
-<line x1="476" y1="94" x2="244" y2="94" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-00a-2-475569)"/>
-<text x="360" y="114" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">「はい、どうぞ」（画面の中身）</text>
-<text x="360" y="156" font-size="12" fill="#475569" text-anchor="middle">インターネットの向こう側にあるサーバーと、手紙をやり取りするようなもの</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図0a-1: ブラウザとサーバー。ブラウザが「この画面をください」と頼み、サーバーが「はい、どうぞ」と返す</div>
+<div class="cover">
+<p class="vol">00a 巻</p>
+<h1 id="はじめての方へ--パソコンの基本">はじめての方へ ― パソコンの基本</h1>
+<p class="lead">プログラミングも、パソコンの細かい操作も初めての人のための巻です。この資料を読み進めるのに要る「パソコンの基本」だけを、ゆっくり見ていきます。</p>
+<p class="meta">読む時間の目安: 50 分（手を動かしながらなら 90 分） ／ 対象のアプリ: 2026 年 11 月 27 日の版（6338cfa）</p>
 </div>
+<div class="goals">
+<p>この巻で分かること</p>
+<ul>
+<li>ファイルとフォルダの関係と、名前の後ろの「.py」「.tsx」などの意味が分かる</li>
+<li><code>C:\Users\…</code> や <code>kosu/models.py</code> のような、置き場所の書き方が読める</li>
+<li>名前が「.」で始まるファイル（<code>.env</code>・<code>.github</code> など）を見つけられる</li>
+<li>VS Code の画面のどこに何があるかが分かる</li>
+<li>文字で命令する画面を開いて、<code>pwd</code>・<code>cd</code>・<code>ls</code> を打ち、止めることができる</li>
+<li>困った時の考え方と、この資料の読み方が分かる</li>
+</ul>
+</div>
+<div class="toc">
+<p>目次</p>
+<ul>
+<li><a href="#1-この巻の使い方">1. この巻の使い方</a><ul>
+<li><a href="#11-この資料を読む人へ">1.1 この資料を読む人へ</a></li>
+<li><a href="#12-先に知っておいてほしいこと">1.2 先に知っておいてほしいこと</a></li>
+</ul>
+</li>
+<li><a href="#2-ファイルとフォルダ">2. ファイルとフォルダ</a><ul>
+<li><a href="#21-ファイルとは">2.1 ファイルとは</a></li>
+<li><a href="#22-フォルダとは">2.2 フォルダとは</a></li>
+<li><a href="#23-ファイルの種類を表す名前の後ろの部分">2.3 ファイルの種類を表す、名前の後ろの部分</a></li>
+<li><a href="#24-名前の後ろの部分を見えるようにする">2.4 名前の後ろの部分を見えるようにする</a></li>
+<li><a href="#25-名前がで始まるファイルとフォルダ">2.5 名前が「.」で始まるファイルとフォルダ</a></li>
+</ul>
+</li>
+<li><a href="#3-置き場所の書き方">3. 置き場所の書き方</a><ul>
+<li><a href="#31-cusers-の形">3.1 C:\Users\… の形</a></li>
+<li><a href="#32-kosumodelspy-の形">3.2 kosu/models.py の形</a></li>
+<li><a href="#33--と--の違い">3.3 \ と / の違い</a></li>
+<li><a href="#34-今いる場所から見た書き方">3.4 今いる場所から見た書き方</a></li>
+<li><a href="#35-置き場所をコピーする">3.5 置き場所をコピーする</a></li>
+</ul>
+</li>
+<li><a href="#4-vs-code-の画面の見方">4. VS Code の画面の見方</a><ul>
+<li><a href="#41-vs-code-とは">4.1 VS Code とは</a></li>
+<li><a href="#42-アプリのフォルダを開く">4.2 アプリのフォルダを開く</a></li>
+<li><a href="#43-画面の-5-つの区分">4.3 画面の 5 つの区分</a></li>
+<li><a href="#44-ファイルを開く直す保存する">4.4 ファイルを開く・直す・保存する</a></li>
+<li><a href="#45-探す">4.5 探す</a></li>
+</ul>
+</li>
+<li><a href="#5-文字で命令する画面">5. 文字で命令する画面</a><ul>
+<li><a href="#51-なぜ文字で命令するのか">5.1 なぜ文字で命令するのか</a></li>
+<li><a href="#52-開き方">5.2 開き方</a></li>
+<li><a href="#53-打ち方の決まり">5.3 打ち方の決まり</a></li>
+<li><a href="#54-今いる場所を見る-pwd">5.4 今いる場所を見る pwd</a></li>
+<li><a href="#55-中を見る-ls">5.5 中を見る ls</a></li>
+<li><a href="#56-移る-cd">5.6 移る cd</a></li>
+<li><a href="#57-楽に打つためのキー">5.7 楽に打つためのキー</a></li>
+<li><a href="#58-止める-ctrl--c">5.8 止める Ctrl + C</a></li>
+<li><a href="#59-画面を増やす閉じる">5.9 画面を増やす・閉じる</a></li>
+<li><a href="#510-赤い文字が出たら">5.10 赤い文字が出たら</a></li>
+</ul>
+</li>
+<li><a href="#6-ブラウザとページの住所">6. ブラウザとページの住所</a><ul>
+<li><a href="#61-ブラウザ">6.1 ブラウザ</a></li>
+<li><a href="#62-ページの住所の読み方">6.2 ページの住所の読み方</a></li>
+<li><a href="#63-手元で使う-2-つの住所">6.3 手元で使う 2 つの住所</a></li>
+<li><a href="#64-ブラウザで覚えておくキー">6.4 ブラウザで覚えておくキー</a></li>
+</ul>
+</li>
+<li><a href="#7-コピーと貼り付けのキー">7. コピーと貼り付けのキー</a><ul>
+<li><a href="#71-文字で命令する画面の中では">7.1 文字で命令する画面の中では</a></li>
+</ul>
+</li>
+<li><a href="#8-困った時の考え方">8. 困った時の考え方</a><ul>
+<li><a href="#81-出た文をそのまま読む">8.1 出た文を、そのまま読む</a></li>
+<li><a href="#82-小さく試す">8.2 小さく試す</a></li>
+<li><a href="#83-人に聞く">8.3 人に聞く</a></li>
+<li><a href="#84-どこを見るか">8.4 どこを見るか</a></li>
+</ul>
+</li>
+<li><a href="#9-この資料の読み方">9. この資料の読み方</a><ul>
+<li><a href="#91-巻の並び">9.1 巻の並び</a></li>
+<li><a href="#92-pdf-版と-web-版">9.2 PDF 版と Web 版</a></li>
+<li><a href="#93-コードの枠とコピー">9.3 コードの枠と「コピー」</a></li>
+<li><a href="#94-色の付いた箱の意味">9.4 色の付いた箱の意味</a></li>
+<li><a href="#95-かっこの中の言葉">9.5 かっこの中の言葉</a></li>
+<li><a href="#96-アプリのコードの見せ方">9.6 アプリのコードの見せ方</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="1-この巻の使い方">1. この巻の使い方</h2>
+<h3 id="11-この資料を読む人へ">1.1 この資料を読む人へ</h3>
+<p>あなたがこれから引き継ぐのは、「業務工数システム」という、会社の中で使う Web アプリ（ブラウザで開いて使うアプリ）です。現場の人が毎日、自分の作業時間を記録しています。</p>
+<p>この資料は、プログラミングをしたことがない人でも、次のことができるようになるのを目指しています。</p>
+<ul>
+<li>自分のパソコンで、このアプリを動かせる</li>
+<li>毎日の運用（問い合わせへの返事、人の登録など）ができる</li>
+<li>小さな直しを、安全に本番（現場の人が実際に使っている所）に出せる</li>
+<li>困った時に、どこを見ればよいかが分かる</li>
+</ul>
+<p>この巻は、その前の「準備運動」です。ここで出てくるファイル・フォルダ・置き場所の書き方・文字で命令する画面は、後の巻でずっと使います。知っている所は、飛ばしてかまいません。</p>
+<h3 id="12-先に知っておいてほしいこと">1.2 先に知っておいてほしいこと</h3>
+<div class="box point">
+<ul>
+<li><strong>最初は分からなくて当たり前です。</strong> 全部を一度に覚える必要はありません。「そういう物があるんだな」と思って先に進み、後で戻ってくれば大丈夫です。</li>
+<li><strong>手を動かすと、分かってきます。</strong> 読むだけより、実際に打って、画面を見る方が、ずっと早く身に付きます。</li>
+<li><strong>自分のパソコンの中は、壊しても困りません。</strong> 練習は、自分のパソコンの中（この資料では「手元」と呼びます）でします。本番に、いきなり触ることはありません。</li>
+</ul>
+</div>
+<p>この巻では、アプリの中身にはまだ入りません。アプリの全体の形は、次の 00 巻「このアプリの全体像」で見ます。</p>
+<h2 id="2-ファイルとフォルダ">2. ファイルとフォルダ</h2>
+<h3 id="21-ファイルとは">2.1 ファイルとは</h3>
+<p>パソコンの中のデータは、<strong>ファイル</strong> という単位でしまわれています。文書・表・写真・プログラムなど、1 つのまとまりが 1 つのファイルです。どのファイルにも名前が付いています。</p>
+<p>このアプリは、たくさんのファイルでできています。たとえば次のような物です。</p>
+<table>
+<thead>
+<tr>
+<th>ファイルの名前</th>
+<th>何のファイルか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KosuNew.tsx</code></td>
+<td>工数入力の画面を作るプログラム</td>
+</tr>
+<tr>
+<td><code>models.py</code></td>
+<td>データをしまう表の形を決めたプログラム</td>
+</tr>
+<tr>
+<td><code>requirements.txt</code></td>
+<td>アプリが使う、借りてきた部品の一覧</td>
+</tr>
+<tr>
+<td><code>00a_はじめての方へ_超入門.md</code></td>
+<td>この巻（資料の元の文章）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="22-フォルダとは">2.2 フォルダとは</h3>
+<p><strong>フォルダ</strong> は、ファイルを入れておく箱です。フォルダの中に、さらにフォルダを入れることもできます。周りの人は、フォルダのことを「ディレクトリ」とも呼びます。2 つは同じ意味です。</p>
+<p>このアプリのいちばん外のフォルダは <code>hozen-kosu-React</code> という名前です。その中に、画面側（ブラウザの中で動く部分）の物を入れた <code>frontend</code> フォルダや、裏側（頼みを受けて計算し、データを読み書きする部分）の物を入れた <code>kosu</code> フォルダがあります。</p>
+<figure class="fig"><img src="../assets/fig/00a-1.svg" alt="hozen-kosu-React の中に frontend と kosu があり、frontend の中に src、その中に KosuPage、その中に KosuNew.tsx がある様子"><figcaption><b>図 0a-1</b>フォルダの中にフォルダが入っている様子。下の 2 行は、それぞれのファイルの置き場所の書き方</figcaption></figure>
 
-<p>この「お願い」と「返事」のやり取りが、Webアプリのすべての基本です。くわしくは <code>00_導入と全体像.md</code> で説明します。今は「ブラウザとサーバーが会話している」とだけ覚えればOKです。</p>
-<hr>
-<h2 id="6-ブラウザの開発者ツールf12-困ったときの味方">6. ブラウザの開発者ツール（F12）― 困ったときの味方</h2>
-<p>ブラウザには、画面の裏側を調べる機能が隠れています。キーボードの <strong>F12キー</strong> を押すと開きます（または画面で右クリック →「検証」）。</p>
+<p>図のように、<code>KosuNew.tsx</code> は「<code>hozen-kosu-React</code> の中の <code>frontend</code> の中の <code>src</code> の中の <code>KosuPage</code> の中」にあります。この「どこの中の、どこの中か」を 1 行で書いたのが、図の下の <code>frontend/src/KosuPage/KosuNew.tsx</code> です。書き方は 3. でくわしく見ます。</p>
+<div class="box example">
+<p>フォルダは、家の住所に似ています。「東京都 → 千代田区 → 丸の内 → 1 丁目」のように、大きな箱から小さな箱へと、順にたどっていきます。ファイルは、その住所に住んでいる 1 軒の家です。</p>
+</div>
+<h3 id="23-ファイルの種類を表す名前の後ろの部分">2.3 ファイルの種類を表す、名前の後ろの部分</h3>
+<p>ファイルの名前の最後には、<code>.py</code> や <code>.tsx</code> のように、<strong>点（<code>.</code>）と、その後ろの短い文字</strong> が付いています。これは、そのファイルの種類を表す名前の後ろの部分です（周りの人は「拡張子」と呼びます）。パソコンは、この部分を見て、どの道具で開くかを決めます。</p>
+<p>このアプリとこの資料で、よく見る物を並べます。</p>
+<table>
+<thead>
+<tr>
+<th>名前の後ろの部分</th>
+<th>何のファイルか</th>
+<th>このアプリでの例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.py</code></td>
+<td>Python（裏側を書く言葉）で書いたプログラム</td>
+<td><code>kosu/models.py</code></td>
+</tr>
+<tr>
+<td><code>.tsx</code></td>
+<td>TypeScript（画面の動きを書く言葉）で書いた、画面の部品</td>
+<td><code>frontend/src/KosuPage/KosuNew.tsx</code></td>
+</tr>
+<tr>
+<td><code>.ts</code></td>
+<td>TypeScript で書いたプログラム（画面の部品ではない物）</td>
+<td><code>frontend/src/api/axios.ts</code></td>
+</tr>
+<tr>
+<td><code>.css</code></td>
+<td>見た目の決まり（色・大きさ・並べ方）</td>
+<td><code>frontend/src/styles/global.css</code></td>
+</tr>
+<tr>
+<td><code>.html</code></td>
+<td>画面の骨組み</td>
+<td><code>frontend/index.html</code></td>
+</tr>
+<tr>
+<td><code>.json</code></td>
+<td>「名前: 値」を並べて書いたデータ</td>
+<td><code>frontend/package.json</code></td>
+</tr>
+<tr>
+<td><code>.txt</code></td>
+<td>ふつうの文字だけのファイル</td>
+<td><code>requirements.txt</code></td>
+</tr>
+<tr>
+<td><code>.yml</code></td>
+<td>決まりごとを字下げで書いたファイル</td>
+<td><code>.github/workflows/master_hozen-kosu-react.yml</code></td>
+</tr>
+<tr>
+<td><code>.md</code></td>
+<td>見出しや箇条書きを記号で書いた文章（この資料の元）</td>
+<td><code>kosu/00a_はじめての方へ_超入門.md</code></td>
+</tr>
+<tr>
+<td><code>.log</code></td>
+<td>プログラムが動いた記録</td>
+<td><code>web_console.log</code></td>
+</tr>
+<tr>
+<td><code>.xlsx</code></td>
+<td>Excel（表計算の道具）のファイル</td>
+<td>管理者の画面で作るバックアップ</td>
+</tr>
+<tr>
+<td><code>.pdf</code></td>
+<td>印刷した紙と同じ形で読む文書</td>
+<td>この資料の PDF 版</td>
+</tr>
+<tr>
+<td><code>.svg</code></td>
+<td>線と文字で描いた図</td>
+<td>この資料の図</td>
+</tr>
+</tbody>
+</table>
+<div class="box memo">
+<p>1 つのファイルに、点が 2 つ以上ある時もあります。たとえば <code>KosuNew.module.css</code> や <code>KosuNew.test.tsx</code> です。種類を表すのは、いちばん後ろの点から後（<code>.css</code>・<code>.tsx</code>）です。その前の <code>.module</code>・<code>.test</code> は、「画面ごとの見た目の決まり」「自動の確かめ（プログラムが正しく動くかを、プログラムで確かめる物）」という、人のための目印です。</p>
+</div>
+<h3 id="24-名前の後ろの部分を見えるようにする">2.4 名前の後ろの部分を見えるようにする</h3>
+<p>Windows は、最初の決まりのままだと、名前の後ろの部分を隠していることがあります。<code>models.py</code> が <code>models</code> とだけ見えると、どの種類のファイルかが分かりません。プログラムを扱う時は、見えるようにしておきます。</p>
+<div class="steps">
+<ol>
+<li>フォルダを見る画面（エクスプローラー）を開きます。<kbd>Windows</kbd> + <kbd>E</kbd> で開けます。</li>
+<li>上の「表示」を押します。</li>
+<li>出てきた並びの下の方の「表示」にマウスを合わせます。</li>
+<li>「ファイル名拡張子」を押して、左に印が付いた状態にします。</li>
+</ol>
+</div>
+<div class="box check">
+<p>エクスプローラーで、ファイルの名前が <code>models.py</code> や <code>requirements.txt</code> のように、点の後ろまで見えていれば、うまくいっています。</p>
+</div>
+<h3 id="25-名前がで始まるファイルとフォルダ">2.5 名前が「.」で始まるファイルとフォルダ</h3>
+<p>このアプリには、名前が点（<code>.</code>）で始まるファイルとフォルダがあります。</p>
+<table>
+<thead>
+<tr>
+<th>名前</th>
+<th>何か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.github</code></td>
+<td>GitHub（プログラムの保管庫を預かる、インターネットの上の場所）で、自動で動く仕事の決まりを入れるフォルダ</td>
+</tr>
+<tr>
+<td><code>.vscode</code></td>
+<td>VS Code（プログラムを読み書きする道具）の、このアプリ用の決まり</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td>Git（変更の記録をとる道具）に「これは記録しない」と伝える一覧</td>
+</tr>
+<tr>
+<td><code>.gitattributes</code></td>
+<td>Git に、ファイルの行の終わりの扱いなどを伝える決まり</td>
+</tr>
+<tr>
+<td><code>.env</code></td>
+<td>鍵やパスワードなど、秘密の設定を書くファイル（自分で作る。01 巻）</td>
+</tr>
+<tr>
+<td><code>.git</code></td>
+<td>Git が変更の記録をしまうフォルダ（中は触らない）</td>
+</tr>
+</tbody>
+</table>
+<p>名前が点で始まる物は、Mac など Windows 以外のパソコンでは、ふつうは隠れて見えません。そのため「隠れているファイル」と呼ばれることがあります。</p>
+<p>Windows では、少し事情が違います。</p>
 <ul>
-<li>最初は難しそうに見えますが、不具合が起きたとき「何が起きているか」を教えてくれる、頼れる味方です。</li>
-<li>とくに <strong>「Console（コンソール）」タブ</strong> にはエラーが赤字で出ます。困ったら、まずここを見る習慣をつけましょう。</li>
+<li><code>.github</code>・<code>.vscode</code>・<code>.env</code> などは、エクスプローラーでも VS Code でも、<strong>ふつうに見えます。</strong></li>
+<li><code>.git</code> だけは、Git が「隠す」印を付けるので、エクスプローラーでは見えません。VS Code の左のファイルの一覧にも出ません（VS Code が、最初の決まりで外しています）。</li>
 </ul>
-<p>くわしい使い方は <code>03_Web基礎_HTML_CSS.md</code> で説明します。今は「F12で開く調査画面がある」とだけ知っておけば十分です。</p>
-<hr>
-<h2 id="7-この資料の歩き方">7. この資料の歩き方</h2>
+<p><code>.git</code> の中は、ふつうは見る必要がありません。それでも、あるかどうかを確かめたい時は、次のようにします。</p>
+<div class="steps">
+<ol>
+<li>エクスプローラーで、上の「表示」を押します。</li>
+<li>「表示」にマウスを合わせます。</li>
+<li>「隠しファイル」を押して、左に印が付いた状態にします。薄い色の <code>.git</code> フォルダが見えるようになります。</li>
+</ol>
+</div>
+<p>文字で命令する画面（5. で見ます）では、<code>ls</code> の後ろに <code>-Force</code> を付けると、隠れている物も出ます。下は、見本のフォルダで、実際に打った結果です（置き場所の所は、例の名前に変えています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">ls </span><span class="n">-Force</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    ディレクトリ: C:\Users\yamada\Documents\kosu_react\hozen-kosu-React
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d--h--        2026/12/08     20:55                .git
+d-----        2026/12/08     20:54                .github
+d-----        2026/12/08     20:54                frontend
+d-----        2026/12/08     20:54                kosu
+-a----        2026/12/08     20:55             15 .env
+-a----        2026/12/08     20:54              6 manage.py
+-a----        2026/12/08     20:54              6 requirements.txt
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mode</code> の列の <code>d</code></td>
+<td>フォルダ（<code>d</code> が無い行はファイル）</td>
+</tr>
+<tr>
+<td><code>Mode</code> の列の <code>h</code></td>
+<td>隠す印が付いている物。ここでは <code>.git</code> だけ</td>
+</tr>
+<tr>
+<td><code>-Force</code> を付けない時</td>
+<td><code>h</code> の付いた <code>.git</code> の行だけが出ない。<code>.env</code> と <code>.github</code> は出る</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box warn">
+<p><code>.env</code> には、データの置き場（データをしまっておく所）のパスワードなど、秘密の値を書きます。<code>.env</code> は保管庫（プログラムとその変更の記録をまとめてしまっておく所）に入れない決まりになっていて、<code>.gitignore</code> の 1 行目に書いてあります。<strong><code>.env</code> の中身を、メールやチャットに貼らないでください。</strong> 人に何かを聞く時も同じです（8. で見ます）。</p>
+</div>
+<h2 id="3-置き場所の書き方">3. 置き場所の書き方</h2>
+<p>ファイルやフォルダの場所を、1 行の文字で書いた物を、この資料では <strong>置き場所の書き方</strong> と呼びます（周りの人は「パス」と呼びます）。この資料には、2 つの形が出てきます。</p>
+<h3 id="31-cusers-の形">3.1 <code>C:\Users\…</code> の形</h3>
+<p>1 つ目は、パソコンの中の、いちばん外から書く形です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>C:\Users\yamada\Documents\kosu_react\hozen-kosu-React\kosu\models.py
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>C:</code></td>
+<td>パソコンの中の「C ドライブ」（データをしまう円盤や板の名前。ふつうは C）</td>
+</tr>
+<tr>
+<td><code>\</code></td>
+<td>フォルダの区切り。「〜の中の」と読む</td>
+</tr>
+<tr>
+<td><code>Users\yamada</code></td>
+<td>パソコンを使う人ごとのフォルダ。<code>yamada</code> の所は、あなたの名前になる</td>
+</tr>
+<tr>
+<td><code>Documents</code></td>
+<td>エクスプローラーで「ドキュメント」と見えるフォルダ</td>
+</tr>
+<tr>
+<td><code>kosu_react\hozen-kosu-React</code></td>
+<td>このアプリを置いたフォルダ（この例の場合。置く場所は 01 巻で決める）</td>
+</tr>
+<tr>
+<td><code>kosu\models.py</code></td>
+<td>アプリの中の、<code>kosu</code> フォルダの中の <code>models.py</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>この形は、どこから見ても同じ場所を指します。エクスプローラーの上の欄や、文字で命令する画面に出てくるのは、この形です。</p>
+<h3 id="32-kosumodelspy-の形">3.2 <code>kosu/models.py</code> の形</h3>
+<p>2 つ目は、<strong>アプリのいちばん外のフォルダ（<code>hozen-kosu-React</code>）から</strong> 書く形です。区切りには <code>/</code>（斜めの線）を使います。</p>
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>kosu/models.py
+frontend/src/KosuPage/KosuNew.tsx
+.github/workflows/master_hozen-kosu-react.yml
+</code></pre></div></div>
+
+<p>この資料で、ファイルの名前を <code>kosu/models.py</code> のように書いている時は、この形です。頭に「<code>C:\Users\あなたの名前\…\hozen-kosu-React\</code>」が省かれている、と思ってください。だれのパソコンでも同じに書けるので、資料ではこちらを使います。</p>
+<h3 id="33--と--の違い">3.3 <code>\</code> と <code>/</code> の違い</h3>
+<div class="box point">
+<p><code>\</code> と <code>/</code> は、どちらも「フォルダの区切り」です。</p>
 <ul>
-<li>章は <strong>番号順</strong> に読むのがおすすめです（前の章の知識を使います）。</li>
-<li><strong>分からない言葉が出たら</strong>、すぐ <code>10_用語集.md</code> を開いてください。やさしい言葉とたとえ話で説明しています。</li>
-<li><strong>コードのサンプルには、ほぼ全行にコメント</strong>（<code>#</code> や <code>//</code> で始まる説明）を付けています。コメントは「人間向けの注釈」で、プログラムの動作には影響しません。まずコメントだけ追って流れをつかみ、慣れたらコードも読む、という順がおすすめです。</li>
-<li><strong>一度で理解できなくて当然</strong> です。2回目、3回目で「あ、こういうことか」と分かってきます。</li>
+<li><strong>Windows の中の場所</strong> は、ふつう <code>\</code> で区切ります（<code>C:\Users\…</code>）。</li>
+<li><strong>インターネットの住所や、プログラムの中</strong> では <code>/</code> で区切ります（<code>kosu/models.py</code>、<code>http://localhost:8000/kosu-new</code>）。</li>
+<li>文字で命令する画面（PowerShell）は、<strong>どちらで打っても</strong> 同じに受け取ります。<code>cd kosu/views</code> も <code>cd kosu\views</code> も同じです。</li>
 </ul>
-<hr>
-<h2 id="8-つまずいたときの心構え">8. つまずいたときの心構え</h2>
+</div>
+<p>日本語のキーボードでは、<code>\</code> は「¥」と書いてあるキーで打ちます。日本語の字の形によっては、画面でも <code>¥</code> に見えます。見た目が違うだけで、同じ文字です。</p>
+<h3 id="34-今いる場所から見た書き方">3.4 今いる場所から見た書き方</h3>
+<p>プログラムの中には、もう 1 つ、「今いるファイルから見た道順」で書く形が出てきます。</p>
+<div class="code-title">frontend/src/MainPage/MainMenu.tsx（29 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">import</span><span class="w"> </span><span class="nx">api</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;../api/axios&quot;</span><span class="p">;</span><span class="w"> </span><span class="c1">// 共通設定済みのaxiosインスタンス（API通信用）</span>
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>..</code></td>
+<td>1 つ外のフォルダ。このファイルは <code>frontend/src/MainPage/</code> にあるので、1 つ外は <code>frontend/src/</code></td>
+</tr>
+<tr>
+<td><code>/api/axios</code></td>
+<td>そこから <code>api</code> フォルダの中の <code>axios</code>。つまり <code>frontend/src/api/axios.ts</code>（名前の後ろの <code>.ts</code> は省いてよい決まり）</td>
+</tr>
+<tr>
+<td><code>//</code> から後ろ</td>
+<td>説明書き（人のためのメモ。動きには関係しない）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>.</code>（点 1 つ）は「今いるフォルダ」、<code>..</code>（点 2 つ）は「1 つ外のフォルダ」です。文字で命令する画面でも、同じ意味で使います（5.7 で <code>cd ..</code> を打ちます）。</p>
+<h3 id="35-置き場所をコピーする">3.5 置き場所をコピーする</h3>
+<p>置き場所を手で打つと、間違えやすくなります。コピーして貼り付けるのが確実です。</p>
+<table>
+<thead>
+<tr>
+<th>どこで</th>
+<th>どうする</th>
+<th>何がコピーされるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VS Code の左のファイルの一覧</td>
+<td>ファイルを右で押して「パスのコピー」</td>
+<td><code>C:\Users\…</code> の形</td>
+</tr>
+<tr>
+<td>VS Code の左のファイルの一覧</td>
+<td>ファイルを右で押して「相対パスのコピー」</td>
+<td><code>kosu\models.py</code> の形（区切りは <code>\</code>）</td>
+</tr>
+<tr>
+<td>エクスプローラー</td>
+<td>ファイルを右で押して「パスのコピー」</td>
+<td><code>C:\Users\…</code> の形（前後に <code>"</code> が付く）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-vs-code-の画面の見方">4. VS Code の画面の見方</h2>
+<h3 id="41-vs-code-とは">4.1 VS Code とは</h3>
+<p>VS Code（ブイエス コード）は、プログラムを読んだり直したりするための、マイクロソフトの無料の道具です。このアプリを直す時は、ほとんどの作業を VS Code の中でします。この資料の PDF も、VS Code の中で読めます（9. で見ます）。</p>
+<p>入れ方は 01 巻「自分のパソコンで動かす」に書いてあります。ここでは、画面の見方だけを覚えます。</p>
+<h3 id="42-アプリのフォルダを開く">4.2 アプリのフォルダを開く</h3>
+<p>VS Code では、ファイルを 1 つずつ開くのではなく、<strong>アプリのいちばん外のフォルダを丸ごと開きます。</strong></p>
+<div class="steps">
+<ol>
+<li>VS Code の上のメニューから「ファイル」→「フォルダーを開く...」を選びます。</li>
+<li><code>hozen-kosu-React</code> フォルダを選んで、「フォルダーの選択」を押します。中の <code>kosu</code> などを選ばないように気を付けます。</li>
+<li>「このフォルダー内のファイルの作成者を信頼しますか?」のように聞かれたら、自分の会社のアプリなので、「はい」で始まるボタンを押します。</li>
+</ol>
+</div>
+<div class="box check">
+<p>左のファイルの一覧のいちばん上に、<code>HOZEN-KOSU-REACT</code> と大文字で出て、その下に <code>.github</code>・<code>frontend</code>・<code>kosu</code> などが並んでいれば、正しいフォルダを開けています。</p>
+</div>
+<h3 id="43-画面の-5-つの区分">4.3 画面の 5 つの区分</h3>
+<figure class="fig"><img src="../assets/fig/00a-2.svg" alt="VS Code の画面。左端の縦の帯、ファイルの一覧、編集する所、文字で命令する画面、いちばん下の帯の 5 つ"><figcaption><b>図 0a-2</b>VS Code の画面の区分け。番号は下の表と同じ</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>番号</th>
+<th>区分</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>左端の縦の帯</td>
+<td>左に出す物を切りかえる。いちばん上の紙の絵がファイルの一覧、虫めがねが「全部のファイルから探す」</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ファイルの一覧</td>
+<td>開いたフォルダの中身が、木の枝のように並ぶ。フォルダの名前を押すと開いたり閉じたりする</td>
+</tr>
+<tr>
+<td>3</td>
+<td>編集する所</td>
+<td>開いたファイルの中身が出る。ここで読んだり直したりする。上に、開いたファイルの名前のつまみ（タブ）が並ぶ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>文字で命令する画面</td>
+<td>文字を打ってパソコンに命令する所（5. で見る）。最初は閉じている</td>
+</tr>
+<tr>
+<td>5</td>
+<td>いちばん下の帯</td>
+<td>今の状態が出る。左の方に、作業用の枝（記録の枝分かれ。02 巻）の名前 <code>master</code> などが出る</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44-ファイルを開く直す保存する">4.4 ファイルを開く・直す・保存する</h3>
 <ul>
-<li><strong>エラーは敵ではありません</strong>。「どこが・どう良くないか」を教えてくれるメッセージです。怖がらず読みましょう。</li>
-<li><strong>エラーメッセージはそのまま検索</strong> しましょう。同じことで悩んだ人の解決策が見つかることがほとんどです。</li>
-<li><strong>小さく試す</strong>。いきなり大きな変更をせず、1か所だけ変えて結果を見る、を繰り返します。</li>
-<li><strong>こまめに保存・記録</strong>（<code>02_Git_GitHub.md</code> で学ぶGitが、これを助けてくれます）。</li>
-<li><strong>それでも詰まったら、遠慮なく前任者・IT担当者に聞く</strong>。聞くことは恥ではありません。</li>
+<li><strong>開く:</strong> ファイルの一覧で、ファイルの名前を押します。</li>
+<li><strong>直す:</strong> 編集する所で、ふつうの文書と同じように文字を打ちます。</li>
+<li><strong>保存する:</strong> <kbd>Ctrl</kbd> + <kbd>S</kbd> を押します。</li>
 </ul>
-<hr>
-<h2 id="9-この章のまとめ">9. この章のまとめ</h2>
+<div class="box warn">
+<p>VS Code は、最初の決まりのままだと、自動では保存しません。直してまだ保存していないファイルは、上のつまみ（タブ）の名前の右に <strong>白い丸（●）</strong> が出ます。丸が出ている間は、直した中身がファイルに入っていません。動かしてみる前に、必ず <kbd>Ctrl</kbd> + <kbd>S</kbd> を押します。</p>
+</div>
+<p>直しを間違えた時は、<kbd>Ctrl</kbd> + <kbd>Z</kbd> で 1 つずつ前に戻せます。</p>
+<h3 id="45-探す">4.5 探す</h3>
+<p>ファイルがたくさんあるので、探し方を覚えておくと楽です。</p>
+<table>
+<thead>
+<tr>
+<th>したいこと</th>
+<th>キー</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ファイルを名前で開く（<code>KosuNew</code> と打つと候補が出る）</td>
+<td><kbd>Ctrl</kbd> + <kbd>P</kbd></td>
+</tr>
+<tr>
+<td>今開いているファイルの中で、文字を探す</td>
+<td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+</tr>
+<tr>
+<td>アプリの全部のファイルから、文字を探す</td>
+<td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td>
+</tr>
+<tr>
+<td>何行目かを指定して、そこへ飛ぶ</td>
+<td><kbd>Ctrl</kbd> + <kbd>G</kbd></td>
+</tr>
+</tbody>
+</table>
+<div class="box tip">
+<p>この資料では、アプリのコードを「<code>kosu/models.py</code>（156〜173 行目）」のように、ファイルと行の番号で示します。<kbd>Ctrl</kbd> + <kbd>P</kbd> で <code>models.py</code> を開き、<kbd>Ctrl</kbd> + <kbd>G</kbd> で <code>156</code> と打てば、すぐにその場所へ行けます。</p>
+</div>
+<h2 id="5-文字で命令する画面">5. 文字で命令する画面</h2>
+<h3 id="51-なぜ文字で命令するのか">5.1 なぜ文字で命令するのか</h3>
+<p>ふだんは、絵（アイコン）を押してパソコンを動かします。プログラムの仕事では、それに加えて、<strong>文字を打ってパソコンに命令する</strong> ことがよくあります。アプリを立ち上げる、道具を入れる、変更を記録する、などです。</p>
+<p>そのための画面を、この資料では <strong>文字で命令する画面</strong> と呼びます（周りの人は「ターミナル」と呼びます）。Windows では、PowerShell（パワーシェル。Windows に最初から入っている、文字で命令する道具の名前）を使います。打つ 1 行の命令を、この資料では <strong>命令</strong> と呼びます（周りの人は「コマンド」と呼びます）。</p>
+<h3 id="52-開き方">5.2 開き方</h3>
+<p>この資料では、VS Code の中の、文字で命令する画面を使います。</p>
+<div class="steps">
+<ol>
+<li>VS Code で、アプリのフォルダを開いておきます（4.2）。</li>
+<li>上のメニューから「ターミナル」→「新しいターミナル」を選びます。</li>
+<li>画面の下の方に、文字で命令する画面が開きます。</li>
+</ol>
+</div>
+<p>開くと、次のような行が出ます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>PS C:\Users\yamada\Documents\kosu_react\hozen-kosu-React&gt;
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PS</code></td>
+<td>PowerShell で命令を待っている、という印</td>
+</tr>
+<tr>
+<td><code>C:\Users\…\hozen-kosu-React</code></td>
+<td><strong>今いる場所</strong>（どのフォルダの中で命令するか）</td>
+</tr>
+<tr>
+<td><code>&gt;</code></td>
+<td>ここから右に、命令を打つ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box memo">
+<p>このアプリのフォルダを開いた VS Code では、行の頭に <code>(venv)</code> と付くことがあります。これは、アプリのフォルダの中の <code>.vscode/settings.json</code> に「文字で命令する画面を開いたら、Python の部品の置き場所に切りかえる」と書いてあるからです。くわしくは 01 巻で見ます。今は「付いていてもよい」と思ってください。</p>
+</div>
+<h3 id="53-打ち方の決まり">5.3 打ち方の決まり</h3>
+<div class="steps">
+<ol>
+<li><code>&gt;</code> の右に、命令を打ちます。</li>
+<li>最後に <kbd>Enter</kbd> を押します。押すまでは、何も起きません。</li>
+<li>結果が出て、また <code>PS C:\…&gt;</code> の行が出たら、次の命令を打てます。</li>
+</ol>
+</div>
+<div class="box warn">
 <ul>
-<li><strong>ファイル</strong>＝データのまとまり、<strong>フォルダ（ディレクトリ）</strong>＝ファイルを入れる箱、<strong>パス</strong>＝ファイルの住所。</li>
-<li><strong>ターミナル（PowerShell）</strong>＝文字でPCに命令する画面。<strong>コマンド</strong>＝その命令の言葉。</li>
-<li>まず使うコマンドは <strong><code>cd</code>（移動）・<code>ls</code>（一覧）・<code>pwd</code>（現在地）</strong>。コピペとTabキー、↑キーが助けになる。</li>
-<li>Webアプリは <strong>ブラウザとサーバーの「お願い」と「返事」</strong> で動く。</li>
-<li>困ったら <strong>F12（開発者ツール）</strong> と <strong>用語集</strong>、そして <strong>検索</strong>。</li>
-<li>完璧を目指さず、手を動かしながら、一歩ずつ。</li>
+<li><strong>命令は、半角の文字で打ちます。</strong> 日本語を打つ状態（全角）のままだと、見た目が似ていても違う文字になり、動きません。<kbd>半角/全角</kbd> キーで切りかえます。</li>
+<li><strong>空白（スペース）も半角で、1 つです。</strong> <code>cd kosu</code> の間の空白が全角だと、動きません。</li>
+<li><strong>書いてあるとおりに打ちます。</strong> 1 文字違うだけで、別の命令になります。打つより、コピーして貼り付ける方が確実です（7. で見ます）。</li>
 </ul>
-<p>準備運動はこれで終わりです。次は、いよいよこのアプリの全体像を見ていきましょう →「<a href="00_導入と全体像.html">00_導入と全体像.md</a>」。</p>
+</div>
+<h3 id="54-今いる場所を見る-pwd">5.4 今いる場所を見る <code>pwd</code></h3>
+<p>今どのフォルダの中にいるかは、<code>PS</code> の後ろに出ています。はっきり確かめたい時は、<code>pwd</code> と打ちます（「今いる場所を出して」という意味の英語の頭文字です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">pwd</span>
+</code></pre></div></div>
+
+<p>下は、アプリのフォルダで実際に打った結果です（置き場所の所は、例の名前に変えています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Path
+----
+C:\Users\yamada\Documents\kosu_react\hozen-kosu-React
+</code></pre></div></div>
+
+<h3 id="55-中を見る-ls">5.5 中を見る <code>ls</code></h3>
+<p>今いるフォルダの中に何があるかは、<code>ls</code> で見ます（「並べて出して」という意味の英語を縮めた物です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">ls </span><span class="n">kosu</span>
+</code></pre></div></div>
+
+<p><code>ls</code> の後ろにフォルダの名前を書くと、そのフォルダの中を出します。何も書かないと、今いるフォルダの中を出します。下は、アプリの写しで <code>ls kosu</code> と打った結果です（置き場所の所は、例の名前に変えています）。日付と大きさは、あなたのパソコンでは違います。</p>
+<div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    ディレクトリ: C:\Users\yamada\Documents\kosu_react\hozen-kosu-React\kosu
+
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d-----        2026/11/27     17:05                middleware
+d-----        2026/11/27     17:05                migrations
+d-----        2026/11/27     17:05                tests
+d-----        2026/11/27     17:05                utils
+d-----        2026/11/27     17:05                views
+-a----        2026/11/27     17:05           4064 admin.py
+-a----        2026/11/27     17:05           2562 apps.py
+-a----        2026/11/27     17:05          59978 models.py
+-a----        2026/11/27     17:05          10484 permissions.py
+-a----        2026/11/27     17:05          29788 signals.py
+-a----        2026/11/27     17:05          73461 tasks.py
+-a----        2026/11/27     17:05          19761 urls.py
+-a----        2026/11/27     17:05           1162 __init__.py
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ディレクトリ: …</code></td>
+<td>どのフォルダの中を出したか</td>
+</tr>
+<tr>
+<td><code>Mode</code></td>
+<td><code>d</code> で始まればフォルダ、<code>-a</code> で始まればファイル</td>
+</tr>
+<tr>
+<td><code>LastWriteTime</code></td>
+<td>最後に書きかえた日時</td>
+</tr>
+<tr>
+<td><code>Length</code></td>
+<td>ファイルの大きさ（字の数に近い。単位はバイト）</td>
+</tr>
+<tr>
+<td><code>Name</code></td>
+<td>名前</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="56-移る-cd">5.6 移る <code>cd</code></h3>
+<p>別のフォルダへ移るには、<code>cd</code> を使います（「フォルダを変える」という意味の英語の頭文字です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">kosu</span>
+</code></pre></div></div>
+
+<p><code>kosu</code> フォルダの中に移ります。行の頭が <code>PS C:\…\hozen-kosu-React\kosu&gt;</code> に変わります。</p>
+<p>1 つ外のフォルダへ戻るには、<code>..</code>（点 2 つ）を使います（3.4 と同じ意味です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="p">..</span>
+</code></pre></div></div>
+
+<p>どこにいても、いちばん外から書いた置き場所で、まっすぐ移ることもできます。名前に空白が入っている時は、全体を <code>"</code> で囲みます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="s2">&quot;C:\Users\yamada\Documents\kosu_react\hozen-kosu-React&quot;</span>
+</code></pre></div></div>
+
+<div class="box try">
+<p>VS Code で文字で命令する画面を開き、次の順に打ってみましょう。打つたびに、行の頭の「今いる場所」がどう変わるかを見ます。</p>
+<ol>
+<li><code>pwd</code>（今いる場所を見る）</li>
+<li><code>ls</code>（中を見る。<code>kosu</code> や <code>frontend</code> があるはず）</li>
+<li><code>cd kosu</code>（<code>kosu</code> の中に移る）</li>
+<li><code>ls</code>（<code>models.py</code> などがあるはず）</li>
+<li><code>cd ..</code>（元に戻る）</li>
+</ol>
+</div>
+<h3 id="57-楽に打つためのキー">5.7 楽に打つためのキー</h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>↑</kbd></td>
+<td>前に打った命令を呼び出す。押すたびに、もっと前の命令になる</td>
+</tr>
+<tr>
+<td><kbd>↓</kbd></td>
+<td><kbd>↑</kbd> で戻りすぎた時に、新しい方へ進む</td>
+</tr>
+<tr>
+<td><kbd>Tab</kbd></td>
+<td>フォルダやファイルの名前を途中まで打って押すと、続きを出してくれる</td>
+</tr>
+<tr>
+<td><code>cls</code> と打つ</td>
+<td>画面の文字を全部消して、すっきりさせる（打った命令の結果は消えるが、ファイルは消えない）</td>
+</tr>
+</tbody>
+</table>
+<div class="box tip">
+<p><kbd>Tab</kbd> はとても便利です。<code>cd fr</code> まで打って <kbd>Tab</kbd> を押すと、<code>cd .\frontend\</code> のように続きが出ます。名前の打ち間違いも防げます。</p>
+</div>
+<h3 id="58-止める-ctrl--c">5.8 止める <kbd>Ctrl</kbd> + <kbd>C</kbd></h3>
+<p>命令の中には、打った後、ずっと動き続ける物があります。たとえば、手元でアプリを立ち上げる命令（01 巻で使う <code>python manage.py runserver</code> など）は、止めるまで動き続けます。動いている間は、<code>PS C:\…&gt;</code> の行が出てこず、次の命令を打てません。</p>
+<div class="box point">
+<p>動き続けている命令を止めるには、文字で命令する画面を一度押してから、<kbd>Ctrl</kbd> + <kbd>C</kbd> を押します。止まると、<code>PS C:\…&gt;</code> の行が戻ってきます。</p>
+</div>
+<div class="box warn">
+<p><kbd>Ctrl</kbd> + <kbd>C</kbd> は、ふだんは「コピー」のキーです。文字で命令する画面の中では、<strong>文字を選んでいる時はコピー、選んでいない時は「止める」</strong> になります。コピーのつもりで押したのに止まってしまった時は、もう一度その命令を打ち直せば大丈夫です（<kbd>↑</kbd> で呼び出せます）。</p>
+</div>
+<h3 id="59-画面を増やす閉じる">5.9 画面を増やす・閉じる</h3>
+<p>この資料では、手元でアプリを動かす時に、文字で命令する画面を <strong>2 つ</strong> 使います。1 つは裏側を動かし続けるため、もう 1 つは画面側を動かし続けるためです（01 巻）。</p>
+<table>
+<thead>
+<tr>
+<th>したいこと</th>
+<th>どうする</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>もう 1 つ開く</td>
+<td>文字で命令する画面の右上の「＋」を押す</td>
+</tr>
+<tr>
+<td>切りかえる</td>
+<td>右の方に並ぶ名前（<code>powershell</code> など）を押す</td>
+</tr>
+<tr>
+<td>閉じる</td>
+<td>右上のごみ箱の絵を押す（動いていた命令も止まる）</td>
+</tr>
+<tr>
+<td>一時的に隠す</td>
+<td>右上の「×」を押す（中で動いている命令は動いたまま）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="510-赤い文字が出たら">5.10 赤い文字が出たら</h3>
+<p>打ち間違えると、赤い文字で知らせが出ます。たとえば <code>python</code> を <code>pythn</code> と打ち間違えると、次のように出ます（実際に打った結果です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>pythn : The term &#39;pythn&#39; is not recognized as the name of a cmdlet, function, script file, or operable program. Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+</code></pre></div></div>
+
+<p>日本語の Windows では、同じ所が次のような日本語で出ることもあります。</p>
+<blockquote>
+<p>用語 'pythn' は、コマンドレット、関数、スクリプト ファイル、または操作可能なプログラムの名前として認識されません。</p>
+</blockquote>
+<p>どちらも「<code>pythn</code> という命令は知りません」という意味です。打ち間違いを直して、もう一度打てば大丈夫です。正しく打ったのにこれが出る時は、その道具がまだ入っていない、という知らせです（01 巻で入れます）。</p>
+<div class="box point">
+<p>赤い文字が出ても、パソコンは壊れていません。知らせは「どこが、どう、うまくいかなかったか」を教えてくれる物です。あわてずに、まず読みます（8. で見ます）。</p>
+</div>
+<h2 id="6-ブラウザとページの住所">6. ブラウザとページの住所</h2>
+<h3 id="61-ブラウザ">6.1 ブラウザ</h3>
+<p>ブラウザは、Web のページを見るための道具です。Windows には Microsoft Edge（エッジ）が最初から入っています。Google Chrome（クローム）を使ってもかまいません。このアプリは、現場の人も、あなたも、ブラウザで開いて使います。</p>
+<h3 id="62-ページの住所の読み方">6.2 ページの住所の読み方</h3>
+<p>ブラウザのいちばん上の欄に出る <code>http://…</code> のような文字が、<strong>ページの住所</strong> です（周りの人は「URL」と呼びます）。手元でアプリを動かした時の住所を、4 つに分けて読んでみます。</p>
+<figure class="fig"><img src="../assets/fig/00a-3.svg" alt="http://localhost:8000/kosu-new を、http://、localhost、:8000、/kosu-new の 4 つに分けた図"><figcaption><b>図 0a-3</b>ページの住所の読み方。手元で工数入力の画面を開いた時の住所</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://</code></td>
+<td>ブラウザとアプリがやり取りする時の決まりの名前。本番では、暗号をかけてやり取りする <code>https://</code> になる</td>
+</tr>
+<tr>
+<td><code>localhost</code></td>
+<td>「このパソコン自身」を指す、決まった名前。手元で動かしたアプリを、同じパソコンのブラウザで見る時に使う</td>
+</tr>
+<tr>
+<td><code>:8000</code></td>
+<td><strong>窓口番号</strong>（周りの人は「ポート番号」と呼びます）。1 台のパソコンの中で、どの係に届けるかを分ける番号</td>
+</tr>
+<tr>
+<td><code>/kosu-new</code></td>
+<td>アプリの中の、どのページか。<code>/kosu-new</code> は工数入力の画面、<code>/login</code> はログインの画面</td>
+</tr>
+</tbody>
+</table>
+<div class="box example">
+<p>ページの住所は、手紙のあて先に似ています。<code>localhost</code> は「この建物（自分のパソコン）」、<code>:8000</code> は「8000 番の部屋」、<code>/kosu-new</code> は「その部屋の、工数入力の係」です。</p>
+</div>
+<h3 id="63-手元で使う-2-つの住所">6.3 手元で使う 2 つの住所</h3>
+<p>手元でこのアプリを動かす時は、2 つの係を立ち上げます（くわしくは 01 巻）。</p>
+<table>
+<thead>
+<tr>
+<th>住所</th>
+<th>何の係か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>http://localhost:8000</code></td>
+<td>裏側の係（Django。裏側を作るための道具一式の名前）。頼みを受けて、データを読み書きする</td>
+</tr>
+<tr>
+<td><code>http://localhost:5173</code></td>
+<td>画面側を作りながら見るための係（Vite。画面側の道具の名前）。画面側のプログラムを直すと、すぐにブラウザに映る</td>
+</tr>
+</tbody>
+</table>
+<p>画面側の係（5173）は、データの頼みを受けると、裏側の係（8000）にそのまま渡します。これは <code>frontend/vite.config.mts</code> に書いてあります。手元で画面を直しながら見る時は、ふつう <code>http://localhost:5173</code> を開きます。</p>
+<div class="box memo">
+<p>本番の住所は、<code>https://</code> で始まる、別の名前です。この資料には書きません（「本番の住所」と書きます）。前任者から教わってください。</p>
+</div>
+<h3 id="64-ブラウザで覚えておくキー">6.4 ブラウザで覚えておくキー</h3>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>F5</kbd></td>
+<td>今のページを読み直す</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+<td>ページの中の文字を探す</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>L</kbd></td>
+<td>上の住所の欄を選ぶ（そのまま住所を打てる）</td>
+</tr>
+<tr>
+<td><kbd>F12</kbd></td>
+<td>ページの中を調べる道具（開発者ツール）を開く。不具合の原因を探す時に使う（09 巻）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="7-コピーと貼り付けのキー">7. コピーと貼り付けのキー</h2>
+<p>キーボードで操作すると、早くて間違いも減ります。全部の巻で使う物を並べます。</p>
+<table>
+<thead>
+<tr>
+<th>キー</th>
+<th>すること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
+<td>選んだ物をコピーする</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>V</kbd></td>
+<td>コピーした物を貼り付ける</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>X</kbd></td>
+<td>選んだ物を切り取る（貼り付けると移る）</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>A</kbd></td>
+<td>全部を選ぶ</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>Z</kbd></td>
+<td>1 つ前に戻す</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>Y</kbd></td>
+<td>戻しすぎた時に、やり直す</td>
+</tr>
+<tr>
+<td><kbd>Ctrl</kbd> + <kbd>S</kbd></td>
+<td>保存する</td>
+</tr>
+<tr>
+<td><kbd>Windows</kbd> + <kbd>V</kbd></td>
+<td>前にコピーした物の一覧から選んで貼り付ける（初めての時は、使うかどうか聞かれる）</td>
+</tr>
+<tr>
+<td><kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd></td>
+<td>画面の一部を、絵としてコピーする（人に見せる時に便利）</td>
+</tr>
+<tr>
+<td><kbd>Alt</kbd> + <kbd>Tab</kbd></td>
+<td>開いている窓を切りかえる</td>
+</tr>
+</tbody>
+</table>
+<h3 id="71-文字で命令する画面の中では">7.1 文字で命令する画面の中では</h3>
+<ul>
+<li><strong>貼り付け:</strong> <kbd>Ctrl</kbd> + <kbd>V</kbd> で貼り付けられます。右で押しても貼り付けられます。</li>
+<li><strong>コピー:</strong> 出た文字をマウスでなぞって選び、<kbd>Ctrl</kbd> + <kbd>C</kbd> を押します。何も選ばずに押すと「止める」になります（5.8）。</li>
+<li><strong>貼り付けた後:</strong> 中身を目で確かめてから <kbd>Enter</kbd> を押します。</li>
+</ul>
+<div class="box warn">
+<p>資料の命令をコピーする時は、1 行ずつ、その巻に書いてある順に貼り付けます。何行もまとめて貼ると、前の命令が終わる前に次の命令が動いてしまうことがあります。</p>
+</div>
+<h2 id="8-困った時の考え方">8. 困った時の考え方</h2>
+<h3 id="81-出た文をそのまま読む">8.1 出た文を、そのまま読む</h3>
+<p>うまくいかない時、画面には必ず何か知らせが出ています。<strong>まず、出た文を最後まで読みます。</strong> 長い時は、<strong>いちばん下の数行</strong> に、原因が書いてあることが多いです。</p>
+<ul>
+<li>文字で命令する画面では、赤い文字の最後の方を読みます。</li>
+<li>アプリの画面では、赤い字の知らせを読みます。このアプリは、<code>ERROR048</code> のように番号の付いた知らせを出すことがあります（例: 「入力された従業員番号は登録がありません。ERROR048」）。</li>
+<li>英語の知らせは、分かる単語だけ拾えば十分です。<code>not found</code>（見つからない）、<code>permission</code>（使ってよい範囲）、<code>denied</code>（断られた）、<code>already</code>（もう〜ある）などです。</li>
+</ul>
+<div class="box tip">
+<p>知らせの文は、なぞって選び、コピーしておきます。後で調べる時、人に聞く時に、そのまま使えます。画面の写しを撮っておくのも役に立ちます（<kbd>Windows</kbd> + <kbd>Shift</kbd> + <kbd>S</kbd>）。</p>
+</div>
+<h3 id="82-小さく試す">8.2 小さく試す</h3>
+<ul>
+<li>一度に 1 か所だけ変えて、結果を見ます。何か所も同時に変えると、どれが原因か分からなくなります。</li>
+<li>うまくいかなくなったら、最後にうまくいっていた所まで戻します。ファイルを直していたなら <kbd>Ctrl</kbd> + <kbd>Z</kbd>、記録した変更なら Git で戻せます（02 巻）。</li>
+<li>試すのは手元だけです。本番で試すことは、しません。</li>
+</ul>
+<h3 id="83-人に聞く">8.3 人に聞く</h3>
+<p>10 分考えて分からなければ、前任者や社内の担当の人に聞きます。聞くことは、恥ずかしいことではありません。聞く時は、次の 4 つを伝えると、相手がすぐに分かります。</p>
+<div class="steps">
+<ol>
+<li><strong>何をしようとしたか</strong>（例: 手元でアプリを立ち上げようとした）</li>
+<li><strong>何をしたか</strong>（打った命令、押したボタン。コピーした物をそのまま）</li>
+<li><strong>何が出たか</strong>（知らせの文をそのまま。画面の写し）</li>
+<li><strong>自分で試したこと</strong>（例: 打ち直した、パソコンを立ち上げ直した）</li>
+</ol>
+</div>
+<div class="box danger">
+<p>人に聞く時に、<code>.env</code> の中身・パスワード・本番の住所を、メールやチャットに貼らないでください。知らせの文の中に、それらが入っていないかも確かめてから送ります。</p>
+</div>
+<h3 id="84-どこを見るか">8.4 どこを見るか</h3>
+<table>
+<thead>
+<tr>
+<th>困りごと</th>
+<th>見る所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>知らない言葉が出た</td>
+<td>10 巻「言葉の言いかえ表」</td>
+</tr>
+<tr>
+<td>〇〇をしたいが、どのファイルか分からない</td>
+<td>14 巻「付録 やりたいことから探す」</td>
+</tr>
+<tr>
+<td>出てきたコードや命令の意味を知りたい</td>
+<td>13 巻「付録 コードと命令の一覧」</td>
+</tr>
+<tr>
+<td>本番で困ったことが起きた</td>
+<td>09 巻「毎日の運用・本番に出す・困った時」</td>
+</tr>
+<tr>
+<td>不具合を見つけた。もう知られている物か</td>
+<td>15 巻「直すべき所と直し方」</td>
+</tr>
+<tr>
+<td>資料にも書いていない</td>
+<td>前任者に聞く（000 巻「引き継ぎ書」の、前任者に確かめることの一覧に足す）</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-この資料の読み方">9. この資料の読み方</h2>
+<h3 id="91-巻の並び">9.1 巻の並び</h3>
+<p>巻には番号が付いています。番号の順に読むのがおすすめです（前の巻の言葉を、後の巻で使うからです）。全部の巻の題と、読む順番は、00 巻「このアプリの全体像」の最後にまとめてあります。</p>
+<table>
+<thead>
+<tr>
+<th>まず読む</th>
+<th>次に読む</th>
+<th>必要な時に開く</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>000 巻「引き継ぎ書」・00a 巻（この巻）・00 巻「このアプリの全体像」・001 巻「フォルダとファイルの役割」</td>
+<td>01 巻〜09 巻（動かし方・言葉・しくみ・運用）</td>
+<td>10 巻〜15 巻（言いかえ表・部品の一覧・自動の確かめ・付録・直すべき所）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="92-pdf-版と-web-版">9.2 PDF 版と Web 版</h3>
+<p>この資料は、同じ中身を 3 つの形で読めます。</p>
+<table>
+<thead>
+<tr>
+<th>形</th>
+<th>置き場所</th>
+<th>読み方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>元の文章</td>
+<td><code>kosu/</code> の中の <code>.md</code></td>
+<td>VS Code で開く（書きかえる人向け）</td>
+</tr>
+<tr>
+<td>PDF 版</td>
+<td><code>kosu/pdf/</code></td>
+<td>VS Code・Adobe Acrobat・ブラウザで開く。印刷もできる</td>
+</tr>
+<tr>
+<td>Web 版</td>
+<td><code>kosu/html/</code>（入口は <code>index.html</code>）。インターネットの上にも同じ物がある</td>
+<td>ブラウザで開く</td>
+</tr>
+</tbody>
+</table>
+<h3 id="93-コードの枠とコピー">9.3 コードの枠と「コピー」</h3>
+<p>この資料の、黒い枠の中の文字が <strong>コードの枠</strong> です。打つ命令や、アプリのプログラムが入っています。枠の右上には、青い「コピー」があります。</p>
+<div class="box point">
+<p>コードをコピーする時は、見ている物ごとに、やり方が違います。</p>
+<ul>
+<li><strong>Web 版:</strong> 枠の右上の「コピー」を押すだけです。</li>
+<li><strong>PDF を VS Code で見ている時:</strong> 枠の 1 行目の最初の文字から、最後の行の最後の文字までを、マウスでなぞって選び、<kbd>Ctrl</kbd> + <kbd>C</kbd> を押します。行の頭の空白も、そのままコピーできます。枠の上にオレンジの字で注意が書いてある枠だけは、右上の「コピー」を使います。</li>
+<li><strong>PDF を Adobe Acrobat で見ている時:</strong> 右上の「コピー」を押します。窓が開いて、コードが全部選ばれた状態になるので、そのまま <kbd>Ctrl</kbd> + <kbd>C</kbd> を押し、窓は「閉じる」で閉じます。</li>
+<li><strong>PDF を Chrome や Edge で見ている時:</strong> 右上の「コピー」を押すと、Web 版のその場所が開きます。そこで「コピー」を押します。なぞってコピーはしません（行の頭の空白が縮むことがあります）。</li>
+</ul>
+</div>
+<div class="box warn">
+<p>Python のプログラムは、行の頭の空白（字下げ）の数で意味が変わります。空白が崩れると動きません。コードは、上のやり方でコピーしてください。</p>
+</div>
+<h3 id="94-色の付いた箱の意味">9.4 色の付いた箱の意味</h3>
+<p>本文の中の色の付いた箱は、全部の巻で同じ意味です。</p>
+<table>
+<thead>
+<tr>
+<th>箱の名前</th>
+<th>色</th>
+<th>書いてあること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ポイント</td>
+<td>青</td>
+<td>大事なこと。ここだけは覚えておく</td>
+</tr>
+<tr>
+<td>コツ</td>
+<td>緑</td>
+<td>知っていると楽になること</td>
+</tr>
+<tr>
+<td>注意</td>
+<td>黄</td>
+<td>間違えやすい所</td>
+</tr>
+<tr>
+<td>危ない</td>
+<td>赤</td>
+<td>本番のデータが消える・本番が止まる操作。必ず読む</td>
+</tr>
+<tr>
+<td>たとえ</td>
+<td>紫</td>
+<td>たとえ話</td>
+</tr>
+<tr>
+<td>やってみよう</td>
+<td>青緑</td>
+<td>手元で試すこと</td>
+</tr>
+<tr>
+<td>補足</td>
+<td>灰</td>
+<td>細かい話。読み飛ばしてもよい</td>
+</tr>
+<tr>
+<td>確かめ</td>
+<td>白</td>
+<td>うまくいったかの見分け方</td>
+</tr>
+<tr>
+<td>言葉の意味</td>
+<td>白</td>
+<td>どうしても要る名前の説明</td>
+</tr>
+</tbody>
+</table>
+<h3 id="95-かっこの中の言葉">9.5 かっこの中の言葉</h3>
+<p>この資料は、専門の言葉を使わずに、ふつうの言葉で書いています。ただ、周りの人や、インターネットで調べた時には、専門の言葉に出会います。そこで、<strong>その巻で初めて出る時だけ</strong>、「窓口（周りの人は『API』と呼びます）」のように、かっこの中に周りで聞く言葉を添えています。</p>
+<p>2 回目からは、ふつうの言葉だけで書きます。どの言葉がどれに当たるかは、10 巻「言葉の言いかえ表」で引けます。</p>
+<h3 id="96-アプリのコードの見せ方">9.6 アプリのコードの見せ方</h3>
+<p>アプリのプログラムを見せる時は、3.4 で見た形で書きます。</p>
+<ul>
+<li>枠の上に、<strong>どのファイルの何行目か</strong>（例:「<code>frontend/src/MainPage/MainMenu.tsx</code>（29 行目）」）。VS Code で <kbd>Ctrl</kbd> + <kbd>P</kbd> と <kbd>Ctrl</kbd> + <kbd>G</kbd> を使えば、すぐにその場所を開けます（4.5）。</li>
+<li>枠の中は、アプリのファイルと <strong>一字一句同じ</strong> です。説明書きの中に専門の言葉があっても、そのまま載せています。</li>
+<li>枠の下の表で、大事な行の意味を、ふつうの言葉で説明します。</li>
+</ul>
+<p>アプリにない、説明のための例のコードには、ファイルの名前を付けず、本文で「見本です」と書きます。</p>
+<div class="summary">
+<p>この巻のまとめ</p>
+<ul>
+<li>ファイルはデータの 1 つのまとまり、フォルダはファイルを入れる箱。名前の後ろの <code>.py</code>・<code>.tsx</code> などは、ファイルの種類を表す</li>
+<li>置き場所の書き方は 2 つ。パソコンのいちばん外から書く <code>C:\Users\…</code>（区切りは <code>\</code>）と、アプリのいちばん外のフォルダから書く <code>kosu/models.py</code>（区切りは <code>/</code>）</li>
+<li>名前が「.」で始まる <code>.github</code>・<code>.vscode</code>・<code>.env</code> は、Windows ではふつうに見える。<code>.git</code> だけは隠れていて、<code>ls -Force</code> や「隠しファイル」で見える</li>
+<li>VS Code は、アプリのフォルダを丸ごと開く。左がファイルの一覧、まん中が編集する所、下が文字で命令する画面。保存は <kbd>Ctrl</kbd> + <kbd>S</kbd></li>
+<li>文字で命令する画面では、半角で打って <kbd>Enter</kbd>。<code>pwd</code> で今いる場所、<code>ls</code> で中、<code>cd</code> で移る。<kbd>↑</kbd> で前の命令、<kbd>Tab</kbd> で続き、<kbd>Ctrl</kbd> + <kbd>C</kbd> で止める</li>
+<li>手元のアプリは <code>http://localhost:8000</code>（裏側）と <code>http://localhost:5173</code>（画面側を作りながら見る係）で開く</li>
+<li>困ったら、出た文を最後まで読み、1 か所ずつ試し、4 つ（しようとしたこと・したこと・出たこと・試したこと）を添えて人に聞く。秘密の値は貼らない</li>
+</ul>
+</div>
+<div class="nextnav">
+<p><a href="000_引き継ぎ書_最初に読む.html">← 000 巻 引き継ぎ書</a></p>
+<p><a href="00_導入と全体像.html">00 巻 このアプリの全体像 →</a></p>
+</div>
 
 <script>
 (function () {

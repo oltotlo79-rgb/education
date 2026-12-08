@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>フォルダの中にフォルダが入っている様子</title><defs></defs><rect x="0" y="0" width="720" height="430" fill="#ffffff"/><rect x="10" y="10" width="700" height="340" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="32" font-size="14" font-weight="700" fill="#374151">hozen-kosu-React（アプリのいちばん外のフォルダ）</text>
+<rect x="30" y="50" width="400" height="285" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="44" y="71" font-size="13" font-weight="700" fill="#1d4f86">frontend（画面側の物）</text>
+<rect x="50" y="92" width="360" height="228" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="64" y="113" font-size="13" font-weight="700" fill="#1d4f86">src（画面のプログラム）</text>
+<rect x="70" y="134" width="320" height="170" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="84" y="155" font-size="13" font-weight="700" fill="#1d4f86">KosuPage（工数の画面）</text>
+<rect x="92" y="180" width="276" height="96" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="230.0" y="224.1" font-size="16" font-weight="700" fill="#1d4f86" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">KosuNew.tsx</text>
+<text x="230.0" y="247.9" font-size="12.5" fill="#4b5563" text-anchor="middle">工数入力の画面のファイル</text>
+<rect x="450" y="50" width="240" height="160" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="464" y="71" font-size="13" font-weight="700" fill="#22643f">kosu（裏側の物）</text>
+<rect x="470" y="96" width="200" height="92" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="570.0" y="138.1" font-size="16" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">models.py</text>
+<text x="570.0" y="161.9" font-size="12.5" fill="#4b5563" text-anchor="middle">表の形の決まり</text>
+<rect x="450" y="232" width="240" height="92" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="570.0" y="274.1" font-size="16" font-weight="700" fill="#374151" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">manage.py</text>
+<text x="570.0" y="297.9" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側を動かす時の入口</text>
+<text x="20" y="380.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700">置き場所の書き方（いちばん外のフォルダから）:</text>
+<text x="40" y="408.0" font-size="14" fill="#1d4f86" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">frontend/src/KosuPage/KosuNew.tsx</text>
+<text x="420" y="408.0" font-size="14" fill="#22643f" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/models.py</text></svg>

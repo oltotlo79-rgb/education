@@ -1,0 +1,1702 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>001_フォルダとファイルの役割</title>
+<style>
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-right {
+    content: counter(page);
+    font-size: 10px;
+    color: #64748b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans",
+               "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: #1e293b;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.4em 0 0.6em;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 22pt;
+  border-bottom: 3px solid #1e40af;
+  padding-bottom: 0.3em;
+  margin-top: 0.4em;
+  page-break-before: auto;
+}
+h2 {
+  font-size: 16pt;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 0.25em;
+  margin-top: 1.6em;
+}
+h3 { font-size: 13pt; color: #1e40af; }
+h4 { font-size: 12pt; color: #334155; }
+
+p { margin: 0.5em 0 0.8em; }
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { margin: 0.4em 0 0.9em; padding-left: 1.6em; }
+li { margin: 0.2em 0; }
+
+blockquote {
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  margin: 0.8em 0;
+  padding: 0.6em 1em;
+  color: #1e3a8a;
+  border-radius: 0 6px 6px 0;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.3em 0; }
+blockquote strong { color: #1e40af; }
+
+code {
+  /* DefCode (see _code_font.py) has ASCII and Japanese in ONE font, so a code
+     line is drawn as one text run and copies as one line in every PDF viewer. */
+  font-family: "Consolas", "Consolas", monospace;
+  font-size: 0.9em;
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  /* Long inline code (file paths / URLs) must break instead of overflowing. */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  /* In a PDF there is no horizontal scrolling, so long lines must wrap
+     instead of being clipped off the right edge of the page. */
+  overflow-x: hidden;
+  overflow-y: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 9.2pt;
+  line-height: 1.5;
+  margin: 0.8em 0;
+  page-break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+/* The codehilite extension wraps highlighted blocks in a scrolling div; make
+   that wrap too so nothing is clipped in the PDF. */
+.codehilite {
+  overflow-x: hidden;
+  /* overflow-x: hidden alone turns overflow-y into auto, and a glyph from a
+     fallback font that is a hair too tall then shows a vertical scrollbar. */
+  overflow-y: hidden;
+}
+.codehilite pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* No per-token colours: every coloured token became its own text run (and its
+   own tag) in the PDF, and some viewers then pasted each token on its own line.
+   Only whole comment lines get a colour, so each line is still one run. */
+pre .cmt { color: #94a3b8; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8em 0;
+  font-size: 9.6pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+
+img { max-width: 100%; height: auto; }
+
+hr {
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 1.6em 0;
+}
+
+/* Diagram blocks (the inline-styled <div>s in the source) */
+div[style] {
+  page-break-inside: avoid;
+}
+
+/* Tighten spacing right after headings */
+h1 + p, h2 + p, h3 + p, h4 + p { margin-top: 0.2em; }
+
+/* Avoid ugly page breaks inside list items / table rows */
+li, tr { page-break-inside: avoid; }
+
+@media screen {
+  body { max-width: 920px; margin: 0 auto; padding: 20px 20px 120px; font-size: 16px; }
+  pre { white-space: pre !important; word-break: normal !important; overflow-wrap: normal !important;
+        overflow-x: auto !important; font-size: 14px !important; }
+  img { max-width: 100%; height: auto; }
+}
+.web-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px;
+  padding: 8px 12px; margin-bottom: 16px; background: #eef2f7; border-radius: 8px; }
+.web-bar a { color: #1e3a5f; }
+.web-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 10; max-width: 90%;
+  font-size: 15px; font-weight: 700; background: #fff7ed; border: 2px solid #f2994a; border-radius: 8px;
+  padding: 10px 16px; margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.paste-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; width: 640px;
+  max-width: calc(100% - 32px); box-sizing: border-box; font-size: 15px; line-height: 1.7; background: #ecfdf5;
+  border: 2px solid #27ae60; border-radius: 8px; padding: 12px 40px 12px 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+.paste-note[hidden] { display: none; }
+.paste-note button { position: absolute; top: 4px; right: 6px; border: 0; background: transparent; font-size: 20px;
+  line-height: 1; cursor: pointer; color: #1f2937; padding: 4px 6px; }
+.code-wrap { position: relative; scroll-margin-top: 16px; }
+.code-wrap pre { padding-top: 40px !important; }
+.copy-btn { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 13px; font-weight: 700;
+  padding: 4px 12px; border: 0; border-radius: 6px; background: #2f80ed; color: #fff; cursor: pointer;
+  font-family: inherit; }
+.copy-btn:hover { background: #1c64c8; }
+.copy-btn.done { background: #27ae60; }
+.code-wrap:target pre { outline: 4px solid #f2994a; outline-offset: 2px; }
+.code-wrap:target .copy-btn { box-shadow: 0 0 0 4px #f2994a; }
+/* syntax colours on screen (the PDF uses one colour so that each line copies as one piece) */
+.codehilite .k, .codehilite .kd, .codehilite .kn, .codehilite .kr { color: #c084fc; }
+.codehilite .s, .codehilite .s1, .codehilite .s2, .codehilite .sb { color: #fcd34d; }
+.codehilite .c, .codehilite .c1, .codehilite .cm { color: #94a3b8; }
+.codehilite .nf, .codehilite .nx { color: #60a5fa; }
+.codehilite .nb { color: #34d399; }
+.codehilite .mi, .codehilite .mf { color: #f472b6; }
+.codehilite .nt { color: #f59e0b; }
+.codehilite .na { color: #93c5fd; }
+</style>
+</head>
+<body>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/001_%E3%83%95%E3%82%A9%E3%83%AB%E3%83%80%E3%81%A8%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E3%81%AE%E5%BD%B9%E5%89%B2.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div class="kosu-style" hidden><link rel="stylesheet" href="../assets/kosu.css"></div>
+
+<div class="cover">
+<p class="vol">001 巻</p>
+<h1 id="フォルダとファイルの役割">フォルダとファイルの役割</h1>
+<p class="lead">アプリの保管庫（hozen-kosu-React）の中にある、すべてのフォルダとファイルが「何のためにあるのか」を、ふつうの言葉で 1 つずつ説明します。直したい物があった時に、どのファイルを開けばよいかを探す地図として使ってください。</p>
+<p class="meta">読む時間の目安: 40 分（全部を覚える必要はありません。引く時に使います） ／ 対象のアプリ: 2026 年 11 月 27 日の版（6338cfa）</p>
+</div>
+<div class="goals">
+<p>この巻で分かること</p>
+<ul>
+<li>アプリのフォルダが、大きく 6 つのまとまりに分かれていること</li>
+<li>49 個の画面と 16 個の共通の部品が、それぞれどのファイルか</li>
+<li>画面 1 つに「画面」「見た目」「自動の確かめ」の 3 つのファイルが組で付いていること</li>
+<li>手で直すファイルと、道具が自動で作るので手で直さないファイルの見分け方</li>
+<li>保管庫に入っていない、手元のパソコンにだけある物</li>
+</ul>
+</div>
+<div class="toc">
+<p>目次</p>
+<ul>
+<li><a href="#1-この巻の使い方">1. この巻の使い方</a><ul>
+<li><a href="#11-全部を覚えなくてよい">1.1 全部を覚えなくてよい</a></li>
+<li><a href="#12-表の印の意味">1.2 表の印の意味</a></li>
+<li><a href="#13-置き場所の書き方">1.3 置き場所の書き方</a></li>
+</ul>
+</li>
+<li><a href="#2-全体の地図">2. 全体の地図</a><ul>
+<li><a href="#21-一番上のファイル">2.1 一番上のファイル</a></li>
+</ul>
+</li>
+<li><a href="#3-hozen_another--裏側の全体の設定">3. hozen_another/ ― 裏側の全体の設定</a></li>
+<li><a href="#4-kosu--裏側の本体">4. kosu/ ― 裏側の本体</a><ul>
+<li><a href="#41-kosu-の直下">4.1 kosu/ の直下</a></li>
+<li><a href="#42-kosuviews--窓口の処理">4.2 kosu/views/ ― 窓口の処理</a></li>
+<li><a href="#43-kosuutils--共通の手順">4.3 kosu/utils/ ― 共通の手順</a></li>
+<li><a href="#44-kosumiddleware--関所">4.4 kosu/middleware/ ― 関所</a></li>
+<li><a href="#45-kosumigrations--表の形を変える手順書">4.5 kosu/migrations/ ― 表の形を変える手順書</a></li>
+<li><a href="#46-kosutests--裏側の自動の確かめ">4.6 kosu/tests/ ― 裏側の自動の確かめ</a></li>
+</ul>
+</li>
+<li><a href="#5-frontend--画面側">5. frontend/ ― 画面側</a></li>
+<li><a href="#6-frontendsrc--画面のプログラムの本体">6. frontend/src/ ― 画面のプログラムの本体</a></li>
+<li><a href="#7-画面のファイル">7. 画面のファイル</a><ul>
+<li><a href="#71-mainpage--ログインメインメニューヘルプ">7.1 MainPage/ ― ログイン・メインメニュー・ヘルプ</a></li>
+<li><a href="#72-kosupage--工数自分の作業時間">7.2 KosuPage/ ― 工数（自分の作業時間）</a></li>
+<li><a href="#73-definitionpage--工数区分定義作業の種類の一覧">7.3 DefinitionPage/ ― 工数区分定義（作業の種類の一覧）</a></li>
+<li><a href="#74-memberpage--人員従業員の名簿">7.4 MemberPage/ ― 人員（従業員の名簿）</a></li>
+<li><a href="#75-teampage--班員と班の工数">7.5 TeamPage/ ― 班員と、班の工数</a></li>
+<li><a href="#76-inquirpage--問い合わせ">7.6 InquirPage/ ― 問い合わせ</a></li>
+<li><a href="#77-administratorpage--管理者">7.7 AdministratorPage/ ― 管理者</a></li>
+<li><a href="#78-components--共通の部品">7.8 Components/ ― 共通の部品</a></li>
+</ul>
+</li>
+<li><a href="#8-見た目と自動の確かめのファイル">8. 見た目と自動の確かめのファイル</a><ul>
+<li><a href="#81-画面-1-つに3-つのファイルが組で付く">8.1 画面 1 つに、3 つのファイルが組で付く</a></li>
+<li><a href="#82-全部の画面に効く見た目">8.2 全部の画面に効く見た目</a></li>
+</ul>
+</li>
+<li><a href="#9-自動でできた物と道具の物">9. 自動でできた物と道具の物</a></li>
+<li><a href="#10-手元にだけある物">10. 手元にだけある物</a></li>
+</ul>
+</div>
+<h2 id="1-この巻の使い方">1. この巻の使い方</h2>
+<h3 id="11-全部を覚えなくてよい">1.1 全部を覚えなくてよい</h3>
+<p>アプリのフォルダには、自分で書いたファイルが 270 個ほど、道具が自動で作ったファイルが 1,200 個ほど入っています。全部を覚える必要はありません。この巻は辞書のように、<strong>「これは何のファイル？」と思った時に引く</strong> ために使ってください。</p>
+<div class="box point">
+<p>まず、次の 3 つだけ覚えておけば十分です。</p>
+<ul>
+<li>画面の文字や動きを直す → <code>frontend/src/</code> の中の、その画面の <code>.tsx</code> ファイル</li>
+<li>画面の色や大きさを直す → <code>frontend/src/styles/</code> の中の、その画面の <code>.module.css</code> ファイル</li>
+<li>保存のしかた・計算のしかたを直す → <code>kosu/views/</code> の中の <code>.py</code> ファイル</li>
+</ul>
+</div>
+<h3 id="12-表の印の意味">1.2 表の印の意味</h3>
+<p>この巻の表では、ファイルの横に次の印を付けています。</p>
+<table>
+<thead>
+<tr>
+<th>印</th>
+<th>意味</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span class="tag easy">よく開く</span></td>
+<td>直す時によく開くファイル</td>
+</tr>
+<tr>
+<td><span class="tag info">たまに</span></td>
+<td>設定を変える時など、たまに開くファイル</td>
+</tr>
+<tr>
+<td><span class="tag">自動</span></td>
+<td>道具が自動で作る・書き換えるファイル。<strong>手で直さない</strong></td>
+</tr>
+<tr>
+<td><span class="tag should">要らないかも</span></td>
+<td>今は使われていないように見えるファイル。消すかどうかは、前任者と決める（勝手に消さない）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13-置き場所の書き方">1.3 置き場所の書き方</h3>
+<p>この巻では、置き場所を <code>kosu/views/kosu_views.py</code> のように、<strong>保管庫の一番上（<code>hozen-kosu-React</code> フォルダ）から見た書き方</strong> で書きます。区切りの <code>/</code> は、Windows のエクスプローラーでは <code>\</code> と表示されますが、同じ意味です（00a 巻「はじめての方へ」）。</p>
+<h2 id="2-全体の地図">2. 全体の地図</h2>
+<p>前任者のパソコンでは、<code>kosu_react</code> というフォルダの中に、アプリの保管庫 <code>hozen-kosu-React</code> と、Python の部品の箱 <code>venv</code> が並んで置かれています。</p>
+<figure class="fig"><img src="../assets/fig/001-1.svg" alt="フォルダの地図"><figcaption><b>図 001-1</b>フォルダの地図。保管庫の中は、画面側・裏側の本体・裏側の全体の設定・一番上のファイル・自動でできた物の 5 つと、手元にだけある物に分かれる</figcaption></figure>
+
+<table>
+<thead>
+<tr>
+<th>まとまり</th>
+<th>置き場所</th>
+<th>中身</th>
+<th>この巻の節</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>① 画面側</td>
+<td><code>frontend/</code></td>
+<td>ブラウザの中で動く画面。React（画面を部品の組み合わせで作る道具）と TypeScript（値の種類の札を付けた JavaScript）で書かれている</td>
+<td><a href="#5-frontend--画面側">5.</a> 〜 <a href="#8-見た目と自動の確かめのファイル">8.</a></td>
+</tr>
+<tr>
+<td>② 裏側の本体</td>
+<td><code>kosu/</code></td>
+<td>頼みを受けて、中身を確かめ、計算し、データの置き場に読み書きする。Django（裏側を作る Python の道具一式）で書かれている</td>
+<td><a href="#4-kosu--裏側の本体">4.</a></td>
+</tr>
+<tr>
+<td>③ 裏側の全体の設定</td>
+<td><code>hozen_another/</code></td>
+<td>裏側全体の決まり（秘密の設定の読み方・データの置き場・ログインの覚え書きなど）</td>
+<td><a href="#3-hozen_another--裏側の全体の設定">3.</a></td>
+</tr>
+<tr>
+<td>④ 一番上のファイル</td>
+<td><code>manage.py</code> など</td>
+<td>裏側の命令の入口・借りてきた部品の一覧・本番に出す手順など</td>
+<td><a href="#21-一番上のファイル">2.1</a></td>
+</tr>
+<tr>
+<td>⑤ 自動でできた物</td>
+<td><code>staticfiles/</code> など</td>
+<td>道具が作った物。手で直さない</td>
+<td><a href="#9-自動でできた物と道具の物">9.</a></td>
+</tr>
+<tr>
+<td>⑥ 手元にだけある物</td>
+<td><code>.env</code> など</td>
+<td>保管庫に入れない物。前任者のパソコンにだけある</td>
+<td><a href="#10-手元にだけある物">10.</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="21-一番上のファイル">2.1 一番上のファイル</h3>
+<p>保管庫の一番上（<code>hozen-kosu-React</code> の直下）にあるファイルです。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>manage.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>裏側への命令の入口。<code>python manage.py runserver</code>（手元で裏側を立ち上げる）、<code>python manage.py migrate</code>（データの置き場の表を作る・形を変える）、<code>python manage.py test kosu</code>（自動の確かめ）のように使う。中身を直すことは、まず無い</td>
+</tr>
+<tr>
+<td><code>requirements.txt</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>裏側が借りてきた部品（10 個）と、その版の一覧。<code>pip install -r requirements.txt</code> で全部入る。部品を足す・版を上げる時に直す（11 巻「使っている部品の一覧」）</td>
+</tr>
+<tr>
+<td><code>.github/workflows/master_hozen-kosu-react.yml</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>本番に出す手順書。</strong> GitHub の <code>master</code> に送ると、GitHub（GitHub Actions）がこの手順書のとおりに、自動の確かめを流し、全部通った時だけ本番（Azure）に出す（09 巻「毎日の運用・本番に出す・困った時」）</td>
+</tr>
+<tr>
+<td><code>CLAUDE.md</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>開発に使う AI の道具（Claude Code）向けの、アプリの説明書き（英語）。人が読んでも、全体の地図として役に立つ。ただし古い所がある（例:「tasks.py は Django-Q で動く」とあるが、今は使っていない）</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>保管庫に <strong>入れない</strong> ファイルの一覧（<code>.env</code>・<code>__pycache__</code>・<code>.vscode/</code>・<code>node_modules/</code> など）。Git（変更を記録する道具）がこれを見て、知らないふりをする</td>
+</tr>
+<tr>
+<td><code>.gitattributes</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>Git に、ファイルの行の終わりの記号をどうそろえるか、どのファイルを中身のまま保存するか（画像・Excel・PDF など）を教える決まり</td>
+</tr>
+<tr>
+<td><code>package.json</code>・<code>package-lock.json</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>画面側の部品（chart.js・react-chartjs-2）の一覧。ただし本物の画面側の一覧は <code>frontend/package.json</code> で、こちらは古い名残と思われる（11 巻）</td>
+</tr>
+<tr>
+<td><code>.coverage</code></td>
+<td><span class="tag">自動</span></td>
+<td>自動の確かめを「どこまで確かめたか」を測った時の記録。道具が作る。保管庫に入っているが、中身を読むことは無い</td>
+</tr>
+<tr>
+<td><code>web_console.log</code></td>
+<td><span class="tag">自動</span></td>
+<td>裏側の <strong>動いた記録</strong> を書くファイル（保管庫に入っているのは空の物）。本番では、管理者の「設定編集」の画面の下で中身を見られる（07 巻「裏側のしくみ」・09 巻）</td>
+</tr>
+</tbody>
+</table>
+<div class="box memo">
+<p>名前が <code>.</code>（点）で始まるファイルやフォルダは、Windows のエクスプローラーでは表示されないことがあります。見せ方は 00a 巻「はじめての方へ」にあります。VS Code の左のファイルの一覧には、初めから出ます。</p>
+</div>
+<h2 id="3-hozen_another--裏側の全体の設定">3. hozen_another/ ― 裏側の全体の設定</h2>
+<p><code>hozen_another</code>（ほぜん・アナザー）は、裏側全体の「設定のフォルダ」です。Django では、このようなフォルダを「プロジェクト」と呼び、アプリの本体（<code>kosu/</code>）とは分けて置きます。</p>
+<div class="folder">
+<p><code>hozen_another/</code> ― 裏側の全体の設定（7 ファイル）</p>
+<p>アプリ全体に効く決まりが入っています。直すことは少ないですが、直すとアプリ全体に影響します。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>settings.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>裏側全体の決まり。</strong> 秘密の設定（<code>.env</code>）の読み方、データの置き場（PostgreSQL）につなぐ方法、使う部品の一覧、全部の頼みが通る関所の順番、ログインの覚え書きの長さ（約 10 年）、画面側の組み立て結果の配り方、動いた記録の書き先など（07 巻）</td>
+</tr>
+<tr>
+<td><code>test_settings.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>自動の確かめの時だけ使う決まり。<code>settings.py</code> を全部読んだうえで、データの置き場をパソコンのメモリの中の仮の物（SQLite）に変えるなど、確かめに向かない所だけを書きかえる（12 巻「自動の確かめ」）</td>
+</tr>
+<tr>
+<td><code>urls.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>全部の頼みの最初の行き先の表。</strong> <code>/admin/</code> は管理サイトへ、<code>/api/</code> で始まる物は <code>kosu/urls.py</code> へ、それ以外の住所はすべて画面側の画面を返す</td>
+</tr>
+<tr>
+<td><code>wsgi.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>本番の裏側のコンピューター（Azure）が、アプリを立ち上げる時に読む入口。Django が初めに作った物で、直さない</td>
+</tr>
+<tr>
+<td><code>asgi.py</code></td>
+<td><span class="tag">自動</span></td>
+<td><code>wsgi.py</code> の新しい形の入口。今は使っていないが、Django が初めに作る物なので置いてある</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>中身が空のファイル。「このフォルダは Python の部品のまとまりです」という印。消すと動かなくなる</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td><span class="tag">自動</span></td>
+<td>このフォルダの <code>.env</code> を保管庫に入れないための 1 行（今は一番上の <code>.gitignore</code> と同じ役目）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="4-kosu--裏側の本体">4. kosu/ ― 裏側の本体</h2>
+<p><code>kosu</code>（こうすう）は、このアプリの裏側の本体です。窓口の処理、表の形の決まり、裏で動く仕事、自動の確かめが入っています。</p>
+<h3 id="41-kosu-の直下">4.1 kosu/ の直下</h3>
+<div class="folder">
+<p><code>kosu/</code> ― 裏側の本体（直下の 8 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>models.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>表の形の決まり。</strong> 9 つの表（人員・工数・班員・工数区分定義・作業詳細の選択肢・管理者の設定・問い合わせ・裏で動いた仕事・操作履歴）に、どんな列があるかを書いた物。列を足す時はここを直し、表の形を変える手順書を作る（08 巻「データのしまい方」）</td>
+</tr>
+<tr>
+<td><code>urls.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>窓口の行き先の表。</strong> <code>/api/kosu_list/</code> なら <code>kosu_views.py</code> の <code>KosuList</code> へ、のように、窓口の住所と、それを受け持つ処理の組が 85 個並ぶ</td>
+</tr>
+<tr>
+<td><code>permissions.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>本人の確かめと、使ってよい範囲。</strong> ログインの覚え書きから「だれか」を確かめる物（<code>LoginNoAuthentication</code>）、ログインしているか（<code>IsLoggedIn</code>）、「権限」があるか（<code>HasAuthority</code>）、「管理者」か（<code>IsAdministrator</code>）の 4 つ</td>
+</tr>
+<tr>
+<td><code>signals.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>自動で動く仕掛け。</strong> 人員・工数・班員・工数区分定義・作業詳細の選択肢・管理者の設定・問い合わせの 7 つの表で、行が足された・変えられた・消された時に、自動で操作履歴（だれが・いつ・何を変えたか）を 1 件残す</td>
+</tr>
+<tr>
+<td><code>tasks.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>裏で動く仕事の中身。</strong> データ管理の画面から頼まれる、データの種類ごとのバックアップ（Excel を作る）・ロード（Excel から戻す）・期間を決めて消す、の手順。1,500 行ほどある</td>
+</tr>
+<tr>
+<td><code>admin.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>管理サイト（<code>/admin/</code>。Django に初めから付いている、表の中身を直接見る画面）に、9 つの表を出すための登録</td>
+</tr>
+<tr>
+<td><code>apps.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>アプリ「kosu」の基本の決まり。立ち上がった時に <code>signals.py</code> を読み込ませる 1 行がある。直すことはまず無い</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>中身が空の印のファイル（3. と同じ）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="42-kosuviews--窓口の処理">4.2 kosu/views/ ― 窓口の処理</h3>
+<p>画面側からの頼みを受けて、返事を作る処理が、機能ごとのファイルに分かれて入っています。<strong>保存のしかた・計算のしかた・エラーの文を直す時に開くのは、たいていここです。</strong></p>
+<div class="folder">
+<p><code>kosu/views/</code> ― 窓口の処理（9 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割（中の主な処理の名前）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kosu_views.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>工数（自分の作業時間）の窓口。</strong> 入力（<code>KosuNew</code>）・就業日の切り替え（<code>SetDay</code>）・残業だけの登録（<code>OverTime</code>）・一覧（<code>KosuList</code>）・編集（<code>KosuUpdate</code>・<code>DayUpdate</code>・<code>ItemDlete</code>）・削除（<code>KosuDelete</code>）・休憩の変更（<code>TodayBreakTime</code>・<code>BreakTime</code>）・勤務入力のカレンダー（<code>KosuCalendar</code> ほか 5 つ）・集計（<code>KosuTotal</code>）。1,800 行ほどあり、いちばん大きい</td>
+</tr>
+<tr>
+<td><code>main_views.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>ログインとメニューと管理者の窓口。</strong> ログイン（<code>Login</code>）・ログアウト（<code>Logout</code>）・ヘルプ（<code>Help</code>・<code>HelpPass</code>）・各メニュー（<code>Menu</code>・<code>KosuMenu</code> など 7 つ）・管理者の画面（設定編集・全工数・裏で動いた仕事・操作履歴・動いた記録 <code>WebConsoleLogView</code>）。画面側の画面を返す <code>react_view</code> もここ</td>
+</tr>
+<tr>
+<td><code>member_views.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>人員（従業員の名簿）の窓口。</strong> 一覧・登録・編集・削除の 4 つ。いちばん短く、読み始めに向いている</td>
+</tr>
+<tr>
+<td><code>team_views.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>班員と班の工数の窓口。</strong> 班員の登録（<code>TeamNew</code>）・班員の工数の一覧と中身・週の表（<code>TeamCalendar</code>）・残業の表（<code>TeamOverTime</code>）・ショップごとの入力状況（<code>TeamView</code>）・Excel への書き出し（<code>TeamExport</code>）</td>
+</tr>
+<tr>
+<td><code>def_views.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>工数区分定義（作業の種類の一覧）と作業詳細の選択肢の窓口。</strong> 一覧・登録・編集・削除と、使う版の切り替え（<code>DefVer</code>）・中身の確認（<code>DefSearch</code>）</td>
+</tr>
+<tr>
+<td><code>inquiry_views.py</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>問い合わせの窓口。</strong> 一覧・登録・中身・編集。メインメニューに出るお知らせ（最大 5 件）を足す・消すのもここ</td>
+</tr>
+<tr>
+<td><code>asynchronous_views.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>裏で動く仕事の受付。</strong> データ管理の画面からの「バックアップして」「ロードして」を受け、<code>tasks.py</code> の仕事を別の流れ（threading）で動かし、すぐに受付番号を返す。仕事の進み具合を答える窓口と、できた Excel を渡す窓口もここ</td>
+</tr>
+<tr>
+<td><code>serializers.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>形の変換係。</strong> 表のデータと、画面側とやり取りする文字（JSON）とを行き来させ、届いた中身を確かめる。表ごとに 9 つ</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>中身が空の印のファイル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="43-kosuutils--共通の手順">4.3 kosu/utils/ ― 共通の手順</h3>
+<p>いくつもの窓口で使う手順を、まとめて置いてあるフォルダです。</p>
+<div class="folder">
+<p><code>kosu/utils/</code> ― 共通の手順（3 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割（中の主な手順の名前）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>kosu_utils.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>工数の計算の手順。</strong> 時刻を 5 分ごとの枠の番号に直す（<code>time_index</code>）、休憩の時間を工数から差し引く（<code>break_time_process</code> など）、入力が足りているかの OK・NG の判定（<code>judgement_check</code>）、工数区分の一覧を作る（<code>kosu_division_dictionary</code>）など</td>
+</tr>
+<tr>
+<td><code>main_utils.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>よく使う小さな手順。</strong> 一覧のページ分け（<code>CustomPagination</code>。1 ページの件数は、管理者の設定の「一覧表示項目数」で決まる）、休憩の初めの値（<code>default_break_times</code>）、時刻の直し方など</td>
+</tr>
+<tr>
+<td><code>team_utils.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>班員の画面で使う手順。</strong> 工数の入力状況を Excel に書き出す時の、1 人分のシートを作る手順（<code>excel_function</code>）、班員の従業員番号の並びを作る手順など</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="44-kosumiddleware--関所">4.4 kosu/middleware/ ― 関所</h3>
+<div class="folder">
+<p><code>kosu/middleware/</code> ― 関所（2 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clear_session_middleware.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>全部の頼みが通る関所の 1 つ（<code>CurrentRequestMiddleware</code>）。今来ている頼みを一時的に覚えておき、<code>signals.py</code>（操作履歴を残す仕掛け）が「だれの操作か」を知れるようにする。名前に「clear_session」とあるが、ログインの覚え書きを消す物ではない</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>中身が空の印のファイル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="45-kosumigrations--表の形を変える手順書">4.5 kosu/migrations/ ― 表の形を変える手順書</h3>
+<p><code>models.py</code> を直して <code>python manage.py makemigrations</code> を打つと、Django がここに新しい手順書を自動で作ります。<code>python manage.py migrate</code> を打つと、まだ当てていない手順書を、番号の順にデータの置き場へ当てます（08 巻）。</p>
+<div class="folder">
+<p><code>kosu/migrations/</code> ― 表の形を変える手順書（14 ファイル）</p>
+<p><strong>全部 <span class="tag">自動</span> です。手で直さず、消さないでください。</strong> 本番のデータの置き場は、どの手順書まで当てたかを覚えているので、途中を消すと食い違いが起きます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>中身（何を変えたか）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0001_initial.py</code></td>
+<td>最初の表を全部作った</td>
+</tr>
+<tr>
+<td><code>0002_team_member_follow_and_more.py</code></td>
+<td>班員の表に「フォロー」の列を足した ほか</td>
+</tr>
+<tr>
+<td><code>0003_team_member_member11_…py</code></td>
+<td>班員を 10 人から 15 人に増やした（列を 5 つ足した）</td>
+</tr>
+<tr>
+<td><code>0004_alter_member_shop.py</code>・<code>0006_alter_member_shop.py</code></td>
+<td>人員の「ショップ」の選択肢を変えた</td>
+</tr>
+<tr>
+<td><code>0005_member_break_check.py</code></td>
+<td>人員に「休憩エラー有効チェック」の列を足した</td>
+</tr>
+<tr>
+<td><code>0007_member_def_prediction.py</code></td>
+<td>人員に列を 1 つ足した（後の 0011 で消した）</td>
+</tr>
+<tr>
+<td><code>0008_alter_member_pop_up1.py</code>・<code>0009_alter_administrator_data_pop_up1_and_more.py</code></td>
+<td>お知らせの列の長さの決まりを変えた</td>
+</tr>
+<tr>
+<td><code>0010_asynctask_history_…py</code></td>
+<td>裏で動いた仕事の表と、操作履歴の表を作った ほか</td>
+</tr>
+<tr>
+<td><code>0011_remove_member_def_prediction_and_more.py</code></td>
+<td>0007 の列を消し、工数区分定義の列を増やした ほか</td>
+</tr>
+<tr>
+<td><code>0012_def_choice.py</code></td>
+<td>作業詳細の選択肢の表を作った</td>
+</tr>
+<tr>
+<td><code>0013_sync_models.py</code></td>
+<td>表の形の決まりと、手順書のずれを合わせた</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td>中身が空の印のファイル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="46-kosutests--裏側の自動の確かめ">4.6 kosu/tests/ ― 裏側の自動の確かめ</h3>
+<div class="folder">
+<p><code>kosu/tests/</code> ― 裏側の自動の確かめ（3 ファイル）</p>
+<p><code>python manage.py test kosu --settings=hozen_another.test_settings</code> で全部流れます。2026 年 11 月 28 日の時点で 349 個あり、全部 OK です（12 巻）。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>test_backend.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>裏側のほとんど全部の確かめ（表の形・窓口・形の変換係・共通の手順・裏で動く仕事）。5,800 行ほどある。頭の説明書きには「全331件」とあるが、古い数</td>
+</tr>
+<tr>
+<td><code>test_security.py</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>安全の直し（ログイン・合言葉・他人のデータ・ダウンロード・ヘルプ・ロード）が、また壊れていないかの確かめ</td>
+</tr>
+<tr>
+<td><code>__init__.py</code></td>
+<td><span class="tag">自動</span></td>
+<td>中身が空の印のファイル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="5-frontend--画面側">5. frontend/ ― 画面側</h2>
+<p><code>frontend</code>（フロントエンド）は、ブラウザの中で動く画面側のフォルダです。中の <code>src/</code> が、画面のプログラムの本体です。</p>
+<div class="folder">
+<p><code>frontend/</code> の直下</p>
+<table>
+<thead>
+<tr>
+<th>ファイル・フォルダ</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>画面のプログラムの本体。</strong> <a href="#6-frontendsrc--画面のプログラムの本体">6.</a> 〜 <a href="#8-見た目と自動の確かめのファイル">8.</a> で説明</td>
+</tr>
+<tr>
+<td><code>package.json</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>画面側が借りてきた部品の一覧と、打つ命令の短い名前（<code>npm start</code>＝手元で立ち上げる、<code>npm run build</code>＝本番用に組み立てる、<code>npm run test:run</code>＝自動の確かめを 1 回流す など）。部品を足す・版を上げる時に変わる（11 巻）</td>
+</tr>
+<tr>
+<td><code>package-lock.json</code></td>
+<td><span class="tag">自動</span></td>
+<td>部品の、細かい版まで固めた一覧（4,800 行ほど）。<code>npm install</code> などで道具が書き換える。手で直さない</td>
+</tr>
+<tr>
+<td><code>vite.config.mts</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>Vite（画面側を手元で立ち上げ、本番用に組み立てる道具）と、Vitest（画面側の自動の確かめの道具）の決まり。手元では <code>/api</code> への頼みを <code>http://localhost:8000</code>（手元の裏側）へ中継する。組み立てた結果は <code>frontend/build/</code> に出す</td>
+</tr>
+<tr>
+<td><code>tsconfig.json</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>TypeScript（値の種類の札を付けた JavaScript）の決まり。札の確かめをどのくらい厳しくするか、など</td>
+</tr>
+<tr>
+<td><code>index.html</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>画面の一番外の骨組み。ブラウザのタブの題「保全工数管理」と、画面を描く場所（<code>&lt;div id="root"&gt;</code>）だけが書いてあり、中身は <code>src/index.tsx</code> が描く</td>
+</tr>
+<tr>
+<td><code>public/</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>組み立ての時に、そのまま写される物（下の表）</td>
+</tr>
+<tr>
+<td><code>build/</code></td>
+<td><span class="tag">自動</span></td>
+<td><code>npm run build</code> で組み立てた結果。裏側の Django が、これを皆のブラウザに配る（<a href="#9-自動でできた物と道具の物">9.</a>）</td>
+</tr>
+<tr>
+<td><code>dist/</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>前の決まり（組み立ての出し先が <code>dist/</code> だった頃）の、古い組み立ての結果。今は使われていない</td>
+</tr>
+<tr>
+<td><code>node-v22.17.1-linux-x64.tar.xz</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>Linux 用の Node.js（画面側の道具を動かす物）を固めたファイル（約 30 MB）。保管庫の中で、これを使っている所は見つからない</td>
+</tr>
+<tr>
+<td><code>package.json.save</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>前の道具（react-scripts）を使っていた頃の <code>package.json</code> の控え。今は使われていない</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>前の道具（Create React App）が初めに作った英語の説明書き。中身は古い（例:「<code>npm start</code> で localhost:3000 が開く」とあるが、今は 5173）</td>
+</tr>
+<tr>
+<td><code>.gitignore</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>画面側で保管庫に入れない物（<code>node_modules</code>・<code>.env.production</code> など）の一覧</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="folder">
+<p><code>frontend/public/</code> ― そのまま写される物（3 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>static/favicon.ico</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>ブラウザのタブの左に出る小さな絵</td>
+</tr>
+<tr>
+<td><code>manifest.json</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>スマートフォンの「ホーム画面に追加」用の説明書き。中身は道具が初めに作った物のまま（名前が「Create React App Sample」）。<code>/manifest.json</code> の住所には裏側の <code>main_views.py</code> の <code>manifest</code> が答えるので、このファイルの中身は使われていない</td>
+</tr>
+<tr>
+<td><code>robots.txt</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>検索サイトの見回りの道具への案内。今は「全部見てよい」になっている</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="6-frontendsrc--画面のプログラムの本体">6. frontend/src/ ― 画面のプログラムの本体</h2>
+<div class="folder">
+<p><code>frontend/src/</code> の直下</p>
+<table>
+<thead>
+<tr>
+<th>ファイル・フォルダ</th>
+<th>印</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>index.tsx</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>画面側の入口と、画面の行き先の表。</strong> どのページの住所（例: <code>/kosu-new</code>）で、どの画面を出すかが 49 行並ぶ。ブラウザのタブの題も、ここで住所ごとに決めている。画面を足す時は、ここに 1 行足す（05 巻「画面側のしくみ」）</td>
+</tr>
+<tr>
+<td><code>api/axios.ts</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>窓口に頼むための共通の道具。</strong> 全部の画面がこれを借りて、<code>api.get("/api/kosu_list/")</code> のように裏側へ頼む。頼みのたびに、ブラウザの覚え書き（ログインの印）と合言葉を自動で付ける</td>
+</tr>
+<tr>
+<td><code>setupTests.ts</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>画面側の自動の確かめで、毎回はじめに読まれる準備のファイル</td>
+</tr>
+<tr>
+<td><code>vite-env.d.ts</code></td>
+<td><span class="tag">自動</span></td>
+<td>画像や見た目のファイルを借りてくる時に、TypeScript が迷わないための札だけのファイル。直さない</td>
+</tr>
+<tr>
+<td><code>img/</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>画面で使う絵（10 枚。下の表）</td>
+</tr>
+<tr>
+<td><code>MainPage/</code> など 7 つ</td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>画面のファイル。</strong> 機能ごとのフォルダに分かれている（<a href="#7-画面のファイル">7.</a>）</td>
+</tr>
+<tr>
+<td><code>Components/</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>共通の部品。</strong> いくつもの画面で使う、選ぶ欄・表の枠・ページ送り・グラフなど（<a href="#78-components--共通の部品">7.8</a>）</td>
+</tr>
+<tr>
+<td><code>styles/</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>見た目のファイル。</strong> 画面 1 つに 1 つ（<a href="#8-見た目と自動の確かめのファイル">8.</a>）</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td><span class="tag info">たまに</span></td>
+<td><strong>画面側の自動の確かめ。</strong> 画面 1 つに 1 つ（<a href="#8-見た目と自動の確かめのファイル">8.</a>）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="folder">
+<p><code>frontend/src/img/</code> ― 画面で使う絵（10 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>使われ方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TitleRogo.png</code></td>
+<td>ログインの画面（<code>Login.tsx</code>）の題の絵</td>
+</tr>
+<tr>
+<td><code>MenuRogo.png</code></td>
+<td>メインメニュー（<code>MainMenu.tsx</code>）の題の絵</td>
+</tr>
+<tr>
+<td><code>Note.png</code>・<code>Balance.png</code>・<code>Personnel.png</code>・<code>Team.png</code>・<code>Mail.png</code>・<code>Setting.png</code></td>
+<td>メインメニューの 6 つのボタン（工数・工数区分定義・人員・班員・問い合わせ・管理者）の絵</td>
+</tr>
+<tr>
+<td><code>helmet.png</code></td>
+<td>読み込み中の画面（<code>Loading.tsx</code>）で揺れるヘルメットの絵</td>
+</tr>
+<tr>
+<td><code>RAV4.png</code></td>
+<td>勤務入力・班員工数入力状況・班員残業・ショップ単位工数入力状況の表の後ろに、薄く透けて出る車の絵（見た目のファイルから使う）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="7-画面のファイル">7. 画面のファイル</h2>
+<p>画面は、機能ごとに 7 つのフォルダに分かれていて、全部で 49 個あります。どの画面も、1 つの <code>.tsx</code> ファイルです。</p>
+<figure class="fig"><img src="../assets/fig/001-2.svg" alt="1 つの画面にかかわるファイル"><figcaption><b>図 001-2</b>1 つの画面にかかわるファイル（工数一覧の例）。画面側の 3 つのファイルが組になり、裏側の窓口・処理・表とつながる</figcaption></figure>
+
+<p>次の表の見方です。</p>
+<ul>
+<li><strong>住所</strong>: ブラウザの上の欄に出るページの住所。<code>:id</code> は、開く時に番号が入る所（例: <code>/kosu-update/12</code>）。</li>
+<li><strong>使う窓口</strong>: その画面が裏側に頼む窓口の住所。<code>見る</code> は中身をもらう頼み（GET）、<code>送る</code> は新しく登録する頼み（POST）、<code>直す</code> は書きかえる頼み（PUT）、<code>消す</code> は消す頼み（DELETE）。窓口を受け持つ処理は、<a href="#42-kosuviews--窓口の処理">4.2</a> の表で探せます。</li>
+</ul>
+<div class="box memo">
+<p><strong>だれが使えるか:</strong> 画面によって、使える人が決まっています。「全員」はログインした人なら全員、「権限」は人員の表で「権限」が ON の人、「管理者」は「管理者権限」が ON の人です（000 巻「引き継ぎ書」）。</p>
+</div>
+<h3 id="71-mainpage--ログインメインメニューヘルプ">7.1 MainPage/ ― ログイン・メインメニュー・ヘルプ</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Login.tsx</code></td>
+<td>ログイン</td>
+<td><code>/login</code></td>
+<td>従業員番号を入れてログインする（パスワードは無い）</td>
+<td>送る <code>/api/login/</code></td>
+</tr>
+<tr>
+<td><code>MainMenu.tsx</code></td>
+<td>Main Menu</td>
+<td><code>/</code></td>
+<td>ログインの後の最初の画面。各メニューへのボタンと、問い合わせのお知らせを出す。ログアウト</td>
+<td>見る <code>/api/main_menu/</code>・送る <code>/api/logout/</code></td>
+</tr>
+<tr>
+<td><code>Help.tsx</code></td>
+<td>ヘルプ</td>
+<td><code>/help</code></td>
+<td>ログインできなくなった時に、主なデータを初めの形に戻す（パスワードが要る。<strong>危ない</strong>）</td>
+<td>送る <code>/api/help_pass/</code>・<code>/api/help/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="72-kosupage--工数自分の作業時間">7.2 KosuPage/ ― 工数（自分の作業時間）</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>KosuMenu.tsx</code></td>
+<td>工数Menu</td>
+<td><code>/kosu-menu</code></td>
+<td>工数の各画面への入口</td>
+<td>見る <code>/api/kosu_menu/</code></td>
+</tr>
+<tr>
+<td><code>KosuNew.tsx</code></td>
+<td>工数入力</td>
+<td><code>/kosu-new</code></td>
+<td>1 日の工数を「時間帯＋工数区分＋作業詳細」で 1 つずつ足す。就業日の切り替え、残業だけの登録</td>
+<td>見る・送る <code>/api/kosu_new/</code>、送る <code>/api/set_day/</code>・<code>/api/over_time/</code></td>
+</tr>
+<tr>
+<td><code>KosuList.tsx</code></td>
+<td>工数一覧</td>
+<td><code>/kosu-list</code></td>
+<td>自分の工数を新しい順に一覧で見る。日・月でしぼり込む</td>
+<td>見る <code>/api/kosu_list/</code></td>
+</tr>
+<tr>
+<td><code>KosuEdit.tsx</code></td>
+<td>工数編集</td>
+<td><code>/kosu-update/:id</code></td>
+<td>1 日分の工数を、時間帯ごとの行に分けて直す・足す・消す。勤務・直・残業・就業日も変える</td>
+<td>見る・直す <code>/api/kosu_update/:id/</code>、送る <code>/api/item_delete/</code>、直す <code>/api/day_update/</code></td>
+</tr>
+<tr>
+<td><code>KosuDelete.tsx</code></td>
+<td>工数削除</td>
+<td><code>/kosu-delete/:id</code></td>
+<td>1 日分の工数を確かめてから消す</td>
+<td>見る <code>/api/kosu_update/:id/</code>、消す <code>/api/kosu_delete/:id/</code></td>
+</tr>
+<tr>
+<td><code>TodayBreakTime.tsx</code></td>
+<td>当日休憩時間変更</td>
+<td><code>/today-break-time</code></td>
+<td>選んでいる就業日の 1 日だけ、休憩の時刻を変える</td>
+<td>見る・送る <code>/api/today_break_time/</code></td>
+</tr>
+<tr>
+<td><code>BreakTime.tsx</code></td>
+<td>休憩時間変更</td>
+<td><code>/break-time</code></td>
+<td>毎日の休憩の時刻（直ごと 6 種類 × 休憩 4 つ）を変える</td>
+<td>見る・送る <code>/api/break_time/</code></td>
+</tr>
+<tr>
+<td><code>KosuCalendar.tsx</code></td>
+<td>勤務入力</td>
+<td><code>/kosu-calendar</code></td>
+<td>1 か月分の勤務と直を、カレンダーでまとめて入れる</td>
+<td>見る <code>/api/kosu_calendar/</code>、送る <code>/api/kosu_calendar_change/</code>・<code>/api/kosu_work_write/</code>・<code>/api/work_default/</code>・<code>/api/tyoku_default/</code>・<code>/api/kosu_link/</code></td>
+</tr>
+<tr>
+<td><code>KosuTotal.tsx</code></td>
+<td>工数集計</td>
+<td><code>/kosu-total</code></td>
+<td>工数区分ごとの合計を、日・月・年で、棒グラフと一覧で見る</td>
+<td>見る・送る <code>/api/kosu_total/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="73-definitionpage--工数区分定義作業の種類の一覧">7.3 DefinitionPage/ ― 工数区分定義（作業の種類の一覧）</h3>
+<p>「工数区分定義」は、工数を入れる時に選ぶ作業の種類（最大 50 区分）の一覧で、版（Ver）ごとに分かれています。「作業詳細の選択肢」は、作業の中身を選べるようにした言葉の一覧です。登録・一覧・編集・削除は管理者だけが使えます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>DefMenu.tsx</code></td>
+<td>工数区分定義Menu</td>
+<td><code>/def-menu</code></td>
+<td>工数区分定義の各画面への入口。管理者には管理用のボタンも出る</td>
+<td>見る <code>/api/def_menu/</code></td>
+</tr>
+<tr>
+<td><code>DefVer.tsx</code></td>
+<td>工数区分定義切り替え</td>
+<td><code>/def-ver</code></td>
+<td>自分が使う工数区分定義の版を切り替える</td>
+<td>見る・送る <code>/api/def_ver/</code></td>
+</tr>
+<tr>
+<td><code>DefSearch.tsx</code></td>
+<td>工数区分定義切り替え ※</td>
+<td><code>/def-search</code></td>
+<td>使っている版の工数区分を 1 つ選び、その定義と作業の中身を見る</td>
+<td>見る <code>/api/def_search/</code></td>
+</tr>
+<tr>
+<td><code>DefNew.tsx</code></td>
+<td>工数区分定義登録</td>
+<td><code>/def-new</code></td>
+<td>新しい版を登録する（管理者）</td>
+<td>見る・送る <code>/api/def_new/</code></td>
+</tr>
+<tr>
+<td><code>DefList.tsx</code></td>
+<td>工数区分定義一覧</td>
+<td><code>/def-list</code></td>
+<td>登録してある版の一覧（管理者）</td>
+<td>見る <code>/api/def_list/</code></td>
+</tr>
+<tr>
+<td><code>DefEdit.tsx</code></td>
+<td>工数区分定義編集</td>
+<td><code>/def-update/:id</code></td>
+<td>版の名前と 50 区分の中身を直す（管理者）</td>
+<td>見る・直す <code>/api/def_update/:id/</code></td>
+</tr>
+<tr>
+<td><code>DefDelete.tsx</code></td>
+<td>工数区分定義削除</td>
+<td><code>/def-delete/:id</code></td>
+<td>版を確かめてから消す（管理者）</td>
+<td>見る <code>/api/def_update/:id/</code>、消す <code>/api/def_delete/:id/</code></td>
+</tr>
+<tr>
+<td><code>DefDetailNew.tsx</code></td>
+<td>作業詳細選択肢登録</td>
+<td><code>/def-detail-new</code></td>
+<td>作業詳細の選択肢を足す（管理者）</td>
+<td>見る・送る <code>/api/def_detail_new/</code></td>
+</tr>
+<tr>
+<td><code>DefDetailList.tsx</code></td>
+<td>作業詳細選択肢一覧</td>
+<td><code>/def-detail-list</code></td>
+<td>作業詳細の選択肢の一覧（管理者）</td>
+<td>見る <code>/api/def_detail_list/</code></td>
+</tr>
+<tr>
+<td><code>DefDetailEdit.tsx</code></td>
+<td>作業詳細選択肢編集</td>
+<td><code>/def-detail-update/:id</code></td>
+<td>作業詳細の選択肢を直す（管理者）</td>
+<td>見る・直す <code>/api/def_detail_update/:id/</code></td>
+</tr>
+<tr>
+<td><code>DefDetailDelete.tsx</code></td>
+<td>作業詳細選択肢削除</td>
+<td><code>/def-detail-delete/:id</code></td>
+<td>作業詳細の選択肢を消す（管理者）</td>
+<td>見る <code>/api/def_detail_update/:id/</code>、消す <code>/api/def_detail_delete/:id/</code></td>
+</tr>
+</tbody>
+</table>
+<p>※ <code>DefSearch.tsx</code> の画面の中身は「工数区分定義の確認」ですが、ブラウザのタブの題は <code>index.tsx</code> で「工数区分定義切り替え」（<code>DefVer.tsx</code> と同じ）になっています。</p>
+<h3 id="74-memberpage--人員従業員の名簿">7.4 MemberPage/ ― 人員（従業員の名簿）</h3>
+<p>人員の画面は、「権限」を持つ人だけが使えます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MemberMenu.tsx</code></td>
+<td>人員Menu</td>
+<td><code>/member-menu</code></td>
+<td>人員の各画面への入口</td>
+<td>見る <code>/api/member_menu/</code></td>
+</tr>
+<tr>
+<td><code>MemberNew.tsx</code></td>
+<td>人員登録</td>
+<td><code>/member-new</code></td>
+<td>新しい人を登録する（従業員番号・氏名・ショップ・権限・管理者権限。休憩の時刻は、ショップに合わせて裏側が決める）</td>
+<td>見る・送る <code>/api/member_new/</code></td>
+</tr>
+<tr>
+<td><code>MemberList.tsx</code></td>
+<td>人員一覧</td>
+<td><code>/member-list</code></td>
+<td>登録してある人の一覧。従業員番号・ショップでしぼり込む</td>
+<td>見る <code>/api/member_list/</code></td>
+</tr>
+<tr>
+<td><code>MemberEdit.tsx</code></td>
+<td>人員編集</td>
+<td><code>/member-update/:employee_no</code></td>
+<td>1 人分を直す</td>
+<td>見る・直す <code>/api/member_update/:従業員番号/</code></td>
+</tr>
+<tr>
+<td><code>MemberDelete.tsx</code></td>
+<td>人員削除</td>
+<td><code>/member-delete/:employee_no</code></td>
+<td>1 人分を確かめてから消す</td>
+<td>見る <code>/api/member_update/:従業員番号/</code>、消す <code>/api/member_delete/:従業員番号/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="75-teampage--班員と班の工数">7.5 TeamPage/ ― 班員と、班の工数</h3>
+<p>班員の画面は、「権限」を持つ人だけが使えます。「班員」は、ログインした人が自分で登録する、自分の班のメンバー（最大 15 人）です。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TeamMenu.tsx</code></td>
+<td>班員Menu</td>
+<td><code>/team-menu</code></td>
+<td>班員の各画面への入口。「フォロー」が ON なら、過去 7 日に工数を入れていない班員を知らせる</td>
+<td>見る <code>/api/team_menu/</code></td>
+</tr>
+<tr>
+<td><code>TeamNew.tsx</code></td>
+<td>班員登録</td>
+<td><code>/team-new</code></td>
+<td>自分の班員（最大 15 人）と、フォローの ON・OFF を決める</td>
+<td>見る・送る <code>/api/team_new/</code></td>
+</tr>
+<tr>
+<td><code>TeamList.tsx</code></td>
+<td>班員工数履歴</td>
+<td><code>/team-list</code></td>
+<td>班員全員の工数を新しい順に一覧で見る</td>
+<td>見る <code>/api/team_list/</code></td>
+</tr>
+<tr>
+<td><code>TeamDetail.tsx</code></td>
+<td>班員工数履歴詳細</td>
+<td><code>/team-detail/:id</code></td>
+<td>班員の 1 日分の工数を見る（見るだけ）</td>
+<td>見る <code>/api/team_detail/:id/</code></td>
+</tr>
+<tr>
+<td><code>TeamCalendar.tsx</code></td>
+<td>班員工数入力状況</td>
+<td><code>/team-calendar</code></td>
+<td>班員の 1 週間分の入力の様子を表で見る（入力が済んだ日は緑）</td>
+<td>見る・送る <code>/api/team_calendar/</code>、送る <code>/api/team_calendar_week_jump/</code></td>
+</tr>
+<tr>
+<td><code>TeamOverTime.tsx</code></td>
+<td>班員残業</td>
+<td><code>/team-overtime</code></td>
+<td>班員の 1 か月分の残業時間を表で見る</td>
+<td>見る・送る <code>/api/team_overtime/</code></td>
+</tr>
+<tr>
+<td><code>TeamView.tsx</code></td>
+<td>ショップ単位工数入力状況</td>
+<td><code>/team-view</code></td>
+<td>ショップに入っている全員の 1 か月分の入力の様子を見る。Excel に書き出す</td>
+<td>見る・送る <code>/api/team_view/</code>、送る <code>/api/team_shop_select/</code>・<code>/api/team_export/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="76-inquirpage--問い合わせ">7.6 InquirPage/ ― 問い合わせ</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>InquirMenu.tsx</code></td>
+<td>問い合わせMenu</td>
+<td><code>/inquir-menu</code></td>
+<td>問い合わせの各画面への入口</td>
+<td>見る <code>/api/inquir_menu/</code></td>
+</tr>
+<tr>
+<td><code>InquirNew.tsx</code></td>
+<td>問い合わせ</td>
+<td><code>/inquir-new</code></td>
+<td>要望・不具合・問い合わせを書いて送る</td>
+<td>見る・送る <code>/api/inquir_new/</code></td>
+</tr>
+<tr>
+<td><code>InquirList.tsx</code></td>
+<td>問い合わせ履歴</td>
+<td><code>/inquir-list</code></td>
+<td>全員の問い合わせを新しい順に見る。しぼり込む</td>
+<td>見る <code>/api/inquir_list/</code></td>
+</tr>
+<tr>
+<td><code>InquirDetail.tsx</code></td>
+<td>問い合わせ内容</td>
+<td><code>/inquir-detail/:id</code></td>
+<td>1 件の中身と回答を見る。前・次へ移る</td>
+<td>見る <code>/api/inquir_detail/:id/</code></td>
+</tr>
+<tr>
+<td><code>InquirUpdate.tsx</code></td>
+<td>問い合わせ編集</td>
+<td><code>/inquir-update/:id</code></td>
+<td>1 件を直す・消す。管理者は回答を書く</td>
+<td>見る・直す・消す <code>/api/inquir_update/:id/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="77-administratorpage--管理者">7.7 AdministratorPage/ ― 管理者</h3>
+<p>管理者の画面は、「管理者権限」を持つ人だけが使えます。</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>画面（タブの題）</th>
+<th>住所</th>
+<th>できること</th>
+<th>使う窓口</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>AdministratorMenu.tsx</code></td>
+<td>管理者Menu</td>
+<td><code>/manager-menu</code></td>
+<td>管理者の各画面への入口</td>
+<td>見る <code>/api/manager_menu/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorUpdate.tsx</code></td>
+<td>設定編集</td>
+<td><code>/manager-update</code></td>
+<td>一覧の 1 ページの件数・問い合わせ担当者を決める。画面の下に裏側の動いた記録を出す</td>
+<td>見る・直す <code>/api/manager_update/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorLoading.tsx</code></td>
+<td>データ管理</td>
+<td><code>/manager-loading</code></td>
+<td>データの種類ごとのバックアップ（Excel のダウンロード）・ロード（Excel から戻す）・期間を決めて消す（<strong>ロードと消すは危ない</strong>）</td>
+<td>見る <code>/api/manager_loading/</code>、送る <code>/api/〇〇_backup/</code> など、見る <code>/api/check_backup_status</code>・<code>/api/download_backup</code></td>
+</tr>
+<tr>
+<td><code>AdministratorKosuList.tsx</code></td>
+<td>全工数管理</td>
+<td><code>/manager-kosu</code></td>
+<td>全員の工数を一覧で見る。いろいろな条件でしぼり込む</td>
+<td>見る <code>/api/manager_kosu/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorKosuUpdate.tsx</code></td>
+<td>全工数編集</td>
+<td><code>/manager-kosu-update/:id</code></td>
+<td>だれかの 1 日分の工数を直接直す・消す</td>
+<td>見る・直す・消す <code>/api/manager_kosu_update/:id/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorTaskList.tsx</code></td>
+<td>「非同期タスクデータ管理」</td>
+<td><code>/manager-task</code></td>
+<td>裏で動いた仕事（バックアップなど）の記録の一覧</td>
+<td>見る <code>/api/manager_task/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorTaskDetail.tsx</code></td>
+<td>「非同期タスク詳細」</td>
+<td><code>/manager-task-detail/:id</code></td>
+<td>裏で動いた仕事 1 件の中身。記録を消す</td>
+<td>見る・消す <code>/api/manager_task_detail/:id/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorHistoryList.tsx</code></td>
+<td>データ操作履歴一覧</td>
+<td><code>/manager-history</code></td>
+<td>操作履歴（だれが・いつ・何を変えたか）の一覧。しぼり込む</td>
+<td>見る <code>/api/manager_history/</code></td>
+</tr>
+<tr>
+<td><code>AdministratorHistoryDetail.tsx</code></td>
+<td>データ操作履歴詳細</td>
+<td><code>/manager-history-detail/:id</code></td>
+<td>操作履歴 1 件の中身。記録を消す</td>
+<td>見る・消す <code>/api/manager_history_detail/:id/</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="78-components--共通の部品">7.8 Components/ ― 共通の部品</h3>
+<p>いくつもの画面の中で使われる、小さな部品です。1 つ直すと、それを使っている <strong>全部の画面</strong> が変わるので気を付けてください。どの画面で使われているかは、VS Code の「フォルダーを指定して検索」（<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd>）で部品の名前を探すと分かります。</p>
+<div class="folder">
+<p><code>frontend/src/Components/</code> ― 共通の部品（16 ファイル）</p>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Loading.tsx</code></td>
+<td>読み込み中に出る「Loading...」の画面（ヘルメットの絵が揺れる）</td>
+</tr>
+<tr>
+<td><code>Pagination.tsx</code></td>
+<td>一覧の下のページ送りのボタン（最初・前・次・最後）と「今のページ / 全部のページ」</td>
+</tr>
+<tr>
+<td><code>TableContainer.tsx</code></td>
+<td>一覧の表を囲む枠。画面の高さに合わせ、はみ出た分は枠の中で動かして見る</td>
+</tr>
+<tr>
+<td><code>KosuBarChart.tsx</code></td>
+<td>1 日の作業の中身を、工数区分ごとに色を分けた横長の帯（グラフ）で出す</td>
+</tr>
+<tr>
+<td><code>KosuDisplay.tsx</code></td>
+<td>1 日の作業の中身を「作業時間・作業内容・作業詳細」の 3 列の表で出す。最後の行に合計</td>
+</tr>
+<tr>
+<td><code>DefTable.tsx</code></td>
+<td>工数区分の名前と色の対応表（グラフの色の見本）</td>
+</tr>
+<tr>
+<td><code>LogConsole.tsx</code></td>
+<td>裏側の動いた記録（<code>web_console.log</code>）の中身を出す欄。出している間は 5 秒ごとに取り直す</td>
+</tr>
+<tr>
+<td><code>DefSelect.tsx</code></td>
+<td>工数を入れる時に、工数区分（作業の種類）を選ぶ欄。「休憩」も選べる</td>
+</tr>
+<tr>
+<td><code>DefVersionSelect.tsx</code></td>
+<td>工数区分定義の版を選ぶ欄</td>
+</tr>
+<tr>
+<td><code>TyokuSelect.tsx</code></td>
+<td>直（勤務の時間帯の組）を選ぶ欄。「1直」「常昼」などを出し、中では 1〜6 の番号で扱う</td>
+</tr>
+<tr>
+<td><code>WorkSelect.tsx</code></td>
+<td>就業形態（出勤・休日出勤・年休 など）を選ぶ欄</td>
+</tr>
+<tr>
+<td><code>ShopSelect.tsx</code></td>
+<td>ショップ（所属）を選ぶ欄。人員の表の選択肢と同じ 13 種類</td>
+</tr>
+<tr>
+<td><code>TeamMemberSelect.tsx</code></td>
+<td>人を 1 人選ぶ欄（「従業員番号 - 氏名」で出す）</td>
+</tr>
+<tr>
+<td><code>JudgementSelect.tsx</code></td>
+<td>工数の入力の OK・NG でしぼり込む欄</td>
+</tr>
+<tr>
+<td><code>ContentSelect.tsx</code></td>
+<td>問い合わせの「内容」（要望・不具合・問い合わせ）を選ぶ欄。何も選んでいない時は「---」。<strong>今は、どの画面からも使われていない</strong>（問い合わせの画面は、下の <code>ItemSelect.tsx</code> を使う）</td>
+</tr>
+<tr>
+<td><code>ItemSelect.tsx</code></td>
+<td>問い合わせの「内容」を選ぶ欄（問い合わせ・問い合わせ履歴・問い合わせ編集の 3 つの画面で使う）。何も選んでいない時は「-- 内容選択 --」</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="8-見た目と自動の確かめのファイル">8. 見た目と自動の確かめのファイル</h2>
+<h3 id="81-画面-1-つに3-つのファイルが組で付く">8.1 画面 1 つに、3 つのファイルが組で付く</h3>
+<p>画面のファイル 1 つ（例: <code>KosuPage/KosuList.tsx</code>）には、同じ名前の「見た目のファイル」と「自動の確かめのファイル」が、同じ名前のフォルダの中に 1 つずつあります。</p>
+<table>
+<thead>
+<tr>
+<th>種類</th>
+<th>置き場所の決まり</th>
+<th>例（工数一覧）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>画面</td>
+<td><code>src/&lt;フォルダ&gt;/&lt;名前&gt;.tsx</code></td>
+<td><code>src/KosuPage/KosuList.tsx</code></td>
+</tr>
+<tr>
+<td>見た目</td>
+<td><code>src/styles/&lt;フォルダ&gt;/&lt;名前&gt;.module.css</code></td>
+<td><code>src/styles/KosuPage/KosuList.module.css</code></td>
+</tr>
+<tr>
+<td>自動の確かめ</td>
+<td><code>src/tests/&lt;フォルダ&gt;/&lt;名前&gt;.test.tsx</code></td>
+<td><code>src/tests/KosuPage/KosuList.test.tsx</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong>見た目のファイル（<code>.module.css</code>）</strong> は、その画面だけに効きます。ほかの画面に同じ名前の決まりがあっても、ぶつかりません（03 巻「画面の骨組みと見た目」）。画面 49 個と、共通の部品 10 個に付いています。</li>
+<li><strong>共通の部品のうち 6 つ</strong>（<code>ContentSelect</code>・<code>DefSelect</code>・<code>DefVersionSelect</code>・<code>ItemSelect</code>・<code>JudgementSelect</code>・<code>TeamMemberSelect</code>）には、見た目のファイルがありません（使う側の画面の見た目に合わせて描かれます）。</li>
+<li><strong>自動の確かめのファイル（<code>.test.tsx</code>）</strong> は、画面 49 個と共通の部品 16 個の、全部に 1 つずつ、合わせて 65 個あります（12 巻「自動の確かめ」）。</li>
+</ul>
+<div class="box tip">
+<p>画面の見た目を直したい時は、画面のファイルの名前を覚えておき、<code>styles/</code> の同じフォルダの同じ名前のファイルを開けば、すぐ見つかります。</p>
+</div>
+<h3 id="82-全部の画面に効く見た目">8.2 全部の画面に効く見た目</h3>
+<table>
+<thead>
+<tr>
+<th>ファイル</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/styles/global.css</code></td>
+<td>全部の画面に効く見た目。ブラウザごとの見た目の違いを消す決まり、見出し・入力欄・表の基本の見た目、画面のまとまりごとに色を分けたボタン（人員は黄色 <code>yellow_button</code>、班員はだいだい色 <code>orange_button</code>、問い合わせは桃色 <code>pink_button</code>、管理者は灰色 <code>gray_button</code> など）、エラーの文の見た目。ここを直すと、全部の画面が変わる</td>
+</tr>
+</tbody>
+</table>
+<h2 id="9-自動でできた物と道具の物">9. 自動でできた物と道具の物</h2>
+<p>道具が作ったり、道具が使ったりする物です。<strong>手で直しません。</strong> いくつかは、本来は保管庫に入れなくてもよい物が入ったままになっています。</p>
+<table>
+<thead>
+<tr>
+<th>置き場所</th>
+<th>印</th>
+<th>何か</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>frontend/build/</code></td>
+<td><span class="tag">自動</span></td>
+<td><code>npm run build</code> で組み立てた画面側。裏側の Django は、<code>build/index.html</code> を画面の骨組みとして返し、<code>build/static/</code> の中身を <code>/static/〜</code> の住所で配る。本番に出す時は、GitHub Actions がその場で組み立て直すので、保管庫の中の物は使われない</td>
+</tr>
+<tr>
+<td><code>staticfiles/</code></td>
+<td><span class="tag">自動</span></td>
+<td><code>python manage.py collectstatic</code>（配る物を 1 か所に集める命令）で集めた物（約 1,000 ファイル）。管理サイトの見た目や、古い組み立ての結果も混ざっている。本番に出す時は GitHub Actions が集め直す</td>
+</tr>
+<tr>
+<td><code>node_modules/</code>（一番上）</td>
+<td><span class="tag should">要らないかも</span></td>
+<td>一番上の <code>package.json</code> の部品（chart.js など）の一部が、保管庫に入ってしまった物。本物の画面側の部品は <code>frontend/node_modules/</code>（手元にだけある）</td>
+</tr>
+<tr>
+<td><code>.vs/</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>Visual Studio（マイクロソフトの開発の道具）が自分のために作った作業ファイル。アプリには関係しない</td>
+</tr>
+<tr>
+<td><code>.vscode/settings.json</code>・<code>.vscode/tasks.json</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>VS Code の決まり。Python の部品の箱を、保管庫の 1 つ上のフォルダの <code>venv</code>（<code>../venv</code>）とし、文字で命令する画面を開いた時に自動でその箱を使うようにしている。<code>.gitignore</code> で入れない決まりなのに、保管庫に入っている</td>
+</tr>
+<tr>
+<td><code>docs/README.md</code></td>
+<td><span class="tag should">要らないかも</span></td>
+<td>この資料の、とても古い版の入口のページ。中で指しているほかのページは、保管庫には無い</td>
+</tr>
+</tbody>
+</table>
+<div class="box warn">
+<p>「要らないかも」の物を消す時は、必ず前任者と相談し、作業用の枝（02 巻「変更の記録と共有」）で消して、自動の確かめと組み立てが通ることを確かめてから、本番の流れ（<code>master</code>）に入れてください。消した物を使っている所が見落としであった場合、本番に出た時に初めて気付くことになります。</p>
+</div>
+<h2 id="10-手元にだけある物">10. 手元にだけある物</h2>
+<p>保管庫（GitHub）には入っていない物です。前任者のパソコンにだけあるので、引き継ぐ時に、要る物を受け取ります（000 巻「引き継ぎ書」）。</p>
+<table>
+<thead>
+<tr>
+<th>置き場所</th>
+<th>何か</th>
+<th>引き継ぐ時</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.env</code></td>
+<td>秘密の設定のファイル（鍵・データの置き場のパスワード・ヘルプのパスワードなど）。<code>.gitignore</code> で保管庫に入れない</td>
+<td>値はメールやチャットに貼らず、会社で決まった方法で受け取る。自分のパソコンでは、自分で作る（01 巻「自分のパソコンで動かす」）</td>
+</tr>
+<tr>
+<td><code>media/</code></td>
+<td>管理者のデータ管理の画面で作ったバックアップの Excel の置き場（裏側の決まり <code>MEDIA_ROOT</code>）。氏名などが入る</td>
+<td>要る物だけを、決まった方法で受け取る</td>
+</tr>
+<tr>
+<td><code>frontend/node_modules/</code></td>
+<td>画面側の借りてきた部品の実物（何万ファイルもある）。<code>npm ci</code> で、<code>package-lock.json</code> のとおりに作り直せる</td>
+<td>受け取らなくてよい。自分のパソコンで作る</td>
+</tr>
+<tr>
+<td><code>../venv/</code>（保管庫の 1 つ上）</td>
+<td>裏側の借りてきた部品の箱。<code>pip install -r requirements.txt</code> で作り直せる</td>
+<td>受け取らなくてよい。自分のパソコンで作る</td>
+</tr>
+<tr>
+<td><code>__pycache__/</code></td>
+<td>Python が、早く動くために自動で作る一時ファイルの置き場</td>
+<td>要らない（消してもよい。また自動でできる）</td>
+</tr>
+</tbody>
+</table>
+<div class="summary">
+<p>この巻のまとめ</p>
+<ul>
+<li>保管庫は、画面側 <code>frontend/</code>・裏側の本体 <code>kosu/</code>・裏側の全体の設定 <code>hozen_another/</code>・一番上のファイル・自動でできた物に分かれる</li>
+<li>画面は 49 個で、<code>frontend/src/</code> の 7 つのフォルダに分かれる。行き先の表は <code>frontend/src/index.tsx</code></li>
+<li>画面 1 つに、画面（<code>.tsx</code>）・見た目（<code>styles/…module.css</code>）・自動の確かめ（<code>tests/…test.tsx</code>）が同じ名前で付く</li>
+<li>保存や計算を直す時は <code>kosu/views/</code>、表の形は <code>kosu/models.py</code>、窓口の住所は <code>kosu/urls.py</code></li>
+<li><code>migrations/</code>・<code>build/</code>・<code>staticfiles/</code>・<code>package-lock.json</code> は道具が作る物なので、手で直さない</li>
+<li>「要らないかも」の物は、勝手に消さず、前任者と決める</li>
+</ul>
+</div>
+<div class="nextnav">
+<p><a href="00_導入と全体像.html">← 00 巻 このアプリの全体像</a></p>
+<p><a href="01_環境構築.html">01 巻 自分のパソコンで動かす →</a></p>
+</div>
+
+<script>
+(function () {
+  // The old way (a hidden text box + execCommand) works where the clipboard API is refused.
+  function copyOld(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyOld(text); });
+    }
+    return copyOld(text);
+  }
+  var pasteNote = document.getElementById("paste-note");
+  var pasteTimer = null;
+  function showPasteNote() {
+    if (!pasteNote) { return; }
+    var webNote = document.getElementById("web-note");
+    if (webNote) { webNote.hidden = true; }
+    pasteNote.hidden = false;
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(function () { pasteNote.hidden = true; }, 15000);
+  }
+  if (pasteNote) {
+    pasteNote.querySelector("button").addEventListener("click", function () { pasteNote.hidden = true; });
+  }
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre.textContent.replace(/\n$/, "");
+      copyText(text).then(function () {
+        btn.textContent = "コピーしました";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "コピー"; btn.classList.remove("done"); }, 2000);
+        if (text.indexOf("\n") >= 0) { showPasteNote(); }
+      }, function () {
+        // could not write to the clipboard: select the code so that Ctrl+C copies it (lines are kept)
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        var range = document.createRange();
+        range.selectNodeContents(pre.querySelector("code") || pre);
+        sel.addRange(range);
+        btn.textContent = "選びました。Ctrl＋C を押してください";
+      });
+    });
+  });
+  if (/^#code-\d+$/.test(location.hash)) {
+    var note = document.getElementById("web-note");
+    if (note) { note.hidden = false; }
+  }
+})();
+</script>
+</body>
+</html>
