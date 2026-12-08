@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 380" width="720" height="380" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>点 1 つと点 2 つ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="380" fill="#ffffff"/><rect x="10" y="10" width="700" height="360" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#22643f">kosu/</text>
+<rect x="40" y="50" width="170" height="56" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="125.0" y="73.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">models.py</text>
+<text x="125.0" y="97.2" font-size="12.5" fill="#4b5563" text-anchor="middle">表の形の決まり</text>
+<rect x="40" y="160" width="170" height="56" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="125.0" y="192.9" font-size="15" font-weight="700" fill="#374151" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">admin.py</text>
+<rect x="260" y="44" width="440" height="150" rx="16" fill="#e6f6f3" fill-opacity="0.55" stroke="#0f8b7d" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="274" y="65" font-size="13" font-weight="700" fill="#0b6c61">kosu/utils/</text>
+<rect x="280" y="84" width="180" height="56" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="370.0" y="116.9" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu_utils.py</text>
+<rect x="500" y="84" width="180" height="56" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="590.0" y="116.9" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">team_utils.py</text>
+<rect x="260" y="214" width="440" height="140" rx="16" fill="#e9eef5" fill-opacity="0.55" stroke="#1d3557" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="274" y="235" font-size="13" font-weight="700" fill="#1d3557">kosu/views/</text>
+<rect x="280" y="256" width="180" height="56" rx="12" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="370.0" y="288.9" font-size="15" font-weight="700" fill="#1d3557" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">main_views.py</text>
+<line x1="125.0" y1="156" x2="125.0" y2="112" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="50" y="140.0" font-size="12" fill="#374151" text-anchor="start">from .models … （同じフォルダ）</text>
+<line x1="276" y1="112.0" x2="216" y2="82.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="226" y="36.0" font-size="12" fill="#374151" text-anchor="start">from ..models … （1 つ上のフォルダ）</text>
+<line x1="496" y1="112.0" x2="466" y2="112.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="366" y="166.0" font-size="12" fill="#374151" text-anchor="start">from .kosu_utils …（同じフォルダ）</text>
+<path d="M 464 284.0 L 600 284.0 L 600 146" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="470" y="334.0" font-size="12" fill="#374151" text-anchor="start">from ..utils.main_utils …</text>
+<text x="470" y="350.0" font-size="12" fill="#374151" text-anchor="start">（1 つ上の utils/ の中）</text></svg>

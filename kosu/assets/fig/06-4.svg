@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>ブック・シート・セル</title><defs></defs><rect x="0" y="0" width="720" height="340" fill="#ffffff"/><rect x="10" y="10" width="330" height="320" rx="16" fill="#e6f6f3" fill-opacity="0.55" stroke="#0f8b7d" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#0b6c61">ブック（wb）＝ Excel のファイル 1 つ</text>
+<text x="30" y="62.0" font-size="13" fill="#1f2937" text-anchor="start" font-weight="700">シート（ws）</text>
+<rect x="30" y="74" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="120" y="74" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="210" y="74" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="30" y="108" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="120" y="108" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="210" y="108" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="30" y="142" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="120" y="142" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="210" y="142" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="30" y="176" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="120" y="176" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="210" y="176" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="30" y="210" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="120" y="210" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<rect x="210" y="210" width="90" height="34" fill="#ffffff" stroke="#94a3b8" stroke-width="1"/>
+<text x="36" y="96.0" font-size="12" fill="#1f2937" text-anchor="start">従業員番号</text>
+<text x="126" y="96.0" font-size="12" fill="#1f2937" text-anchor="start">氏名</text>
+<text x="36" y="130.0" font-size="12" fill="#1f2937" text-anchor="start">3001</text>
+<text x="126" y="130.0" font-size="12" fill="#1f2937" text-anchor="start">山田 太郎</text>
+<text x="30" y="270.0" font-size="12.5" fill="#0b6c61" text-anchor="start">行（row）も列（column）も 1 から数える</text>
+<text x="30" y="292.0" font-size="12.5" fill="#374151" text-anchor="start">ws.append(並び) → 次の行に書く</text>
+<text x="30" y="312.0" font-size="12.5" fill="#374151" text-anchor="start">ws.cell(row=, column=, value=) → 1 つのセル</text>
+<rect x="370" y="20" width="330" height="90" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="386" y="51.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/tasks.py</text>
+<text x="386" y="75.1" font-size="12.5" fill="#4b5563" text-anchor="start">バックアップの Excel を作る（Workbook）</text>
+<text x="386" y="93.2" font-size="12.5" fill="#4b5563" text-anchor="start">ロードで Excel を読む（load_workbook）</text>
+<rect x="370" y="125" width="330" height="90" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="386" y="156.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/views/team_views.py</text>
+<text x="386" y="180.1" font-size="12.5" fill="#4b5563" text-anchor="start">工数入力状況の Excel を作る（TeamExport）</text>
+<text x="386" y="198.2" font-size="12.5" fill="#4b5563" text-anchor="start">人員 1 人に 1 枚のシート</text>
+<rect x="370" y="230" width="330" height="90" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="386" y="261.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/utils/team_utils.py</text>
+<text x="386" y="285.1" font-size="12.5" fill="#4b5563" text-anchor="start">excel_function: 1 人分のシートに</text>
+<text x="386" y="303.2" font-size="12.5" fill="#4b5563" text-anchor="start">cell() で日ごとに書き込む</text></svg>

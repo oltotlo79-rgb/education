@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>文字と日時と日付</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahc53030" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c53030"/></marker></defs><rect x="0" y="0" width="720" height="330" fill="#ffffff"/><rect x="10" y="40" width="180" height="80" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="100.0" y="75.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">文字（str）</text>
+<text x="100.0" y="99.2" font-size="12.5" fill="#4b5563" text-anchor="middle">&#x27;2026-11-10&#x27;</text>
+<rect x="270" y="40" width="180" height="80" rx="12" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="360.0" y="75.8" font-size="15" font-weight="700" fill="#1d3557" text-anchor="middle">日時（datetime）</text>
+<text x="360.0" y="99.2" font-size="12.5" fill="#4b5563" text-anchor="middle">2026-11-10 00:00:00</text>
+<rect x="530" y="40" width="180" height="80" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="620.0" y="75.8" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">日付（date）</text>
+<text x="620.0" y="99.2" font-size="12.5" fill="#4b5563" text-anchor="middle">2026-11-10</text>
+<line x1="194" y1="80.0" x2="264" y2="80.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="229.0" y="74.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">strptime</text>
+<line x1="454" y1="80.0" x2="524" y2="80.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="489.0" y="74.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">.date()</text>
+<path d="M 620.0 124 L 620.0 160 L 100.0 160 L 100.0 128" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="230" y="154" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">str() ・ strftime(&#x27;%Y%m%d&#x27;)</text>
+<rect x="530" y="200" width="180" height="70" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="620.0" y="230.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">就業日（work_day2）</text>
+<text x="620.0" y="254.2" font-size="12.5" fill="#4b5563" text-anchor="middle">日付の列（DateField）</text>
+<line x1="620.0" y1="124" x2="620.0" y2="194" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="628.0" y="153.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">入れてよい</text>
+<rect x="270" y="200" width="180" height="70" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2"/>
+<text x="360.0" y="230.8" font-size="15" font-weight="700" fill="#9b2424" text-anchor="middle">日時を入れると</text>
+<text x="360.0" y="254.2" font-size="12.5" fill="#4b5563" text-anchor="middle">500 になる（15 巻 B-23）</text>
+<line x1="360.0" y1="124" x2="360.0" y2="194" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ahc53030)"/>
+<rect x="10" y="200" width="180" height="70" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="100.0" y="230.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">timedelta(days=1)</text>
+<text x="100.0" y="254.2" font-size="12.5" fill="#4b5563" text-anchor="middle">日数の差。足す・引く</text>
+<text x="10" y="310.0" font-size="13" fill="#374151" text-anchor="start">日時と日付は、同じ日でも == で比べると False になる</text></svg>
