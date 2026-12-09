@@ -180,6 +180,9 @@ def check_file(p: Path, app: Path | None, problems: list, jargon_report: dict):
         for t in JARGON:
             if re.search(r"[A-Za-z]", t):
                 hit = re.search(r"(?<![A-Za-z0-9_])" + re.escape(t) + r"(?![A-Za-z0-9_])", prose)
+            elif re.fullmatch(r"[ァ-ヶー・]+", t):
+                # カタカナの言葉は、前後もカタカナなら別の言葉の一部（パス ⊂ パスワード）
+                hit = re.search(r"(?<![ァ-ヶー])" + re.escape(t) + r"(?![ァ-ヶー])", prose)
             else:
                 hit = t in prose
             if hit:
