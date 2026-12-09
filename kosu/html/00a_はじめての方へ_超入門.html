@@ -1056,7 +1056,7 @@ d-----        2026/11/27     17:05                views
 </tr>
 </tbody>
 </table>
-<p>画面側の係（5173）は、データの頼みを受けると、裏側の係（8000）にそのまま渡します。これは <code>frontend/vite.config.mts</code> に書いてあります。手元で画面を直しながら見る時は、ふつう <code>http://localhost:5173</code> を開きます。</p>
+<p>画面側の係（5173）は、データの頼みを受けると、裏側の係（8000）にそのまま渡します。これは <code>frontend/vite.config.mts</code> に書いてあります。手元で画面を直しながら見る時は、ふつう <code>http://localhost:5173</code> を開きます。ただし今のアプリでは、5173 から開いた画面では、ログインの後の書き込み（登録・ログアウトなど）が「403」で失敗します。見るだけなら使えます。書き込みも試したい時は、画面の組み立て（<code>npm run build</code>）をしてから <code>http://localhost:8000</code> を開きます（くわしくは 01 巻と、15 巻の D-15）。</p>
 <div class="box memo">
 <p>本番の住所は、<code>https://</code> で始まる、別の名前です。この資料には書きません（「本番の住所」と書きます）。前任者から教わってください。</p>
 </div>
@@ -1351,7 +1351,7 @@ d-----        2026/11/27     17:05                views
 <li>名前が「.」で始まる <code>.github</code>・<code>.vscode</code>・<code>.env</code> は、Windows ではふつうに見える。<code>.git</code> だけは隠れていて、<code>ls -Force</code> や「隠しファイル」で見える</li>
 <li>VS Code は、アプリのフォルダを丸ごと開く。左がファイルの一覧、まん中が編集する所、下が文字で命令する画面。保存は <kbd>Ctrl</kbd> + <kbd>S</kbd></li>
 <li>文字で命令する画面では、半角で打って <kbd>Enter</kbd>。<code>pwd</code> で今いる場所、<code>ls</code> で中、<code>cd</code> で移る。<kbd>↑</kbd> で前の命令、<kbd>Tab</kbd> で続き、<kbd>Ctrl</kbd> + <kbd>C</kbd> で止める</li>
-<li>手元のアプリは <code>http://localhost:8000</code>（裏側）と <code>http://localhost:5173</code>（画面側を作りながら見る係）で開く</li>
+<li>手元のアプリは <code>http://localhost:8000</code>（裏側）と <code>http://localhost:5173</code>（画面側を作りながら見る係）で開く。5173 からは、ログインの後の書き込みが「403」で失敗する（15 巻の D-15）</li>
 <li>困ったら、出た文を最後まで読み、1 か所ずつ試し、4 つ（しようとしたこと・したこと・出たこと・試したこと）を添えて人に聞く。秘密の値は貼らない</li>
 </ul>
 </div>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 360" width="720" height="360" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>画面の 7 つのまとまり</title><defs></defs><rect x="0" y="0" width="720" height="360" fill="#ffffff"/><text x="360" y="26.0" font-size="14" fill="#1d3557" text-anchor="middle" font-weight="700">frontend/src/index.tsx の行き先の表には、49 の画面が並んでいる</text>
+<rect x="10" y="46" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="93.0" y="90.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">ログインなど（3）</text>
+<text x="93.0" y="114.1" font-size="12.5" fill="#4b5563" text-anchor="middle">ログイン・ヘルプ</text>
+<text x="93.0" y="132.2" font-size="12.5" fill="#4b5563" text-anchor="middle">メインメニュー</text>
+<text x="93.0" y="150.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">MainPage/</text>
+<rect x="188" y="46" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="271.0" y="90.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">工数（9）</text>
+<text x="271.0" y="114.1" font-size="12.5" fill="#4b5563" text-anchor="middle">入力・履歴・編集・削除</text>
+<text x="271.0" y="132.2" font-size="12.5" fill="#4b5563" text-anchor="middle">休憩・勤務入力・集計</text>
+<text x="271.0" y="150.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">KosuPage/</text>
+<rect x="366" y="46" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="449.0" y="90.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">工数区分定義（11）</text>
+<text x="449.0" y="114.1" font-size="12.5" fill="#4b5563" text-anchor="middle">作業の種類の一覧</text>
+<text x="449.0" y="132.2" font-size="12.5" fill="#4b5563" text-anchor="middle">確認・切り替え・登録</text>
+<text x="449.0" y="150.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">DefinitionPage/</text>
+<rect x="544" y="46" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="627.0" y="90.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">人員（5）</text>
+<text x="627.0" y="114.1" font-size="12.5" fill="#4b5563" text-anchor="middle">従業員の名簿</text>
+<text x="627.0" y="132.2" font-size="12.5" fill="#4b5563" text-anchor="middle">登録・一覧・編集・削除</text>
+<text x="627.0" y="150.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">MemberPage/</text>
+<rect x="99" y="196" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="182.0" y="240.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">班員（7）</text>
+<text x="182.0" y="264.1" font-size="12.5" fill="#4b5563" text-anchor="middle">班のメンバーの工数</text>
+<text x="182.0" y="282.2" font-size="12.5" fill="#4b5563" text-anchor="middle">入力状況・残業・全体</text>
+<text x="182.0" y="300.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">TeamPage/</text>
+<rect x="277" y="196" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="360.0" y="240.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">問い合わせ（5）</text>
+<text x="360.0" y="264.1" font-size="12.5" fill="#4b5563" text-anchor="middle">要望・不具合・質問</text>
+<text x="360.0" y="282.2" font-size="12.5" fill="#4b5563" text-anchor="middle">送る・見る・答える</text>
+<text x="360.0" y="300.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">InquirPage/</text>
+<rect x="455" y="196" width="166" height="134" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="538.0" y="240.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">管理者（9）</text>
+<text x="538.0" y="264.1" font-size="12.5" fill="#4b5563" text-anchor="middle">設定・データ管理</text>
+<text x="538.0" y="282.2" font-size="12.5" fill="#4b5563" text-anchor="middle">全工数・操作履歴</text>
+<text x="538.0" y="300.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">AdministratorPage/</text>
+<text x="360" y="352.0" font-size="12.5" fill="#4b5563" text-anchor="middle">（ ）の中は画面の数。フォルダは frontend/src/ の中</text></svg>
