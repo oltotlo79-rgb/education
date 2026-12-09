@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>操作履歴が自動で残るしくみ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="400" fill="#ffffff"/><rect x="20" y="30" width="200" height="84" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="120.0" y="58.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">関所</text>
+<text x="120.0" y="82.1" font-size="12.5" fill="#4b5563" text-anchor="middle">CurrentRequestMiddleware</text>
+<text x="120.0" y="100.2" font-size="12.5" fill="#4b5563" text-anchor="middle">今の頼みを控えに置く</text>
+<rect x="280" y="30" width="200" height="84" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="380.0" y="58.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">窓口の処理</text>
+<text x="380.0" y="82.1" font-size="12.5" fill="#4b5563" text-anchor="middle">save()・delete() で</text>
+<text x="380.0" y="100.2" font-size="12.5" fill="#4b5563" text-anchor="middle">表を書き換える</text>
+<rect x="540" y="30" width="200" height="84" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="640.0" y="58.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">表に保存</text>
+<text x="640.0" y="82.1" font-size="12.5" fill="#4b5563" text-anchor="middle">人員・工数データなど</text>
+<text x="640.0" y="100.2" font-size="12.5" fill="#4b5563" text-anchor="middle">7 つの表</text>
+<line x1="224" y1="72.0" x2="274" y2="72.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="249.0" y="64.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">頼みを渡す</text>
+<line x1="484" y1="72.0" x2="534" y2="72.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="509.0" y="64.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">保存・削除</text>
+<rect x="280" y="176" width="200" height="96" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="380.0" y="201.7" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">自動で動く仕掛け</text>
+<text x="380.0" y="225.1" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">signals.py</text>
+<text x="380.0" y="243.2" font-size="12.5" fill="#4b5563" text-anchor="middle">pre_save・post_save</text>
+<text x="380.0" y="261.3" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">post_delete</text>
+<rect x="540" y="176" width="200" height="96" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="640.0" y="210.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">History の表</text>
+<text x="640.0" y="234.1" font-size="12.5" fill="#4b5563" text-anchor="middle">操作の種類・表の名前・ID</text>
+<text x="640.0" y="252.2" font-size="12.5" fill="#4b5563" text-anchor="middle">従業員番号・変更内容</text>
+<path d="M640,118 L640,148 L380,148 L380,170" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="510" y="141" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">保存の前と後に知らせる</text>
+<line x1="484" y1="224.0" x2="534" y2="224.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="509.0" y="216.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">1 件書く</text>
+<path d="M120,118 L120,224 L274,224" fill="none" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/>
+<text x="130" y="216" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">控えから login_No</text>
+<rect x="20" y="300" width="200" height="80" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="120.0" y="326.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">apps.py の ready()</text>
+<text x="120.0" y="350.1" font-size="12.5" fill="#4b5563" text-anchor="middle">立ち上げの時に</text>
+<text x="120.0" y="368.2" font-size="12.5" fill="#4b5563" text-anchor="middle">signals.py を読み込む</text>
+<path d="M224,340 L380,340 L380,278" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="232" y="332" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">仕掛けを有効にする</text>
+<rect x="540" y="300" width="200" height="80" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="640.0" y="326.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">裏で動く仕事の時</text>
+<text x="640.0" y="350.1" font-size="12.5" fill="#4b5563" text-anchor="middle">控えが無いので</text>
+<text x="640.0" y="368.2" font-size="12.5" fill="#4b5563" text-anchor="middle">login_No は空になる</text></svg>

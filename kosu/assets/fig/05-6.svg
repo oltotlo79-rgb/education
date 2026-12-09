@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="760" height="600" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>工数入力の画面の部品と、頼む窓口</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="600" fill="#ffffff"/><rect x="14" y="14" width="440" height="572" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="28" y="35" font-size="13" font-weight="700" fill="#1d4f86">工数入力の画面（KosuNew.tsx）</text>
+<rect x="30" y="48" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="74.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">就業日</text>
+<text x="190" y="74.0" font-size="12.5" fill="#4b5563" text-anchor="start">日付の欄 ・ 横に OK / NG</text>
+<rect x="30" y="98" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="124.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">勤務・直</text>
+<text x="190" y="124.0" font-size="12.5" fill="#4b5563" text-anchor="start">WorkSelect ・ TyokuSelect</text>
+<rect x="30" y="148" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="174.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">作業内容</text>
+<text x="190" y="174.0" font-size="12.5" fill="#4b5563" text-anchor="start">DefSelect（工数区分を選ぶ）</text>
+<rect x="30" y="198" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="224.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">作業詳細</text>
+<text x="190" y="224.0" font-size="12.5" fill="#4b5563" text-anchor="start">選ぶ欄、または手入力の欄</text>
+<rect x="30" y="248" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="274.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">作業時間</text>
+<text x="190" y="274.0" font-size="12.5" fill="#4b5563" text-anchor="start">MobileTimePicker 2 つ・「現在時刻」</text>
+<rect x="30" y="298" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="324.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">残業時間</text>
+<text x="190" y="324.0" font-size="12.5" fill="#4b5563" text-anchor="start">－ － ［数］ ＋ ＋ ・「残業のみ登録」</text>
+<rect x="30" y="348" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="374.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">休憩時間工数入力可</text>
+<text x="190" y="374.0" font-size="12.5" fill="#4b5563" text-anchor="start">切り替えのスイッチ</text>
+<rect x="30" y="398" width="408" height="42" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="424.0" font-size="13" fill="#1d4f86" text-anchor="start" font-weight="700">「更新」ボタン</text>
+<text x="190" y="424.0" font-size="12.5" fill="#4b5563" text-anchor="start">入力を確かめてから送る</text>
+<rect x="30" y="458" width="408" height="116" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="234.0" y="493.2" font-size="13.5" font-weight="700" fill="#0b6c61" text-anchor="middle">下に出る物（登録済みの工数）</text>
+<text x="234.0" y="516.0" font-size="12.5" fill="#4b5563" text-anchor="middle">KosuDisplay（時間帯ごとの表）</text>
+<text x="234.0" y="534.2" font-size="12.5" fill="#4b5563" text-anchor="middle">KosuBarChart（色分けの帯のグラフ）</text>
+<text x="234.0" y="552.3" font-size="12.5" fill="#4b5563" text-anchor="middle">DefTable（色と工数区分名の対応）</text>
+<rect x="520" y="24" width="220" height="70" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="630.0" y="54.3" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">開いた時</text>
+<text x="630.0" y="77.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">GET /api/kosu_new/</text>
+<rect x="520" y="106" width="220" height="70" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="630.0" y="136.3" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">就業日を変えた時</text>
+<text x="630.0" y="159.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">POST /api/set_day/</text>
+<rect x="520" y="318" width="220" height="70" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="630.0" y="348.3" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">「残業のみ登録」</text>
+<text x="630.0" y="371.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">POST /api/over_time/</text>
+<rect x="520" y="412" width="220" height="70" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="630.0" y="442.3" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">「更新」を押した時</text>
+<text x="630.0" y="465.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">POST /api/kosu_new/</text>
+<line x1="442" y1="69" x2="514" y2="59" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="442" y1="69" x2="514" y2="141" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="442" y1="319" x2="514" y2="353" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="442" y1="419" x2="514" y2="447" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="520" y="196" width="220" height="104" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="630.0" y="235.5" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">ブラウザのメモ帳</text>
+<text x="630.0" y="258.1" font-size="12" fill="#4b5563" text-anchor="middle">localStorage の time1・time2 に</text>
+<text x="630.0" y="275.5" font-size="12" fill="#4b5563" text-anchor="middle">前回の時刻を残す</text>
+<line x1="442" y1="269" x2="514" y2="252" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/>
+<text x="630" y="520.0" font-size="12" fill="#4b5563" text-anchor="middle">緑の箱 = 頼む窓口</text></svg>

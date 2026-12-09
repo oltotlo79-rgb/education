@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="760" height="520" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>手元と本番で、画面がどこから来るか</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="520" fill="#ffffff"/><rect x="10" y="10" width="740" height="230" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#374151">手元（npm start と python manage.py runserver）</text>
+<rect x="30" y="60" width="170" height="150" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="115.0" y="121.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">ブラウザ</text>
+<text x="115.0" y="145.1" font-size="12.5" fill="#4b5563" text-anchor="middle">localhost:5173</text>
+<text x="115.0" y="163.2" font-size="12.5" fill="#4b5563" text-anchor="middle">を開く</text>
+<rect x="270" y="46" width="200" height="84" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="370.0" y="74.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">Vite（5173 番）</text>
+<text x="370.0" y="98.1" font-size="12.5" fill="#4b5563" text-anchor="middle">src/ をその場で</text>
+<text x="370.0" y="116.2" font-size="12.5" fill="#4b5563" text-anchor="middle">組み立てて渡す</text>
+<rect x="270" y="146" width="200" height="80" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="370.0" y="172.8" font-size="15" font-weight="700" fill="#1f2937" text-anchor="middle">中継</text>
+<text x="370.0" y="196.1" font-size="12.5" fill="#4b5563" text-anchor="middle">/api/ で始まる頼みは</text>
+<text x="370.0" y="214.2" font-size="12.5" fill="#4b5563" text-anchor="middle">8000 番へ回す</text>
+<rect x="540" y="60" width="190" height="150" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="635.0" y="112.7" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">Django（8000 番）</text>
+<text x="635.0" y="136.1" font-size="12.5" fill="#4b5563" text-anchor="middle">窓口の処理</text>
+<text x="635.0" y="154.2" font-size="12.5" fill="#4b5563" text-anchor="middle">↓</text>
+<text x="635.0" y="172.3" font-size="12.5" fill="#4b5563" text-anchor="middle">データの置き場</text>
+<line x1="204" y1="100" x2="264" y2="88" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="234.0" y="88.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">画面</text>
+<line x1="204" y1="170" x2="264" y2="186" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="234.0" y="194.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">/api/…</text>
+<line x1="474" y1="186.0" x2="534" y2="135.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="10" y="260" width="740" height="250" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="281" font-size="13" font-weight="700" fill="#374151">本番（Azure の上で Django が全部を配る）</text>
+<rect x="30" y="320" width="170" height="150" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="115.0" y="381.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">ブラウザ</text>
+<text x="115.0" y="405.1" font-size="12.5" fill="#4b5563" text-anchor="middle">本番の住所</text>
+<text x="115.0" y="423.2" font-size="12.5" fill="#4b5563" text-anchor="middle">を開く</text>
+<rect x="270" y="300" width="460" height="56" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="500.0" y="323.5" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">/api/ でも /static/ でもない住所</text>
+<text x="500.0" y="346.5" font-size="12.5" fill="#4b5563" text-anchor="middle">frontend/build/index.html を返す</text>
+<rect x="270" y="368" width="460" height="56" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="500.0" y="391.5" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">/static/…</text>
+<text x="500.0" y="414.5" font-size="12.5" fill="#4b5563" text-anchor="middle">frontend/build/static/ の組み立てた JS・CSS・画像</text>
+<rect x="270" y="436" width="460" height="56" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="500.0" y="459.5" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">/api/…</text>
+<text x="500.0" y="482.5" font-size="12.5" fill="#4b5563" text-anchor="middle">窓口の処理 → データの置き場</text>
+<line x1="204" y1="395" x2="264" y2="328.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="204" y1="395" x2="264" y2="396.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="204" y1="395" x2="264" y2="464.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/></svg>

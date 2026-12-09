@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>図の見本</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="330" fill="#ffffff"/><rect x="10" y="10" width="700" height="310" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#374151">このアプリの全体</text>
+<rect x="40" y="60" width="190" height="90" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="135.0" y="91.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">画面側</text>
+<text x="135.0" y="115.1" font-size="12.5" fill="#4b5563" text-anchor="middle">ブラウザの中で動く</text>
+<text x="135.0" y="133.2" font-size="12.5" fill="#4b5563" text-anchor="middle">（frontend/）</text>
+<circle cx="49" cy="69" r="13" fill="#2b6cb0"/>
+<text x="49" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="280" y="60" width="190" height="90" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="375.0" y="91.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">裏側</text>
+<text x="375.0" y="115.1" font-size="12.5" fill="#4b5563" text-anchor="middle">注文を受けて計算する</text>
+<text x="375.0" y="133.2" font-size="12.5" fill="#4b5563" text-anchor="middle">（kosu/）</text>
+<circle cx="289" cy="69" r="13" fill="#2f855a"/>
+<text x="289" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="520" y="60" width="170" height="90" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="605.0" y="100.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">データの置き場</text>
+<text x="605.0" y="124.2" font-size="12.5" fill="#4b5563" text-anchor="middle">PostgreSQL</text>
+<circle cx="529" cy="69" r="13" fill="#b7791f"/>
+<text x="529" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<line x1="234" y1="105.0" x2="274" y2="105.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="254.0" y="99.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">頼む</text>
+<line x1="474" y1="105.0" x2="514" y2="105.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="494.0" y="99.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">読む・書く</text>
+<rect x="40" y="200" width="650" height="90" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="365.0" y="240.8" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">GitHub</text>
+<text x="365.0" y="264.2" font-size="12.5" fill="#4b5563" text-anchor="middle">プログラムの保管場所。master に送ると、自動で確かめてから本番に出る</text>
+<line x1="365" y1="154" x2="365" y2="196" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/></svg>

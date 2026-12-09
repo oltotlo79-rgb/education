@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>手元で動かすまでの流れ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="340" fill="#ffffff"/><rect x="20" y="30" width="210" height="112" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="125.0" y="63.7" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">道具を入れる</text>
+<text x="125.0" y="87.1" font-size="12.5" fill="#4b5563" text-anchor="middle">VS Code・Git・Python</text>
+<text x="125.0" y="105.2" font-size="12.5" fill="#4b5563" text-anchor="middle">Node.js・PostgreSQL</text>
+<text x="125.0" y="123.3" font-size="12.5" fill="#4b5563" text-anchor="middle">（この巻の 2.）</text>
+<circle cx="29" cy="39" r="13" fill="#64748b"/>
+<text x="29" y="43.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="255" y="30" width="210" height="112" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="360.0" y="63.7" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">写しを作る</text>
+<text x="360.0" y="87.1" font-size="12.5" fill="#4b5563" text-anchor="middle">GitHub の保管庫を</text>
+<text x="360.0" y="105.2" font-size="12.5" fill="#4b5563" text-anchor="middle">自分のパソコンへ写す</text>
+<text x="360.0" y="123.3" font-size="12.5" fill="#4b5563" text-anchor="middle">（この巻の 3.）</text>
+<circle cx="264" cy="39" r="13" fill="#6b46c1"/>
+<text x="264" y="43.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="490" y="30" width="210" height="112" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="595.0" y="63.7" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">裏側の準備</text>
+<text x="595.0" y="87.1" font-size="12.5" fill="#4b5563" text-anchor="middle">部品の箱（venv）と</text>
+<text x="595.0" y="105.2" font-size="12.5" fill="#4b5563" text-anchor="middle">秘密の設定（.env）</text>
+<text x="595.0" y="123.3" font-size="12.5" fill="#4b5563" text-anchor="middle">（この巻の 4.・5.）</text>
+<circle cx="499" cy="39" r="13" fill="#2f855a"/>
+<text x="499" y="43.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="490" y="200" width="210" height="112" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="595.0" y="233.7" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">データの置き場</text>
+<text x="595.0" y="257.1" font-size="12.5" fill="#4b5563" text-anchor="middle">空の置き場を作り</text>
+<text x="595.0" y="275.2" font-size="12.5" fill="#4b5563" text-anchor="middle">表を作る（migrate）</text>
+<text x="595.0" y="293.3" font-size="12.5" fill="#4b5563" text-anchor="middle">（この巻の 6.）</text>
+<circle cx="499" cy="209" r="13" fill="#b7791f"/>
+<text x="499" y="213.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="255" y="200" width="210" height="112" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="360.0" y="233.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">2 つの係を立ち上げる</text>
+<text x="360.0" y="257.1" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側 8000・画面側 5173</text>
+<text x="360.0" y="275.2" font-size="12.5" fill="#4b5563" text-anchor="middle">文字で命令する画面を 2 つ</text>
+<text x="360.0" y="293.3" font-size="12.5" fill="#4b5563" text-anchor="middle">（この巻の 8.・9.）</text>
+<circle cx="264" cy="209" r="13" fill="#2b6cb0"/>
+<text x="264" y="213.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="20" y="200" width="210" height="112" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="125.0" y="233.7" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">ログイン</text>
+<text x="125.0" y="257.1" font-size="12.5" fill="#4b5563" text-anchor="middle">ヘルプで最初の人を入れ</text>
+<text x="125.0" y="275.2" font-size="12.5" fill="#4b5563" text-anchor="middle">メインメニューが出たら成功</text>
+<text x="125.0" y="293.3" font-size="12.5" fill="#4b5563" text-anchor="middle">（この巻の 10.）</text>
+<circle cx="29" cy="209" r="13" fill="#0f8b7d"/>
+<text x="29" y="213.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<line x1="234" y1="86.0" x2="249" y2="86.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="469" y1="86.0" x2="484" y2="86.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="595.0" y1="146" x2="595.0" y2="194" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="486" y1="256.0" x2="471" y2="256.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="251" y1="256.0" x2="236" y2="256.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/></svg>

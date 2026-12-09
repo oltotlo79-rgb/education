@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 500" width="780" height="500" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>裏で動く仕事（バックアップ）の流れ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="780" height="500" fill="#ffffff"/><rect x="20" y="30" width="180" height="74" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="110.0" y="62.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">データ管理の画面</text>
+<text x="110.0" y="86.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">AdministratorLoading.tsx</text>
+<rect x="340" y="30" width="180" height="74" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="430.0" y="53.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">backup</text>
+<text x="430.0" y="77.1" font-size="12.5" fill="#4b5563" text-anchor="middle">住所の名前で</text>
+<text x="430.0" y="95.2" font-size="12.5" fill="#4b5563" text-anchor="middle">仕事を選ぶ</text>
+<rect x="620" y="30" width="135" height="74" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="687.5" y="62.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">AsyncTask の表</text>
+<text x="687.5" y="86.2" font-size="12.5" fill="#4b5563" text-anchor="middle">status＝pending</text>
+<line x1="204" y1="52" x2="334" y2="52" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="269.0" y="44.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">① 頼む（POST）</text>
+<line x1="336" y1="84" x2="206" y2="84" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/>
+<text x="271.0" y="102.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">③ 受付番号を返す</text>
+<line x1="524" y1="67.0" x2="614" y2="67.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="569.0" y="59.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">② 1 行作る</text>
+<rect x="340" y="160" width="180" height="84" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="430.0" y="188.8" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">handle_task</text>
+<text x="430.0" y="212.1" font-size="12.5" fill="#4b5563" text-anchor="middle">別の流れ（threading）で</text>
+<text x="430.0" y="230.2" font-size="12.5" fill="#4b5563" text-anchor="middle">tasks.py の仕事をする</text>
+<rect x="620" y="160" width="135" height="84" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="687.5" y="197.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">media/ フォルダ</text>
+<text x="687.5" y="221.2" font-size="12.5" fill="#4b5563" text-anchor="middle">Excel を保存</text>
+<line x1="430.0" y1="108" x2="430.0" y2="154" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="438.0" y="135.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">④ 別の流れで始める</text>
+<line x1="524" y1="214" x2="614" y2="214" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="569.0" y="206.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">⑤ Excel を作る</text>
+<path d="M524,176 L565,176 L565,128 L680,128 L680,110" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="572" y="150" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">⑥ success・error</text>
+<rect x="20" y="290" width="180" height="80" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="110.0" y="316.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">1 秒ごとに聞く</text>
+<text x="110.0" y="340.1" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">GET /api/</text>
+<text x="110.0" y="358.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">check_backup_status</text>
+<rect x="340" y="290" width="180" height="80" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="430.0" y="316.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">check_task_status</text>
+<text x="430.0" y="340.1" font-size="12.5" fill="#4b5563" text-anchor="middle">AsyncTask を見て答える</text>
+<text x="430.0" y="358.2" font-size="12.5" fill="#4b5563" text-anchor="middle">30 分を過ぎたら error</text>
+<line x1="204" y1="330.0" x2="334" y2="330.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="269.0" y="322.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">⑦</text>
+<path d="M524,310 L768,310 L768,67 L761,67" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="760" y="300" font-size="12" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">読む</text>
+<line x1="110.0" y1="108" x2="110.0" y2="284" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="118.0" y="200.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">画面は待つ</text>
+<rect x="20" y="410" width="180" height="74" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="110.0" y="433.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">ダウンロード</text>
+<text x="110.0" y="457.1" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">GET /api/</text>
+<text x="110.0" y="475.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">download_backup</text>
+<rect x="340" y="410" width="180" height="74" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="430.0" y="433.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">download_file</text>
+<text x="430.0" y="457.1" font-size="12.5" fill="#4b5563" text-anchor="middle">Excel を送り、</text>
+<text x="430.0" y="475.2" font-size="12.5" fill="#4b5563" text-anchor="middle">送り終えたら消す</text>
+<line x1="110.0" y1="374" x2="110.0" y2="404" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="118.0" y="383.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">success なら</text>
+<line x1="204" y1="447.0" x2="334" y2="447.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="269.0" y="439.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">⑧</text>
+<path d="M524,447 L700,447 L700,250" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="708" y="400" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">読んで消す</text></svg>

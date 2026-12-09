@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>関所の並び</title><defs><marker id="ah2b6cb0" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2b6cb0"/></marker><marker id="ah2f855a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/></marker></defs><rect x="0" y="0" width="760" height="640" fill="#ffffff"/><text x="130" y="26.0" font-size="12" fill="#4b5563" text-anchor="start">灰色＝Django に最初から付いている物　青緑＝借りてきた部品　緑＝このアプリで作った物</text>
+<circle cx="105" cy="66" r="13" fill="#0f8b7d"/>
+<text x="105" y="70.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="130" y="44" width="530" height="44" rx="8" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="146" y="61.8" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="start">CorsMiddleware</text>
+<text x="146" y="84.2" font-size="12" fill="#4b5563" text-anchor="start">よその窓口番号の画面からの頼みを受けてよいか、札を付ける</text>
+<circle cx="105" cy="118" r="13" fill="#64748b"/>
+<text x="105" y="122.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="130" y="96" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="113.8" font-size="14" font-weight="700" fill="#374151" text-anchor="start">SecurityMiddleware</text>
+<text x="146" y="136.2" font-size="12" fill="#4b5563" text-anchor="start">安全のための決まった札を、返事に付ける</text>
+<circle cx="105" cy="170" r="13" fill="#64748b"/>
+<text x="105" y="174.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="130" y="148" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="165.9" font-size="14" font-weight="700" fill="#374151" text-anchor="start">SessionMiddleware</text>
+<text x="146" y="188.2" font-size="12" fill="#4b5563" text-anchor="start">ログインの覚え書きを、読み書きできるようにする</text>
+<circle cx="105" cy="222" r="13" fill="#64748b"/>
+<text x="105" y="226.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="130" y="200" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="217.9" font-size="14" font-weight="700" fill="#374151" text-anchor="start">CommonMiddleware</text>
+<text x="146" y="240.2" font-size="12" fill="#4b5563" text-anchor="start">住所の形を整えるなど、共通の手当て</text>
+<circle cx="105" cy="274" r="13" fill="#64748b"/>
+<text x="105" y="278.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="130" y="252" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="269.9" font-size="14" font-weight="700" fill="#374151" text-anchor="start">CsrfViewMiddleware</text>
+<text x="146" y="292.1" font-size="12" fill="#4b5563" text-anchor="start">合言葉の確かめ（窓口は permissions.py が代わりにする）</text>
+<circle cx="105" cy="326" r="13" fill="#64748b"/>
+<text x="105" y="330.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="130" y="304" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="321.9" font-size="14" font-weight="700" fill="#374151" text-anchor="start">AuthenticationMiddleware</text>
+<text x="146" y="344.1" font-size="12" fill="#4b5563" text-anchor="start">管理サイトの本人の確かめ</text>
+<circle cx="105" cy="378" r="13" fill="#64748b"/>
+<text x="105" y="382.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<rect x="130" y="356" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="373.9" font-size="14" font-weight="700" fill="#374151" text-anchor="start">MessageMiddleware</text>
+<text x="146" y="396.1" font-size="12" fill="#4b5563" text-anchor="start">管理サイトの一時的なお知らせ</text>
+<circle cx="105" cy="430" r="13" fill="#64748b"/>
+<text x="105" y="434.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">8</text>
+<rect x="130" y="408" width="530" height="44" rx="8" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="146" y="425.9" font-size="14" font-weight="700" fill="#374151" text-anchor="start">XFrameOptionsMiddleware</text>
+<text x="146" y="448.1" font-size="12" fill="#4b5563" text-anchor="start">よそのページの枠の中に、画面を出させない</text>
+<circle cx="105" cy="482" r="13" fill="#0f8b7d"/>
+<text x="105" y="486.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">9</text>
+<rect x="130" y="460" width="530" height="44" rx="8" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="146" y="477.9" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="start">WhiteNoiseMiddleware</text>
+<text x="146" y="500.1" font-size="12" fill="#4b5563" text-anchor="start">/static/ のファイル（画面側の部品）を、その場で返す</text>
+<circle cx="105" cy="534" r="13" fill="#2f855a"/>
+<text x="105" y="538.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">10</text>
+<rect x="130" y="512" width="530" height="44" rx="8" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="146" y="529.8" font-size="14" font-weight="700" fill="#22643f" text-anchor="start">CurrentRequestMiddleware</text>
+<text x="146" y="552.1" font-size="12" fill="#4b5563" text-anchor="start">今の頼みを控えておく（操作履歴のため）</text>
+<rect x="130" y="574" width="530" height="46" rx="8" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="146" y="592.8" font-size="14" font-weight="700" fill="#1d3557" text-anchor="start">行き先の表 → 窓口の処理</text>
+<text x="146" y="615.1" font-size="12" fill="#4b5563" text-anchor="start">ここで返事が作られる</text>
+<line x1="70" y1="44" x2="70" y2="620" stroke="#2b6cb0" stroke-width="2.2" marker-end="url(#ah2b6cb0)"/>
+<text x="56" y="164.0" font-size="13" fill="#1d4f86" text-anchor="end" font-weight="700">頼</text>
+<text x="56" y="182.8" font-size="13" fill="#1d4f86" text-anchor="end" font-weight="700">み</text>
+<text x="56" y="201.7" font-size="13" fill="#1d4f86" text-anchor="end" font-weight="700">は</text>
+<text x="56" y="220.6" font-size="13" fill="#1d4f86" text-anchor="end" font-weight="700">上</text>
+<text x="56" y="239.4" font-size="13" fill="#1d4f86" text-anchor="end" font-weight="700">か</text>
+<text x="56" y="258.2" font-size="13" fill="#1d4f86" text-anchor="end" font-weight="700">ら</text>
+<line x1="700" y1="620" x2="700" y2="44" stroke="#2f855a" stroke-width="2.2" marker-end="url(#ah2f855a)"/>
+<text x="712" y="344.0" font-size="13" fill="#22643f" text-anchor="start" font-weight="700">返</text>
+<text x="712" y="362.9" font-size="13" fill="#22643f" text-anchor="start" font-weight="700">事</text>
+<text x="712" y="381.7" font-size="13" fill="#22643f" text-anchor="start" font-weight="700">は</text>
+<text x="712" y="400.6" font-size="13" fill="#22643f" text-anchor="start" font-weight="700">下</text>
+<text x="712" y="419.4" font-size="13" fill="#22643f" text-anchor="start" font-weight="700">か</text>
+<text x="712" y="438.2" font-size="13" fill="#22643f" text-anchor="start" font-weight="700">ら</text></svg>
