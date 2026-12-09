@@ -215,7 +215,7 @@ li, tr { page-break-inside: avoid; }
 <p class="vol">001 巻</p>
 <h1 id="フォルダとファイルの役割">フォルダとファイルの役割</h1>
 <p class="lead">アプリの保管庫（hozen-kosu-React）の中にある、すべてのフォルダとファイルが「何のためにあるのか」を、ふつうの言葉で 1 つずつ説明します。直したい物があった時に、どのファイルを開けばよいかを探す地図として使ってください。</p>
-<p class="meta">読む時間の目安: 40 分（全部を覚える必要はありません。引く時に使います） ／ 対象のアプリ: 2026 年 11 月 27 日の版（6338cfa）</p>
+<p class="meta">読む時間の目安: 40 分（全部を覚える必要はありません。引く時に使います） ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
 </div>
 <div class="goals">
 <p>この巻で分かること</p>
@@ -394,12 +394,12 @@ li, tr { page-break-inside: avoid; }
 <tr>
 <td><code>CLAUDE.md</code></td>
 <td><span class="tag info">たまに</span></td>
-<td>開発に使う AI の道具（Claude Code）向けの、アプリの説明書き（英語）。人が読んでも、全体の地図として役に立つ。ただし古い所がある（例:「tasks.py は Django-Q で動く」とあるが、今は使っていない）</td>
+<td>開発に使う AI の道具（Claude Code）向けの、アプリの説明書き（英語）。人が読んでも、全体の地図として役に立つ。ただし古い所がある（例:「tasks.py は Django-Q で動く」とあるが、今は使っていない）。12 月 9 日の版で <code>.gitignore</code> に足されたが、その前から記録されているので、保管庫には残っている</td>
 </tr>
 <tr>
 <td><code>.gitignore</code></td>
 <td><span class="tag info">たまに</span></td>
-<td>保管庫に <strong>入れない</strong> ファイルの一覧（<code>.env</code>・<code>__pycache__</code>・<code>.vscode/</code>・<code>node_modules/</code> など）。Git（変更を記録する道具）がこれを見て、知らないふりをする</td>
+<td>保管庫に <strong>入れない</strong> ファイルの一覧（<code>.env</code>・<code>__pycache__</code>・<code>.vscode/</code>・<code>docs</code>・<code>/CLAUDE.md</code>・<code>node_modules/</code> など）。Git（変更を記録する道具）がこれを見て、知らないふりをする。ただし、一覧に足す前から記録されているファイル（<code>CLAUDE.md</code>・<code>.vscode/</code> など）は、足しても保管庫に残る（記録から外すには、別に命令が要る）</td>
 </tr>
 <tr>
 <td><code>.gitattributes</code></td>
@@ -719,7 +719,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="46-kosutests--裏側の自動の確かめ">4.6 kosu/tests/ ― 裏側の自動の確かめ</h3>
 <div class="folder">
 <p><code>kosu/tests/</code> ― 裏側の自動の確かめ（3 ファイル）</p>
-<p><code>python manage.py test kosu --settings=hozen_another.test_settings</code> で全部流れます。2026 年 11 月 28 日の時点で 349 個あり、全部 OK です（12 巻）。</p>
+<p><code>python manage.py test kosu --settings=hozen_another.test_settings</code> で全部流れます。2026 年 12 月 9 日の版で 349 個あり、全部 OK です（12 巻）。</p>
 <table>
 <thead>
 <tr>
@@ -1574,11 +1574,6 @@ li, tr { page-break-inside: avoid; }
 <td><code>.vscode/settings.json</code>・<code>.vscode/tasks.json</code></td>
 <td><span class="tag info">たまに</span></td>
 <td>VS Code の決まり。Python の部品の箱を、保管庫の 1 つ上のフォルダの <code>venv</code>（<code>../venv</code>）とし、文字で命令する画面を開いた時に自動でその箱を使うようにしている。<code>.gitignore</code> で入れない決まりなのに、保管庫に入っている</td>
-</tr>
-<tr>
-<td><code>docs/README.md</code></td>
-<td><span class="tag should">要らないかも</span></td>
-<td>この資料の、とても古い版の入口のページ。中で指しているほかのページは、保管庫には無い</td>
 </tr>
 </tbody>
 </table>
