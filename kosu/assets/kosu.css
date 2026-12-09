@@ -317,3 +317,10 @@ hr { border: 0; border-top: 1px dashed #c8d1de; margin: 2em 0; }
 
 /* 表の中の「何に使うか」などの添え書き */
 td .use { color: var(--gray); font-size: 0.92em; }
+
+/* 10 巻（言葉の言いかえ表）の表の列の幅 */
+.gl table { table-layout: fixed; }
+.gl-app th:nth-child(1)   { width: 17%; }  .gl-app th:nth-child(3)   { width: 22%; }
+.gl-words th:nth-child(1) { width: 19%; }  .gl-words th:nth-child(2) { width: 24%; }
+.gl-names th:nth-child(1) { width: 23%; }  .gl-names th:nth-child(2) { width: 25%; }
+.gl-rev th:nth-child(1)   { width: 36%; }  .gl-rev th:nth-child(2)   { width: 30%; }
