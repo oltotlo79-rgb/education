@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>部品の版を上げる流れ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahc53030" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c53030"/></marker></defs><rect x="0" y="0" width="720" height="330" fill="#ffffff"/><rect x="20" y="50" width="155" height="92" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="97.5" y="82.4" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">作業用の枝</text>
+<text x="97.5" y="105.5" font-size="12.5" fill="#4b5563" text-anchor="middle">master のままでは</text>
+<text x="97.5" y="123.6" font-size="12.5" fill="#4b5563" text-anchor="middle">書き換えない</text>
+<circle cx="29" cy="59" r="13" fill="#64748b"/>
+<text x="29" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="195" y="50" width="155" height="92" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="272.5" y="82.4" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="middle">1 つだけ書き換え</text>
+<text x="272.5" y="105.5" font-size="12.5" fill="#4b5563" text-anchor="middle">一覧の 1 行だけ</text>
+<text x="272.5" y="123.6" font-size="12.5" fill="#4b5563" text-anchor="middle">版を変える</text>
+<circle cx="204" cy="59" r="13" fill="#0f8b7d"/>
+<text x="204" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="370" y="50" width="155" height="92" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="447.5" y="82.4" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="middle">入れ直す</text>
+<text x="447.5" y="105.5" font-size="12.5" fill="#4b5563" text-anchor="middle">pip install -r …</text>
+<text x="447.5" y="123.6" font-size="12.5" fill="#4b5563" text-anchor="middle">npm install 名前@版</text>
+<circle cx="379" cy="59" r="13" fill="#0f8b7d"/>
+<text x="379" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="545" y="50" width="155" height="92" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="622.5" y="82.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">自動の確かめ</text>
+<text x="622.5" y="105.5" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側 349 個</text>
+<text x="622.5" y="123.6" font-size="12.5" fill="#4b5563" text-anchor="middle">画面側 534 個</text>
+<circle cx="554" cy="59" r="13" fill="#2f855a"/>
+<text x="554" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="545" y="206" width="155" height="92" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="622.5" y="238.4" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">組み立てと画面</text>
+<text x="622.5" y="261.5" font-size="12.5" fill="#4b5563" text-anchor="middle">npm run build</text>
+<text x="622.5" y="279.6" font-size="12.5" fill="#4b5563" text-anchor="middle">画面を開いて触る</text>
+<circle cx="554" cy="215" r="13" fill="#2b6cb0"/>
+<text x="554" y="219.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="300" y="206" width="200" height="92" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="400.0" y="238.4" font-size="14" font-weight="700" fill="#51339a" text-anchor="middle">取り込みのお願い</text>
+<text x="400.0" y="261.5" font-size="12.5" fill="#4b5563" text-anchor="middle">Actions が同じ確かめを</text>
+<text x="400.0" y="279.6" font-size="12.5" fill="#4b5563" text-anchor="middle">もう一度流す</text>
+<circle cx="309" cy="215" r="13" fill="#6b46c1"/>
+<text x="309" y="219.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="40" y="206" width="215" height="92" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="147.5" y="238.4" font-size="14" font-weight="700" fill="#51339a" text-anchor="middle">合流＝本番に出る</text>
+<text x="147.5" y="261.5" font-size="12.5" fill="#4b5563" text-anchor="middle">master に入ると</text>
+<text x="147.5" y="279.6" font-size="12.5" fill="#4b5563" text-anchor="middle">本番に出る</text>
+<circle cx="49" cy="215" r="13" fill="#6b46c1"/>
+<text x="49" y="219.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<line x1="179" y1="96.0" x2="189" y2="96.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="354" y1="96.0" x2="364" y2="96.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="529" y1="96.0" x2="539" y2="96.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="622.5" y1="146" x2="622.5" y2="200" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="541" y1="252.0" x2="506" y2="252.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="296" y1="252.0" x2="261" y2="252.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<path d="M 622.5 46 L 622.5 32 L 272.5 32 L 272.5 44" fill="none" stroke="#c53030" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ahc53030)"/>
+<text x="360" y="20.0" font-size="12.5" fill="#9b2424" text-anchor="middle">落ちたら、書き換えを戻す（1 つずつなので、原因がすぐ分かる）</text></svg>
