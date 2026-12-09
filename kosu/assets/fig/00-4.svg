@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 620" width="720" height="620" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>工数入力で「更新」を押してから、画面に結果が出るまで</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="620" fill="#ffffff"/><rect x="10" y="10" width="230" height="600" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#1d4f86">画面側（ブラウザの中）</text>
+<rect x="250" y="10" width="250" height="600" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="264" y="31" font-size="13" font-weight="700" fill="#22643f">裏側（Django）</text>
+<rect x="510" y="10" width="200" height="600" rx="16" fill="#fff6e0" fill-opacity="0.55" stroke="#b7791f" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="524" y="31" font-size="13" font-weight="700" fill="#8a5a12">データの置き場</text>
+<rect x="24" y="50" width="202" height="92" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="125.0" y="82.4" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">「更新」を押す</text>
+<text x="125.0" y="105.5" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">KosuNew.tsx</text>
+<text x="125.0" y="123.6" font-size="12.5" fill="#4b5563" text-anchor="middle">入力の中身を確かめる</text>
+<circle cx="33" cy="59" r="13" fill="#2b6cb0"/>
+<text x="33" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="264" y="140" width="222" height="92" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="375.0" y="172.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">行き先を決める</text>
+<text x="375.0" y="195.5" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">hozen_another/urls.py</text>
+<text x="375.0" y="213.6" font-size="12.5" fill="#4b5563" text-anchor="middle">→ kosu/urls.py</text>
+<circle cx="273" cy="149" r="13" fill="#2f855a"/>
+<text x="273" y="153.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="264" y="252" width="222" height="92" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="375.0" y="284.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">関所と本人の確かめ</text>
+<text x="375.0" y="307.4" font-size="12.5" fill="#4b5563" text-anchor="middle">settings.py の関所</text>
+<text x="375.0" y="325.6" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">permissions.py</text>
+<circle cx="273" cy="261" r="13" fill="#2f855a"/>
+<text x="273" y="265.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="264" y="364" width="222" height="92" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="375.0" y="396.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">窓口の処理</text>
+<text x="375.0" y="419.4" font-size="12.5" fill="#4b5563" text-anchor="middle">kosu_views.py の KosuNew</text>
+<text x="375.0" y="437.6" font-size="12.5" fill="#4b5563" text-anchor="middle">時間帯に書き込み・休憩</text>
+<circle cx="273" cy="373" r="13" fill="#2f855a"/>
+<text x="273" y="377.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="524" y="364" width="172" height="92" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="610.0" y="396.4" font-size="14" font-weight="700" fill="#8a5a12" text-anchor="middle">工数の表に保存</text>
+<text x="610.0" y="419.4" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">Business_Time_graph</text>
+<text x="610.0" y="437.6" font-size="12.5" fill="#4b5563" text-anchor="middle">＋ 操作履歴に 1 行</text>
+<circle cx="533" cy="373" r="13" fill="#b7791f"/>
+<text x="533" y="377.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="24" y="430" width="202" height="80" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="125.0" y="465.2" font-size="13" font-weight="700" fill="#1d4f86" text-anchor="middle">「更新が成功しました！」</text>
+<text x="125.0" y="487.8" font-size="12.5" fill="#4b5563" text-anchor="middle">1 秒出て消える</text>
+<circle cx="33" cy="439" r="13" fill="#2b6cb0"/>
+<text x="33" y="443.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="24" y="524" width="202" height="78" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="125.0" y="558.5" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">表とグラフを出し直す</text>
+<text x="125.0" y="581.5" font-size="12.5" fill="#4b5563" text-anchor="middle">もう一度頼んで読み直す</text>
+<circle cx="33" cy="533" r="13" fill="#2b6cb0"/>
+<text x="33" y="537.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<path d="M226,96 L370,96 L370,134" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="232" y="84" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">頼み POST /api/kosu_new/</text>
+<line x1="375.0" y1="236" x2="375.0" y2="246" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="375.0" y1="348" x2="375.0" y2="358" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="490" y1="410.0" x2="518" y2="410.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="504.0" y="404.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">保存</text>
+<path d="M330,460 L330,470 L232,470" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="246" y="490" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">返事（200）</text>
+<line x1="125.0" y1="514" x2="125.0" y2="518" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/></svg>

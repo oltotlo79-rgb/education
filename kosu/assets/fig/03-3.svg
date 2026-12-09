@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 470" width="720" height="470" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>ログイン画面の入れ子</title><defs></defs><rect x="0" y="0" width="720" height="470" fill="#ffffff"/><rect x="10" y="10" width="700" height="450" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#1d4f86">&lt;div&gt; 画面全体の外枠（login-wrapper）</text>
+<rect x="40" y="46" width="300" height="50" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="190.0" y="75.2" font-size="13" font-weight="700" fill="#0b6c61" text-anchor="middle">&lt;img&gt; ロゴの絵</text>
+<rect x="40" y="110" width="640" height="290" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="54" y="131" font-size="13" font-weight="700" fill="#22643f">&lt;form&gt; 送る物をまとめる枠（白いカード）</text>
+<rect x="70" y="146" width="260" height="44" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="200.0" y="172.2" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">&lt;h2&gt; 見出し「ログイン」</text>
+<rect x="70" y="204" width="580" height="182" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="84" y="225" font-size="13" font-weight="700" fill="#374151">&lt;div&gt; 入力欄の枠（search-bar）</text>
+<rect x="100" y="240" width="240" height="40" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="220.0" y="264.2" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">&lt;label&gt;「従業員番号」</text>
+<rect x="370" y="240" width="250" height="40" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="495.0" y="264.2" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">&lt;input&gt; 番号を打つ欄</text>
+<rect x="100" y="294" width="240" height="76" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2"/>
+<text x="220.0" y="318.1" font-size="13" font-weight="700" fill="#9b2424" text-anchor="middle">&lt;div role=&quot;alert&quot;&gt;</text>
+<text x="220.0" y="340.8" font-size="12.5" fill="#4b5563" text-anchor="middle">まちがえた時だけ出る</text>
+<text x="220.0" y="358.9" font-size="12.5" fill="#4b5563" text-anchor="middle">エラーの文</text>
+<rect x="370" y="310" width="250" height="44" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="495.0" y="336.2" font-size="13" font-weight="700" fill="#1d4f86" text-anchor="middle">&lt;button&gt;「ログイン」</text>
+<rect x="40" y="412" width="640" height="36" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="360.0" y="434.2" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">&lt;Link&gt; 右下の「?」（30 秒たつと出る）</text></svg>
