@@ -215,7 +215,7 @@ li, tr { page-break-inside: avoid; }
 <p class="vol">07 巻</p>
 <h1 id="裏側のしくみdjango">裏側のしくみ（Django）</h1>
 <p class="lead">画面からの頼みが、裏側のどこを通り、どこで確かめられ、どこにしまわれるのかを、本物のコードを読みながら順にたどります。</p>
-<p class="meta">読む時間の目安: 120 分 ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 120 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 </div>
 <div class="goals">
 <p>この巻で分かること</p>
@@ -410,7 +410,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 </tbody>
 </table>
 <div class="box warn">
-<p>Django 4.2 は、作った所の手当て（安全の直し）の期間が終わっています。上げ方は <a href="15_直すべき所と直し方.html#64-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a> にまとめてあります。</p>
+<p>Django 4.2 は、作った所の手当て（安全の直し）の期間が終わっています。上げ方は <a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a> にまとめてあります。</p>
 </div>
 <h3 id="12-hozen_another-と-kosu-の役割分担">1.2 hozen_another/ と kosu/ の役割分担</h3>
 <p>Django では、裏側を <strong>2 段</strong> に分けて作ります。</p>
@@ -443,7 +443,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 <h3 id="13-フォルダの地図">1.3 フォルダの地図</h3>
 <figure class="fig"><img src="../assets/fig/07-1.svg" alt="裏側のフォルダの地図。保管庫のいちばん上に manage.py・hozen_another/・frontend/・requirements.txt があり、kosu/ の中に urls.py・permissions.py・middleware/・views/・utils/・models.py・signals.py・tasks.py・migrations/・admin.py・apps.py・tests/ がある"><figcaption><b>図 7-1</b>裏側のフォルダの地図（緑＝頼みの通り道、青緑＝裏の仕掛け、黄＝データの形）</figcaption></figure>
 
-<p>ファイルを 1 つずつ見ていきます（行の数は、<code>3e05202</code> で数えた物です）。</p>
+<p>ファイルを 1 つずつ見ていきます（行の数は、<code>0f85f3c</code> で数えた物です）。</p>
 <div class="folder">
 <p><code>hozen_another/</code> ― 全体の設定</p>
 <p>裏側全体の決まりを書いたファイルが入っています。</p>
@@ -458,7 +458,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 <tbody>
 <tr>
 <td><code>settings.py</code></td>
-<td>350</td>
+<td>351</td>
 <td>全体の設定。データの置き場・関所の並び・ログインの覚え書き・動いた記録など（この巻の 10.）</td>
 </tr>
 <tr>
@@ -532,7 +532,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 </tr>
 <tr>
 <td><code>tasks.py</code></td>
-<td>1527</td>
+<td>1529</td>
 <td>バックアップ・読み込み・期間を決めた削除の中身（この巻の 8.）</td>
 </tr>
 <tr>
@@ -583,13 +583,13 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 <tbody>
 <tr>
 <td><code>main_views.py</code></td>
-<td>1327</td>
+<td>1242</td>
 <td>ログイン・ログアウト・ヘルプ・各メニュー・管理者の画面・画面の骨組みを返す手順</td>
 <td>23</td>
 </tr>
 <tr>
 <td><code>kosu_views.py</code></td>
-<td>1794</td>
+<td>1766</td>
 <td>工数の入力・一覧・編集・削除・休憩・勤務の暦・集計</td>
 <td>17</td>
 </tr>
@@ -619,7 +619,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 </tr>
 <tr>
 <td><code>asynchronous_views.py</code></td>
-<td>712</td>
+<td>515</td>
 <td>バックアップなどの裏で動く仕事の入口（この巻の 8.）</td>
 <td>3</td>
 </tr>
@@ -747,7 +747,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 </tr>
 <tr>
 <td><code>python manage.py test kosu --settings=hozen_another.test_settings</code></td>
-<td>裏側の自動の確かめを全部流す（349 個。12 巻）</td>
+<td>裏側の自動の確かめを全部流す（350 個。12 巻）</td>
 </tr>
 </tbody>
 </table>
@@ -3083,7 +3083,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </div>
 <h3 id="82-住所の名前で仕事を選ぶ--backup">8.2 住所の名前で仕事を選ぶ ― backup</h3>
 <p>データ管理の 19 の住所は、全部 <code>backup</code> という 1 つの手順に来ます。<code>backup</code> は、どの住所から来たかを調べて、する仕事を選びます。</p>
-<div class="code-title">kosu/views/asynchronous_views.py（115〜131 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（150〜166 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-33"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nd">@api_view</span><span class="p">([</span><span class="s1">&#39;POST&#39;</span><span class="p">])</span>  <span class="c1"># POST のみ受け付ける DRF のAPIにする</span>
 <span class="nd">@permission_classes</span><span class="p">([</span><span class="n">IsAdministrator</span><span class="p">])</span>  <span class="c1"># 管理者のみ利用可能</span>
@@ -3140,28 +3140,102 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </tbody>
 </table>
 </div>
-<p>呼び名が分かったら、場合分け（周りの人は「if 文」と呼びます）で、する仕事（<code>task_function</code>）と、渡す材料（<code>args</code>）を決めます。工数データのバックアップの所を見ます。</p>
-<div class="code-title">kosu/views/asynchronous_views.py（137〜143 行目）</div>
+<p>呼び名が分かったら、する仕事（<code>task_function</code>）と、渡す材料（<code>args</code>）を決めます。呼び名と仕事の対応は、<code>backup</code> の上に、3 つの表（周りの人は「辞書」と呼びます）として書いてあります。期間を決める仕事の表を見ます。</p>
+<div class="code-title">kosu/views/asynchronous_views.py（87〜98 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="k">if</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;kosu_backup&#39;</span><span class="p">:</span>
+<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># backup が動かすタスク関数の表（URL の名前 → tasks.py の関数）</span>
+<span class="c1">#   新しいバックアップ・削除・ロードを足す時は、kosu/urls.py に URL を足し、ここに 1 行足す。</span>
+<span class="c1"># ------------------------------------------------------------</span>
+<span class="c1"># 期間指定あり（start_day / end_day を確かめてから、関数(開始日, 終了日)）</span>
+<span class="n">PERIOD_TASKS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;kosu_backup&#39;</span><span class="p">:</span> <span class="n">generate_kosu_backup</span><span class="p">,</span>
+    <span class="s1">&#39;kosu_delet&#39;</span><span class="p">:</span> <span class="n">delete_kosu_data</span><span class="p">,</span>
+    <span class="s1">&#39;AsyncTask_backup&#39;</span><span class="p">:</span> <span class="n">generate_AsyncTask_backup</span><span class="p">,</span>
+    <span class="s1">&#39;AsyncTask_delet&#39;</span><span class="p">:</span> <span class="n">delete_AsyncTask_data</span><span class="p">,</span>
+    <span class="s1">&#39;History_backup&#39;</span><span class="p">:</span> <span class="n">generate_History_backup</span><span class="p">,</span>
+    <span class="s1">&#39;History_delet&#39;</span><span class="p">:</span> <span class="n">delete_History_data</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PERIOD_TASKS = { … }</code></td>
+<td>期間を決めて動かす仕事の表。左が呼び名、右が <code>tasks.py</code> の仕事</td>
+</tr>
+<tr>
+<td><code>'kosu_backup': generate_kosu_backup,</code></td>
+<td>呼び名が <code>kosu_backup</code> なら、工数データのバックアップの仕事をする</td>
+</tr>
+<tr>
+<td><code>BACKUP_TASKS</code>・<code>LOAD_TASKS</code></td>
+<td>すぐ下にある、残りの 2 つの表。全部の控えを取る仕事（6 個）と、Excel を読み込む仕事（7 個）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code>backup</code> の中では、呼び名がどの表にあるかで、渡す材料を変えます。</p>
+<div class="code-title">kosu/views/asynchronous_views.py（170〜181 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># URL名に応じて、実行するタスク関数（task_function）と渡す引数（args）を決める（表は backup の上）</span>
+    <span class="c1"># 期間指定あり: 期間の入力チェックをしてから、関数(開始日, 終了日)</span>
+    <span class="k">if</span> <span class="n">url_name</span> <span class="ow">in</span> <span class="n">PERIOD_TASKS</span><span class="p">:</span>
         <span class="c1"># 期間の入力チェック。エラーがあれば 400 のレスポンスをそのまま返して終了</span>
         <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">error_response</span>
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_kosu_backup</span>
+        <span class="n">task_function</span> <span class="o">=</span> <span class="n">PERIOD_TASKS</span><span class="p">[</span><span class="n">url_name</span><span class="p">]</span>
         <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>
+    <span class="c1"># 全件バックアップ: 関数()（引数なし）</span>
+    <span class="k">elif</span> <span class="n">url_name</span> <span class="ow">in</span> <span class="n">BACKUP_TASKS</span><span class="p">:</span>
+        <span class="n">task_function</span> <span class="o">=</span> <span class="n">BACKUP_TASKS</span><span class="p">[</span><span class="n">url_name</span><span class="p">]</span>
 </code></pre></div></div>
 
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if url_name in PERIOD_TASKS:</code></td>
+<td>呼び名が、期間を決める仕事の表にあれば</td>
+</tr>
+<tr>
+<td><code>task_function = PERIOD_TASKS[url_name]</code></td>
+<td>表から、する仕事を引く</td>
+</tr>
+<tr>
+<td><code>args = (start_day, end_day)</code></td>
+<td>材料は、初めの日と終わりの日</td>
+</tr>
+<tr>
+<td><code>args = ()</code></td>
+<td>全部の控えを取る仕事は、材料なし</td>
+</tr>
+</tbody>
+</table>
+</div>
 <p>期間を決める仕事（工数データ・裏で動いた仕事の記録・操作履歴）は、先に <code>validate_dates</code> で日付を確かめます。日付が無い・形が違う・終わりの日が今日か今日より後・初めの日が終わりの日より後なら、400 を返して、仕事は始めません。<strong>終わりの日は、昨日までしか選べません。</strong> 画面の期間の初めの値は今日なので、そのまま押すと「〜の開始中にネットワークエラーが発生しました。」と出ます。
 読み込みの仕事は、届いた Excel を一時ファイルに書いてから、そのファイルの場所を材料にします。</p>
 <div class="box memo">
-<p>この場合分けは、19 か所、ほとんど同じ形の繰り返しです。新しいバックアップを足す時も、同じ形を書き足すことになります。まとめ方は <a href="15_直すべき所と直し方.html#65-d-12-同じコードの繰り返しがまだ-3-種類ある">15 巻の D-12</a> にあります。</p>
+<p>新しいバックアップ・削除・読み込みを足す時は、<code>kosu/urls.py</code> に住所を足し、上の表に 1 行足します。前（12 月 9 日の版まで）は、19 か所の同じ形の場合分けでしたが、12 月 15 日の版で、この 3 つの表にまとめられました。</p>
 </div>
 <h3 id="83-別の流れで動かす">8.3 別の流れで動かす</h3>
 <p>仕事が決まったら、記録の行を作って、別の流れで動かします。</p>
-<div class="code-title">kosu/views/asynchronous_views.py（416〜444 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（219〜247 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">AsyncTask</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
+<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">AsyncTask</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span>
         <span class="n">task_id</span><span class="o">=</span><span class="n">task_id</span><span class="p">,</span>
         <span class="n">status</span><span class="o">=</span><span class="s1">&#39;pending&#39;</span><span class="p">,</span>
     <span class="p">)</span>
@@ -3229,9 +3303,9 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </table>
 </div>
 <h3 id="84-仕事をして結果を残す--handle_task">8.4 仕事をして結果を残す ― handle_task</h3>
-<div class="code-title">kosu/views/asynchronous_views.py（669〜681 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（472〜484 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">handle_task</span><span class="p">(</span><span class="n">task_id</span><span class="p">,</span> <span class="n">task_function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">handle_task</span><span class="p">(</span><span class="n">task_id</span><span class="p">,</span> <span class="n">task_function</span><span class="p">,</span> <span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="c1"># タスク関数を実行し、戻り値を受け取る</span>
         <span class="n">result</span> <span class="o">=</span> <span class="n">task_function</span><span class="p">(</span><span class="o">*</span><span class="n">args</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
@@ -3270,9 +3344,9 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 さらに下（699〜713 行目）には、仕事の途中で思いがけない失敗が起きた時に、記録を「失敗」にする手順があります。</p>
 <h3 id="85-画面は何度も聞きに来る--check_task_status">8.5 画面は何度も聞きに来る ― check_task_status</h3>
 <p>画面は、<code>setInterval</code>（決まった間をあけて、同じ事を繰り返す道具）で、1 秒ごとに <code>check_backup_status</code> を頼みます。裏側は、記録を読んで答えます。</p>
-<div class="code-title">kosu/views/asynchronous_views.py（551〜579 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（354〜382 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>        <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s1">&#39;success&#39;</span><span class="p">:</span>
+<div class="codehilite"><div class="code-wrap" id="code-38"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>        <span class="k">if</span> <span class="n">task</span><span class="o">.</span><span class="n">status</span> <span class="o">==</span> <span class="s1">&#39;success&#39;</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>
                 <span class="p">{</span>
                     <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;success&#39;</span><span class="p">,</span>
@@ -3338,9 +3412,9 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p>別の流れは、裏側が立ち上げ直されると、途中でも消えてしまいます（本番に新しい版を出した時など）。その時、記録は「処理中」のまま残るので、30 分を過ぎたら「失敗」にしています。
 「処理が途中で止まりました」が出たら、もう一度やり直してください。</p>
 <h3 id="86-できた-excel-を渡す--download_file">8.6 できた Excel を渡す ― download_file</h3>
-<div class="code-title">kosu/views/asynchronous_views.py（610〜624 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（413〜427 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-38"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_file</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">download_file</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
     <span class="c1"># バックアップの保存先（media フォルダ）の絶対パス</span>
     <span class="n">backup_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">MEDIA_ROOT</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
     <span class="c1"># 受け取るのはファイル名だけにする（フォルダの部分は捨てる。例: &quot;../../.env&quot; → &quot;.env&quot;）</span>
@@ -3387,7 +3461,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </div>
 <p>このすぐ下（625〜644 行目）で、ファイルを「保存するファイル」として送り、<strong>送り終えたら、裏側の Excel を消します</strong>。同じバックアップを 2 回受け取ることはできません。もう一度要る時は、もう一度バックアップを押します。</p>
 <h3 id="87-taskspy-の-19-の仕事">8.7 tasks.py の 19 の仕事</h3>
-<p><code>kosu/tasks.py</code>（1527 行）には、データ管理の 19 の住所に合わせて、19 の仕事が入っています。名前は、バックアップが <code>generate_…_backup</code>（例: <code>generate_member_backup</code>）、読み込みが <code>load_…_file</code>（例: <code>load_member_file</code>）、期間を決めた削除が <code>delete_…_data</code>（例: <code>delete_kosu_data</code>）の形です。</p>
+<p><code>kosu/tasks.py</code>（1529 行）には、データ管理の 19 の住所に合わせて、19 の仕事が入っています。名前は、バックアップが <code>generate_…_backup</code>（例: <code>generate_member_backup</code>）、読み込みが <code>load_…_file</code>（例: <code>load_member_file</code>）、期間を決めた削除が <code>delete_…_data</code>（例: <code>delete_kosu_data</code>）の形です。</p>
 <p>仕事の結果の決まりは、3 種類です。</p>
 <table>
 <thead>
@@ -3416,9 +3490,9 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </tbody>
 </table>
 <p>バックアップの Excel は、<code>settings.py</code> の <code>MEDIA_ROOT</code>（<code>media/</code> フォルダ）に保存します。工数データのバックアップの最後を見ます。</p>
-<div class="code-title">kosu/tasks.py（134〜145 行目）</div>
+<div class="code-title">kosu/tasks.py（135〜146 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="c1"># 保存先のフォルダ（settings.MEDIA_ROOT = プロジェクト直下の media）が無ければ作成する</span>
+<div class="codehilite"><div class="code-wrap" id="code-40"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="c1"># 保存先のフォルダ（settings.MEDIA_ROOT = プロジェクト直下の media）が無ければ作成する</span>
   <span class="n">media_dir</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">MEDIA_ROOT</span>
   <span class="k">if</span> <span class="ow">not</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">media_dir</span><span class="p">):</span>
     <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">media_dir</span><span class="p">)</span>
@@ -3472,7 +3546,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <div class="box warn">
 <p>保管庫の <code>CLAUDE.md</code> には「<code>tasks.py</code> - Django-Q async tasks for backup/restore」とあり、<code>hozen_another/test_settings.py</code> には <code>Q_CLUSTER</code>（Django-Q という道具の設定）が残っています。<code>asynchronous_views.py</code> の 566 行目の説明書きにも「settings.py の Q_CLUSTER」とあります。
 でも、<strong>今のアプリは Django-Q を使っていません。</strong> <code>requirements.txt</code> に Django-Q は無く、<code>settings.py</code> に <code>Q_CLUSTER</code> もありません。裏で動く仕事は、Python に最初から付いている <code>threading</code> で、別の流れとして動いています。
-古い説明を信じて Django-Q の命令（<code>qcluster</code> など）を探しても、ありません。この名残の片付けは <a href="15_直すべき所と直し方.html#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a> にあります。</p>
+古い説明を信じて Django-Q の命令（<code>qcluster</code> など）を探しても、ありません。この名残の片付けは <a href="15_直すべき所と直し方.html#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a> にあります。</p>
 </div>
 <h2 id="9-共通の手順と一覧のページ分け">9. 共通の手順と一覧のページ分け</h2>
 <h3 id="91-utils-フォルダの-3-つのファイル">9.1 utils フォルダの 3 つのファイル</h3>
@@ -3515,7 +3589,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p>46 行目の <code>class CustomPagination(PageNumberPagination):</code> は、Django REST Framework の「ページの番号で分ける係」を元にした設計図で、47 行目で 1 ページの件数の初めの値を <code>page_size = 20</code> と決めています。その下で、件数を管理者設定から読み直します。</p>
 <div class="code-title">kosu/utils/main_utils.py（58〜66 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-40"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<div class="codehilite"><div class="code-wrap" id="code-41"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
     <span class="c1"># administrator_data から動的にページサイズを設定</span>
     <span class="c1">#   ID順に並べた最後の1件（＝最も新しく登録された管理者設定）を取得</span>
     <span class="n">last_record</span> <span class="o">=</span> <span class="n">administrator_data</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">last</span><span class="p">()</span>
@@ -3553,7 +3627,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p>77〜83 行目の <code>get_paginated_response</code> が、返事の形（<code>count</code>・<code>page_size</code>・<code>results</code>。この巻の 5.2）を決めています。</p>
 <p>1 ページの件数は、係を作るたびに、データの置き場から読み直します。管理者の画面で「一覧表示項目数」を変えると、次に一覧を開いた時から、すぐに変わります。</p>
 <p>ページ分けを使っている窓口の処理は、写しで数えると 9 つです（<code>def_views.py</code> 2・<code>inquiry_views.py</code> 1・<code>kosu_views.py</code> 1・<code>main_views.py</code> 3・<code>member_views.py</code> 1・<code>team_views.py</code> 1）。どれも、この巻の 5.2 の <code>MemberList</code> と同じ 3 行の形で使っています。</p>
-<div class="codehilite"><div class="code-wrap" id="code-41"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">paginator</span> <span class="o">=</span> <span class="n">CustomPagination</span><span class="p">()</span>
+<div class="codehilite"><div class="code-wrap" id="code-42"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">paginator</span> <span class="o">=</span> <span class="n">CustomPagination</span><span class="p">()</span>
 <span class="n">result_page</span> <span class="o">=</span> <span class="n">paginator</span><span class="o">.</span><span class="n">paginate_queryset</span><span class="p">(</span><span class="n">members</span><span class="p">,</span> <span class="n">request</span><span class="p">)</span>
 <span class="k">return</span> <span class="n">paginator</span><span class="o">.</span><span class="n">get_paginated_response</span><span class="p">(</span><span class="n">serializer</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 </code></pre></div></div>
@@ -3586,7 +3660,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p>管理者設定を読む手順は、もう 1 つあります。</p>
 <div class="code-title">kosu/utils/main_utils.py（178〜182 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-42"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">():</span>
+<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">get_settings</span><span class="p">():</span>
   <span class="n">admin_data</span> <span class="o">=</span> <span class="n">administrator_data</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s2">&quot;id&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">last</span><span class="p">()</span>
   <span class="k">if</span> <span class="n">admin_data</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
     <span class="n">admin_data</span> <span class="o">=</span> <span class="n">administrator_data</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">menu_row</span><span class="o">=</span><span class="s1">&#39;20&#39;</span><span class="p">)</span>
@@ -3595,11 +3669,11 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 
 <p><code>get_settings</code> は、いちばん後に作った管理者設定を返し、1 件も無ければ、一覧表示項目数 20 で作ってから返します。問い合わせ担当者を調べる時などに使います。</p>
 <h2 id="10-全体の設定settingspy">10. 全体の設定（settings.py）</h2>
-<p><code>hozen_another/settings.py</code>（350 行）は、裏側全体の設定です。ここでは、直す時や困った時に見る所だけを読みます。</p>
+<p><code>hozen_another/settings.py</code>（351 行）は、裏側全体の設定です。ここでは、直す時や困った時に見る所だけを読みます。</p>
 <h3 id="101-秘密の設定と-debug">10.1 秘密の設定と DEBUG</h3>
 <div class="code-title">hozen_another/settings.py（35〜50 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
+<div class="codehilite"><div class="code-wrap" id="code-44"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">BASE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span>
 
 <span class="c1"># リポジトリ直下の .env ファイルを読み込み、中の値を環境変数（os.environ）に登録する</span>
 <span class="c1">#   すでに同名の環境変数がある場合（Azure の構成設定など）はそちらが優先される</span>
@@ -3651,11 +3725,11 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </div>
 <h3 id="102-受け付ける住所allowed_hosts">10.2 受け付ける住所（ALLOWED_HOSTS）</h3>
 <p><code>ALLOWED_HOSTS</code>（57〜61 行目）には、「この住所あての頼みだけ受け付ける」という住所の並びが書いてあります。本番の住所と、手元の <code>localhost</code>・<code>127.0.0.1</code> です。
-並びに無い住所あての頼みは、400（送った中身がおかしい）になります。本番の住所が変わった時は、ここも直す必要があります。本番の住所がコードに直接書いてある事は、<a href="15_直すべき所と直し方.html#62-d-5-住所ホスト名がコードに直接書いてある">15 巻の D-5</a> にまとめてあります。</p>
+並びに無い住所あての頼みは、400（送った中身がおかしい）になります。12 月 15 日の版から、<code>env.list('ALLOWED_HOSTS', default=[…])</code> の形になり、<code>.env</code> や本番の設定（Azure の「環境変数」）に <code>ALLOWED_HOSTS</code> があれば、そちらが使われます。無ければ、ここに書いてある並びが使われます。すぐ下の「信頼できる送り元」（<code>CSRF_TRUSTED_ORIGINS</code>）も同じ形です。その初めの値に伏せ字が残っている事は、<a href="15_直すべき所と直し方.html#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">15 巻の D-16</a> にあります。</p>
 <h3 id="103-データの置き場">10.3 データの置き場</h3>
 <div class="code-title">hozen_another/settings.py（223〜232 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-44"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span>
+<div class="codehilite"><div class="code-wrap" id="code-45"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">DATABASES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s1">&#39;default&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="s1">&#39;ENGINE&#39;</span><span class="p">:</span> <span class="s1">&#39;django.db.backends.postgresql&#39;</span><span class="p">,</span>  <span class="c1"># PostgreSQL を使う</span>
         <span class="s1">&#39;NAME&#39;</span><span class="p">:</span> <span class="n">os</span><span class="o">.</span><span class="n">getenv</span><span class="p">(</span><span class="s1">&#39;DB_NAME&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">),</span>  <span class="c1"># データベース名</span>
@@ -3672,7 +3746,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <h3 id="104-ログインの覚え書きの設定">10.4 ログインの覚え書きの設定</h3>
 <div class="code-title">hozen_another/settings.py（157〜169 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-45"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># セッションの保存先: データベース（django_session テーブル）</span>
+<div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># セッションの保存先: データベース（django_session テーブル）</span>
 <span class="n">SESSION_ENGINE</span> <span class="o">=</span> <span class="s1">&#39;django.contrib.sessions.backends.db&#39;</span>
 
 <span class="c1"># セッションCookieの有効期間（秒）</span>
@@ -3721,11 +3795,11 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p><code>CSRF_TRUSTED_ORIGINS</code>（289〜293 行目）は、合言葉の確かめで「信用してよい送り元」の並びです。本番の住所と、<code>http://localhost:8000</code>・<code>http://127.0.0.1:8000</code> が入っています。</p>
 <div class="box warn">
 <p>どちらの並びにも、Vite の開発用の画面の <code>http://localhost:5173</code> は入っていません。そのため、5173 で開いた画面からは、ログインした後の書き込み（登録・ログアウトなど）が、全部 403 になります（この巻の 4.3）。
-今のままの回り道は、<code>npm run build</code> で画面を組み立ててから、<code>http://localhost:8000</code> を開くことです。直し方は 15 巻の D-15 にあります。</p>
+今のままの回り道は、<code>npm run build</code> で画面を組み立ててから、<code>http://localhost:8000</code> を開くことです。12 月 15 日の版からは、手元の <code>.env</code> に 1 行足すだけで直るはずです（<a href="15_直すべき所と直し方.html#64-d-15-手元の画面localhost5173から書き込むと403-になる">15 巻の D-15</a>）。</p>
 </div>
-<div class="code-title">hozen_another/settings.py（298〜300 行目）</div>
+<div class="code-title">hozen_another/settings.py（299〜301 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">SECURE_PROXY_SSL_HEADER</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;HTTP_X_FORWARDED_PROTO&#39;</span><span class="p">,</span> <span class="s1">&#39;https&#39;</span><span class="p">)</span>
+<div class="codehilite"><div class="code-wrap" id="code-47"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">SECURE_PROXY_SSL_HEADER</span> <span class="o">=</span> <span class="p">(</span><span class="s1">&#39;HTTP_X_FORWARDED_PROTO&#39;</span><span class="p">,</span> <span class="s1">&#39;https&#39;</span><span class="p">)</span>
 <span class="c1"># CSRF トークンの Cookie も、本番（DEBUG=False）では HTTPS の時だけ送る</span>
 <span class="n">CSRF_COOKIE_SECURE</span> <span class="o">=</span> <span class="ow">not</span> <span class="n">DEBUG</span>
 </code></pre></div></div>
@@ -3734,7 +3808,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <h3 id="106-画面の骨組みと部品の置き場">10.6 画面の骨組みと部品の置き場</h3>
 <div class="code-title">hozen_another/settings.py（206〜212 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-47"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[</span>
+<div class="codehilite"><div class="code-wrap" id="code-48"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">STATICFILES_DIRS</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">BASE_DIR</span><span class="p">,</span> <span class="s1">&#39;frontend/build/static&#39;</span><span class="p">),</span>
 <span class="p">]</span>
 
@@ -3766,9 +3840,9 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p>どちらも <code>frontend/build/</code> で、画面側を <code>npm run build</code> で組み立てた結果です。組み立てていないと、<code>/</code> を開いた時に「<code>index.html</code> が無い」という失敗（500）になります。</p>
 <p>本番では、<code>python manage.py collectstatic</code> という命令で、部品のファイルを <code>staticfiles/</code>（285 行目の <code>STATIC_ROOT</code>）に集めます。9 番の関所の WhiteNoise が、そこから <code>/static/…</code> のファイルを返します。305 行目の <code>CompressedManifestStaticFilesStorage</code> は、集める時にファイルを小さくし、ファイルの名前に中身の印を付ける方式です（中身が変わると名前も変わるので、ブラウザが古い部品を使い続けない）。</p>
 <h3 id="107-動いた記録web_consolelog">10.7 動いた記録（web_console.log）</h3>
-<div class="code-title">hozen_another/settings.py（332〜350 行目）</div>
+<div class="code-title">hozen_another/settings.py（333〜351 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-48"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="s1">&#39;handlers&#39;</span><span class="p">:</span> <span class="p">{</span>
+<div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="s1">&#39;handlers&#39;</span><span class="p">:</span> <span class="p">{</span>
         <span class="s1">&#39;web_console&#39;</span><span class="p">:</span> <span class="p">{</span>
             <span class="s1">&#39;level&#39;</span><span class="p">:</span> <span class="s1">&#39;INFO&#39;</span><span class="p">,</span>  <span class="c1"># INFO 以上の重要度のログを出力する</span>
             <span class="s1">&#39;class&#39;</span><span class="p">:</span> <span class="s1">&#39;logging.handlers.RotatingFileHandler&#39;</span><span class="p">,</span>  <span class="c1"># 一定サイズでファイルを切り替える出力方式</span>
@@ -3861,18 +3935,18 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </tbody>
 </table>
 <p><code>settings.py</code> を読むので、自動の確かめの時も <code>.env</code> の <code>SECRET_KEY</code> と <code>DEBUG</code> は要ります。41〜46 行目の <code>Q_CLUSTER</code> は、使っていない名残です（この巻の 8.8）。
-裏側の自動の確かめは 349 個（<code>test_backend.py</code> 334・<code>test_security.py</code> 15）です。<code>test_backend.py</code> の頭の「全331件」は古い数です。自動の確かめの書き方と流し方は、12 巻『自動の確かめ（テスト）』にあります。</p>
+裏側の自動の確かめは 350 個（<code>test_backend.py</code> 334・<code>test_security.py</code> 16）です。<code>test_backend.py</code> の頭の「全331件」は古い数です。自動の確かめの書き方と流し方は、12 巻『自動の確かめ（テスト）』にあります。</p>
 <h2 id="11-よくある直し">11. よくある直し</h2>
 <p>ここでは、よくある 4 つの直しの手順を書きます。見本のコードは、写しの、さらに別の写しに入れて、自動の確かめを全部流して確かめました（349 個に、足した 3 個を加えた 352 個が全部うまくいった）。</p>
 <div class="box point">
-<p>どの直しも、最後に自動の確かめを全部流します。今の 349 個が全部うまくいっていることを確かめてから、直し始めてください。直した後に落ちる物があれば、それは直しのせいです。</p>
+<p>どの直しも、最後に自動の確かめを全部流します。今の 350 個が全部うまくいっていることを確かめてから、直し始めてください。直した後に落ちる物があれば、それは直しのせいです。</p>
 </div>
 <h3 id="111-窓口を-1-つ足す">11.1 窓口を 1 つ足す</h3>
 <p>例として、「人員の人数を返す窓口」（<code>/api/member_count/</code>、「権限」のある人だけ）を足します。順番は、<strong>窓口の処理 → 行き先の表 → 使ってよい範囲 → 自動の確かめ</strong> です。</p>
 <div class="steps">
 <div class="step">
 <p><strong>窓口の処理を書く。</strong> <code>kosu/views/member_views.py</code> のいちばん下に、次を足します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MemberCount</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
+<div class="codehilite"><div class="code-wrap" id="code-50"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MemberCount</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
   <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">HasAuthority</span><span class="p">]</span>
 
   <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
@@ -3884,7 +3958,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </div>
 <div class="step">
 <p><strong>行き先の表に足す。</strong> <code>kosu/urls.py</code> の人員の住所の並び（<code>member_delete</code> の下）に、次を足します。住所の最後の <code>/</code> を忘れないでください（この巻の 3.4）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-50"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">path</span><span class="p">(</span><span class="s1">&#39;member_count/&#39;</span><span class="p">,</span>
+<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">path</span><span class="p">(</span><span class="s1">&#39;member_count/&#39;</span><span class="p">,</span>
      <span class="n">member_views</span><span class="o">.</span><span class="n">MemberCount</span><span class="o">.</span><span class="n">as_view</span><span class="p">(),</span>
      <span class="n">name</span><span class="o">=</span><span class="s1">&#39;member_count&#39;</span><span class="p">),</span>
 </code></pre></div></div>
@@ -3907,7 +3981,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </div>
 </div>
 <p>自動の確かめの見本です。<code>test_backend.py</code> の <code>BaseTestCase</code> を借りると、確かめ用の人員（従業員番号 12345 の管理者と、99999 の「権限」の無い人）と、ログインの手順が使えます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kosu.tests.test_backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseTestCase</span>
+<div class="codehilite"><div class="code-wrap" id="code-52"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">kosu.tests.test_backend</span><span class="w"> </span><span class="kn">import</span> <span class="n">BaseTestCase</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">TestMemberCount</span><span class="p">(</span><span class="n">BaseTestCase</span><span class="p">):</span>
@@ -3926,7 +4000,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 <p><code>assertEqual(A, B)</code> は、「A と B が同じでなければ、失敗にする」という確かめです。1 つ目は「管理者なら 200 で、2 人と返る」、2 つ目は「『権限』の無い人なら 403」を確かめています。</p>
 <h3 id="112-返す項目を足す">11.2 返す項目を足す</h3>
 <p>表の列ではない値を、返事に足したい時があります。例として、人員の返事に「異動・退社しているか」（<code>is_retired</code>）を足します。形の変換係（<code>kosu/views/serializers.py</code>）を、次のように直します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-52"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MemberSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+<div class="codehilite"><div class="code-wrap" id="code-53"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MemberSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
   <span class="n">is_retired</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">SerializerMethodField</span><span class="p">()</span>
 
   <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
@@ -3994,7 +4068,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </table>
 <h3 id="114-使ってよい範囲を変える">11.4 使ってよい範囲を変える</h3>
 <p>たとえば、問い合わせの一覧を管理者だけにしたい時は、<code>inquiry_views.py</code> の <code>InquirList</code> に、<code>permission_classes = [IsAdministrator]</code> を足します。ファイルの頭で <code>IsAdministrator</code> を借りてくる行も足します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-53"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">..permissions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsAdministrator</span>
+<div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">..permissions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IsAdministrator</span>
 </code></pre></div></div>
 
 <p>範囲を変えた時は、次の 2 つも直します。</p>
@@ -4057,7 +4131,7 @@ Django REST Framework は、「だれでもない人」が使ってよい範囲�
 </tbody>
 </table>
 <div class="box memo">
-<p>知られている 500 もあります。工数集計で、データが無い日・月・年を選ぶと 500 になります（<a href="15_直すべき所と直し方.html#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">15 巻の B-23</a>）。困った時は、まず 15 巻に同じ症状が無いかを見てください。</p>
+<p>前は、工数集計でデータが無い日・月・年を選ぶと 500 になっていました（前の B-23。12 月 15 日の版で直りました）。困った時は、まず 15 巻に同じ症状が無いかを見てください。</p>
 </div>
 <h3 id="122-動いた記録と管理者の画面を見る">12.2 動いた記録と管理者の画面を見る</h3>
 <p>管理者は、画面から次の 3 つの記録を見られます。</p>

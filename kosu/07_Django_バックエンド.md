@@ -8,7 +8,7 @@
 
 <p class="lead">画面からの頼みが、裏側のどこを通り、どこで確かめられ、どこにしまわれるのかを、本物のコードを読みながら順にたどります。</p>
 
-<p class="meta">読む時間の目安: 120 分 ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 120 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 
 </div>
 
@@ -156,7 +156,7 @@ Python の書き方は 06 巻『裏側を書く言葉（Python）』にありま
 
 <div class="box warn" markdown="1">
 
-Django 4.2 は、作った所の手当て（安全の直し）の期間が終わっています。上げ方は [15 巻の D-8](./15_直すべき所と直し方.md#64-d-8-サポート安全の直しが終わった部品) にまとめてあります。
+Django 4.2 は、作った所の手当て（安全の直し）の期間が終わっています。上げ方は [15 巻の D-8](./15_直すべき所と直し方.md#63-d-8-サポート安全の直しが終わった部品) にまとめてあります。
 
 </div>
 
@@ -176,7 +176,7 @@ Django では、裏側を **2 段** に分けて作ります。
 
 <figure class="fig"><img src="assets/fig/07-1.svg" alt="裏側のフォルダの地図。保管庫のいちばん上に manage.py・hozen_another/・frontend/・requirements.txt があり、kosu/ の中に urls.py・permissions.py・middleware/・views/・utils/・models.py・signals.py・tasks.py・migrations/・admin.py・apps.py・tests/ がある"><figcaption><b>図 7-1</b>裏側のフォルダの地図（緑＝頼みの通り道、青緑＝裏の仕掛け、黄＝データの形）</figcaption></figure>
 
-ファイルを 1 つずつ見ていきます（行の数は、`3e05202` で数えた物です）。
+ファイルを 1 つずつ見ていきます（行の数は、`0f85f3c` で数えた物です）。
 
 <div class="folder" markdown="1">
 
@@ -186,7 +186,7 @@ Django では、裏側を **2 段** に分けて作ります。
 
 | ファイル | 行の数 | 役目 |
 |---|---|---|
-| `settings.py` | 350 | 全体の設定。データの置き場・関所の並び・ログインの覚え書き・動いた記録など（この巻の 10.） |
+| `settings.py` | 351 | 全体の設定。データの置き場・関所の並び・ログインの覚え書き・動いた記録など（この巻の 10.） |
 | `urls.py` | 48 | 住所の入口。`/api/` は `kosu/urls.py` へ、それ以外は画面の骨組みへ回す（この巻の 2.3） |
 | `test_settings.py` | 71 | 自動の確かめの時だけ、`settings.py` の一部を差し替える（この巻の 10.8） |
 | `wsgi.py` | 35 | 裏側を動かす係（`runserver` や本番の gunicorn）が最初に読む入口 |
@@ -207,7 +207,7 @@ Django では、裏側を **2 段** に分けて作ります。
 | `views/` | 9 ファイル | 窓口の処理（7 つ）と形の変換係（1 つ）。下の表 |
 | `utils/` | 3 ファイル | いくつもの窓口で使う、共通の手順（この巻の 9.） |
 | `signals.py` | 643 | データが保存・削除された時に、操作履歴を自動で残す仕掛け（この巻の 7.） |
-| `tasks.py` | 1527 | バックアップ・読み込み・期間を決めた削除の中身（この巻の 8.） |
+| `tasks.py` | 1529 | バックアップ・読み込み・期間を決めた削除の中身（この巻の 8.） |
 | `middleware/` | 2 ファイル | このアプリで作った関所が 1 つ（`clear_session_middleware.py`） |
 | `admin.py` | 79 | 管理サイト（`/admin/`）に出す表の一覧 |
 | `apps.py` | 45 | `kosu` の立ち上げの時の設定。操作履歴の仕掛けを有効にする |
@@ -225,13 +225,13 @@ Django では、裏側を **2 段** に分けて作ります。
 
 | ファイル | 行の数 | 中身 | 窓口の処理の数 |
 |---|---|---|---|
-| `main_views.py` | 1327 | ログイン・ログアウト・ヘルプ・各メニュー・管理者の画面・画面の骨組みを返す手順 | 23 |
-| `kosu_views.py` | 1794 | 工数の入力・一覧・編集・削除・休憩・勤務の暦・集計 | 17 |
+| `main_views.py` | 1242 | ログイン・ログアウト・ヘルプ・各メニュー・管理者の画面・画面の骨組みを返す手順 | 23 |
+| `kosu_views.py` | 1766 | 工数の入力・一覧・編集・削除・休憩・勤務の暦・集計 | 17 |
 | `def_views.py` | 686 | 工数区分定義と、作業詳細の選択肢 | 10 |
 | `member_views.py` | 304 | 人員の一覧・登録・編集・削除（この巻の 5.） | 4 |
 | `team_views.py` | 760 | 班員の登録・入力状況・残業・Excel 出し | 9 |
 | `inquiry_views.py` | 522 | 問い合わせの一覧・登録・中身・編集・回答 | 4 |
-| `asynchronous_views.py` | 712 | バックアップなどの裏で動く仕事の入口（この巻の 8.） | 3 |
+| `asynchronous_views.py` | 515 | バックアップなどの裏で動く仕事の入口（この巻の 8.） | 3 |
 | `serializers.py` | 160 | 形の変換係 9 つ（この巻の 6.） | ― |
 | `__init__.py` | 12 | 中身の無いファイル | ― |
 
@@ -297,7 +297,7 @@ def main():
 | `python manage.py runserver` | 手元で裏側を立ち上げる（`http://localhost:8000/`。01 巻） |
 | `python manage.py makemigrations` | `models.py` の変更から、表の形を変える手順書を作る（08 巻） |
 | `python manage.py migrate` | 手順書を、データの置き場に当てる（08 巻） |
-| `python manage.py test kosu --settings=hozen_another.test_settings` | 裏側の自動の確かめを全部流す（349 個。12 巻） |
+| `python manage.py test kosu --settings=hozen_another.test_settings` | 裏側の自動の確かめを全部流す（350 個。12 巻） |
 
 ## 2. 頼みの流れ
 
@@ -1632,7 +1632,7 @@ def log_create_update_member_history(sender, instance, created, **kwargs):
 
 データ管理の 19 の住所は、全部 `backup` という 1 つの手順に来ます。`backup` は、どの住所から来たかを調べて、する仕事を選びます。
 
-<div class="code-title">kosu/views/asynchronous_views.py（115〜131 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（150〜166 行目）</div>
 
 ```python
 @api_view(['POST'])  # POST のみ受け付ける DRF のAPIにする
@@ -1667,26 +1667,71 @@ def backup(request):
 
 </div>
 
-呼び名が分かったら、場合分け（周りの人は「if 文」と呼びます）で、する仕事（`task_function`）と、渡す材料（`args`）を決めます。工数データのバックアップの所を見ます。
+呼び名が分かったら、する仕事（`task_function`）と、渡す材料（`args`）を決めます。呼び名と仕事の対応は、`backup` の上に、3 つの表（周りの人は「辞書」と呼びます）として書いてあります。期間を決める仕事の表を見ます。
 
-<div class="code-title">kosu/views/asynchronous_views.py（137〜143 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（87〜98 行目）</div>
 
 ```python
-    if url_name == 'kosu_backup':
+# backup が動かすタスク関数の表（URL の名前 → tasks.py の関数）
+#   新しいバックアップ・削除・ロードを足す時は、kosu/urls.py に URL を足し、ここに 1 行足す。
+# ------------------------------------------------------------
+# 期間指定あり（start_day / end_day を確かめてから、関数(開始日, 終了日)）
+PERIOD_TASKS = {
+    'kosu_backup': generate_kosu_backup,
+    'kosu_delet': delete_kosu_data,
+    'AsyncTask_backup': generate_AsyncTask_backup,
+    'AsyncTask_delet': delete_AsyncTask_data,
+    'History_backup': generate_History_backup,
+    'History_delet': delete_History_data,
+}
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `PERIOD_TASKS = { … }` | 期間を決めて動かす仕事の表。左が呼び名、右が `tasks.py` の仕事 |
+| `'kosu_backup': generate_kosu_backup,` | 呼び名が `kosu_backup` なら、工数データのバックアップの仕事をする |
+| `BACKUP_TASKS`・`LOAD_TASKS` | すぐ下にある、残りの 2 つの表。全部の控えを取る仕事（6 個）と、Excel を読み込む仕事（7 個） |
+
+</div>
+
+`backup` の中では、呼び名がどの表にあるかで、渡す材料を変えます。
+
+<div class="code-title">kosu/views/asynchronous_views.py（170〜181 行目）</div>
+
+```python
+    # URL名に応じて、実行するタスク関数（task_function）と渡す引数（args）を決める（表は backup の上）
+    # 期間指定あり: 期間の入力チェックをしてから、関数(開始日, 終了日)
+    if url_name in PERIOD_TASKS:
         # 期間の入力チェック。エラーがあれば 400 のレスポンスをそのまま返して終了
         error_response = validate_dates(start_day, end_day)
         if error_response:
             return error_response
-        task_function = generate_kosu_backup
+        task_function = PERIOD_TASKS[url_name]
         args = (start_day, end_day)
+    # 全件バックアップ: 関数()（引数なし）
+    elif url_name in BACKUP_TASKS:
+        task_function = BACKUP_TASKS[url_name]
 ```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `if url_name in PERIOD_TASKS:` | 呼び名が、期間を決める仕事の表にあれば |
+| `task_function = PERIOD_TASKS[url_name]` | 表から、する仕事を引く |
+| `args = (start_day, end_day)` | 材料は、初めの日と終わりの日 |
+| `args = ()` | 全部の控えを取る仕事は、材料なし |
+
+</div>
 
 期間を決める仕事（工数データ・裏で動いた仕事の記録・操作履歴）は、先に `validate_dates` で日付を確かめます。日付が無い・形が違う・終わりの日が今日か今日より後・初めの日が終わりの日より後なら、400 を返して、仕事は始めません。**終わりの日は、昨日までしか選べません。** 画面の期間の初めの値は今日なので、そのまま押すと「〜の開始中にネットワークエラーが発生しました。」と出ます。
 読み込みの仕事は、届いた Excel を一時ファイルに書いてから、そのファイルの場所を材料にします。
 
 <div class="box memo" markdown="1">
 
-この場合分けは、19 か所、ほとんど同じ形の繰り返しです。新しいバックアップを足す時も、同じ形を書き足すことになります。まとめ方は [15 巻の D-12](./15_直すべき所と直し方.md#65-d-12-同じコードの繰り返しがまだ-3-種類ある) にあります。
+新しいバックアップ・削除・読み込みを足す時は、`kosu/urls.py` に住所を足し、上の表に 1 行足します。前（12 月 9 日の版まで）は、19 か所の同じ形の場合分けでしたが、12 月 15 日の版で、この 3 つの表にまとめられました。
 
 </div>
 
@@ -1694,7 +1739,7 @@ def backup(request):
 
 仕事が決まったら、記録の行を作って、別の流れで動かします。
 
-<div class="code-title">kosu/views/asynchronous_views.py（416〜444 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（219〜247 行目）</div>
 
 ```python
     AsyncTask.objects.create(
@@ -1743,7 +1788,7 @@ def backup(request):
 
 ### 8.4 仕事をして結果を残す ― handle_task
 
-<div class="code-title">kosu/views/asynchronous_views.py（669〜681 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（472〜484 行目）</div>
 
 ```python
 def handle_task(task_id, task_function, *args, **kwargs):
@@ -1777,7 +1822,7 @@ def handle_task(task_id, task_function, *args, **kwargs):
 
 画面は、`setInterval`（決まった間をあけて、同じ事を繰り返す道具）で、1 秒ごとに `check_backup_status` を頼みます。裏側は、記録を読んで答えます。
 
-<div class="code-title">kosu/views/asynchronous_views.py（551〜579 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（354〜382 行目）</div>
 
 ```python
         if task.status == 'success':
@@ -1828,7 +1873,7 @@ def handle_task(task_id, task_function, *args, **kwargs):
 
 ### 8.6 できた Excel を渡す ― download_file
 
-<div class="code-title">kosu/views/asynchronous_views.py（610〜624 行目）</div>
+<div class="code-title">kosu/views/asynchronous_views.py（413〜427 行目）</div>
 
 ```python
 def download_file(request):
@@ -1863,7 +1908,7 @@ def download_file(request):
 
 ### 8.7 tasks.py の 19 の仕事
 
-`kosu/tasks.py`（1527 行）には、データ管理の 19 の住所に合わせて、19 の仕事が入っています。名前は、バックアップが `generate_…_backup`（例: `generate_member_backup`）、読み込みが `load_…_file`（例: `load_member_file`）、期間を決めた削除が `delete_…_data`（例: `delete_kosu_data`）の形です。
+`kosu/tasks.py`（1529 行）には、データ管理の 19 の住所に合わせて、19 の仕事が入っています。名前は、バックアップが `generate_…_backup`（例: `generate_member_backup`）、読み込みが `load_…_file`（例: `load_member_file`）、期間を決めた削除が `delete_…_data`（例: `delete_kosu_data`）の形です。
 
 仕事の結果の決まりは、3 種類です。
 
@@ -1875,7 +1920,7 @@ def download_file(request):
 
 バックアップの Excel は、`settings.py` の `MEDIA_ROOT`（`media/` フォルダ）に保存します。工数データのバックアップの最後を見ます。
 
-<div class="code-title">kosu/tasks.py（134〜145 行目）</div>
+<div class="code-title">kosu/tasks.py（135〜146 行目）</div>
 
 ```python
   # 保存先のフォルダ（settings.MEDIA_ROOT = プロジェクト直下の media）が無ければ作成する
@@ -1917,7 +1962,7 @@ def download_file(request):
 
 保管庫の `CLAUDE.md` には「`tasks.py` - Django-Q async tasks for backup/restore」とあり、`hozen_another/test_settings.py` には `Q_CLUSTER`（Django-Q という道具の設定）が残っています。`asynchronous_views.py` の 566 行目の説明書きにも「settings.py の Q_CLUSTER」とあります。
 でも、**今のアプリは Django-Q を使っていません。** `requirements.txt` に Django-Q は無く、`settings.py` に `Q_CLUSTER` もありません。裏で動く仕事は、Python に最初から付いている `threading` で、別の流れとして動いています。
-古い説明を信じて Django-Q の命令（`qcluster` など）を探しても、ありません。この名残の片付けは [15 巻の D-7](./15_直すべき所と直し方.md#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている) にあります。
+古い説明を信じて Django-Q の命令（`qcluster` など）を探しても、ありません。この名残の片付けは [15 巻の D-7](./15_直すべき所と直し方.md#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている) にあります。
 
 </div>
 
@@ -2014,7 +2059,7 @@ def get_settings():
 
 ## 10. 全体の設定（settings.py）
 
-`hozen_another/settings.py`（350 行）は、裏側全体の設定です。ここでは、直す時や困った時に見る所だけを読みます。
+`hozen_another/settings.py`（351 行）は、裏側全体の設定です。ここでは、直す時や困った時に見る所だけを読みます。
 
 ### 10.1 秘密の設定と DEBUG
 
@@ -2061,7 +2106,7 @@ DEBUG=env.bool('DEBUG')
 ### 10.2 受け付ける住所（ALLOWED_HOSTS）
 
 `ALLOWED_HOSTS`（57〜61 行目）には、「この住所あての頼みだけ受け付ける」という住所の並びが書いてあります。本番の住所と、手元の `localhost`・`127.0.0.1` です。
-並びに無い住所あての頼みは、400（送った中身がおかしい）になります。本番の住所が変わった時は、ここも直す必要があります。本番の住所がコードに直接書いてある事は、[15 巻の D-5](./15_直すべき所と直し方.md#62-d-5-住所ホスト名がコードに直接書いてある) にまとめてあります。
+並びに無い住所あての頼みは、400（送った中身がおかしい）になります。12 月 15 日の版から、`env.list('ALLOWED_HOSTS', default=[…])` の形になり、`.env` や本番の設定（Azure の「環境変数」）に `ALLOWED_HOSTS` があれば、そちらが使われます。無ければ、ここに書いてある並びが使われます。すぐ下の「信頼できる送り元」（`CSRF_TRUSTED_ORIGINS`）も同じ形です。その初めの値に伏せ字が残っている事は、[15 巻の D-16](./15_直すべき所と直し方.md#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている) にあります。
 
 ### 10.3 データの置き場
 
@@ -2125,11 +2170,11 @@ SESSION_COOKIE_SECURE = True
 <div class="box warn" markdown="1">
 
 どちらの並びにも、Vite の開発用の画面の `http://localhost:5173` は入っていません。そのため、5173 で開いた画面からは、ログインした後の書き込み（登録・ログアウトなど）が、全部 403 になります（この巻の 4.3）。
-今のままの回り道は、`npm run build` で画面を組み立ててから、`http://localhost:8000` を開くことです。直し方は 15 巻の D-15 にあります。
+今のままの回り道は、`npm run build` で画面を組み立ててから、`http://localhost:8000` を開くことです。12 月 15 日の版からは、手元の `.env` に 1 行足すだけで直るはずです（[15 巻の D-15](./15_直すべき所と直し方.md#64-d-15-手元の画面localhost5173から書き込むと403-になる)）。
 
 </div>
 
-<div class="code-title">hozen_another/settings.py（298〜300 行目）</div>
+<div class="code-title">hozen_another/settings.py（299〜301 行目）</div>
 
 ```python
 SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
@@ -2168,7 +2213,7 @@ TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'frontend/build')]
 
 ### 10.7 動いた記録（web_console.log）
 
-<div class="code-title">hozen_another/settings.py（332〜350 行目）</div>
+<div class="code-title">hozen_another/settings.py（333〜351 行目）</div>
 
 ```python
     'handlers': {
@@ -2224,7 +2269,7 @@ TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'frontend/build')]
 | `LOGGING` の書き出す先 | 毎回新しい一時フォルダ | `web_console.log` に確かめの警告が書き足されないように |
 
 `settings.py` を読むので、自動の確かめの時も `.env` の `SECRET_KEY` と `DEBUG` は要ります。41〜46 行目の `Q_CLUSTER` は、使っていない名残です（この巻の 8.8）。
-裏側の自動の確かめは 349 個（`test_backend.py` 334・`test_security.py` 15）です。`test_backend.py` の頭の「全331件」は古い数です。自動の確かめの書き方と流し方は、12 巻『自動の確かめ（テスト）』にあります。
+裏側の自動の確かめは 350 個（`test_backend.py` 334・`test_security.py` 16）です。`test_backend.py` の頭の「全331件」は古い数です。自動の確かめの書き方と流し方は、12 巻『自動の確かめ（テスト）』にあります。
 
 ## 11. よくある直し
 
@@ -2232,7 +2277,7 @@ TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'frontend/build')]
 
 <div class="box point" markdown="1">
 
-どの直しも、最後に自動の確かめを全部流します。今の 349 個が全部うまくいっていることを確かめてから、直し始めてください。直した後に落ちる物があれば、それは直しのせいです。
+どの直しも、最後に自動の確かめを全部流します。今の 350 個が全部うまくいっていることを確かめてから、直し始めてください。直した後に落ちる物があれば、それは直しのせいです。
 
 </div>
 
@@ -2398,7 +2443,7 @@ from ..permissions import IsAdministrator
 
 <div class="box memo" markdown="1">
 
-知られている 500 もあります。工数集計で、データが無い日・月・年を選ぶと 500 になります（[15 巻の B-23](./15_直すべき所と直し方.md#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる)）。困った時は、まず 15 巻に同じ症状が無いかを見てください。
+前は、工数集計でデータが無い日・月・年を選ぶと 500 になっていました（前の B-23。12 月 15 日の版で直りました）。困った時は、まず 15 巻に同じ症状が無いかを見てください。
 
 </div>
 
