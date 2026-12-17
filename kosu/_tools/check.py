@@ -48,6 +48,10 @@ def width(s: str) -> int:
 
 def prose_only(line: str) -> str:
     """本文の 1 行から、コード・リンク先・HTML のタグ・かっこの中を除く。"""
+    if '<div class="code-title">' in line:
+        return ""                    # コードの題（ファイル名）は本文ではない
+    if re.match(r"^\s*- \[[^\]]*\]\(#[^)]*\)\s*$", line):
+        return ""                    # 目次の行（見出しの字の写し。見出しの方で確かめる）
     s = re.sub(r"`[^`]*`", " ", line)
     s = re.sub(r"\]\([^)]*\)", "]", s)
     s = re.sub(r"<[^>]+>", " ", s)
