@@ -211,22 +211,22 @@ li, tr { page-break-inside: avoid; }
 <body>
 <div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/15_%E7%9B%B4%E3%81%99%E3%81%B9%E3%81%8D%E6%89%80%E3%81%A8%E7%9B%B4%E3%81%97%E6%96%B9.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><h1 id="15-直すべき所と直し方改修の一覧">15 直すべき所と直し方（改修の一覧）</h1>
 <blockquote>
-<p>この巻は、業務工数システムのプログラムを読み直して見つけた、<strong>今も直すべき所だけ</strong> を並べた物です。直った所は書いていません。今回読んだのは、GitHub の <code>master</code> の <strong>2026 年 11 月 27 日のコミット <code>6338cfa</code></strong> です。前任者の PC の作業フォルダも同じで、まだコミットしていない変更はありませんでした。<strong>本番も、11 月 27 日から、この <code>6338cfa</code> で動いています</strong>（GitHub Actions が、テストが通った版を本番に出した）。</p>
+<p>この巻は、業務工数システムのプログラムを読み直して見つけた、<strong>今も直すべき所だけ</strong> を並べた物です。直った所は書いていません。今回読んだのは、GitHub の <code>master</code> の <strong>2026 年 12 月 15 日のコミット <code>0f85f3c</code></strong> です。前任者の PC の作業フォルダも同じで、まだコミットしていない変更はありませんでした。12 月 9 日から 15 日の間に、前の版の B-22・B-23・D-5・D-12 が、この巻の直し方のとおりに直ったので、外しました。</p>
 <p>どの項目にも、次を書いています。</p>
 <ul>
-<li><strong>どこ:</strong> ファイルと行番号（<code>6338cfa</code> の行番号）</li>
+<li><strong>どこ:</strong> ファイルと行番号（<code>0f85f3c</code> の行番号）</li>
 <li><strong>何が困るか</strong>と、手元で確かめた結果</li>
-<li><strong>直し方:</strong> 直す場所ごとに、「<strong>今</strong>」のコードと「<strong>直した後</strong>」のコードを、全部。直した後のコードは、<code>6338cfa</code> の写しに全部入れて、アプリのテスト（353 個。この巻で足すテスト 4 個を含む）と画面のテスト（534 個）が全部通ることを確かめた物です（§8）</li>
+<li><strong>直し方:</strong> 直す場所ごとに、「<strong>今</strong>」のコードと「<strong>直した後</strong>」のコードを、全部。S-6・B-16・D-3・D-7 の直した後のコードは、11 月 28 日の版（<code>6338cfa</code>）の写しに全部入れて、アプリのテストと画面のテストが全部通ることを確かめた物です。「今」のコードは、<code>0f85f3c</code> と一字一句同じことを確かめ直しました（§8）。新しい D-15・D-16 は、コードを読んで書いた物です</li>
 <li><strong>直ったことの確かめ方</strong></li>
 </ul>
 <p>⚠️ <strong>いちばん急ぐこと:</strong></p>
 <ul>
-<li><a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a>: 工数集計で、工数データが無い日・月・年を選ぶと、エラー（500）になります。本番でも起きています。直し方は 1 行です。</li>
 <li><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>: リポジトリの履歴に残っている Excel を、コードとは別に、すぐ確かめてください。</li>
+<li><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a>: ログインにパスワードが無く、一度ログインすると 10 年そのままです。やり方を決めて直してください。</li>
 </ul>
 <p><strong>今は、<code>master</code> に入れた物は、テストが通ると、そのまま本番に出ます。</strong> 直す時は、必ず作業用のブランチで直し、Pull Request で見てもらってから <code>master</code> に入れてください（§3）。</p>
 <p>🔰 <strong>初めての方へ:</strong> 全部をいっぺんに直す必要はありません。§2 の一覧で「🔴 すぐ」の物から、1 つずつ直してください。直した後のコードは、そのまま貼れば動くように書いてあります。コードの枠の右上の「コピー」で写せます。</p>
-<p>📌 <strong>ほかの巻について:</strong> 00〜12 巻と 000 巻には、4 月のコード（<code>30d45e7</code>）を元に書いた所（行番号・コードの抜き出しなど）が残っています。今のコードと違う所があったら、この巻を正としてください。</p>
+<p>📌 <strong>ほかの巻について:</strong> ほかの巻も 2026 年 12 月に新しいアプリに合わせて書き直しています（一部はまだ途中）。今のコードと違う所があったら、この巻を正としてください。</p>
 </blockquote>
 <h3 id="この巻で分かること">この巻で分かること</h3>
 <ul>
@@ -283,7 +283,7 @@ li, tr { page-break-inside: avoid; }
 <tbody>
 <tr>
 <td>✅ 手元で再現</td>
-<td><code>6338cfa</code> を別のフォルダに写し、メモリの中だけのデータベースで動かして、本当にそうなることを確かめた（本番には一切触っていない。§8）</td>
+<td>アプリを別のフォルダに写し、メモリの中だけのデータベースで動かして、本当にそうなることを確かめた（本番には一切触っていない。§8）</td>
 </tr>
 <tr>
 <td>📖 コードから</td>
@@ -291,10 +291,10 @@ li, tr { page-break-inside: avoid; }
 </tr>
 </tbody>
 </table>
-<p><strong>番号:</strong> S ＝ 安全（Security）、B ＝ 不具合（Bug）、D ＝ 開発・運用の整理（Development）。番号は前の版と同じ物を使っています（直った物と、直さないと決めた物は、この巻から外したので、番号が飛んでいます）。新しい番号は <a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a> の 1 つです。</p>
+<p><strong>番号:</strong> S ＝ 安全（Security）、B ＝ 不具合（Bug）、D ＝ 開発・運用の整理（Development）。番号は前の版と同じ物を使っています（直った物と、直さないと決めた物は、この巻から外したので、番号が飛んでいます）。新しい番号は <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a> と <a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> の 2 つです。</p>
 <h3 id="12-今と直した後の読み方">1.2 「今」と「直した後」の読み方</h3>
 <ul>
-<li><strong>場所:</strong> ファイルと、<code>6338cfa</code> での行番号。たとえば「<code>kosu/tasks.py</code> の 124〜126 行目」。</li>
+<li><strong>場所:</strong> ファイルと、<code>0f85f3c</code> での行番号。たとえば「<code>kosu/tasks.py</code> の 124〜126 行目」。</li>
 <li><strong>今:</strong> その行の、今のコード（コメントも含めて、ファイルのとおり）。</li>
 <li><strong>直した後:</strong> 「今」の行を、全部これに置き換えます。</li>
 <li>「この行の前に入れる」と書いてある物は、何も消さずに、その行の前に足します。</li>
@@ -350,7 +350,7 @@ li, tr { page-break-inside: avoid; }
 <td><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a></td>
 <td>🔴（要相談）</td>
 <td>ログインにパスワードが無い（従業員番号だけ）。一度ログインすると 10 年そのまま</td>
-<td><code>main_views.py</code> 175〜221 行目・<code>settings.py</code> 160〜162 行目</td>
+<td><code>main_views.py</code> 146〜224 行目・<code>settings.py</code> 160〜162 行目</td>
 </tr>
 <tr>
 <td><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a></td>
@@ -362,19 +362,7 @@ li, tr { page-break-inside: avoid; }
 <td><a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a></td>
 <td>🟡</td>
 <td>月間・年間の集計で、最初の 1 件の定義 Ver で全部を数える</td>
-<td><code>kosu_views.py</code> 1764〜1769 行目</td>
-</tr>
-<tr>
-<td><a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a></td>
-<td>🟡</td>
-<td>工数・問い合わせのバックアップの「氏名」の列に、ID と従業員番号まで入る</td>
-<td><code>tasks.py</code> 124〜126・982〜983 行目</td>
-</tr>
-<tr>
-<td><a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a></td>
-<td>🟠</td>
-<td>工数集計で、工数データが無い日・月・年を選ぶと 500 になる（本番でも）</td>
-<td><code>kosu_views.py</code> 1719 行目</td>
+<td><code>kosu_views.py</code> 1736〜1741 行目</td>
 </tr>
 <tr>
 <td><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a></td>
@@ -383,28 +371,28 @@ li, tr { page-break-inside: avoid; }
 <td><code>.gitignore</code>・<code>staticfiles/</code> など</td>
 </tr>
 <tr>
-<td><a href="#62-d-5-住所ホスト名がコードに直接書いてある">D-5</a></td>
-<td>🟡</td>
-<td>住所（ホスト名）がコードに直接書いてある</td>
-<td><code>settings.py</code> 55〜61・287〜293 行目</td>
-</tr>
-<tr>
-<td><a href="#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a></td>
+<td><a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a></td>
 <td>🟡</td>
 <td>画面の部品の記録（lock）が、部品の一覧と食い違っている。テストの部品が一覧から抜けた。テスト用の設定に Django-Q の名残</td>
 <td><code>frontend/package.json</code>・<code>package-lock.json</code>・<code>test_settings.py</code></td>
 </tr>
 <tr>
-<td><a href="#64-d-8-サポート安全の直しが終わった部品">D-8</a></td>
+<td><a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a></td>
 <td>🟠</td>
 <td>Django 4.2 はサポートが終わった</td>
 <td><code>requirements.txt</code></td>
 </tr>
 <tr>
-<td><a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a></td>
+<td><a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a></td>
 <td>🟡</td>
-<td>同じコードの繰り返しが、まだ 3 種類ある（メニューの API・バックアップの入口・月末の日）</td>
-<td><code>main_views.py</code>・<code>asynchronous_views.py</code>・<code>kosu_views.py</code></td>
+<td>手元の画面（5173）から書き込むと 403。<code>.env</code> に 1 行足せば直る</td>
+<td>手元の <code>.env</code>・<code>settings.py</code> 287〜294 行目</td>
+</tr>
+<tr>
+<td><a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a></td>
+<td>🟡</td>
+<td><code>CSRF_TRUSTED_ORIGINS</code> の初めの値に、伏せ字 <code>&lt;本番のホスト名&gt;</code> がそのまま入っている</td>
+<td><code>settings.py</code> 291 行目</td>
 </tr>
 </tbody>
 </table>
@@ -445,7 +433,7 @@ li, tr { page-break-inside: avoid; }
 </code></pre></div></div>
 
 <blockquote>
-<p>📌 <strong>前任者の PC の作業フォルダ（2026 年 11 月 28 日の時点）:</strong> 作業中のブランチ <code>unify-comments-and-bugfix</code> が GitHub の <code>master</code> と同じ <code>6338cfa</code> です。手元の <code>master</code> ブランチは、11 月 9 日の <code>3de68cd</code> のままです（GitHub より 20 コミット遅れている）。上の <code>git switch master</code> の後の <code>git pull</code> で、GitHub と同じになります。</p>
+<p>📌 <strong>前任者の PC の作業フォルダ（2026 年 12 月 17 日の時点）:</strong> 作業中のブランチ <code>unify-comments-and-bugfix</code> が GitHub の <code>master</code> と同じ <code>0f85f3c</code> です。手元の <code>master</code> ブランチが古いままのことがあるので、上の <code>git switch master</code> の後に、必ず <code>git pull</code> で GitHub と同じにしてください。</p>
 </blockquote>
 <h3 id="32-本番のデータを先にバックアップする">3.2 本番のデータを、先にバックアップする</h3>
 <ul>
@@ -458,7 +446,7 @@ li, tr { page-break-inside: avoid; }
 <span class="n">npm</span> <span class="n">run</span> <span class="n">test</span><span class="p">:</span><span class="n">run</span>
 </code></pre></div></div>
 
-<p>2026 年 11 月 28 日に流した時は、次のとおりでした。</p>
+<p>前の版の時（2026 年 11 月 28 日）に流した結果と、今の数は次のとおりです。</p>
 <table>
 <thead>
 <tr>
@@ -469,13 +457,13 @@ li, tr { page-break-inside: avoid; }
 </thead>
 <tbody>
 <tr>
-<td><code>6338cfa</code>（今の <code>master</code>・今の本番）</td>
-<td>349 個 全部 OK</td>
-<td>534 個 全部 OK</td>
+<td><code>0f85f3c</code>（今の <code>master</code>）</td>
+<td>350 個（数えた。今回は流していない。GitHub Actions で確かめる）</td>
+<td>534 個</td>
 </tr>
 <tr>
-<td><code>6338cfa</code> に、この巻の直しを全部入れた写し</td>
-<td>353 個 全部 OK（<a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a> の 2 個・<a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a> の 1 個・<a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a> の 1 個を足した）</td>
+<td><code>6338cfa</code> に、この巻の直しを全部入れた写し（11 月 28 日に流した）</td>
+<td>353 個 全部 OK</td>
 <td>534 個 全部 OK</td>
 </tr>
 </tbody>
@@ -486,8 +474,8 @@ li, tr { page-break-inside: avoid; }
 </blockquote>
 <h3 id="34-1-つ直したらすぐ確かめてコミットする">3.4 1 つ直したら、すぐ確かめて、コミットする</h3>
 <ul>
-<li>1 つの番号（例: <a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a>）を直したら、テストを流し、手元でその画面を動かしてから、コミットします。</li>
-<li>コミットのメッセージに番号を書きます（例: <code>B-23: データが無い日の工数集計を 500 にしない</code>）。今の履歴は、ほとんどのメッセージが「バグ修正」なので、後から何を直したかを探せません。</li>
+<li>1 つの番号（例: <a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>）を直したら、テストを流し、手元でその画面を動かしてから、コミットします。</li>
+<li>コミットのメッセージに番号を書きます（例: <code>B-16: 月間・年間の集計を、工数データごとの定義 Ver で数える</code>）。今の履歴は、ほとんどのメッセージが「バグ修正」なので、後から何を直したかを探せません。</li>
 <li>いくつもの番号を 1 つのコミットに混ぜないでください。</li>
 <li>テストを足す時は、そのテストが確かめるコードの直しと、同じコミット（または同じ Pull Request）に入れます。テストだけを先に入れると、<code>master</code> のテストが落ち、本番に出せなくなります。</li>
 </ul>
@@ -495,7 +483,7 @@ li, tr { page-break-inside: avoid; }
 <h2 id="4-安全の問題s">4. 安全の問題（S）</h2>
 <h3 id="41-s-6-ログインにパスワードが無い従業員番号だけ">4.1 S-6 ログインにパスワードが無い（従業員番号だけ）</h3>
 <p>🔴 すぐ（ただし、やり方は決める必要がある） ／ 📖 コードから</p>
-<p><strong>どこ:</strong> <code>kosu/views/main_views.py</code> 175〜221 行目（<code>Login</code>）、<code>hozen_another/settings.py</code> 160〜162 行目（<code>SESSION_COOKIE_AGE = 315360000</code> ＝ 10 年）、<code>main_views.py</code> 333〜363 行目（ヘルプの初期化で作る従業員番号 <code>12345</code> の管理者）</p>
+<p><strong>どこ:</strong> <code>kosu/views/main_views.py</code> 146〜224 行目（<code>Login</code>）、<code>hozen_another/settings.py</code> 160〜162 行目（<code>SESSION_COOKIE_AGE = 315360000</code> ＝ 10 年）、<code>main_views.py</code> 300〜302 行目あたり（ヘルプの初期化で作る従業員番号 <code>12345</code> の管理者。<code>Help</code> の中）</p>
 <p><strong>今:</strong> 人員の表にある従業員番号を入れれば、その人としてログインできます（000 巻 §2.2）。管理者の番号を知っていれば、管理者として入れます。一度ログインすると、10 年間ログインしたままです。</p>
 <p><strong>何が困るか:</strong> 従業員番号は、名札・書類・メールなどで、ほかの人も知っている物です。共用の PC では、前の人のログインがそのまま残ります。</p>
 <p><strong>直し方（どれにするかは、前任者・会社の IT 担当と決める）:</strong></p>
@@ -562,11 +550,11 @@ li, tr { page-break-inside: avoid; }
 <h2 id="5-不具合b">5. 不具合（B）</h2>
 <h3 id="51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">5.1 B-16 月間・年間の集計で、最初の 1 件の定義 Ver で全部を数える</h3>
 <p>🟡 余裕のある時に ／ 📖 コードから</p>
-<p><strong>どこ:</strong> <code>kosu/views/kosu_views.py</code> 1764〜1769 行目（<code>KosuTotal.post</code>）、<code>frontend/src/KosuPage/KosuTotal.tsx</code></p>
+<p><strong>どこ:</strong> <code>kosu/views/kosu_views.py</code> 1736〜1741 行目（<code>KosuTotal.post</code>）、<code>frontend/src/KosuPage/KosuTotal.tsx</code></p>
 <p><strong>今:</strong> 月間・年間の集計では、期間の中の工数を、最初の 1 件の定義 Ver の工数区分名で数えます。途中で定義の Ver を変えた月は、区分の記号（A・B…）が同じでも中身の違う物を、同じ区分として足してしまいます。</p>
 <p><strong>直し方（まず、気付けるようにする）:</strong> 期間の中に違う Ver が混ざっている時は、サーバーが注意の文（<code>warning</code>）を返し、集計の画面に出します。Ver ごとに分けて数えるかどうかは、使う人と決めてください。</p>
 <p>① サーバー（<code>kosu_views.py</code>）の 3 か所:</p>
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1724 行目（KosuTotal.post）</p>
+<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1696 行目（KosuTotal.post）</p>
 <p>今:</p>
 <div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
 </code></pre></div></div>
@@ -587,7 +575,7 @@ li, tr { page-break-inside: avoid; }
     <span class="n">warning</span> <span class="o">=</span> <span class="kc">None</span>
 </code></pre></div></div>
 
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1764〜1769 行目（KosuTotal.post の中ほど）</p>
+<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1736〜1741 行目（KosuTotal.post の中ほど）</p>
 <p>今:</p>
 <div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="k">else</span><span class="p">:</span>
       <span class="n">first_kosu_with_def</span> <span class="o">=</span> <span class="n">kosu_data</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">def_ver2__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">def_ver2__exact</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
@@ -632,7 +620,7 @@ li, tr { page-break-inside: avoid; }
 </blockquote>
 <!-- /first-use -->
 
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1788〜1794 行目（KosuTotal.post の最後）</p>
+<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1760〜1766 行目（KosuTotal.post の最後）</p>
 <p>今:</p>
 <div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
       <span class="s1">&#39;member_data&#39;</span><span class="p">:</span> <span class="n">member_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
@@ -682,225 +670,12 @@ li, tr { page-break-inside: avoid; }
 </code></pre></div></div>
 
 <p><strong>直ったかの確かめ方:</strong> 手元で、同じ月に 2 つの Ver で工数を入れ、月間の集計を開くと、注意の文が出ること。Ver が 1 つだけの月には出ないこと。</p>
-<h3 id="52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">5.2 B-22 工数・問い合わせのバックアップの「氏名」の列に、ID と従業員番号まで入る</h3>
-<p>🟡 余裕のある時に ／ 新しく見つかった ／ ✅ 手元で再現</p>
-<p><strong>どこ:</strong> <code>kosu/tasks.py</code> 124〜126 行目（<code>generate_kosu_backup</code>）・982〜983 行目（<code>generate_inquiry_backup</code>）</p>
-<p><strong>今:</strong> 11 月 25 日に、人員（<code>member</code>）の <code>__str__</code>（その人を文字にした時の表し方。<code>models.py</code> 130〜131 行目）が、氏名だけから「<code>ID_従業員番号:氏名</code>」に変わりました（管理サイトの選択肢で、同じ名前の人を見分けるため）。ところが、工数と問い合わせのバックアップは、「氏名」の列に <code>str(item.name)</code>（工数・問い合わせが指している人員を、文字にした物）を書いています。</p>
-<p>✅ <strong>手元で試した結果（<code>6338cfa</code>）:</strong> 従業員番号 3002・氏名 <code>m3002</code> の人の工数と問い合わせをバックアップすると、「氏名」の列が <code>1_3002:m3002</code> になりました（11 月 25 日より前は <code>m3002</code>）。</p>
-<p><strong>何が困るか:</strong> バックアップの Excel を人が見る時に、氏名の列が読みにくくなります。ロードは従業員番号で人を探すので（<code>tasks.py</code> 235・1067 行目）、戻すことはできます。</p>
-<p><strong>直し方:</strong> 人員の氏名の項目（<code>.name</code>）を書きます。人員が消されて外部キーが空の時は、空のセルにします（前は <code>'None'</code> という文字だった）。</p>
-<p><strong>場所:</strong> <code>kosu/tasks.py</code> の 124〜126 行目（generate_kosu_backup の 1 行の中身）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1">#   氏名（name）は人員データへの外部キーのため、str() で氏名の文字列にする（人員が削除済みなら &#39;None&#39;）</span>
-    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span>
-      <span class="n">item</span><span class="o">.</span><span class="n">employee_no3</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="n">item</span><span class="o">.</span><span class="n">def_ver2</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">work_day2</span><span class="p">,</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1">#   氏名（name）は人員データへの外部キー。人員の __str__ は「ID_従業員番号:氏名」なので、氏名の項目（.name）を書く</span>
-    <span class="c1">#   （人員が削除済みで外部キーが空なら、空のセル）</span>
-    <span class="n">row</span> <span class="o">=</span> <span class="p">[</span>
-      <span class="n">item</span><span class="o">.</span><span class="n">employee_no3</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">def_ver2</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">work_day2</span><span class="p">,</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/tasks.py</code> の 982〜983 行目（generate_inquiry_backup の 1 行の中身）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      <span class="c1"># 氏名（name）は人員データへの外部キーのため、str() で氏名の文字列にする（人員が削除済みなら &#39;None&#39;）</span>
-      <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> 
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      <span class="c1"># 氏名（name）は人員データへの外部キー。人員の __str__ は「ID_従業員番号:氏名」なので、氏名の項目（.name）を書く</span>
-      <span class="c1">#   （人員が削除済みで外部キーが空なら、空のセル）</span>
-      <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> 
-</code></pre></div></div>
-
-<p>守るテストを、<code>test_security.py</code> に足します（インポート・ファイルの頭の説明・ファイルのいちばん後ろ）。インポートとファイルの頭の説明には、<a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a>・<a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a> のテストの分も一緒に書いてあります。</p>
-<p><strong>場所:</strong> <code>kosu/tests/test_security.py</code> の 60〜61 行目（インポート）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># 作業詳細選択肢の Excel を読み込む関数（ロードのテスト用）</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kosu.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_choice_file</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># バックアップの Excel を作る関数（B-22 のテスト用）・作業詳細選択肢の Excel を読み込む関数（ロードのテスト用）</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kosu.tasks</span><span class="w"> </span><span class="kn">import</span> <span class="n">generate_inquiry_backup</span><span class="p">,</span> <span class="n">generate_kosu_backup</span><span class="p">,</span> <span class="n">load_choice_file</span>
-<span class="c1"># お知らせ（ポップアップ）を片付ける関数（D-12 のテスト用）</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">kosu.views.inquiry_views</span><span class="w"> </span><span class="kn">import</span> <span class="n">remove_pop_up</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/tests/test_security.py</code> の 21 行目の前（ファイルの頭の説明の、主なクラスの一覧）</p>
-<p>足すコード（この行の前に入れる）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - TestBackupNameColumn : 工数・問い合わせのバックアップの「氏名」の列は、氏名だけ（B-22）</span>
-<span class="c1">#   - TestRemovePopUp  : お知らせの片付け（同じ問い合わせの物を全部消し、前に詰める）（D-12）</span>
-<span class="c1">#   - TestKosuTotalNoData : 工数データが無い日・月・年でも、工数集計は 200（B-23）</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/tests/test_security.py</code> の 434 行目の前（ファイルのいちばん後ろ）</p>
-<p>足すコード（この行の前に入れる）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="c1"># TestBackupNameColumn: 工数・問い合わせのバックアップの「氏名」の列が、氏名だけになっていることのテスト（B-22）</span>
-<span class="c1">#   対象 : tasks.py の generate_kosu_backup・generate_inquiry_backup</span>
-<span class="c1">#   内容 : 人員の __str__ は「ID_従業員番号:氏名」なので、str(人員) を書くと氏名の列に ID と番号まで入る。</span>
-<span class="c1">#          氏名の列には、人員の氏名（name）だけが入ることを確認する。</span>
-<span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">TestBackupNameColumn</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;B-22: バックアップの「氏名」の列は、氏名だけ。&quot;&quot;&quot;</span>
-
-  <span class="c1"># 各テストの直前に毎回実行される準備処理。人員1名と、その人の工数データ・問い合わせを1件ずつ作る。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数: なし</span>
-  <span class="c1"># 戻り値: なし</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">setUp</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">make_member</span><span class="p">(</span><span class="mi">3002</span><span class="p">)</span>
-    <span class="n">Business_Time_graph</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">employee_no3</span><span class="o">=</span><span class="mi">3002</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">work_day2</span><span class="o">=</span><span class="s1">&#39;2026-01-05&#39;</span><span class="p">,</span>
-                                       <span class="n">time_work</span><span class="o">=</span><span class="s1">&#39;#&#39;</span> <span class="o">*</span> <span class="mi">288</span><span class="p">,</span> <span class="n">detail_work</span><span class="o">=</span><span class="s1">&#39;$&#39;</span> <span class="o">*</span> <span class="mi">287</span><span class="p">,</span> <span class="n">def_ver2</span><span class="o">=</span><span class="s1">&#39;v1&#39;</span><span class="p">)</span>
-    <span class="n">inquiry_data</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">employee_no2</span><span class="o">=</span><span class="mi">3002</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">m</span><span class="p">,</span> <span class="n">content_choice</span><span class="o">=</span><span class="s1">&#39;要望&#39;</span><span class="p">,</span> <span class="n">inquiry</span><span class="o">=</span><span class="s1">&#39;q&#39;</span><span class="p">,</span> <span class="n">answer</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span>
-
-  <span class="c1"># 【テスト】工数データのバックアップの2列目（氏名）が、氏名だけであること</span>
-  <span class="c1">#   操作: 2026年1月の工数データのバックアップを作り、2行目・2列目を読む</span>
-  <span class="c1">#   期待: &#39;m3002&#39;（「ID_従業員番号:」が付かない）</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">test_kosu_backup_has_only_the_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">ws</span> <span class="o">=</span> <span class="n">openpyxl</span><span class="o">.</span><span class="n">load_workbook</span><span class="p">(</span><span class="n">generate_kosu_backup</span><span class="p">(</span><span class="s1">&#39;2026-01-01&#39;</span><span class="p">,</span> <span class="s1">&#39;2026-01-31&#39;</span><span class="p">))</span><span class="o">.</span><span class="n">active</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">cell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s1">&#39;m3002&#39;</span><span class="p">)</span>
-
-  <span class="c1"># 【テスト】問い合わせのバックアップの2列目（氏名）が、氏名だけであること</span>
-  <span class="c1">#   操作: 問い合わせのバックアップを作り、2行目・2列目を読む</span>
-  <span class="c1">#   期待: &#39;m3002&#39;</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">test_inquiry_backup_has_only_the_name</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">ws</span> <span class="o">=</span> <span class="n">openpyxl</span><span class="o">.</span><span class="n">load_workbook</span><span class="p">(</span><span class="n">generate_inquiry_backup</span><span class="p">())</span><span class="o">.</span><span class="n">active</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">ws</span><span class="o">.</span><span class="n">cell</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="s1">&#39;m3002&#39;</span><span class="p">)</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>make_member()</code></strong>（Python のテスト）: <code>kosu/tests/test_security.py</code> にある、テスト用の小さな関数。<code>make_member(3001)</code> で、従業員番号 3001 の人員を、休憩時間などの要る項目を埋めて作り、作った人員を返します。</li>
-<li><strong><code>generate_kosu_backup()</code></strong>（Python）: <code>kosu/tasks.py</code> にある、このアプリの関数。<code>generate_kosu_backup('2026-01-01', '2026-01-31')</code> で、就業日がその間の工数データを、バックアップの Excel にして <code>media</code> に保存し、その場所を返します（データ管理画面の工数データのバックアップで動く）。</li>
-<li><strong><code>generate_inquiry_backup()</code></strong>（Python）: <code>kosu/tasks.py</code> にある、このアプリの関数。問い合わせの全部を、バックアップの Excel にして <code>media</code> に保存し、その場所を返します。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>直ったかの確かめ方:</strong> このテスト 2 個（<code>TestBackupNameColumn</code>）が通ること。✅ 直す前のコードに対して、このテストは 2 個とも落ち（「'1_3002:m3002' != 'm3002'」）、直すと通りました。</p>
-<h3 id="53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">5.3 B-23 工数集計で、データが無い日・月・年を選ぶと、エラー（500）になる</h3>
-<p>🟠 早めに ／ 新しく見つかった（指摘をもとに確かめた） ／ ✅ 手元で再現</p>
-<p><strong>どこ:</strong> <code>kosu/views/kosu_views.py</code> 1719 行目（<code>KosuTotal.post</code> の <code>day_object = datetime.datetime.strptime(day, '%Y-%m-%d')</code>）</p>
-<p><strong>今:</strong> 工数集計の API（<code>POST /api/kosu_total/</code>）は、選んだ期間に工数データが無い時、作業内容が空の工数データを、保存しないで作って返します。その就業日（<code>work_day2</code>）に、<code>day_object</code> を入れています（1734・1743・1752 行目）。ところが <code>day_object</code> は、<code>datetime.datetime.strptime(...)</code> で作った <strong>日時</strong>（<code>datetime</code>）で、<strong>日付</strong>（<code>date</code>）ではありません。返事の形を作る Django REST framework は、日付の項目に日時が入っていると、「時差の情報が消えるかもしれない」として、変換を断ります（<code>AssertionError: Expected a date, but got a datetime.</code>）。</p>
-<p>✅ <strong>手元で試した結果（<code>6338cfa</code>）:</strong> 2026 年 11 月 10 日にだけ工数データがある人で、集計を開きました。</p>
-<table>
-<thead>
-<tr>
-<th>選んだ日</th>
-<th>日間</th>
-<th>月間</th>
-<th>年間</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>2026-11-10（データが有る日）</td>
-<td>200</td>
-<td>200</td>
-<td>200</td>
-</tr>
-<tr>
-<td>2026-11-11（その日には無いが、同じ月には有る）</td>
-<td><strong>500</strong></td>
-<td>200</td>
-<td>200</td>
-</tr>
-<tr>
-<td>2026-10-15（その月には無いが、同じ年には有る）</td>
-<td><strong>500</strong></td>
-<td><strong>500</strong></td>
-<td>200</td>
-</tr>
-<tr>
-<td>2025-05-01（その年には 1 件も無い）</td>
-<td><strong>500</strong></td>
-<td><strong>500</strong></td>
-<td><strong>500</strong></td>
-</tr>
-</tbody>
-</table>
-<p>最初に画面を開いた時（<code>GET</code>）は、就業日に文字（<code>'2026-11-28'</code> など）を入れているので、エラーになりません。</p>
-<p><strong>何が困るか:</strong> 工数を入れていない日（休みの日・入力前の日）や、入れる前の月・年を選ぶと、集計の画面が更新されません。画面は 500 の時に <code>err.response?.data.message</code> を出そうとしますが、500 の返事は HTML なので文が無く、何も知らせずに終わります（<code>KosuTotal.tsx</code> 167〜178 行目）。<strong>11 月 27 日から、本番でもこの状態です。</strong></p>
-<p><strong>直し方:</strong> <code>strptime(...)</code> の後ろに <code>.date()</code> を付けて、日付にします。絞り込み（<code>work_day2=day_object</code>・<code>work_day2__month=day_object.month</code> など）は、日付でも今までどおりに動きます。</p>
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1710〜1719 行目（KosuTotal.post の最初）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1">#   day_object: 年・月での絞り込みに使うため、日付文字列を日時データに変換したもの</span>
-    <span class="n">day</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">day</span><span class="p">:</span>
-      <span class="n">day</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">())</span>
-      <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">&#39;day&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">day</span>
-    <span class="c1"># 集計期間が「日間・月間・年間」のどれでもない、または日付が読めない場合は 400 を返す</span>
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;period&#39;</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;日間&#39;</span><span class="p">,</span> <span class="s1">&#39;月間&#39;</span><span class="p">,</span> <span class="s1">&#39;年間&#39;</span><span class="p">]:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;集計期間を選んでください。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-      <span class="n">day_object</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1">#   day_object: 年・月での絞り込みと、データが無い時の空の工数データの就業日に使う日付（date）</span>
-    <span class="n">day</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">)</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">day</span><span class="p">:</span>
-      <span class="n">day</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">())</span>
-      <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="p">[</span><span class="s1">&#39;day&#39;</span><span class="p">]</span> <span class="o">=</span> <span class="n">day</span>
-    <span class="c1"># 集計期間が「日間・月間・年間」のどれでもない、または日付が読めない場合は 400 を返す</span>
-    <span class="k">if</span> <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;period&#39;</span><span class="p">)</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;日間&#39;</span><span class="p">,</span> <span class="s1">&#39;月間&#39;</span><span class="p">,</span> <span class="s1">&#39;年間&#39;</span><span class="p">]:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;集計期間を選んでください。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">)</span>
-    <span class="k">try</span><span class="p">:</span>
-      <span class="c1"># .date() で、日時（datetime）ではなく日付（date）にする</span>
-      <span class="c1">#   （日時のままだと、データが無い時に作る空の工数データの就業日に日時が入り、返事を作る所で 500 になる）</span>
-      <span class="n">day_object</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
-</code></pre></div></div>
-
-<p>守るテストを、<code>test_security.py</code> のいちばん後ろに足します（ファイルの頭の説明は、<a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a> の所に一緒に書いてある）。</p>
-<p><strong>場所:</strong> <code>kosu/tests/test_security.py</code> の 434 行目の前（ファイルのいちばん後ろ）</p>
-<p>足すコード（この行の前に入れる）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="c1"># TestKosuTotalNoData: 工数データが無い日・月・年の工数集計のテスト（B-23）</span>
-<span class="c1">#   対象 : views/kosu_views.py の KosuTotal（POST /api/kosu_total/）</span>
-<span class="c1">#   内容 : 工数データが無い日を、日間・月間・年間のどれで集計しても、500 にならず、</span>
-<span class="c1">#          作業内容が空の工数データ（就業日はその日）が返ることを確認する。</span>
-<span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">TestKosuTotalNoData</span><span class="p">(</span><span class="n">SecurityTestBase</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;B-23: データが無い日・月・年でも、工数集計は 200。&quot;&quot;&quot;</span>
-
-  <span class="c1"># 【テスト】工数データが無い日を、日間・月間・年間で集計しても 200 になること</span>
-  <span class="c1">#   前提: 人員 2001 の工数データは 1 件も無い（SecurityTestBase の工数データは 2002 の物）</span>
-  <span class="c1">#   操作: 2001 でログインし、POST /api/kosu_total/ に date=2026-02-10 と、period を日間・月間・年間で送る</span>
-  <span class="c1">#   期待: 3 つとも 200 で、就業日 2026-02-10 の空の工数データが返る</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">test_no_data_is_200</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">c</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">login</span><span class="p">(</span><span class="mi">2001</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">period</span> <span class="ow">in</span> <span class="p">[</span><span class="s1">&#39;日間&#39;</span><span class="p">,</span> <span class="s1">&#39;月間&#39;</span><span class="p">,</span> <span class="s1">&#39;年間&#39;</span><span class="p">]:</span>
-      <span class="n">r</span> <span class="o">=</span> <span class="n">c</span><span class="o">.</span><span class="n">post</span><span class="p">(</span><span class="s1">&#39;/api/kosu_total/&#39;</span><span class="p">,</span> <span class="o">**</span><span class="n">as_json</span><span class="p">({</span><span class="s1">&#39;date&#39;</span><span class="p">:</span> <span class="s1">&#39;2026-02-10&#39;</span><span class="p">,</span> <span class="s1">&#39;period&#39;</span><span class="p">:</span> <span class="n">period</span><span class="p">}))</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">status_code</span><span class="p">,</span> <span class="mi">200</span><span class="p">,</span> <span class="n">period</span><span class="p">)</span>
-      <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="n">r</span><span class="o">.</span><span class="n">json</span><span class="p">()[</span><span class="s1">&#39;kosu_data&#39;</span><span class="p">][</span><span class="s1">&#39;work_day2&#39;</span><span class="p">],</span> <span class="s1">&#39;2026-02-10&#39;</span><span class="p">,</span> <span class="n">period</span><span class="p">)</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>.login()</code></strong>（Python のテスト）: <code>kosu/tests/test_security.py</code> の <code>SecurityTestBase</code> にある、テスト用のメソッド。<code>self.login(2001)</code> で、従業員番号 2001 でログインしたテスト用のブラウザ（<code>Client</code>）を返します（ログインが 200 でなければ、その場でテストを失敗にする）。</li>
-<li><strong><code>.json()</code></strong>（Django）: テスト用のブラウザ（<code>Client</code>）で受け取った返事の <code>r.json()</code> は、返事の本文（JSON）を、Python の辞書にして返すメソッド。<code>r.json()['kosu_data']['work_day2']</code> で、返事の中の就業日を取り出せます。</li>
-<li><strong><code>as_json()</code></strong>（Python のテスト）: <code>kosu/tests/test_security.py</code> にある、テスト用の小さな関数。辞書を JSON の文字にして、<code>{'data': JSON の文字, 'content_type': 'application/json'}</code> を返します。<code>c.post('/api/kosu_total/', **as_json({'date': '2026-02-10', 'period': '日間'}))</code> のように <code>**</code> で広げて渡すと、JSON の本文を送れます。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>直ったかの確かめ方:</strong> このテスト（<code>TestKosuTotalNoData</code>）が通ること。✅ 直す前のコードに対して、このテストは「Expected a <code>date</code>, but got a <code>datetime</code>」で落ち、直すと通りました。直した写しでは、上の表の 12 通りが全部 200 になり、データが無い時は、就業日がその日の空の工数データが返りました。手元で動かし、工数集計の画面で、工数を入れていない日を選んで「日間」「月間」「年間」を切り替え、グラフが空で出ること。</p>
 <hr>
 <h2 id="6-開発運用の整理d">6. 開発・運用の整理（D）</h2>
 <h3 id="61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">6.1 D-3 リポジトリに、入れなくてよい物が 1,257 ファイル（175 MB）ある</h3>
 <p>🟡 余裕のある時に ／ ✅ 数えた</p>
-<p><strong>どこ:</strong> <code>.gitignore</code>（9 行）と、下の表のファイル</p>
-<p><strong>今:</strong> <code>6338cfa</code> のリポジトリは 1,526 ファイル・181 MB です。そのうち、次の物は、作り直せる・動かすと増える・人の PC の物で、リポジトリに入れなくてよい物です。</p>
+<p><strong>どこ:</strong> <code>.gitignore</code>（11 行）と、下の表のファイル</p>
+<p><strong>今:</strong> <code>0f85f3c</code> のリポジトリは 1,527 ファイル・182 MB です。そのうち、次の物は、作り直せる・動かすと増える・人の PC の物で、リポジトリに入れなくてよい物です。</p>
 <table>
 <thead>
 <tr>
@@ -958,26 +733,30 @@ li, tr { page-break-inside: avoid; }
 <p><strong>何が困るか:</strong> clone に時間がかかり、ビルドの結果をだれかが作り直してコミットするたびに、変わっていない所まで差分に出ます。デプロイの zip にも全部入るので、<code>web_console.log</code>（今は空）は、デプロイのたびに本番のログを空のファイルで上書きします（管理者のログの画面から、前のログが消える）。</p>
 <p><strong>直し方:</strong></p>
 <p>① <code>.gitignore</code> を、次に置き換えます。</p>
-<p><strong>場所:</strong> <code>.gitignore</code> の 1〜9 行目（.gitignore 全体）</p>
+<p><strong>場所:</strong> <code>.gitignore</code> の 1〜11 行目（.gitignore 全体）</p>
 <p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>.env
+<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>.env
 **/__pycache__/
 *.py[cod]
 *$py.class
 .vscode/
 .claude
+docs
+/CLAUDE.md
 
 node_modules/  
 frontend/node_modules/  
 </code></pre></div></div>
 
 <p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>.env
+<div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>.env
 **/__pycache__/
 *.py[cod]
 *$py.class
 .vscode/
 .claude
+docs
+/CLAUDE.md
 # Visual Studio が作る作業用のファイル・テストの結果
 .vs/
 .coverage
@@ -995,7 +774,7 @@ media/
 </code></pre></div></div>
 
 <p>② 記録から外します（手元のファイルは消えません）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">git</span> <span class="nb">rm </span><span class="n">-r</span> <span class="p">-</span><span class="n">-cached</span> <span class="n">staticfiles</span> <span class="n">frontend</span><span class="p">/</span><span class="n">build</span> <span class="n">frontend</span><span class="p">/</span><span class="n">dist</span> <span class="n">node_modules</span> <span class="p">.</span><span class="n">vs</span>
+<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">git</span> <span class="nb">rm </span><span class="n">-r</span> <span class="p">-</span><span class="n">-cached</span> <span class="n">staticfiles</span> <span class="n">frontend</span><span class="p">/</span><span class="n">build</span> <span class="n">frontend</span><span class="p">/</span><span class="n">dist</span> <span class="n">node_modules</span> <span class="p">.</span><span class="n">vs</span>
 <span class="n">git</span> <span class="nb">rm </span><span class="p">-</span><span class="n">-cached</span> <span class="p">.</span><span class="n">coverage</span> <span class="n">web_console</span><span class="p">.</span><span class="n">log</span> <span class="n">package</span><span class="p">.</span><span class="n">json</span> <span class="n">package-lock</span><span class="p">.</span><span class="n">json</span> <span class="n">frontend</span><span class="p">/</span><span class="n">package</span><span class="p">.</span><span class="n">json</span><span class="p">.</span><span class="n">save</span> <span class="s2">&quot;frontend/node-v22.17.1-linux-x64.tar.xz&quot;</span>
 <span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">&quot;D-3: ビルドの結果・作業用のファイルをリポジトリから外す&quot;</span>
 </code></pre></div></div>
@@ -1017,67 +796,7 @@ media/
 </ul>
 </blockquote>
 <p><strong>直ったかの確かめ方:</strong> <code>git ls-files | Measure-Object -Line</code> が 270 行くらいになること。Pull Request の Actions の <code>test</code> が緑になること。</p>
-<h3 id="62-d-5-住所ホスト名がコードに直接書いてある">6.2 D-5 住所（ホスト名）がコードに直接書いてある</h3>
-<p>🟡 余裕のある時に ／ 📖 コードから</p>
-<p><strong>どこ:</strong> <code>hozen_another/settings.py</code> 55〜61 行目（<code>ALLOWED_HOSTS</code>）・287〜293 行目（<code>CSRF_TRUSTED_ORIGINS</code>）</p>
-<p><strong>今:</strong> 本番のホスト名が、コードに直接書いてあります。</p>
-<p><strong>何が困るか:</strong> ステージング（試しの環境）など、別の住所に出す時は、コードを書き換える必要があります。</p>
-<p><strong>直し方:</strong> 環境変数（<code>.env</code> や Azure の構成）にあればそれを、無ければ今の値を使うようにします（今の動きは変わりません）。</p>
-<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 55〜61 行目（ALLOWED_HOSTS）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># このサーバーへのアクセスとして受け付けるホスト名の一覧（ここに無いホスト名宛てのリクエストは 400 エラー）</span>
-<span class="c1">#   本番（Azure 上のサーバー）のホスト名と、開発用のローカル環境</span>
-<span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="p">[</span>
-    <span class="s1">&#39;&lt;本番のホスト名&gt;&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;localhost&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;127.0.0.1&#39;</span>
-    <span class="p">]</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># このサーバーへのアクセスとして受け付けるホスト名の一覧（ここに無いホスト名宛てのリクエストは 400 エラー）</span>
-<span class="c1">#   .env や Azure の構成に ALLOWED_HOSTS（カンマ区切り）があればそれを使い、無ければ下の値（本番と手元）を使う</span>
-<span class="n">ALLOWED_HOSTS</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s1">&#39;ALLOWED_HOSTS&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[</span>
-    <span class="s1">&#39;&lt;本番のホスト名&gt;&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;localhost&#39;</span><span class="p">,</span>
-    <span class="s1">&#39;127.0.0.1&#39;</span><span class="p">,</span>
-    <span class="p">])</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>.list()</code></strong>（Django）: <code>env.list('ALLOWED_HOSTS', default=[...])</code> は、<code>django-environ</code> で、<code>a,b,c</code> のようにカンマで区切った環境変数を、並び（リスト）として読むメソッド。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 287〜293 行目（CSRF_TRUSTED_ORIGINS）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-31"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># CSRF の確認で「信頼できる送信元」とみなすオリジンの一覧</span>
-<span class="c1">#   POST/PUT/DELETE のリクエストは、送信元（Origin ヘッダー）がここに含まれるか、同じホストである必要がある</span>
-<span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="p">[</span>
-  <span class="s1">&#39;https://&lt;本番のホスト名&gt;&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;http://localhost:8000&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;http://127.0.0.1:8000&#39;</span><span class="p">,</span>
-<span class="p">]</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># CSRF の確認で「信頼できる送信元」とみなすオリジンの一覧</span>
-<span class="c1">#   POST/PUT/DELETE のリクエストは、送信元（Origin ヘッダー）がここに含まれるか、同じホストである必要がある</span>
-<span class="c1">#   .env や Azure の構成に CSRF_TRUSTED_ORIGINS（カンマ区切り）があればそれを使う</span>
-<span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s1">&#39;CSRF_TRUSTED_ORIGINS&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[</span>
-  <span class="s1">&#39;https://&lt;本番のホスト名&gt;&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;http://localhost:8000&#39;</span><span class="p">,</span>
-  <span class="s1">&#39;http://127.0.0.1:8000&#39;</span><span class="p">,</span>
-<span class="p">])</span>
-</code></pre></div></div>
-
-<p><strong>直ったかの確かめ方:</strong> 環境変数を何も足さずに、アプリのテストが全部通ること（今の値のまま動く）。</p>
-<h3 id="63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">6.3 D-7 画面の部品の記録（lock）が、部品の一覧と食い違っている</h3>
+<h3 id="62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">6.2 D-7 画面の部品の記録（lock）が、部品の一覧と食い違っている</h3>
 <p>🟡 余裕のある時に ／ ✅ 手元で確かめた</p>
 <p><strong>どこ:</strong> <code>frontend/package.json</code> 29〜49 行目、<code>frontend/package-lock.json</code>、<code>hozen_another/test_settings.py</code> 13 行目・35〜46 行目</p>
 <p><strong>今:</strong></p>
@@ -1092,7 +811,7 @@ media/
 <p>① <code>package.json</code> の、<code>scripts</code> の後ろから <code>devDependencies</code> の最初までを、次に置き換えます（<code>eslintConfig</code>・<code>browserslist</code> を消し、<code>@testing-library/dom</code> をテスト用の部品に足す）。</p>
 <p><strong>場所:</strong> <code>frontend/package.json</code> の 29〜49 行目（scripts の後ろから devDependencies の最初まで）</p>
 <p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-33"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="p">},</span>
+<div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;eslintConfig&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;extends&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">      </span><span class="s2">&quot;react-app&quot;</span><span class="p">,</span>
@@ -1116,14 +835,14 @@ media/
 </code></pre></div></div>
 
 <p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="p">},</span>
+<div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;devDependencies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;@testing-library/dom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^10.4.0&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;@testing-library/jest-dom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^6.9.1&quot;</span><span class="p">,</span>
 </code></pre></div></div>
 
 <p>② 記録を作り直して、2 つとも一緒にコミットします。</p>
-<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">frontend</span>
+<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">frontend</span>
 <span class="n">npm</span> <span class="n">install</span>
 <span class="n">git</span> <span class="n">add</span> <span class="n">package</span><span class="p">.</span><span class="n">json</span> <span class="n">package-lock</span><span class="p">.</span><span class="n">json</span>
 <span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">&quot;D-7: package-lock.json を package.json に合わせて作り直す&quot;</span>
@@ -1132,16 +851,16 @@ media/
 <p>③ <code>test_settings.py</code> の、Django-Q の名残を消します（頭の説明の 1 行は、11 月 26 日に足されたログの設定の説明に替える）。</p>
 <p><strong>場所:</strong> <code>hozen_another/test_settings.py</code> の 13 行目（ファイルの頭の説明。Django-Q の行を、ログの行に替える）</p>
 <p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - Q_CLUSTER         : Django-Q をテスト向け（同期実行）に設定</span>
+<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - Q_CLUSTER         : Django-Q をテスト向け（同期実行）に設定</span>
 </code></pre></div></div>
 
 <p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - LOGGING           : ログ（web_console.log）を、毎回新しい一時フォルダのファイルに書く</span>
+<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - LOGGING           : ログ（web_console.log）を、毎回新しい一時フォルダのファイルに書く</span>
 </code></pre></div></div>
 
 <p><strong>場所:</strong> <code>hozen_another/test_settings.py</code> の 35〜46 行目（Django-Q のテスト用設定。11 月 25 日に Django-Q を外したので、要らない）</p>
 <p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-38"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Django-Q（非同期タスクキュー）のテスト用設定（settings.py の Q_CLUSTER を丸ごと置き換える）</span>
+<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Django-Q（非同期タスクキュー）のテスト用設定（settings.py の Q_CLUSTER を丸ごと置き換える）</span>
 <span class="c1">#   name      … クラスター（タスク実行担当のまとまり）の名前</span>
 <span class="c1">#   sync: True … タスクを別プロセスに渡さず、その場で順番に実行する</span>
 <span class="c1">#   timeout   … 1つのタスクの実行時間の上限（秒）</span>
@@ -1157,7 +876,7 @@ media/
 
 <p>直した後: 上の行を、全部消す（代わりに入れる物は無い）。</p>
 <p><strong>直ったかの確かめ方:</strong> ✅ 手元で、①を入れた <code>package.json</code> で記録を作り直すと（<code>npm install --package-lock-only</code>）、外した部品の分の 687 行が消え、11 行が足されて、記録のいちばん上が <code>package.json</code> と同じになりました。Pull Request の Actions で <code>npm ci</code> と画面のテストが通ること。</p>
-<h3 id="64-d-8-サポート安全の直しが終わった部品">6.4 D-8 サポート（安全の直し）が終わった部品</h3>
+<h3 id="63-d-8-サポート安全の直しが終わった部品">6.3 D-8 サポート（安全の直し）が終わった部品</h3>
 <p>🟠 早めに ／ 📖 コードから</p>
 <p><strong>どこ:</strong> <code>requirements.txt</code> 1 行目（<code>Django==4.2.7</code>）・3 行目（<code>djangorestframework==3.14.0</code>）</p>
 <table>
@@ -1184,874 +903,97 @@ media/
 </tr>
 </tbody>
 </table>
-<p>Django を 5.1 以上にする時は、<code>settings.py</code> 305 行目の <code>STATICFILES_STORAGE</code> が使えなくなるので、次のように書き換えます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">STORAGES</span> <span class="o">=</span> <span class="p">{</span>
+<p>Django を 5.1 以上にする時は、<code>settings.py</code> 307 行目の <code>STATICFILES_STORAGE</code> が使えなくなるので、次のように書き換えます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">STORAGES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;django.core.files.storage.FileSystemStorage&quot;</span><span class="p">},</span>
     <span class="s2">&quot;staticfiles&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;whitenoise.storage.CompressedManifestStaticFilesStorage&quot;</span><span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<p><strong>進め方:</strong> 一度に全部上げません。1 つずつ、テスト → 手元で動かす → Pull Request（Actions のテスト）→ 本番、の順にします。上げる前に、その部品の「リリースノート」（版ごとの変更点）の、変わった所・消えた所を読みます。</p>
-<h3 id="65-d-12-同じコードの繰り返しがまだ-3-種類ある">6.5 D-12 同じコードの繰り返しが、まだ 3 種類ある</h3>
-<p>🟡 余裕のある時に ／ ✅ 手元で確かめた（まとめた写しで、同じ頼みに同じ答えが返る）</p>
-<p><strong>どこ:</strong></p>
+<p><strong>部品を上げる前に、pytz を一覧に足します。</strong> <code>kosu/tasks.py</code> 42 行目は <code>import pytz</code> をしていますが、<code>requirements.txt</code> に pytz はありません。今は djangorestframework 3.14 が連れてきているだけで、3.15 からは連れてきません。12 月 8 日に、アプリの写しで次の 3 通りを試しました（11 巻 6.7）。</p>
 <table>
 <thead>
 <tr>
-<th>繰り返し</th>
-<th>場所（<code>6338cfa</code>）</th>
-<th>まとめ方</th>
+<th>試したこと</th>
+<th><code>manage.py check</code></th>
+<th>アプリのテスト</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>① メニューの API 6 つ</td>
-<td><code>main_views.py</code> 398〜532・605〜662 行目</td>
-<td>元になるクラス <code>LoginMemberMenu</code> を作り、6 つはそれを受け継ぐ</td>
+<td>今のまま（Django 4.2.7・DRF 3.14.0・pytz 有り）</td>
+<td>問題なし</td>
+<td>349 個 全部 OK</td>
 </tr>
 <tr>
-<td>② バックアップの入口の 19 個の <code>if</code></td>
-<td><code>asynchronous_views.py</code> 135〜407 行目</td>
-<td>「URL の名前 → 関数」の表（辞書）3 つにする</td>
+<td>DRF を 3.16.1 にして、pytz を消す</td>
+<td><strong>立ち上がらない</strong>（<code>tasks.py</code> 42 行目で <code>ModuleNotFoundError: No module named 'pytz'</code>）</td>
+<td>1 つも流れずに止まる</td>
 </tr>
 <tr>
-<td>③ 月末の日を求める計算</td>
-<td><code>kosu_views.py</code> 1370〜1382・1479〜1490・1558〜1569 行目</td>
-<td><code>calendar.monthrange</code> を使う</td>
+<td>DRF は 3.14.0 のまま、Django を 4.2.30 にする</td>
+<td>問題なし</td>
+<td>349 個 全部 OK</td>
 </tr>
 </tbody>
 </table>
-<p>（班員の番号の一覧・休憩時間の初めの値・お知らせの片付けは、11 月 27 日の <code>6338cfa</code> で、前の版の直し方のとおりにまとめられました。）</p>
-<p><strong>今:</strong> 同じ中身のコードが、何か所にも書いてあります（①は 6 つのクラス・②は 19 か所・③は 3 か所）。</p>
-<p><strong>何が困るか:</strong> 1 か所だけ直し忘れると、画面ごとに動きが違ってきます（前の版で書いたお知らせの片付けは、実際にそうなっていた）。新しいバックアップを足す時も、19 個の <code>if</code> の続きに、同じ形を書き足すことになります。</p>
-<p><strong>直し方:</strong> 繰り返しを 1 か所（クラス・表・関数）にまとめ、元の場所はそれを使うだけにします。どれも、動きは変えません（まとめるだけ）。1 つの番号（①〜③）ずつ直して、テストを流し、コミットします。1 つのファイルに何か所もある時は、下の方の場所から直してください（行番号がずれないように）。</p>
-<h4 id="-メニューの-api-6-つ">① メニューの API 6 つ</h4>
-<p>メイン・人員・工数区分定義・工数・問い合わせ・管理者のメニューの API は、違いが「工数区分定義 Ver を確かめるか」「管理者設定も返すか」「だれが使えるか」の 3 つだけです。元になるクラス <code>LoginMemberMenu</code> に中身を 1 回だけ書き、6 つのクラスは、その 3 つだけを決めます（URL の対応表 <code>kosu/urls.py</code> は、クラスの名前が同じなので直さなくてよい）。</p>
-<p><strong>場所:</strong> <code>kosu/views/main_views.py</code> の 398〜440 行目（Menu の説明からクラスの終わりまで（元になるクラス LoginMemberMenu を足す））</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-40"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># Menu: メインMENU API</span>
-<span class="c1">#   URL  : /api/main_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データと管理者設定を返す</span>
-<span class="c1">#          （メインMENU画面で、権限・管理者に応じたメニューの表示切り替えと、</span>
-<span class="c1">#            問い合わせ担当者向け・本人向けのお知らせ表示に使われる）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Menu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="c1"># メインMENUの表示に必要なデータを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: login_data（ログイン者の人員データ）と admin_data（管理者設定）</span>
-  <span class="c1">#             工数区分定義Verが未選択の場合は 401 エラー</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># セッションから、ログイン時に選択された工数区分定義Verを取得</span>
-    <span class="n">def_ver</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;input_def&#39;</span><span class="p">)</span>
-
-    <span class="c1"># 工数区分定義Verが未選択の場合は 401 を返す（フロント側でログイン画面へ戻される）</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">def_ver</span><span class="p">:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;使用する工数区分定義情報が確認できません。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_401_UNAUTHORIZED</span><span class="p">)</span>
-
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）</span>
-    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-
-    <span class="c1"># 最新（IDが最大）の管理者設定を取得（無ければ初期値で作る。utils/main_utils.py の get_settings）</span>
-    <span class="n">admin_data</span> <span class="o">=</span> <span class="n">get_settings</span><span class="p">()</span>
-
-    <span class="c1"># ログイン者・管理者設定をJSONに変換できる形にする</span>
-    <span class="n">login_serializer</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">member_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">admin_serializer</span> <span class="o">=</span> <span class="n">AdministratorSerializer</span><span class="p">(</span><span class="n">admin_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-    <span class="c1"># 送信データ</span>
-    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="s1">&#39;login_data&#39;</span><span class="p">:</span> <span class="n">login_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-      <span class="s1">&#39;admin_data&#39;</span><span class="p">:</span> <span class="n">admin_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-    <span class="p">}</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">response_data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
+<p>直し方は、<code>requirements.txt</code> に <code>pytz</code> の行を足すか、<code>tasks.py</code> を Python に最初から入っている <code>zoneinfo</code> で書き直すかのどちらかです。また、Django 4.2.7 は、正式には Python 3.11 までが対象です（3.12 は 4.2.8 から）。今は Python 3.12 で動かしているので、まず 4.2 系の最後の版（4.2.30 で確かめた）に上げるのが安全です。</p>
+<p><strong>進め方:</strong> 一度に全部上げません。1 つずつ、テスト → 手元で動かす → Pull Request（Actions のテスト）→ 本番、の順にします。上げる前に、その部品の「リリースノート」（版ごとの変更点）の、変わった所・消えた所を読みます。</p>
+<h3 id="64-d-15-手元の画面localhost5173から書き込むと403-になる">6.4 D-15 手元の画面（localhost:5173）から書き込むと、403 になる</h3>
+<p>🟡 余裕のある時に ／ 📖 コードから</p>
+<p><strong>どこ:</strong> <code>hozen_another/settings.py</code> 287〜294 行目（<code>CSRF_TRUSTED_ORIGINS</code>）、<code>frontend/vite.config.mts</code> 37〜41 行目（<code>/api</code> の中継）</p>
+<p><strong>今:</strong> 手元で <code>npm run dev</code>（または <code>npm start</code>）をして <code>http://localhost:5173</code> で開いた画面からは、ログインの後の書き込み（登録・ログアウトなど）が全部 403 になります。見るだけなら使えます。アプリの一番上の <code>README.md</code>（12 月 9 日に足された手元の手順）は、5173 を開くように書いてあるので、その手順のままだと書き込みが試せません。</p>
+<p><strong>わけ:</strong> Vite の中継（<code>'/api': 'http://localhost:8000'</code> の短い書き方）は、宛先（Host）を <code>localhost:8000</code> に書きかえます。一方、ブラウザが付ける送り元（Origin）は <code>http://localhost:5173</code> のままです。Django は、送り元が「同じ宛先」でも「信頼できる送信元の一覧（<code>CSRF_TRUSTED_ORIGINS</code>）」の中でもないので、書き込みを断ります（<code>Origin checking failed - http://localhost:5173 does not match any trusted origins.</code>）。</p>
+<p><strong>直し方:</strong> 12 月 15 日の版から、<code>CSRF_TRUSTED_ORIGINS</code> を <code>.env</code> で変えられるようになりました（<code>env.list</code>）。そのため、<strong>コードを変えずに、手元の <code>.env</code> に 1 行足すだけ</strong> で直ります。本番（Azure の構成）には足しません。</p>
+<p><strong>場所:</strong> 手元の <code>.env</code>（保管庫には入っていない。いちばん後ろに足す）</p>
+<p><strong>足す行:</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8000,http://127.0.0.1:8000
 </code></pre></div></div>
 
-<!-- first-use -->
-
+<ul>
+<li><code>.env</code> に書くと、<code>settings.py</code> の初めの値（本番の住所と 8000 番の 2 つ）の <strong>代わりに</strong> この値が使われます。手元では本番の住所は要らないので、5173 番と 8000 番の 3 つを書きます。</li>
+<li><code>.env</code> の値の後ろに <code># 説明</code> を書かないでください（値の一部として読まれて、壊れます）。</li>
+<li>足した後は、裏側（<code>python manage.py runserver</code>）を立ち上げ直します。</li>
+</ul>
+<p><strong>直ったことの確かめ方:</strong> 5173 番の画面でログインし、工数を 1 件登録して「更新」を押します。403 にならず、登録できれば直っています。</p>
 <blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>get_settings()</code></strong>（Python）: <code>kosu/utils/main_utils.py</code> にある、このアプリの関数。管理者設定（<code>administrator_data</code>）を 1 件返します。設定が 1 件も無い時は、初めの値（一覧の件数 20）で作ってから返すので、設定が無くても 500 になりません。</li>
-</ul>
+<p>📌 この直し方は、コードを読んで書いた物で、まだ動かして確かめていません。直らない時は、今までどおり <code>npm run build</code> をしてから <code>http://localhost:8000</code> を開いてください（01 巻）。</p>
 </blockquote>
-<!-- /first-use -->
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-41"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># LoginMemberMenu: ログイン者の人員データを返す、メニューの API の元になるクラス</span>
-<span class="c1">#   メイン・人員・工数区分定義・工数・問い合わせ・管理者 の 6 つのメニューの API は、これを受け継いで、</span>
-<span class="c1">#   次の 3 つ（と permission_classes）だけを決める。</span>
-<span class="c1">#     need_def_ver : 工数区分定義Ver が未選択（セッションに input_def が無い）なら 401 にするか</span>
-<span class="c1">#     with_settings: 管理者設定も返すか（True なら {&#39;login_data&#39;: …, &#39;admin_data&#39;: …} の形で返す）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">LoginMemberMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="n">need_def_ver</span> <span class="o">=</span> <span class="kc">True</span>
-  <span class="n">with_settings</span> <span class="o">=</span> <span class="kc">False</span>
-
-  <span class="c1"># メニューの表示に必要なデータを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: ログイン者の人員データ（with_settings なら管理者設定も）。工数区分定義Verが未選択の場合は 401 エラー</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># 工数区分定義Verが未選択の場合は 401 を返す（フロント側でログイン画面へ戻される）</span>
-    <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">need_def_ver</span> <span class="ow">and</span> <span class="ow">not</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;input_def&#39;</span><span class="p">):</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;使用する工数区分定義情報が確認できません。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_401_UNAUTHORIZED</span><span class="p">)</span>
-
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）をJSONに変換できる形にする</span>
-    <span class="n">login_data</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">user</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">data</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">with_settings</span><span class="p">:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">login_data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-
-    <span class="c1"># 最新（IDが最大）の管理者設定も付けて返す（無ければ初期値で作る。utils/main_utils.py の get_settings）</span>
-    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="s1">&#39;login_data&#39;</span><span class="p">:</span> <span class="n">login_data</span><span class="p">,</span>
-      <span class="s1">&#39;admin_data&#39;</span><span class="p">:</span> <span class="n">AdministratorSerializer</span><span class="p">(</span><span class="n">get_settings</span><span class="p">(),</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-    <span class="p">}</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">response_data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-
-
-
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># Menu: メインMENU API</span>
-<span class="c1">#   URL  : /api/main_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データと管理者設定を返す</span>
-<span class="c1">#          （メインMENU画面で、権限・管理者に応じたメニューの表示切り替えと、</span>
-<span class="c1">#            問い合わせ担当者向け・本人向けのお知らせ表示に使われる）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Menu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
-  <span class="n">with_settings</span> <span class="o">=</span> <span class="kc">True</span>
+<h3 id="65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">6.5 D-16 「信頼できる送信元」の初めの値に、伏せ字がそのまま入っている</h3>
+<p>🟡 余裕のある時に ／ 📖 コードから</p>
+<p><strong>どこ:</strong> <code>hozen_another/settings.py</code> 291 行目</p>
+<p><strong>今:</strong> 12 月 15 日の版で D-5（住所の書き方）を直した時に、この巻の前の版の「直した後」のコードにあった伏せ字 <code>&lt;本番のホスト名&gt;</code>（この資料では本番の住所を書かないため、代わりに書いた印）が、そのまま入りました。<code>ALLOWED_HOSTS</code> の方は、本物の名前に戻してあります。</p>
+<p><strong>何が困るか:</strong> 今すぐは困りません。本番の画面と窓口は同じ住所なので、Django は「同じ宛先からの頼み」として書き込みを通します。ただ、意味の無い値が残っていると、後で読む人が迷います。また、画面と窓口を別の住所に分けた時には、書き込みが全部断られます。</p>
+<p><strong>直し方:</strong> 伏せ字を使わずに済むように、すぐ上の <code>ALLOWED_HOSTS</code> の 1 つ目（本番の住所）から作ります。</p>
+<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 287〜294 行目（CSRF_TRUSTED_ORIGINS）</p>
+<p><strong>今:</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># CSRF の確認で「信頼できる送信元」とみなすオリジンの一覧</span>
+<span class="c1">#   POST/PUT/DELETE のリクエストは、送信元（Origin ヘッダー）がここに含まれるか、同じホストである必要がある</span>
+<span class="c1">#   .env や Azure の構成に CSRF_TRUSTED_ORIGINS（カンマ区切り）があればそれを使う</span>
+<span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s1">&#39;CSRF_TRUSTED_ORIGINS&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[</span>
+  <span class="s1">&#39;https://&lt;本番のホスト名&gt;&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;http://localhost:8000&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;http://127.0.0.1:8000&#39;</span><span class="p">,</span>
+<span class="p">])</span>
 </code></pre></div></div>
 
-<!-- first-use -->
+<p><strong>直した後:</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># CSRF の確認で「信頼できる送信元」とみなすオリジンの一覧</span>
+<span class="c1">#   POST/PUT/DELETE のリクエストは、送信元（Origin ヘッダー）がここに含まれるか、同じホストである必要がある</span>
+<span class="c1">#   .env や Azure の構成に CSRF_TRUSTED_ORIGINS（カンマ区切り）があればそれを使う</span>
+<span class="c1">#   無ければ、本番（ALLOWED_HOSTS の 1 つ目に https:// を付けた物）と手元の 8000 番を使う</span>
+<span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s1">&#39;CSRF_TRUSTED_ORIGINS&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[</span>
+  <span class="s1">&#39;https://&#39;</span> <span class="o">+</span> <span class="n">ALLOWED_HOSTS</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span>
+  <span class="s1">&#39;http://localhost:8000&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;http://127.0.0.1:8000&#39;</span><span class="p">,</span>
+<span class="p">])</span>
+</code></pre></div></div>
 
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>LoginMemberMenu</code></strong>（Python）: この巻で <code>main_views.py</code> に足す、メニューの API の元になるクラス。<code>class Menu(LoginMemberMenu):</code> のように、クラスの名前の後ろの（ ）に書くと、そのクラスの中身（<code>get</code> など）を受け継ぎます（継承）。受け継いだ側は、<code>with_settings = True</code> のように、違う所だけを書けばよくなります。</li>
+<li><code>ALLOWED_HOSTS</code> は、同じファイルの 57 行目で先に決まっているので、ここで使えます。</li>
+<li>本番（Azure の構成）で <code>ALLOWED_HOSTS</code> を決めている時は、その 1 つ目が使われます。1 つ目が本番の住所になっているかを、前任者と確かめてください。</li>
 </ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>場所:</strong> <code>kosu/views/main_views.py</code> の 441〜472 行目（MemberMenu）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-42"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># MemberMenu: 人員MENU API</span>
-<span class="c1">#   URL  : /api/member_menu/</span>
-<span class="c1">#   権限 : HasAuthority（権限ありの人員のみ）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（人員MENU画面を開けるかの確認・表示用）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">MemberMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="c1"># このAPIを利用できるのは「権限」ありのログイン者のみ（権限なしは 403 → 画面側でトップへ戻される）</span>
-  <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">HasAuthority</span><span class="p">]</span>
-  <span class="c1"># ログイン者の人員データを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: ログイン者の人員データ（200）。工数区分定義Verが未選択の場合は 401 エラー</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># セッションから、ログイン時に選択された工数区分定義Verを取得</span>
-    <span class="n">def_ver</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;input_def&#39;</span><span class="p">)</span>
-
-    <span class="c1"># 工数区分定義Verが未選択の場合は 401 を返す（フロント側でログイン画面へ戻される）</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">def_ver</span><span class="p">:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;使用する工数区分定義情報が確認できません。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_401_UNAUTHORIZED</span><span class="p">)</span>
-
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）</span>
-    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-
-    <span class="c1"># ログイン者の人員データをJSONに変換できる形にして返す</span>
-    <span class="n">serializer</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">member_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># MemberMenu: 人員MENU API</span>
-<span class="c1">#   URL  : /api/member_menu/</span>
-<span class="c1">#   権限 : HasAuthority（権限ありの人員のみ）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（人員MENU画面を開けるかの確認・表示用）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">MemberMenu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
-  <span class="c1"># このAPIを利用できるのは「権限」ありのログイン者のみ（権限なしは 403 → 画面側でトップへ戻される）</span>
-  <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">HasAuthority</span><span class="p">]</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/main_views.py</code> の 473〜502 行目（DefMenu）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-44"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># DefMenu: 工数区分定義MENU API</span>
-<span class="c1">#   URL  : /api/def_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（工数区分定義MENU画面で、管理者用ボタンの表示切り替えに使われる）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">DefMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="c1"># ログイン者の人員データを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: ログイン者の人員データ（200）。工数区分定義Verが未選択の場合は 401 エラー</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># セッションから、ログイン時に選択された工数区分定義Verを取得</span>
-    <span class="n">def_ver</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;input_def&#39;</span><span class="p">)</span>
-
-    <span class="c1"># 工数区分定義Verが未選択の場合は 401 を返す（フロント側でログイン画面へ戻される）</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">def_ver</span><span class="p">:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;使用する工数区分定義情報が確認できません。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_401_UNAUTHORIZED</span><span class="p">)</span>
-
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）</span>
-    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-
-    <span class="c1"># ログイン者の人員データをJSONに変換できる形にして返す</span>
-    <span class="n">serializer</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">member_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-45"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># DefMenu: 工数区分定義MENU API</span>
-<span class="c1">#   URL  : /api/def_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（工数区分定義MENU画面で、管理者用ボタンの表示切り替えに使われる）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">DefMenu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
-  <span class="k">pass</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/main_views.py</code> の 503〜532 行目（KosuMenu）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># KosuMenu: 工数MENU API</span>
-<span class="c1">#   URL  : /api/kosu_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（工数MENU画面を開けるかの確認用）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">KosuMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="c1"># ログイン者の人員データを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: ログイン者の人員データ（200）。工数区分定義Verが未選択の場合は 401 エラー</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># セッションから、ログイン時に選択された工数区分定義Verを取得</span>
-    <span class="n">def_ver</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">session</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;input_def&#39;</span><span class="p">)</span>
-
-    <span class="c1"># 工数区分定義Verが未選択の場合は 401 を返す（フロント側でログイン画面へ戻される）</span>
-    <span class="k">if</span> <span class="ow">not</span> <span class="n">def_ver</span><span class="p">:</span>
-      <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;使用する工数区分定義情報が確認できません。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_401_UNAUTHORIZED</span><span class="p">)</span>
-
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）</span>
-    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-
-    <span class="c1"># ログイン者の人員データをJSONに変換できる形にして返す</span>
-    <span class="n">serializer</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">member_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-47"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># KosuMenu: 工数MENU API</span>
-<span class="c1">#   URL  : /api/kosu_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（工数MENU画面を開けるかの確認用）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">KosuMenu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
-  <span class="k">pass</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/main_views.py</code> の 605〜627 行目（InquirMenu）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-48"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># InquirMenu: 問い合わせMENU API</span>
-<span class="c1">#   URL  : /api/inquir_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（問い合わせMENU画面を開けるかの確認用）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">InquirMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="c1"># ログイン者の人員データを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: ログイン者の人員データ（200）</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）</span>
-    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-
-    <span class="c1"># ログイン者の人員データをJSONに変換できる形にして返す</span>
-    <span class="n">serializer</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">member_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># InquirMenu: 問い合わせMENU API</span>
-<span class="c1">#   URL  : /api/inquir_menu/</span>
-<span class="c1">#   権限 : IsLoggedIn（ログイン済みなら誰でも）</span>
-<span class="c1">#   GET  : ログイン者の人員データを返す（問い合わせMENU画面を開けるかの確認用。工数区分定義Ver は確かめない）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">InquirMenu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
-  <span class="n">need_def_ver</span> <span class="o">=</span> <span class="kc">False</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/main_views.py</code> の 628〜662 行目（AdministratorMenu）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-50"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># AdministratorMenu: 管理者MENU API</span>
-<span class="c1">#   URL  : /api/manager_menu/</span>
-<span class="c1">#   権限 : IsAdministrator（管理者のみ）</span>
-<span class="c1">#   GET  : ログイン者の人員データと管理者設定を返す（管理者MENU画面を開けるかの確認用）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">AdministratorMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
-  <span class="c1"># このAPIを利用できるのは「管理者」のログイン者のみ（管理者でなければ 403）</span>
-  <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAdministrator</span><span class="p">]</span>
-  <span class="c1"># 管理者MENUの表示に必要なデータを返す（GET）。</span>
-  <span class="c1">#</span>
-  <span class="c1"># 引数:</span>
-  <span class="c1">#   request: HTTPリクエスト</span>
-  <span class="c1"># 戻り値:</span>
-  <span class="c1">#   Response: login_data（ログイン者の人員データ）と admin_data（管理者設定）</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
-    <span class="c1"># ログイン者の人員データ（LoginNoAuthentication がセットしたもの）</span>
-    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
-
-    <span class="c1"># 最新（IDが最大）の管理者設定を取得（無ければ初期値で作る。utils/main_utils.py の get_settings）</span>
-    <span class="n">admin_data</span> <span class="o">=</span> <span class="n">get_settings</span><span class="p">()</span>
-
-    <span class="c1"># ログイン者・管理者設定をJSONに変換できる形にする</span>
-    <span class="n">login_serializer</span> <span class="o">=</span> <span class="n">MemberSerializer</span><span class="p">(</span><span class="n">member_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">admin_serializer</span> <span class="o">=</span> <span class="n">AdministratorSerializer</span><span class="p">(</span><span class="n">admin_data</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-
-    <span class="c1"># 送信データ</span>
-    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
-      <span class="s1">&#39;login_data&#39;</span><span class="p">:</span> <span class="n">login_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-      <span class="s1">&#39;admin_data&#39;</span><span class="p">:</span> <span class="n">admin_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
-    <span class="p">}</span>
-    <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">response_data</span><span class="p">,</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_200_OK</span><span class="p">)</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># AdministratorMenu: 管理者MENU API</span>
-<span class="c1">#   URL  : /api/manager_menu/</span>
-<span class="c1">#   権限 : IsAdministrator（管理者のみ）</span>
-<span class="c1">#   GET  : ログイン者の人員データと管理者設定を返す（管理者MENU画面を開けるかの確認用。工数区分定義Ver は確かめない）</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">AdministratorMenu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
-  <span class="c1"># このAPIを利用できるのは「管理者」のログイン者のみ（管理者でなければ 403）</span>
-  <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">IsAdministrator</span><span class="p">]</span>
-  <span class="n">need_def_ver</span> <span class="o">=</span> <span class="kc">False</span>
-  <span class="n">with_settings</span> <span class="o">=</span> <span class="kc">True</span>
-</code></pre></div></div>
-
-<h4 id="-バックアップの入口の-19-個の-if">② バックアップの入口の 19 個の <code>if</code></h4>
-<p>「URL の名前 → 動かす関数」を、期間指定あり・全件バックアップ・ロードの 3 つの表にし、<code>backup</code> の中は、表を引くだけにします。新しいバックアップを足す時も、表に 1 行足すだけになります。</p>
-<p><strong>場所:</strong> <code>kosu/views/asynchronous_views.py</code> の 85 行目の前（backup の説明の前）</p>
-<p>足すコード（この行の前に入れる）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-52"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># backup が動かすタスク関数の表（URL の名前 → tasks.py の関数）</span>
-<span class="c1">#   新しいバックアップ・削除・ロードを足す時は、kosu/urls.py に URL を足し、ここに 1 行足す。</span>
-<span class="c1"># ------------------------------------------------------------</span>
-<span class="c1"># 期間指定あり（start_day / end_day を確かめてから、関数(開始日, 終了日)）</span>
-<span class="n">PERIOD_TASKS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;kosu_backup&#39;</span><span class="p">:</span> <span class="n">generate_kosu_backup</span><span class="p">,</span>
-    <span class="s1">&#39;kosu_delet&#39;</span><span class="p">:</span> <span class="n">delete_kosu_data</span><span class="p">,</span>
-    <span class="s1">&#39;AsyncTask_backup&#39;</span><span class="p">:</span> <span class="n">generate_AsyncTask_backup</span><span class="p">,</span>
-    <span class="s1">&#39;AsyncTask_delet&#39;</span><span class="p">:</span> <span class="n">delete_AsyncTask_data</span><span class="p">,</span>
-    <span class="s1">&#39;History_backup&#39;</span><span class="p">:</span> <span class="n">generate_History_backup</span><span class="p">,</span>
-    <span class="s1">&#39;History_delet&#39;</span><span class="p">:</span> <span class="n">delete_History_data</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="c1"># 全件バックアップ（関数()。引数なし）</span>
-<span class="n">BACKUP_TASKS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;def_backup&#39;</span><span class="p">:</span> <span class="n">generate_def_backup</span><span class="p">,</span>
-    <span class="s1">&#39;choice_backup&#39;</span><span class="p">:</span> <span class="n">generate_choice_backup</span><span class="p">,</span>
-    <span class="s1">&#39;member_backup&#39;</span><span class="p">:</span> <span class="n">generate_member_backup</span><span class="p">,</span>
-    <span class="s1">&#39;team_backup&#39;</span><span class="p">:</span> <span class="n">generate_team_backup</span><span class="p">,</span>
-    <span class="s1">&#39;inquiry_backup&#39;</span><span class="p">:</span> <span class="n">generate_inquiry_backup</span><span class="p">,</span>
-    <span class="s1">&#39;setting_backup&#39;</span><span class="p">:</span> <span class="n">generate_setting_backup</span><span class="p">,</span>
-<span class="p">}</span>
-<span class="c1"># ファイルのロード（添付された Excel を一時ファイルに保存してから、関数(一時ファイルのパス)）</span>
-<span class="n">LOAD_TASKS</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s1">&#39;kosu_load&#39;</span><span class="p">:</span> <span class="n">load_kosu_file</span><span class="p">,</span>
-    <span class="s1">&#39;def_load&#39;</span><span class="p">:</span> <span class="n">load_def_file</span><span class="p">,</span>
-    <span class="s1">&#39;choice_load&#39;</span><span class="p">:</span> <span class="n">load_choice_file</span><span class="p">,</span>
-    <span class="s1">&#39;member_load&#39;</span><span class="p">:</span> <span class="n">load_member_file</span><span class="p">,</span>
-    <span class="s1">&#39;team_load&#39;</span><span class="p">:</span> <span class="n">load_team_file</span><span class="p">,</span>
-    <span class="s1">&#39;inquiry_load&#39;</span><span class="p">:</span> <span class="n">load_inquiry_file</span><span class="p">,</span>
-    <span class="s1">&#39;setting_load&#39;</span><span class="p">:</span> <span class="n">load_setting_file</span><span class="p">,</span>
-<span class="p">}</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/asynchronous_views.py</code> の 135〜407 行目（backup の中の、19 個の if から最後の else まで）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-53"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># URL名に応じて、実行するタスク関数（task_function）と渡す引数（args）を決める</span>
-    <span class="c1"># 工数データバックアップ: 期間をチェックしてから generate_kosu_backup(開始日, 終了日)</span>
-    <span class="k">if</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;kosu_backup&#39;</span><span class="p">:</span>  
-        <span class="c1"># 期間の入力チェック。エラーがあれば 400 のレスポンスをそのまま返して終了</span>
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>  
-            <span class="k">return</span> <span class="n">error_response</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_kosu_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-    <span class="c1"># 工数データ削除: 期間をチェックしてから delete_kosu_data(開始日, 終了日)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;kosu_delet&#39;</span><span class="p">:</span>  
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>  
-            <span class="k">return</span> <span class="n">error_response</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">delete_kosu_data</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-    <span class="c1"># 工数データロード: アップロードされたExcelを一時ファイルに保存し、load_kosu_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;kosu_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># フォームの &#39;file&#39; 項目で送られたアップロードファイルを取得（未添付なら None）</span>
-        <span class="n">kosu_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="c1"># 一時ファイルのパス（記録前は None。エラー時の後片付けの判定に使う）</span>
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 拡張子 .xlsx の一時ファイル（OSの一時フォルダに作られるファイル）を作成する</span>
-            <span class="c1">#   delete=False: with を抜けても自動削除しない（別スレッドのタスクが後で読むため。</span>
-            <span class="c1">#                 読み込み後の削除は tasks.py のロード関数が行う）</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="c1"># アップロードファイルを小分け（chunk）にして順に書き込む（大きなファイルでもメモリを圧迫しないため）</span>
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">kosu_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="c1"># 書き込んだ一時ファイルのパスを記録する</span>
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_kosu_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 一時ファイルの作成・書き込みに失敗した場合（ファイル未添付で None の場合もここに来る）</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイルのパスが記録済みで、ファイルが存在すれば削除する</span>
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="c1"># 500（サーバー内部エラー）とエラー内容を返す</span>
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># 工数区分定義データバックアップ: generate_def_backup()（引数なし・全件）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;def_backup&#39;</span><span class="p">:</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_def_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>
-    <span class="c1"># 工数区分定義データロード: 一時ファイルに保存して load_def_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;def_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># アップロードファイルを取得し、一時ファイルのパスを初期化</span>
-        <span class="n">def_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイル（.xlsx・自動削除なし）を作成し、アップロードファイルを小分けに書き込む</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">def_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_def_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 書き込み失敗時: 一時ファイルがあれば削除し、500 エラーを返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># 作業詳細選択肢データバックアップ: generate_choice_backup()（引数なし・全件）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;choice_backup&#39;</span><span class="p">:</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_choice_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>  
-    <span class="c1"># 作業詳細選択肢データロード: 一時ファイルに保存して load_choice_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;choice_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># アップロードファイルを取得し、一時ファイルのパスを初期化</span>
-        <span class="n">choice_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイル（.xlsx・自動削除なし）を作成し、アップロードファイルを小分けに書き込む</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">choice_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_choice_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 書き込み失敗時: 一時ファイルがあれば削除し、500 エラーを返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># 人員データバックアップ: generate_member_backup()（引数なし・全件）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;member_backup&#39;</span><span class="p">:</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_member_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>  
-    <span class="c1"># 人員データロード: 一時ファイルに保存して load_member_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;member_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># アップロードファイルを取得し、一時ファイルのパスを初期化</span>
-        <span class="n">member_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイル（.xlsx・自動削除なし）を作成し、アップロードファイルを小分けに書き込む</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">member_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_member_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 書き込み失敗時: 一時ファイルがあれば削除し、500 エラーを返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># 班員データバックアップ: generate_team_backup()（引数なし・全件）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;team_backup&#39;</span><span class="p">:</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_team_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>  
-    <span class="c1"># 班員データロード: 一時ファイルに保存して load_team_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;team_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># アップロードファイルを取得し、一時ファイルのパスを初期化</span>
-        <span class="n">team_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイル（.xlsx・自動削除なし）を作成し、アップロードファイルを小分けに書き込む</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">team_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_team_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 書き込み失敗時: 一時ファイルがあれば削除し、500 エラーを返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># 問い合わせデータバックアップ: generate_inquiry_backup()（引数なし・全件）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;inquiry_backup&#39;</span><span class="p">:</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_inquiry_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>  
-    <span class="c1"># 問い合わせデータロード: 一時ファイルに保存して load_inquiry_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;inquiry_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># アップロードファイルを取得し、一時ファイルのパスを初期化</span>
-        <span class="n">inquiry_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイル（.xlsx・自動削除なし）を作成し、アップロードファイルを小分けに書き込む</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">inquiry_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_inquiry_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 書き込み失敗時: 一時ファイルがあれば削除し、500 エラーを返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># 管理者設定データバックアップ: generate_setting_backup()（引数なし・全件）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;setting_backup&#39;</span><span class="p">:</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_setting_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>  
-    <span class="c1"># 管理者設定データロード: 一時ファイルに保存して load_setting_file(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;setting_load&#39;</span><span class="p">:</span>  
-        <span class="c1"># アップロードファイルを取得し、一時ファイルのパスを初期化</span>
-        <span class="n">setting_file</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span>  
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>  
-        <span class="k">try</span><span class="p">:</span>  
-            <span class="c1"># 一時ファイル（.xlsx・自動削除なし）を作成し、アップロードファイルを小分けに書き込む</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span>  
-                <span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span>  
-                <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>  
-            <span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>  
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">setting_file</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>  
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>  
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>  
-            <span class="n">task_function</span> <span class="o">=</span> <span class="n">load_setting_file</span>  
-            <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>  
-        <span class="c1"># 書き込み失敗時: 一時ファイルがあれば削除し、500 エラーを返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>  
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>  
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>  
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-                <span class="p">{</span>  
-                    <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                    <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">,</span>  
-                <span class="p">},</span>  
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>  
-            <span class="p">)</span>  
-    <span class="c1"># タスク履歴（AsyncTask）バックアップ: 期間をチェックしてから generate_AsyncTask_backup(開始日, 終了日)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;AsyncTask_backup&#39;</span><span class="p">:</span>  
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>  
-            <span class="k">return</span> <span class="n">error_response</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_AsyncTask_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-    <span class="c1"># タスク履歴（AsyncTask）削除: 期間をチェックしてから delete_AsyncTask_data(開始日, 終了日)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;AsyncTask_delet&#39;</span><span class="p">:</span>  
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>  
-            <span class="k">return</span> <span class="n">error_response</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">delete_AsyncTask_data</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-    <span class="c1"># 操作履歴（History）バックアップ: 期間をチェックしてから generate_History_backup(開始日, 終了日)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;History_backup&#39;</span><span class="p">:</span>  
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>  
-            <span class="k">return</span> <span class="n">error_response</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">generate_History_backup</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-    <span class="c1"># 操作履歴（History）削除: 期間をチェックしてから delete_History_data(開始日, 終了日)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="o">==</span> <span class="s1">&#39;History_delet&#39;</span><span class="p">:</span>  
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>  
-            <span class="k">return</span> <span class="n">error_response</span>  
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">delete_History_data</span>  
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>  
-    <span class="c1"># 上記以外のURL名の場合は 400（未対応のタスク種類）を返す</span>
-    <span class="k">else</span><span class="p">:</span>  
-        <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>  
-            <span class="p">{</span>  
-                <span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span>  
-                <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;無効なタスクタイプです。&#39;</span><span class="p">,</span>  
-            <span class="p">},</span>  
-            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">,</span>  
-        <span class="p">)</span>  
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>validate_dates()</code></strong>（Python）: <code>kosu/views/asynchronous_views.py</code> にある、このアプリの関数。バックアップ・削除の期間（開始日・終了日）を確かめ、未入力・形が違う・終了日が今日以降・開始日が終了日より後なら、400 の返事（<code>JsonResponse</code>）を返します。問題が無ければ <code>None</code> を返すので、<code>if error_response:</code> で、返事があった時だけそれを返します。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># URL名に応じて、実行するタスク関数（task_function）と渡す引数（args）を決める（表は backup の上）</span>
-    <span class="c1"># 期間指定あり: 期間の入力チェックをしてから、関数(開始日, 終了日)</span>
-    <span class="k">if</span> <span class="n">url_name</span> <span class="ow">in</span> <span class="n">PERIOD_TASKS</span><span class="p">:</span>
-        <span class="c1"># 期間の入力チェック。エラーがあれば 400 のレスポンスをそのまま返して終了</span>
-        <span class="n">error_response</span> <span class="o">=</span> <span class="n">validate_dates</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">error_response</span><span class="p">:</span>
-            <span class="k">return</span> <span class="n">error_response</span>
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">PERIOD_TASKS</span><span class="p">[</span><span class="n">url_name</span><span class="p">]</span>
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="n">end_day</span><span class="p">)</span>
-    <span class="c1"># 全件バックアップ: 関数()（引数なし）</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="ow">in</span> <span class="n">BACKUP_TASKS</span><span class="p">:</span>
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">BACKUP_TASKS</span><span class="p">[</span><span class="n">url_name</span><span class="p">]</span>
-        <span class="n">args</span> <span class="o">=</span> <span class="p">()</span>
-    <span class="c1"># ロード: アップロードされたExcelを一時ファイルに保存して、関数(一時ファイルのパス)</span>
-    <span class="k">elif</span> <span class="n">url_name</span> <span class="ow">in</span> <span class="n">LOAD_TASKS</span><span class="p">:</span>
-        <span class="c1"># 一時ファイルのパス（記録前は None。エラー時の後片付けの判定に使う）</span>
-        <span class="n">temp_file_path</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="k">try</span><span class="p">:</span>
-            <span class="c1"># 拡張子 .xlsx の一時ファイルを作り、アップロードファイルを小分け（chunk）にして書き込む</span>
-            <span class="c1">#   delete=False: with を抜けても自動削除しない（別スレッドのタスクが後で読むため。</span>
-            <span class="c1">#                 読み込み後の削除は tasks.py のロード関数が行う）</span>
-            <span class="k">with</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">NamedTemporaryFile</span><span class="p">(</span><span class="n">suffix</span><span class="o">=</span><span class="s1">&#39;.xlsx&#39;</span><span class="p">,</span> <span class="n">delete</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span> <span class="k">as</span> <span class="n">temp_file</span><span class="p">:</span>
-                <span class="k">for</span> <span class="n">chunk</span> <span class="ow">in</span> <span class="n">request</span><span class="o">.</span><span class="n">FILES</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;file&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">chunks</span><span class="p">():</span>
-                    <span class="n">temp_file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
-                <span class="n">temp_file_path</span> <span class="o">=</span> <span class="n">temp_file</span><span class="o">.</span><span class="n">name</span>
-        <span class="c1"># 一時ファイルの作成・書き込みに失敗した場合は、作りかけの一時ファイルを消して 500 を返す</span>
-        <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
-            <span class="k">if</span> <span class="n">temp_file_path</span> <span class="ow">and</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">):</span>
-                <span class="n">os</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="n">temp_file_path</span><span class="p">)</span>
-            <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>
-                <span class="p">{</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="sa">f</span><span class="s1">&#39;ファイル書き込みエラー: </span><span class="si">{</span><span class="nb">str</span><span class="p">(</span><span class="n">e</span><span class="p">)</span><span class="si">}</span><span class="s1">&#39;</span><span class="p">},</span>
-                <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_500_INTERNAL_SERVER_ERROR</span><span class="p">,</span>
-            <span class="p">)</span>
-        <span class="n">task_function</span> <span class="o">=</span> <span class="n">LOAD_TASKS</span><span class="p">[</span><span class="n">url_name</span><span class="p">]</span>
-        <span class="n">args</span> <span class="o">=</span> <span class="p">(</span><span class="n">temp_file_path</span><span class="p">,)</span>
-    <span class="c1"># 上記以外のURL名の場合は 400（未対応のタスク種類）を返す</span>
-    <span class="k">else</span><span class="p">:</span>
-        <span class="k">return</span> <span class="n">JsonResponse</span><span class="p">(</span>
-            <span class="p">{</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;無効なタスクタイプです。&#39;</span><span class="p">},</span>
-            <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">,</span>
-        <span class="p">)</span>
-</code></pre></div></div>
-
-<h4 id="-月末の日">③ 月末の日</h4>
-<p><code>calendar.monthrange(年, 月)</code> は、「その月の 1 日の曜日」と「その月の日数」の 2 つを返します。2 つ目が月末の日です。</p>
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 47 行目（インポート）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-55"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-56"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">calendar</span>  <span class="c1"># 月の日数（月末の日）を求める</span>
-<span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1370〜1382 行目（KosuWorkWrite.post）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-57"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 指定月の最終日取得</span>
-    <span class="c1">#   翌月1日を作り（12月なら翌年1月1日）、そこから1日引いて月末日を求める</span>
-    <span class="c1">#   例: 2026年11月 → 2026-12-01 の1日前 → 30日</span>
-    <span class="n">select_month</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">month</span> <span class="o">==</span> <span class="mi">12</span><span class="p">:</span>
-      <span class="n">month_end</span> <span class="o">=</span> <span class="mi">1</span>
-      <span class="n">year_end</span> <span class="o">=</span> <span class="n">year</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="k">else</span><span class="p">:</span>
-      <span class="n">month_end</span> <span class="o">=</span> <span class="n">month</span> <span class="o">+</span> <span class="mi">1</span>
-      <span class="n">year_end</span> <span class="o">=</span> <span class="n">year</span>
-    <span class="n">select_month</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="n">year_end</span><span class="p">,</span> <span class="n">month_end</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">month_day_end</span> <span class="o">=</span> <span class="n">select_month</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">day_end</span> <span class="o">=</span> <span class="n">month_day_end</span><span class="o">.</span><span class="n">day</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-58"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 指定月の最終日（月の日数）。calendar.monthrange は (1日の曜日, その月の日数) を返す（例: 2026年11月 → 30）</span>
-    <span class="n">day_end</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">monthrange</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>.monthrange()</code></strong>（Python）: <code>calendar.monthrange(年, 月)</code> は、（その月の 1 日の曜日, その月の日数）の 2 つを返す関数（<code>calendar</code> は、Python に最初から入っている部品）。<code>calendar.monthrange(2026, 2)[1]</code> は 28、うるう年の <code>calendar.monthrange(2028, 2)[1]</code> は 29 です。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1479〜1490 行目（WorkDefault.post）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-59"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 選択月の最終日取得</span>
-    <span class="c1">#   翌月1日を作り（12月なら翌年1月1日）、そこから1日引いて月末日を求める</span>
-    <span class="n">select_month</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">month</span> <span class="o">==</span> <span class="mi">12</span><span class="p">:</span>
-      <span class="n">month_end</span> <span class="o">=</span> <span class="mi">1</span>
-      <span class="n">year_end</span> <span class="o">=</span> <span class="n">year</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="k">else</span><span class="p">:</span>
-      <span class="n">month_end</span> <span class="o">=</span> <span class="n">month</span> <span class="o">+</span> <span class="mi">1</span>
-      <span class="n">year_end</span> <span class="o">=</span> <span class="n">year</span>
-    <span class="n">select_month</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="n">year_end</span><span class="p">,</span> <span class="n">month_end</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">month_day_end</span> <span class="o">=</span> <span class="n">select_month</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">day_end</span> <span class="o">=</span> <span class="n">month_day_end</span><span class="o">.</span><span class="n">day</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-60"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 指定月の最終日（月の日数）。calendar.monthrange は (1日の曜日, その月の日数) を返す（例: 2026年11月 → 30）</span>
-    <span class="n">day_end</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">monthrange</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-</code></pre></div></div>
-
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1558〜1569 行目（TyokuDefault.post）</p>
-<p>今:</p>
-<div class="codehilite"><div class="code-wrap" id="code-61"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 月の最終日取得</span>
-    <span class="c1">#   翌月1日を作り（12月なら翌年1月1日）、そこから1日引いて月末日を求める</span>
-    <span class="n">select_month</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">month</span> <span class="o">==</span> <span class="mi">12</span><span class="p">:</span>
-      <span class="n">month_end</span> <span class="o">=</span> <span class="mi">1</span>
-      <span class="n">year_end</span> <span class="o">=</span> <span class="n">year</span> <span class="o">+</span> <span class="mi">1</span>
-    <span class="k">else</span><span class="p">:</span>
-      <span class="n">month_end</span> <span class="o">=</span> <span class="n">month</span> <span class="o">+</span> <span class="mi">1</span>
-      <span class="n">year_end</span> <span class="o">=</span> <span class="n">year</span>
-    <span class="n">select_month</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="p">(</span><span class="n">year_end</span><span class="p">,</span> <span class="n">month_end</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">month_day_end</span> <span class="o">=</span> <span class="n">select_month</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span>
-    <span class="n">day_end</span> <span class="o">=</span> <span class="n">month_day_end</span><span class="o">.</span><span class="n">day</span>
-</code></pre></div></div>
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-62"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 指定月の最終日（月の日数）。calendar.monthrange は (1日の曜日, その月の日数) を返す（例: 2026年11月 → 30）</span>
-    <span class="n">day_end</span> <span class="o">=</span> <span class="n">calendar</span><span class="o">.</span><span class="n">monthrange</span><span class="p">(</span><span class="n">year</span><span class="p">,</span> <span class="n">month</span><span class="p">)[</span><span class="mi">1</span><span class="p">]</span>
-</code></pre></div></div>
-
-<h4 id="守るテスト">守るテスト</h4>
-<p>11 月 27 日にまとめられた、お知らせの片付け（<code>remove_pop_up</code>）を守るテストも、<code>test_security.py</code> のいちばん後ろに足します（インポートとファイルの頭の説明は、<a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a> の所に一緒に書いてある）。同じ問い合わせのお知らせが 2 つあっても、両方消えて前に詰まることを確かめます。</p>
-<p><strong>場所:</strong> <code>kosu/tests/test_security.py</code> の 434 行目の前（ファイルのいちばん後ろ）</p>
-<p>足すコード（この行の前に入れる）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-63"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="c1"># TestRemovePopUp: お知らせ（ポップアップ）の片付けのテスト（D-12）</span>
-<span class="c1">#   対象 : views/inquiry_views.py の remove_pop_up</span>
-<span class="c1">#   内容 : 同じ問い合わせを指すお知らせが2つあっても、両方消え、残りが前に詰まることを確認する。</span>
-<span class="c1"># ---------------------------------------------------------------------------</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">TestRemovePopUp</span><span class="p">(</span><span class="n">TestCase</span><span class="p">):</span>
-<span class="w">  </span><span class="sd">&quot;&quot;&quot;D-12: お知らせの片付けは、同じ問い合わせの物を全部消して前に詰める。&quot;&quot;&quot;</span>
-
-  <span class="c1"># 【テスト】同じ問い合わせ（ID 7）のお知らせ2つが消え、残りが前に詰まること</span>
-  <span class="c1">#   前提: お知らせが [7 の編集, 8 の新規, 7 の編集, 空, 空]</span>
-  <span class="c1">#   操作: remove_pop_up(人員, 7) を2回呼ぶ</span>
-  <span class="c1">#   期待: 1回目は True で [8 の新規, 空, 空, 空, 空]、2回目は消す物が無いので False</span>
-  <span class="k">def</span><span class="w"> </span><span class="nf">test_removes_all_and_packs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
-    <span class="n">m</span> <span class="o">=</span> <span class="n">make_member</span><span class="p">(</span><span class="mi">3003</span><span class="p">)</span>
-    <span class="n">m</span><span class="o">.</span><span class="n">pop_up1</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">pop_up_id1</span> <span class="o">=</span> <span class="s1">&#39;ID7の問い合わせが編集されました。&#39;</span><span class="p">,</span> <span class="s1">&#39;7&#39;</span>
-    <span class="n">m</span><span class="o">.</span><span class="n">pop_up2</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">pop_up_id2</span> <span class="o">=</span> <span class="s1">&#39;ID8の新しい問い合わせ&#39;</span><span class="p">,</span> <span class="s1">&#39;8&#39;</span>
-    <span class="n">m</span><span class="o">.</span><span class="n">pop_up3</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">pop_up_id3</span> <span class="o">=</span> <span class="s1">&#39;ID7の問い合わせが編集されました。&#39;</span><span class="p">,</span> <span class="s1">&#39;7&#39;</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertTrue</span><span class="p">(</span><span class="n">remove_pop_up</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">([(</span><span class="n">m</span><span class="o">.</span><span class="n">pop_up1</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">pop_up_id1</span><span class="p">),</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">pop_up2</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">pop_up_id2</span><span class="p">),</span> <span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">pop_up5</span><span class="p">,</span> <span class="n">m</span><span class="o">.</span><span class="n">pop_up_id5</span><span class="p">)],</span>
-                     <span class="p">[(</span><span class="s1">&#39;ID8の新しい問い合わせ&#39;</span><span class="p">,</span> <span class="s1">&#39;8&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">),</span> <span class="p">(</span><span class="s1">&#39;&#39;</span><span class="p">,</span> <span class="s1">&#39;&#39;</span><span class="p">)])</span>
-    <span class="bp">self</span><span class="o">.</span><span class="n">assertFalse</span><span class="p">(</span><span class="n">remove_pop_up</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
-</code></pre></div></div>
-
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>remove_pop_up()</code></strong>（Python）: この巻で <code>kosu/views/inquiry_views.py</code> に足す関数。人員データか管理者設定のお知らせ 1〜5 から、渡した問い合わせ ID を指す物を全部消し、残りを前に詰めます。消した物があれば <code>True</code> を返すので、その時だけ <code>save()</code> します。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>直ったかの確かめ方:</strong></p>
-<ul>
-<li>アプリのテスト・画面のテストが、全部通ること。✅ <code>6338cfa</code> にこの巻の直しを全部入れた写しで、アプリのテスト 353 個（足したテストを含む）・画面のテスト 534 個が通り、型の確かめとビルドも通りました。</li>
-<li>✅ 直す前と直した後の写しに、同じ頼みを送って比べました（メニューの API 6 つと班員MENU を、管理者・権限あり・一般の 3 人で、工数区分定義 Ver の有り無しの両方・バックアップの入口（期間の誤り・期間あり・全件・ファイル無しのロード・ファイル付きのロード）・2026 年 2 月・2028 年 2 月・12 月の勤務の初期値）。全部同じ答えでした。</li>
-<li>手元で動かし（<code>npm start</code>）、メインMENU・人員MENU・工数MENU・問い合わせMENU・管理者MENU・データ管理のバックアップを、一通り開くこと。</li>
-</ul>
+<p><strong>直ったことの確かめ方:</strong> 手元で <code>python manage.py shell -c "from django.conf import settings; print(settings.CSRF_TRUSTED_ORIGINS)"</code> を打ち、1 つ目が <code>https://</code> ＋本番の住所になっていれば直っています（画面には本番の住所が出ます。人に見せる資料に貼らないでください）。</p>
 <hr>
 <h2 id="7-直す順番おすすめ">7. 直す順番（おすすめ）</h2>
 <div style="max-width:720px;margin:18px auto;text-align:center;">
@@ -2061,25 +1003,23 @@ media/
 <text x="93" y="44" font-size="17" fill="#b91c1c" text-anchor="middle" font-weight="800">段 1</text>
 <rect x="69" y="56" width="48" height="24" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
 <text x="93" y="72" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="700">すぐ</text>
-<text x="93" y="112" font-size="12" fill="#0f172a" text-anchor="middle">工数集計 B-23</text>
-<text x="93" y="146" font-size="12" fill="#0f172a" text-anchor="middle">Excel S-9 の 1〜3</text>
+<text x="93" y="112" font-size="12" fill="#0f172a" text-anchor="middle">Excel S-9 の 1〜3</text>
 <line x1="177" y1="165" x2="187" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-15-1-475569)"/>
 <rect x="188" y="14" width="166" height="302" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="271" y="44" font-size="17" fill="#c2410c" text-anchor="middle" font-weight="800">段 2</text>
 <rect x="238" y="56" width="67" height="24" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
 <text x="271" y="72" font-size="12" fill="#c2410c" text-anchor="middle" font-weight="700">1〜2 週</text>
 <text x="271" y="112" font-size="12" fill="#0f172a" text-anchor="middle">セッション S-6 の C</text>
-<text x="271" y="146" font-size="12" fill="#0f172a" text-anchor="middle">氏名の列 B-22</text>
-<text x="271" y="180" font-size="12" fill="#0f172a" text-anchor="middle">部品の記録 D-7</text>
+<text x="271" y="146" font-size="12" fill="#0f172a" text-anchor="middle">部品の記録 D-7</text>
+<text x="271" y="180" font-size="12" fill="#0f172a" text-anchor="middle">手元の画面 D-15</text>
 <line x1="355" y1="165" x2="365" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-15-1-475569)"/>
 <rect x="366" y="14" width="166" height="302" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
 <text x="449" y="44" font-size="17" fill="#a16207" text-anchor="middle" font-weight="800">段 3</text>
 <rect x="420" y="56" width="59" height="24" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
 <text x="449" y="72" font-size="12" fill="#a16207" text-anchor="middle" font-weight="700">1 か月</text>
 <text x="449" y="112" font-size="12" fill="#0f172a" text-anchor="middle">リポジトリ D-3</text>
-<text x="449" y="146" font-size="12" fill="#0f172a" text-anchor="middle">設定 D-5</text>
-<text x="449" y="180" font-size="12" fill="#0f172a" text-anchor="middle">集計 B-16</text>
-<text x="449" y="214" font-size="12" fill="#0f172a" text-anchor="middle">繰り返し D-12</text>
+<text x="449" y="146" font-size="12" fill="#0f172a" text-anchor="middle">集計 B-16</text>
+<text x="449" y="180" font-size="12" fill="#0f172a" text-anchor="middle">送り元の設定 D-16</text>
 <line x1="533" y1="165" x2="543" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-15-1-475569)"/>
 <rect x="544" y="14" width="166" height="302" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="627" y="44" font-size="17" fill="#1e40af" text-anchor="middle" font-weight="800">段 4</text>
@@ -2102,22 +1042,22 @@ media/
 <tbody>
 <tr>
 <td>1（すぐ）</td>
-<td><a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a>（本番の工数集計のエラー。1 行の直し）、<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a> の 1〜3（リポジトリの公開範囲・会社への連絡・<code>media/</code> に入れた Excel の確認。コードを直すより先に）</td>
+<td><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a> の 1〜3（リポジトリの公開範囲・会社への連絡・<code>media/</code> に入れた Excel の確認。コードを直すより先に）</td>
 <td>数日</td>
 </tr>
 <tr>
 <td>2（1〜2 週）</td>
-<td><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の C（セッションを短く）、<a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a>、<a href="#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a></td>
+<td><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の C（セッションを短く）、<a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a>、<a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>（手元の <code>.env</code> に 1 行）</td>
 <td>1〜2 週</td>
 </tr>
 <tr>
 <td>3（1 か月）</td>
-<td><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a>（リポジトリの整理）、<a href="#62-d-5-住所ホスト名がコードに直接書いてある">D-5</a>、<a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>、<a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a></td>
+<td><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a>（リポジトリの整理）、<a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>、<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a></td>
 <td>1 か月</td>
 </tr>
 <tr>
 <td>4（余裕の時）</td>
-<td><a href="#64-d-8-サポート安全の直しが終わった部品">D-8</a>（部品を新しく）、<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の A か B（ログインの方式）</td>
+<td><a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a>（部品を新しく）、<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の A か B（ログインの方式）</td>
 <td>数か月</td>
 </tr>
 </tbody>
@@ -2130,11 +1070,11 @@ media/
 <h2 id="8-この巻で確かめたこと">8. この巻で確かめたこと</h2>
 <h3 id="81-確かめ方">8.1 確かめ方</h3>
 <ul>
-<li>GitHub の <code>master</code>（コミット <code>6338cfa</code>）を、<code>git archive</code> で手元の別のフォルダに書き出しました（作業フォルダ・本番・GitHub には、何も書き込んでいない）。前任者の PC の作業フォルダに、まだコミットしていない変更が無いことは、<code>git status</code> で確かめました。前の版の時（11 月 26 日の <code>284a16a</code>）からの違い（<code>git diff</code>）は、1 ファイルずつ読みました。</li>
-<li>前の版に書いた直し方を、<code>6338cfa</code> に 1 つずつ照らし合わせ、まだ入っていない物だけをこの巻に残しました。残した物は、<code>6338cfa</code> の同じコードの場所に、そのまま当てはまりました（「今」のコードが一字一句同じ）。工数集計の不具合の指摘は、<code>6338cfa</code> の写しで確かめて <a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a> にし、直し方とテストを書きました。全部を別の写しに入れて確かめました。直し方のコードは、その写しに入れた物と同じです（同じ一覧から、この巻のコードの枠を作っている）。</li>
-<li>アプリに入っているテスト用の設定（<code>hozen_another/test_settings.py</code>。データベースはメモリの中だけの SQLite）で、Django のテスト用の <code>Client</code> と、<code>kosu/tasks.py</code> の関数を直接呼んで試しました。<a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a> は、工数データが 1 日分だけある人で、データが有る日・無い日・無い月・無い年を、日間・月間・年間で集計しました。<a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a> は、直す前と直した後の写しに同じ頼み（メニューの API 6 つを 3 人×定義 Ver の有り無しで・班員の画面・人員の登録・問い合わせの詳細と削除・バックアップの入口・勤務の初期値）を送り、答えを比べました。</li>
-<li>画面のテストとビルドは、前任者の PC の <code>frontend/node_modules</code> を借りて、写しの上で流しました。</li>
-<li>GitHub Actions の設定と実行の記録は、GitHub の API で読みました（何も変えていない）。</li>
+<li>GitHub の <code>master</code>（コミット <code>0f85f3c</code>。手元の作業フォルダと同じ）を、<code>git archive</code> で手元の別のフォルダに書き出しました（作業フォルダ・本番・GitHub には、何も書き込んでいない）。前の版の時（12 月 9 日の <code>3e05202</code>）からの違い（<code>git diff</code>）は、1 ファイルずつ読みました。</li>
+<li>B-22・B-23・D-5・D-12 は、この巻の前の版の直し方のとおりに入っていたので、外しました。D-5 の直しで、伏せ字が 1 か所そのまま入ったのを見つけて、<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> にしました。</li>
+<li>残した項目（S-6・S-9・B-16・D-3・D-7・D-8）の「今」のコードと行番号は、<code>0f85f3c</code> の写しと一字一句同じことを、道具で照らし合わせて確かめました。D-3 のファイルの数は、<code>0f85f3c</code> で数え直しました。</li>
+<li>直した後のコードを入れてテストを流すのは、前の版の時（11 月 28 日、<code>6338cfa</code>）にしました（下の表）。今回は流し直していません。</li>
+<li><a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>・<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> は、コードを読んで書きました。動かしては確かめていません。</li>
 <li><strong>本番のサーバー・データベースには、一切触っていません。</strong></li>
 </ul>
 <h3 id="82-結果">8.2 結果</h3>
@@ -2142,59 +1082,46 @@ media/
 <thead>
 <tr>
 <th>確かめたこと</th>
-<th><code>6338cfa</code></th>
-<th>この巻の直しを入れた写し</th>
+<th>結果</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>工数・問い合わせのバックアップの「氏名」の列</td>
-<td><strong><code>1_3002:m3002</code></strong>（<a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a>）</td>
-<td><code>m3002</code></td>
+<td>残した項目の「今」のコード（<code>0f85f3c</code>）</td>
+<td>全部、アプリと一字一句同じ</td>
 </tr>
 <tr>
-<td>モデルとマイグレーションの食い違い（<code>makemigrations --check</code>）</td>
+<td>D-3 のファイルの数（<code>0f85f3c</code>）</td>
+<td>1,527 ファイルのうち 1,257（175 MB）が入れなくてよい物</td>
+</tr>
+<tr>
+<td>モデルとマイグレーションの食い違い（<code>makemigrations --check</code>。12 月 8 日）</td>
 <td>無い</td>
-<td>無い</td>
 </tr>
 <tr>
-<td>記録（lock）のいちばん上と <code>package.json</code></td>
-<td>9 個食い違う（<a href="#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a>）</td>
-<td>同じ（作り直した記録）</td>
+<td>記録（lock）のいちばん上と <code>package.json</code>（<a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a>）</td>
+<td>9 個食い違う</td>
 </tr>
 <tr>
-<td>工数データが無い日・月・年の工数集計（日間・月間・年間の 12 通りのうち、データの無い 6 通り）</td>
-<td><strong>6 通りとも 500</strong>（<a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a>）</td>
-<td>12 通りとも 200</td>
+<td>アプリのテスト（<code>6338cfa</code> に、この巻の直しを全部入れた写し。11 月 28 日）</td>
+<td>353 個 全部 OK</td>
 </tr>
 <tr>
-<td><a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a> のまとめた所への同じ頼み（上の 8.1）</td>
-<td>—</td>
-<td>直す前と全く同じ答え</td>
+<td>画面のテストとビルド（同じ写し）</td>
+<td>534 個 全部 OK・ビルドも通った</td>
 </tr>
 <tr>
-<td>アプリのテスト</td>
-<td>349 個 全部 OK</td>
-<td>353 個 全部 OK（<a href="#52-b-22-工数問い合わせのバックアップの氏名の列にid-と従業員番号まで入る">B-22</a> の 2 個・<a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a> の 1 個・<a href="#65-d-12-同じコードの繰り返しがまだ-3-種類ある">D-12</a> の 1 個を足した）</td>
-</tr>
-<tr>
-<td>画面のテスト</td>
-<td>534 個 全部 OK</td>
-<td>534 個 全部 OK</td>
-</tr>
-<tr>
-<td>画面のビルド（<code>tsc --noEmit</code> と <code>vite build</code>。<code>npm run build</code> と同じ）</td>
-<td>通った</td>
-<td>通った</td>
+<td>pytz と部品の版（<a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a>。12 月 8 日）</td>
+<td>DRF を 3.16.1 にして pytz を消すと、裏側が立ち上がらない</td>
 </tr>
 </tbody>
 </table>
 <hr>
 <h2 id="9-この巻のまとめ">9. この巻のまとめ</h2>
 <ul>
-<li>今の <code>master</code>（<code>6338cfa</code>）は、本番でも動いていて、<code>master</code> に入れた物はテストが通ると本番に出ます。<strong>直す時は、必ず作業用のブランチと Pull Request を通してください。</strong></li>
-<li>いちばん急ぐのは、本番の工数集計のエラー（<a href="#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">B-23</a>。<code>.date()</code> を足す 1 行）と、リポジトリの履歴の Excel（<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>）です。</li>
-<li>ログインの方式（<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a>）は、会社の IT 担当と相談して決めます。セッションを短くするのは、すぐできます。</li>
+<li>今の <code>master</code>（<code>0f85f3c</code>）は、<code>master</code> に入れた物がテストが通ると本番に出ます。<strong>直す時は、必ず作業用のブランチと Pull Request を通してください。</strong></li>
+<li>いちばん急ぐのは、リポジトリの履歴の Excel（<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>）と、ログインの方式（<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a>）です。ログインの方式は、会社の IT 担当と相談して決めます。セッションを短くするのは、すぐできます。</li>
+<li>12 月 15 日の版で、B-22・B-23・D-5・D-12 が直りました。新しく <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>（手元の画面の 403）と <a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a>（伏せ字が残った）を足しました。</li>
 <li>直したら、この巻の該当する節に「済み（日付・コミット）」と書き足しておくと、次の人が助かります。</li>
 </ul>
 
