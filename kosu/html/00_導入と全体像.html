@@ -574,9 +574,9 @@ li, tr { page-break-inside: avoid; }
 <p>「権限」と「管理者権限」は別々の印です。「管理者権限」だけを付けて「権限」を付けないと、管理者のボタンは出ますが、人員と班員のボタンは出ません。</p>
 <h3 id="23-ボタンを隠すだけでなく裏側でも断る">2.3 ボタンを隠すだけでなく、裏側でも断る</h3>
 <p>ボタンが出ていなくても、住所を直接打てば、その画面を開こうとすることはできます。そのため、裏側（頼みを受けて、中身を確かめ、データを読み書きする部分。周りの人は「バックエンド」と呼びます）でも、使ってよい人かどうかを毎回確かめています。</p>
-<div class="code-title">kosu/views/main_views.py（447〜449 行目）</div>
+<div class="code-title">kosu/views/main_views.py（453〜455 行目）</div>
 
-<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MemberMenu</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">MemberMenu</span><span class="p">(</span><span class="n">LoginMemberMenu</span><span class="p">):</span>
   <span class="c1"># このAPIを利用できるのは「権限」ありのログイン者のみ（権限なしは 403 → 画面側でトップへ戻される）</span>
   <span class="n">permission_classes</span> <span class="o">=</span> <span class="p">[</span><span class="n">HasAuthority</span><span class="p">]</span>
 </code></pre></div></div>
@@ -591,8 +591,8 @@ li, tr { page-break-inside: avoid; }
 </thead>
 <tbody>
 <tr>
-<td><code>class MemberMenu(APIView):</code></td>
-<td>人員のメニューの画面から来る頼みを受ける所</td>
+<td><code>class MemberMenu(LoginMemberMenu):</code></td>
+<td>人員のメニューの画面から来る頼みを受ける所。メニューの窓口に共通の動き（ログインした人のデータを返す）は、<code>LoginMemberMenu</code> に 1 つだけ書いてあり、それを受け継ぐ</td>
 </tr>
 <tr>
 <td><code>permission_classes = [HasAuthority]</code></td>
@@ -1288,7 +1288,7 @@ li, tr { page-break-inside: avoid; }
 </table>
 </div>
 <p>手順 5 と 6 の、保存して返事を返す所は、<code>KosuNew</code> のいちばん最後です。</p>
-<div class="code-title">kosu/views/kosu_views.py（447〜449 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（448〜450 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 工数データ更新（データベースに保存し、成功メッセージを返す）</span>
     <span class="n">kosu_data</span><span class="o">.</span><span class="n">save</span><span class="p">()</span>
@@ -1984,20 +1984,8 @@ li, tr { page-break-inside: avoid; }
 <td>月間・年間の集計で、最初の 1 件の版で全部を数える</td>
 </tr>
 <tr>
-<td>B-22</td>
-<td>工数・問い合わせの Excel の控えの「氏名」の列に、番号まで入る</td>
-</tr>
-<tr>
-<td>B-23</td>
-<td>工数集計で、データが無い日・月・年を選ぶとエラー（500）になる</td>
-</tr>
-<tr>
 <td>D-3</td>
 <td>保管庫に、入れなくてよい物がたくさんある</td>
-</tr>
-<tr>
-<td>D-5</td>
-<td>本番の住所が、コードに直接書いてある</td>
 </tr>
 <tr>
 <td>D-7</td>
@@ -2008,16 +1996,13 @@ li, tr { page-break-inside: avoid; }
 <td>Django 4.2 の安全の直しの期間が終わった</td>
 </tr>
 <tr>
-<td>D-12</td>
-<td>同じコードの繰り返しが、まだ 3 種類ある</td>
-</tr>
-<tr>
 <td>D-15</td>
 <td>手元の画面 <code>localhost:5173</code> から書き込むと 403 になる</td>
 </tr>
 </tbody>
 </table>
 <p>S は安全の問題、B は不具合、D は作り方・運用の整理です。急ぎ具合と直し方は 15 巻で見ます。</p>
+<p>このほかの B-22（Excel の控えの氏名の列）・B-23（工数集計のエラー）・D-5（住所の書き方）・D-12（同じコードの繰り返し）は、2026 年 12 月 15 日の版（0f85f3c）で直りました。</p>
 <h3 id="102-この資料の読む順番">10.2 この資料の読む順番</h3>
 <p>全部の巻を、読む順に並べます。初めての人は、上から順に読むのがおすすめです。</p>
 <table>

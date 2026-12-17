@@ -320,7 +320,7 @@ li, tr { page-break-inside: avoid; }
 <li><a href="#131-datetime-の中の-4-つの道具">13.1 datetime の中の 4 つの道具</a></li>
 <li><a href="#132-今日の日付と文字との行き来">13.2 今日の日付と、文字との行き来</a></li>
 <li><a href="#133-timedelta-で日を足し引きする">13.3 timedelta で日を足し引きする</a></li>
-<li><a href="#134-datetime-と-date-の違い15-巻-b-23">13.4 datetime と date の違い（15 巻 B-23）</a></li>
+<li><a href="#134-datetime-と-date-の違い前の-b-23">13.4 datetime と date の違い（前の B-23）</a></li>
 <li><a href="#135-時差utc-と日本時間">13.5 時差（UTC と日本時間）</a></li>
 </ul>
 </li>
@@ -855,7 +855,7 @@ None False
 </code></pre></div></div>
 
 <p>空の文字 <code>''</code>・<code>0</code>・<code>None</code>・空の並び <code>[]</code> は、いいえと見なされます。このおかげで、次のような短い書き方ができます。</p>
-<div class="code-title">kosu/views/kosu_views.py（1711〜1714 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（1681〜1684 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">day</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">&#39;date&#39;</span><span class="p">)</span>
     <span class="k">if</span> <span class="ow">not</span> <span class="n">day</span><span class="p">:</span>
@@ -957,7 +957,7 @@ None False
 <h2 id="5-文字の中に値を入れるfx">5. 文字の中に値を入れる（f"…{x}…"）</h2>
 <h3 id="51-f-を付けた文字">5.1 f を付けた文字</h3>
 <p>文字の前に <code>f</code> を付けると、文字の中の <code>{ }</code> の所に、入れ物の値を入れられます。このアプリでは、画面に出す文・ファイルの名前・列の名前を作るのに、よく使われています（<code>kosu/</code> の中に 92 個）。</p>
-<div class="code-title">kosu/tasks.py（139〜142 行目）</div>
+<div class="code-title">kosu/tasks.py（140〜143 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="c1"># ファイル名に期間を含めて保存する（同じ名前のファイルがあれば上書きされる）</span>
   <span class="n">filename</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;工数データバックアップ_</span><span class="si">{</span><span class="n">start_day</span><span class="si">}</span><span class="s1">_</span><span class="si">{</span><span class="n">end_day</span><span class="si">}</span><span class="s1">.xlsx&#39;</span>
@@ -1187,7 +1187,7 @@ KeyError: &#39;9&#39;
 </table>
 <p>このアプリでは <code>.get(</code> が 228 回出てきます（7 章で見る表からの読み出し <code>objects.get(</code> も含みます）。画面から届いた頼みの中身（<code>request.data</code>）や、ログインの覚え書き（周りの人は「セッション」と呼びます。<code>request.session</code>）も、ひとまとめの値と同じように読めるので、<code>request.data.get('date')</code>・<code>request.session.get('login_No')</code> のような書き方がたくさんあります。</p>
 <p>窓口の処理が画面に返す中身も、ひとまとめの値で作ります。</p>
-<div class="code-title">kosu/views/main_views.py（597〜602 行目）</div>
+<div class="code-title">kosu/views/main_views.py（545〜550 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-31"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
       <span class="s1">&#39;follow_message_list&#39;</span><span class="p">:</span> <span class="n">follow_message_list</span><span class="p">,</span>
@@ -1326,7 +1326,7 @@ KeyError: &#39;9&#39;
 
 <p>（これは形を示すための見本で、このままでは動きません。）<code>elif</code> は「そうでなく、もし」、<code>else</code> は「どれでもなければ」です。<code>elif</code> と <code>else</code> は、無くてもかまいません。</p>
 <p>本物のコードでは、工数集計の窓口が、集計の期間で場合分けしています。</p>
-<div class="code-title">kosu/views/kosu_views.py（1726〜1731 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（1698〜1703 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="c1"># 工数データ確認（集計期間ごとに取得方法を変える）</span>
     <span class="c1"># 日間: 基準日の工数データ1件。無ければ作業内容が空の工数データを用意する（保存しない）</span>
@@ -1536,14 +1536,15 @@ KeyError: &#39;9&#39;
 <p><code>while</code> は使われていないので、この巻では扱いません。<code>for</code> の読み方が分かれば、裏側の繰り返しは全部読めます。</p>
 <h3 id="82-並びから-1-つずつ取り出す">8.2 並びから 1 つずつ取り出す</h3>
 <p><code>for 入れ物 in 並び:</code> と書くと、並びの中の値を 1 つずつ入れ物に入れて、その下の字下げした行を、値の数だけくり返します。</p>
-<div class="code-title">kosu/tasks.py（121〜132 行目）</div>
+<div class="code-title">kosu/tasks.py（120〜133 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="c1"># 工数データを1件ずつ、1行として書き込む</span>
   <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">kosu_data</span><span class="p">:</span>
     <span class="c1"># 見出しと同じ順に値を並べる</span>
-    <span class="c1">#   氏名（name）は人員データへの外部キーのため、str() で氏名の文字列にする（人員が削除済みなら &#39;None&#39;）</span>
+    <span class="c1">#   氏名（name）は人員データへの外部キー。人員の __str__ は「ID_従業員番号:氏名」なので、氏名の項目（.name）を書く</span>
+    <span class="c1">#   （人員が削除済みで外部キーが空なら、空のセル）</span>
     <span class="n">row</span> <span class="o">=</span> <span class="p">[</span>
-      <span class="n">item</span><span class="o">.</span><span class="n">employee_no3</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="p">),</span> <span class="n">item</span><span class="o">.</span><span class="n">def_ver2</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">work_day2</span><span class="p">,</span>
+      <span class="n">item</span><span class="o">.</span><span class="n">employee_no3</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">name</span> <span class="k">if</span> <span class="n">item</span><span class="o">.</span><span class="n">name</span> <span class="k">else</span> <span class="kc">None</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">def_ver2</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">work_day2</span><span class="p">,</span>
       <span class="n">item</span><span class="o">.</span><span class="n">tyoku2</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">time_work</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">detail_work</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">over_time</span><span class="p">,</span>
       <span class="n">item</span><span class="o">.</span><span class="n">breaktime</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">breaktime_over1</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">breaktime_over2</span><span class="p">,</span>
       <span class="n">item</span><span class="o">.</span><span class="n">breaktime_over3</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">work_time</span><span class="p">,</span> <span class="n">item</span><span class="o">.</span><span class="n">judgement</span><span class="p">,</span>
@@ -1568,6 +1569,10 @@ KeyError: &#39;9&#39;
 <tr>
 <td><code>row = [ … ]</code></td>
 <td>1 件分の値を、Excel の列の順に並べた並びを作ります</td>
+</tr>
+<tr>
+<td><code>item.name.name if item.name else None</code></td>
+<td>人員のデータがあれば、その氏名。人員が消されて空なら、空のセル（<code>None</code>）にします</td>
 </tr>
 <tr>
 <td><code>ws.append(row)</code></td>
@@ -1728,7 +1733,7 @@ KeyError: &#39;9&#39;
 </tbody>
 </table>
 <p>班員 MENU で、班員の工数の入れ忘れを探す所に <code>break</code> があります。</p>
-<div class="code-title">kosu/views/main_views.py（573〜591 行目）</div>
+<div class="code-title">kosu/views/main_views.py（521〜539 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      <span class="c1"># 班員ごとに工数未入力確認</span>
       <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">valid_member_numbers</span><span class="p">:</span>
@@ -1777,7 +1782,7 @@ KeyError: &#39;9&#39;
 </div>
 <p><code>break</code> がやめるのは、<strong>いちばん内側の繰り返しだけ</strong> です。外の繰り返し（班員ごと）は続きます。そのため、お知らせは 1 人につき 1 つまでになります。</p>
 <p><code>continue</code> は、Excel を読み込む所に出てきます。</p>
-<div class="code-title">kosu/tasks.py（228〜238 行目）</div>
+<div class="code-title">kosu/tasks.py（229〜239 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-55"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="n">ws</span><span class="o">.</span><span class="n">max_row</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
       <span class="c1"># 従業員番号（1列目）と就業日（4列目）を取得</span>
@@ -2157,7 +2162,7 @@ KeyError: &#39;9&#39;
 </table>
 </div>
 <p>設計図から 1 つ作るには、<code>設計図の名前()</code> と書きます。工数集計の窓口では、表の形の決まりから、保存しない工数データを 1 件作っています。</p>
-<div class="code-title">kosu/views/kosu_views.py（1731〜1735 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（1703〜1707 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-66"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      <span class="k">if</span> <span class="n">kosu_query_set</span><span class="o">.</span><span class="n">first</span><span class="p">()</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">kosu_data</span> <span class="o">=</span> <span class="n">Business_Time_graph</span><span class="p">()</span>
@@ -2456,7 +2461,7 @@ KeyError: &#39;9&#39;
 <p>「確かめる手順」と「返事を作る手順」を分けて、確かめる側は <code>raise</code> で知らせ、窓口の側が <code>except</code> で受け止める、という分担です。</p>
 <h3 id="124-何でも受け止める-except-exception">12.4 何でも受け止める except Exception</h3>
 <p><code>except Exception as e:</code> と書くと、ほとんど全部のエラーを受け止めます。</p>
-<div class="code-title">kosu/views/main_views.py（1310〜1326 行目）</div>
+<div class="code-title">kosu/views/main_views.py（1225〜1241 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-74"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">LOG_FILE_PATH</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">settings</span><span class="o">.</span><span class="n">BASE_DIR</span><span class="p">,</span> <span class="s1">&#39;web_console.log&#39;</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
@@ -2724,9 +2729,9 @@ TypeError: &#39;NoneType&#39; object is not subscriptable
 
 <p>12 月だけは、次の月が次の年の 1 月になるので、場合分けしています。</p>
 <div class="box memo">
-<p>同じ「月の最後の日」を求めるコードが、<code>team_views.py</code>・<code>team_utils.py</code>・<code>kosu_views.py</code> に、少しずつ違う書き方で何か所もあります。まとめる直し方は、<a href="15_直すべき所と直し方.html#65-d-12-同じコードの繰り返しがまだ-3-種類ある">15 巻の D-12</a> にあります。</p>
+<p>同じ「月の最後の日」を求めるコードが、<code>team_views.py</code>・<code>team_utils.py</code> に、少しずつ違う書き方で残っています。<code>kosu_views.py</code> の 3 か所は、12 月 15 日の版で、Python に最初から入っている <code>calendar.monthrange(年, 月)[1]</code>（その月の日数を返す）にまとめられました。ほかの所も、同じ書き方にそろえると読みやすくなります。</p>
 </div>
-<h3 id="134-datetime-と-date-の違い15-巻-b-23">13.4 datetime と date の違い（15 巻 B-23）</h3>
+<h3 id="134-datetime-と-date-の違い前の-b-23">13.4 datetime と date の違い（前の B-23）</h3>
 <p><strong>日時（datetime）と日付（date）は、見た目が似ていても、別の種類の値です。</strong> 見本で比べます。</p>
 <div class="codehilite"><div class="code-wrap" id="code-81"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kn">import</span><span class="w"> </span><span class="nn">datetime</span>
 <span class="n">d</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="s1">&#39;2026-11-10&#39;</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
@@ -2770,19 +2775,21 @@ True
 </tbody>
 </table>
 </div>
-<p>データの置き場の「就業日」（<code>work_day2</code>）の列は、<strong>日付</strong> の列です（08 巻）。ここに日時を入れると、困ったことが起きます。工数集計の窓口の、次の所です。</p>
-<div class="code-title">kosu/views/kosu_views.py（1718〜1721 行目）</div>
+<p>データの置き場の「就業日」（<code>work_day2</code>）の列は、<strong>日付</strong> の列です（08 巻）。ここに日時を入れると、困ったことが起きます。</p>
+<p>工数集計の窓口は、前（2026 年 12 月 9 日の版まで）は <code>strptime</code> の後ろに <code>.date()</code> が付いていませんでした。そのため <code>day_object</code> は <strong>日時</strong> でした。その日に工数データが無い時、この窓口は空の工数データを作り、就業日に <code>day_object</code> を入れます（10.5 で見た所）。すると、返事を作る所（形の変換係）が「日付の列に日時が入っている」として断り、画面には 500 が返っていました。これが 15 巻の B-23「工数集計で、データが無い日・月・年を選ぶと、エラー（500）になる」です。</p>
+<p>12 月 15 日の版で直り、今は次のように <code>.date()</code> が付いています。</p>
+<div class="code-title">kosu/views/kosu_views.py（1688〜1693 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-83"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="k">try</span><span class="p">:</span>
-      <span class="n">day_object</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span>
+      <span class="c1"># .date() で、日時（datetime）ではなく日付（date）にする</span>
+      <span class="c1">#   （日時のままだと、データが無い時に作る空の工数データの就業日に日時が入り、返事を作る所で 500 になる）</span>
+      <span class="n">day_object</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">day</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
     <span class="k">except</span> <span class="p">(</span><span class="ne">TypeError</span><span class="p">,</span> <span class="ne">ValueError</span><span class="p">):</span>
       <span class="k">return</span> <span class="n">Response</span><span class="p">({</span><span class="s1">&#39;status&#39;</span><span class="p">:</span> <span class="s1">&#39;error&#39;</span><span class="p">,</span> <span class="s1">&#39;message&#39;</span><span class="p">:</span> <span class="s1">&#39;日付が正しくありません。&#39;</span><span class="p">},</span> <span class="n">status</span><span class="o">=</span><span class="n">status</span><span class="o">.</span><span class="n">HTTP_400_BAD_REQUEST</span><span class="p">)</span>
 </code></pre></div></div>
 
-<p><code>day_object</code> は <code>strptime</code> で作ったので、<strong>日時</strong> です（<code>.date()</code> が付いていません）。その日に工数データが無い時、この窓口は空の工数データを作り、就業日に <code>day_object</code> を入れます（10.5 で見た 1731〜1735 行目）。すると、返事を作る所（形の変換係）が「日付の列に日時が入っている」として断り、画面には 500 が返ります。</p>
-<p>これが <a href="15_直すべき所と直し方.html#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる">15 巻の B-23「工数集計で、データが無い日・月・年を選ぶと、エラー（500）になる」</a> です。直し方は 15 巻に書いてあります。</p>
 <p>同じ「文字から日付を作る」でも、<code>tasks.py</code> では <code>.date()</code> を付けて、日付にしています。</p>
-<div class="code-title">kosu/tasks.py（1320〜1322 行目）</div>
+<div class="code-title">kosu/tasks.py（1322〜1324 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-84"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="c1"># 開始日・終了日の文字列（&quot;YYYY-MM-DD&quot;）を日付型（datetime.date）に変換</span>
   <span class="n">start_date</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">datetime</span><span class="o">.</span><span class="n">strptime</span><span class="p">(</span><span class="n">start_day</span><span class="p">,</span> <span class="s1">&#39;%Y-%m-</span><span class="si">%d</span><span class="s1">&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">date</span><span class="p">()</span>
@@ -2906,7 +2913,7 @@ True
   <span class="n">ws</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">headers</span><span class="p">)</span>
 </code></pre></div></div>
 
-<div class="code-title">kosu/tasks.py（134〜145 行目）</div>
+<div class="code-title">kosu/tasks.py（135〜146 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-89"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="c1"># 保存先のフォルダ（settings.MEDIA_ROOT = プロジェクト直下の media）が無ければ作成する</span>
   <span class="n">media_dir</span> <span class="o">=</span> <span class="n">settings</span><span class="o">.</span><span class="n">MEDIA_ROOT</span>
@@ -2967,7 +2974,7 @@ True
 <p><code>wb.create_sheet(title=…)</code> で人員の氏名の名前のシートを足し、<code>cell(row=1, column=1, value=…)</code> で、1 行目・1 列目（A1 のセル）に見出しを書いています。行も列も <strong>1 から</strong> 数えます（並びの番号が 0 からなのと違うので、注意します）。</p>
 <h3 id="143-excel-を読む">14.3 Excel を読む</h3>
 <p>バックアップの Excel を読み込んで、データの置き場に戻す（ロードする）手順の始まりです。</p>
-<div class="code-title">kosu/tasks.py（202〜225 行目）</div>
+<div class="code-title">kosu/tasks.py（203〜226 行目）</div>
 
 <div class="codehilite"><div class="code-wrap" id="code-91"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">def</span><span class="w"> </span><span class="nf">load_kosu_file</span><span class="p">(</span><span class="n">file_path</span><span class="p">):</span>
   <span class="k">try</span><span class="p">:</span>
@@ -3420,7 +3427,7 @@ True
 <li>表の形の決まりも窓口の処理も、設計図（<code>class</code>）で書かれている。かっこの中の設計図を受け継ぎ、違う所だけを書いている</li>
 <li><code>from .〇〇</code> は同じフォルダ、<code>from ..〇〇</code> は 1 つ上のフォルダから借りる</li>
 <li>うまくいかない時は <code>try</code>・<code>except</code> で受け止め、<code>raise</code> で知らせる。エラーの知らせは、いちばん下の行から読む</li>
-<li><code>strptime</code> で作った物は日時（datetime）。日付（date）の列には <code>.date()</code> を付けた日付を使う（15 巻 B-23）</li>
+<li><code>strptime</code> で作った物は日時（datetime）。日付（date）の列には <code>.date()</code> を付けた日付を使う（前の B-23。12 月 15 日に直った）</li>
 </ul>
 </div>
 <div class="nextnav">

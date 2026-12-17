@@ -94,7 +94,7 @@
     - [13.1 datetime の中の 4 つの道具](#131-datetime-の中の-4-つの道具)
     - [13.2 今日の日付と、文字との行き来](#132-今日の日付と文字との行き来)
     - [13.3 timedelta で日を足し引きする](#133-timedelta-で日を足し引きする)
-    - [13.4 datetime と date の違い（15 巻 B-23）](#134-datetime-と-date-の違い15-巻-b-23)
+    - [13.4 datetime と date の違い（前の B-23）](#134-datetime-と-date-の違い前の-b-23)
     - [13.5 時差（UTC と日本時間）](#135-時差utc-と日本時間)
 - [14. Excel を読み書きする部品（openpyxl）](#14-excel-を読み書きする部品openpyxl)
     - [14.1 どこで使われているか](#141-どこで使われているか)
@@ -544,7 +544,7 @@ None False
 
 空の文字 `''`・`0`・`None`・空の並び `[]` は、いいえと見なされます。このおかげで、次のような短い書き方ができます。
 
-<div class="code-title">kosu/views/kosu_views.py（1711〜1714 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（1681〜1684 行目）</div>
 
 ```python
     day = request.data.get('date')
@@ -604,7 +604,7 @@ print(len(s))
 
 文字の前に `f` を付けると、文字の中の `{ }` の所に、入れ物の値を入れられます。このアプリでは、画面に出す文・ファイルの名前・列の名前を作るのに、よく使われています（`kosu/` の中に 92 個）。
 
-<div class="code-title">kosu/tasks.py（139〜142 行目）</div>
+<div class="code-title">kosu/tasks.py（140〜143 行目）</div>
 
 ```python
   # ファイル名に期間を含めて保存する（同じ名前のファイルがあれば上書きされる）
@@ -790,7 +790,7 @@ KeyError: '9'
 
 窓口の処理が画面に返す中身も、ひとまとめの値で作ります。
 
-<div class="code-title">kosu/views/main_views.py（597〜602 行目）</div>
+<div class="code-title">kosu/views/main_views.py（545〜550 行目）</div>
 
 ```python
     response_data = {
@@ -901,7 +901,7 @@ else:
 
 本物のコードでは、工数集計の窓口が、集計の期間で場合分けしています。
 
-<div class="code-title">kosu/views/kosu_views.py（1726〜1731 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（1698〜1703 行目）</div>
 
 ```python
     # 工数データ確認（集計期間ごとに取得方法を変える）
@@ -1041,15 +1041,17 @@ else:
 
 `for 入れ物 in 並び:` と書くと、並びの中の値を 1 つずつ入れ物に入れて、その下の字下げした行を、値の数だけくり返します。
 
-<div class="code-title">kosu/tasks.py（121〜132 行目）</div>
+<div class="code-title">kosu/tasks.py（120〜133 行目）</div>
 
 ```python
+
   # 工数データを1件ずつ、1行として書き込む
   for item in kosu_data:
     # 見出しと同じ順に値を並べる
-    #   氏名（name）は人員データへの外部キーのため、str() で氏名の文字列にする（人員が削除済みなら 'None'）
+    #   氏名（name）は人員データへの外部キー。人員の __str__ は「ID_従業員番号:氏名」なので、氏名の項目（.name）を書く
+    #   （人員が削除済みで外部キーが空なら、空のセル）
     row = [
-      item.employee_no3, str(item.name), item.def_ver2, item.work_day2,
+      item.employee_no3, item.name.name if item.name else None, item.def_ver2, item.work_day2,
       item.tyoku2, item.time_work, item.detail_work, item.over_time,
       item.breaktime, item.breaktime_over1, item.breaktime_over2,
       item.breaktime_over3, item.work_time, item.judgement,
@@ -1064,6 +1066,7 @@ else:
 |---|---|
 | `for item in kosu_data:` | 工数データを 1 件ずつ `item` に入れて、下の行をくり返します |
 | `row = [ … ]` | 1 件分の値を、Excel の列の順に並べた並びを作ります |
+| `item.name.name if item.name else None` | 人員のデータがあれば、その氏名。人員が消されて空なら、空のセル（`None`）にします |
 | `ws.append(row)` | その並びを、Excel の新しい 1 行として書きます（14 章） |
 
 </div>
@@ -1205,7 +1208,7 @@ for start, end in zip(['08:00', '10:00'], ['10:00', '10:10']):
 
 班員 MENU で、班員の工数の入れ忘れを探す所に `break` があります。
 
-<div class="code-title">kosu/views/main_views.py（573〜591 行目）</div>
+<div class="code-title">kosu/views/main_views.py（521〜539 行目）</div>
 
 ```python
       # 班員ごとに工数未入力確認
@@ -1243,7 +1246,7 @@ for start, end in zip(['08:00', '10:00'], ['10:00', '10:10']):
 
 `continue` は、Excel を読み込む所に出てきます。
 
-<div class="code-title">kosu/tasks.py（228〜238 行目）</div>
+<div class="code-title">kosu/tasks.py（229〜239 行目）</div>
 
 ```python
     for i in range(2, ws.max_row + 1):
@@ -1524,7 +1527,7 @@ class CustomPagination(PageNumberPagination):
 
 設計図から 1 つ作るには、`設計図の名前()` と書きます。工数集計の窓口では、表の形の決まりから、保存しない工数データを 1 件作っています。
 
-<div class="code-title">kosu/views/kosu_views.py（1731〜1735 行目）</div>
+<div class="code-title">kosu/views/kosu_views.py（1703〜1707 行目）</div>
 
 ```python
       if kosu_query_set.first() is None:
@@ -1744,7 +1747,7 @@ def parse_year_month(data):
 
 `except Exception as e:` と書くと、ほとんど全部のエラーを受け止めます。
 
-<div class="code-title">kosu/views/main_views.py（1310〜1326 行目）</div>
+<div class="code-title">kosu/views/main_views.py（1225〜1241 行目）</div>
 
 ```python
     LOG_FILE_PATH = os.path.join(settings.BASE_DIR, 'web_console.log')
@@ -1931,11 +1934,11 @@ print(datetime.date(2027, 1, 1) - datetime.timedelta(days=1))
 
 <div class="box memo" markdown="1">
 
-同じ「月の最後の日」を求めるコードが、`team_views.py`・`team_utils.py`・`kosu_views.py` に、少しずつ違う書き方で何か所もあります。まとめる直し方は、[15 巻の D-12](./15_直すべき所と直し方.md#65-d-12-同じコードの繰り返しがまだ-3-種類ある) にあります。
+同じ「月の最後の日」を求めるコードが、`team_views.py`・`team_utils.py` に、少しずつ違う書き方で残っています。`kosu_views.py` の 3 か所は、12 月 15 日の版で、Python に最初から入っている `calendar.monthrange(年, 月)[1]`（その月の日数を返す）にまとめられました。ほかの所も、同じ書き方にそろえると読みやすくなります。
 
 </div>
 
-### 13.4 datetime と date の違い（15 巻 B-23）
+### 13.4 datetime と date の違い（前の B-23）
 
 **日時（datetime）と日付（date）は、見た目が似ていても、別の種類の値です。** 見本で比べます。
 
@@ -1966,24 +1969,26 @@ True
 
 </div>
 
-データの置き場の「就業日」（`work_day2`）の列は、**日付** の列です（08 巻）。ここに日時を入れると、困ったことが起きます。工数集計の窓口の、次の所です。
+データの置き場の「就業日」（`work_day2`）の列は、**日付** の列です（08 巻）。ここに日時を入れると、困ったことが起きます。
 
-<div class="code-title">kosu/views/kosu_views.py（1718〜1721 行目）</div>
+工数集計の窓口は、前（2026 年 12 月 9 日の版まで）は `strptime` の後ろに `.date()` が付いていませんでした。そのため `day_object` は **日時** でした。その日に工数データが無い時、この窓口は空の工数データを作り、就業日に `day_object` を入れます（10.5 で見た所）。すると、返事を作る所（形の変換係）が「日付の列に日時が入っている」として断り、画面には 500 が返っていました。これが 15 巻の B-23「工数集計で、データが無い日・月・年を選ぶと、エラー（500）になる」です。
+
+12 月 15 日の版で直り、今は次のように `.date()` が付いています。
+
+<div class="code-title">kosu/views/kosu_views.py（1688〜1693 行目）</div>
 
 ```python
     try:
-      day_object = datetime.datetime.strptime(day, '%Y-%m-%d')
+      # .date() で、日時（datetime）ではなく日付（date）にする
+      #   （日時のままだと、データが無い時に作る空の工数データの就業日に日時が入り、返事を作る所で 500 になる）
+      day_object = datetime.datetime.strptime(day, '%Y-%m-%d').date()
     except (TypeError, ValueError):
       return Response({'status': 'error', 'message': '日付が正しくありません。'}, status=status.HTTP_400_BAD_REQUEST)
 ```
 
-`day_object` は `strptime` で作ったので、**日時** です（`.date()` が付いていません）。その日に工数データが無い時、この窓口は空の工数データを作り、就業日に `day_object` を入れます（10.5 で見た 1731〜1735 行目）。すると、返事を作る所（形の変換係）が「日付の列に日時が入っている」として断り、画面には 500 が返ります。
-
-これが [15 巻の B-23「工数集計で、データが無い日・月・年を選ぶと、エラー（500）になる」](./15_直すべき所と直し方.md#53-b-23-工数集計でデータが無い日月年を選ぶとエラー500になる) です。直し方は 15 巻に書いてあります。
-
 同じ「文字から日付を作る」でも、`tasks.py` では `.date()` を付けて、日付にしています。
 
-<div class="code-title">kosu/tasks.py（1320〜1322 行目）</div>
+<div class="code-title">kosu/tasks.py（1322〜1324 行目）</div>
 
 ```python
   # 開始日・終了日の文字列（"YYYY-MM-DD"）を日付型（datetime.date）に変換
@@ -2088,7 +2093,7 @@ def generate_kosu_backup(start_day, end_day):
   ws.append(headers)
 ```
 
-<div class="code-title">kosu/tasks.py（134〜145 行目）</div>
+<div class="code-title">kosu/tasks.py（135〜146 行目）</div>
 
 ```python
   # 保存先のフォルダ（settings.MEDIA_ROOT = プロジェクト直下の media）が無ければ作成する
@@ -2136,7 +2141,7 @@ def generate_kosu_backup(start_day, end_day):
 
 バックアップの Excel を読み込んで、データの置き場に戻す（ロードする）手順の始まりです。
 
-<div class="code-title">kosu/tasks.py（202〜225 行目）</div>
+<div class="code-title">kosu/tasks.py（203〜226 行目）</div>
 
 ```python
 def load_kosu_file(file_path):
@@ -2328,7 +2333,7 @@ openpyxl は、時差の印が付いた日時をそのままセルに書けま�
 - 表の形の決まりも窓口の処理も、設計図（`class`）で書かれている。かっこの中の設計図を受け継ぎ、違う所だけを書いている
 - `from .〇〇` は同じフォルダ、`from ..〇〇` は 1 つ上のフォルダから借りる
 - うまくいかない時は `try`・`except` で受け止め、`raise` で知らせる。エラーの知らせは、いちばん下の行から読む
-- `strptime` で作った物は日時（datetime）。日付（date）の列には `.date()` を付けた日付を使う（15 巻 B-23）
+- `strptime` で作った物は日時（datetime）。日付（date）の列には `.date()` を付けた日付を使う（前の B-23。12 月 15 日に直った）
 
 </div>
 
