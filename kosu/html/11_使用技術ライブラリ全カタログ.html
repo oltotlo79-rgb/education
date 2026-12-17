@@ -313,7 +313,7 @@ li, tr { page-break-inside: avoid; }
 <tbody>
 <tr>
 <td>自分で書かずに済む。Excel の形のような、細かい決まりの多いことも任せられる</td>
-<td>部品には少しずつ新しい版が出る。古い版のままだと、安全の直しが出なくなる（今の Django がそう。<a href="15_直すべき所と直し方.html#64-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）</td>
+<td>部品には少しずつ新しい版が出る。古い版のままだと、安全の直しが出なくなる（今の Django がそう。<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）</td>
 </tr>
 <tr>
 <td>世界中の人が使うので、不具合が見つかりやすく、直りやすい</td>
@@ -693,7 +693,7 @@ jsonfield==3.2.0
 </tr>
 <tr>
 <td>気を付けること</td>
-<td>4.2 系は、安全の直しが 2026 年 4 月で終わった。<a href="15_直すべき所と直し方.html#64-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a></td>
+<td>4.2 系は、安全の直しが 2026 年 4 月で終わった。<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a></td>
 </tr>
 </tbody>
 </table>
@@ -997,7 +997,7 @@ jsonfield==3.2.0
 </tr>
 <tr>
 <td>気を付けること</td>
-<td>Django を 5.1 以上に上げる時、305 行目の書き方が使えなくなる（<a href="15_直すべき所と直し方.html#64-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）</td>
+<td>Django を 5.1 以上に上げる時、305 行目の書き方が使えなくなる（<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）</td>
 </tr>
 </tbody>
 </table>
@@ -1432,7 +1432,7 @@ jsonfield==3.2.0
 </table>
 </div>
 <div class="box memo">
-<p>一覧の 30〜46 行目の <code>eslintConfig</code> と <code>browserslist</code> は、前の画面側の道具（react-scripts）のころの設定の名残です。今の道具は読んでいません（<a href="15_直すべき所と直し方.html#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a>）。</p>
+<p>一覧の 30〜46 行目の <code>eslintConfig</code> と <code>browserslist</code> は、前の画面側の道具（react-scripts）のころの設定の名残です。今の道具は読んでいません（<a href="15_直すべき所と直し方.html#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a>）。</p>
 </div>
 <h3 id="42-react-と-react-dom--画面の土台">4.2 react と react-dom ― 画面の土台</h3>
 <p><strong>React</strong>（リアクト。画面を部品の組み合わせで作る道具の名前）は、画面側の土台です。</p>
@@ -1865,7 +1865,7 @@ jsonfield==3.2.0
 </table>
 </div>
 <div class="box warn">
-<p><code>@testing-library/react</code> の 16 版は、<code>@testing-library/dom</code> という部品を「別に入れておくこと」と決めています。今の一覧からは外れていますが、npm が自動で入れているので動いています（<a href="15_直すべき所と直し方.html#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a> で、一覧に戻す直し方を書いています）。</p>
+<p><code>@testing-library/react</code> の 16 版は、<code>@testing-library/dom</code> という部品を「別に入れておくこと」と決めています。今の一覧からは外れていますが、npm が自動で入れているので動いています（<a href="15_直すべき所と直し方.html#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a> で、一覧に戻す直し方を書いています）。</p>
 </div>
 <h3 id="410-一覧と記録の食い違い15-巻-d-7">4.10 一覧と記録の食い違い（15 巻 D-7）</h3>
 <p>2026 年 11 月 25 日に、使っていない部品が一覧（<code>package.json</code>）から外されました。でも、記録（<code>package-lock.json</code>）は作り直されていません。記録のいちばん上（一覧の写しの所）には、外した次の 9 個がまだ書いてあります。</p>
@@ -1909,7 +1909,7 @@ jsonfield==3.2.0
 <li>外した部品（@fullcalendar・dayjs・react-calendar・web-vitals・@types/jest）は、入る物に入っていませんでした。</li>
 <li>@testing-library/dom は入りました（@testing-library/react が求めるため）。</li>
 </ul>
-<p>今すぐ困ることはありませんが、一覧と記録は同じにしておくのが決まりです。直し方は <a href="15_直すべき所と直し方.html#63-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a> にあります。</p>
+<p>今すぐ困ることはありませんが、一覧と記録は同じにしておくのが決まりです。直し方は <a href="15_直すべき所と直し方.html#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">15 巻の D-7</a> にあります。</p>
 <div class="box memo">
 <p>アプリの中の説明書き <code>CLAUDE.md</code> の「使っている道具」の所には、今は使っていない FullCalendar と Django-Q が書いてあります（Django-Q も、11 月 25 日に裏側の一覧から外されました）。<code>frontend/README.md</code> も、前の道具（Create React App）のころのままです。<strong>説明書きより、一覧のファイルとコードを信じます。</strong></p>
 </div>
@@ -2042,7 +2042,7 @@ frontend/node_modules/
 <h3 id="61-なぜ上げるのか">6.1 なぜ上げるのか</h3>
 <p>部品の版を上げる理由は、主に 3 つです。</p>
 <ol>
-<li><strong>安全の直しを受け取るため。</strong> 古い版には、安全の直しが出なくなります（今の Django 4.2 がそう。<a href="15_直すべき所と直し方.html#64-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）。</li>
+<li><strong>安全の直しを受け取るため。</strong> 古い版には、安全の直しが出なくなります（今の Django 4.2 がそう。<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）。</li>
 <li><strong>不具合の直しを受け取るため。</strong></li>
 <li><strong>ほかの部品・道具に合わせるため。</strong> Python や Node.js を新しくすると、古い部品が動かないことがあります。</li>
 </ol>
@@ -2243,7 +2243,7 @@ ModuleNotFoundError: No module named &#39;pytz&#39;
 </div>
 <p>知らせの上の方を読むと、<code>hozen_another/urls.py</code>（34 行目）→ <code>kosu/urls.py</code>（35 行目）→ <code>kosu/views/asynchronous_views.py</code>（58 行目）→ <code>kosu/tasks.py</code>（42 行目）の順に読まれて止まったことが分かります。行き先の表が読めないので、どの窓口も使えません。</p>
 <div class="box point">
-<p>djangorestframework を 3.15 以上に上げる時は、<strong>同じ取り込みのお願いの中で、<code>requirements.txt</code> に <code>pytz</code> の行を足します</strong>（または、tasks.py を Python に最初から入っている <code>zoneinfo</code> で書き直します）。どちらにするかは、<a href="15_直すべき所と直し方.html#64-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a> の進め方と一緒に決めます。</p>
+<p>djangorestframework を 3.15 以上に上げる時は、<strong>同じ取り込みのお願いの中で、<code>requirements.txt</code> に <code>pytz</code> の行を足します</strong>（または、tasks.py を Python に最初から入っている <code>zoneinfo</code> で書き直します）。どちらにするかは、<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a> の進め方と一緒に決めます。</p>
 </div>
 <h3 id="68-一緒に上げる組">6.8 一緒に上げる組</h3>
 <p>次の部品は、互いに版を決め合っているので、組で考えます。</p>
