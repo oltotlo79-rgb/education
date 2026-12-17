@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 400" width="720" height="400" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>Excel とデータの置き場</title><defs></defs><rect x="0" y="0" width="720" height="400" fill="#ffffff"/><rect x="10" y="10" width="340" height="250" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#374151">Excel のブック</text>
+<rect x="30" y="70" width="100" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="80.0" y="89.7" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="700">従業員番号</text>
+<rect x="130" y="70" width="110" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="185.0" y="89.7" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="700">氏名</text>
+<rect x="240" y="70" width="80" height="30" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="280.0" y="89.7" font-size="13" fill="#1f2937" text-anchor="middle" font-weight="700">ショップ</text>
+<rect x="30" y="100" width="100" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="80.0" y="119.7" font-size="13" fill="#1f2937" text-anchor="middle">12345</text>
+<rect x="130" y="100" width="110" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="185.0" y="119.7" font-size="13" fill="#1f2937" text-anchor="middle">山田 太郎</text>
+<rect x="240" y="100" width="80" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="280.0" y="119.7" font-size="13" fill="#1f2937" text-anchor="middle">W1</text>
+<rect x="30" y="130" width="100" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="80.0" y="149.7" font-size="13" fill="#1f2937" text-anchor="middle">23456</text>
+<rect x="130" y="130" width="110" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="185.0" y="149.7" font-size="13" fill="#1f2937" text-anchor="middle">鈴木 花子</text>
+<rect x="240" y="130" width="80" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="280.0" y="149.7" font-size="13" fill="#1f2937" text-anchor="middle">P</text>
+<rect x="30" y="186" width="60" height="26" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="60.0" y="203.5" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700">人員</text>
+<rect x="94" y="186" width="60" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="124.0" y="203.5" font-size="12.5" fill="#1f2937" text-anchor="middle">工数</text>
+<rect x="158" y="186" width="60" height="26" fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="188.0" y="203.5" font-size="12.5" fill="#1f2937" text-anchor="middle">班員</text>
+<text x="30" y="236.0" font-size="12.5" fill="#4b5563" text-anchor="start">↑ シート（下のつまみで切りかえる）</text>
+<rect x="370" y="10" width="340" height="250" rx="16" fill="#fff6e0" fill-opacity="0.55" stroke="#b7791f" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="384" y="31" font-size="13" font-weight="700" fill="#8a5a12">データの置き場（PostgreSQL）</text>
+<text x="390" y="58.0" font-size="13" fill="#8a5a12" text-anchor="start" font-weight="700">表 kosu_member（人員）</text>
+<rect x="390" y="70" width="100" height="30" fill="#fde9b8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="440.0" y="89.5" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">employee_no</text>
+<rect x="490" y="70" width="110" height="30" fill="#fde9b8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="545.0" y="89.5" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">name</text>
+<rect x="600" y="70" width="80" height="30" fill="#fde9b8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="640.0" y="89.5" font-size="12.5" fill="#1f2937" text-anchor="middle" font-weight="700" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">shop</text>
+<rect x="390" y="100" width="100" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="440.0" y="119.7" font-size="13" fill="#1f2937" text-anchor="middle">12345</text>
+<rect x="490" y="100" width="110" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="545.0" y="119.7" font-size="13" fill="#1f2937" text-anchor="middle">山田 太郎</text>
+<rect x="600" y="100" width="80" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="640.0" y="119.7" font-size="13" fill="#1f2937" text-anchor="middle">W1</text>
+<rect x="390" y="130" width="100" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="440.0" y="149.7" font-size="13" fill="#1f2937" text-anchor="middle">23456</text>
+<rect x="490" y="130" width="110" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="545.0" y="149.7" font-size="13" fill="#1f2937" text-anchor="middle">鈴木 花子</text>
+<rect x="600" y="130" width="80" height="30" fill="#ffffff" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="640.0" y="149.7" font-size="13" fill="#1f2937" text-anchor="middle">P</text>
+<text x="390" y="200.0" font-size="12.5" fill="#4b5563" text-anchor="start">ほかに 8 つの表がある</text>
+<text x="390" y="220.0" font-size="12.5" fill="#4b5563" text-anchor="start">（工数データ・班員・問い合わせ など）</text>
+<rect x="12" y="290" width="166" height="64" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="95.0" y="317.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">ブック＝データの置き場</text>
+<text x="95.0" y="340.2" font-size="12.5" fill="#4b5563" text-anchor="middle">アプリ全体で 1 つ</text>
+<rect x="189" y="290" width="166" height="64" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="272.0" y="317.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">シート＝表</text>
+<text x="272.0" y="340.2" font-size="12.5" fill="#4b5563" text-anchor="middle">このアプリは 9 つ</text>
+<rect x="366" y="290" width="166" height="64" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="449.0" y="317.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">見出し＝列</text>
+<text x="449.0" y="340.2" font-size="12.5" fill="#4b5563" text-anchor="middle">値の種類が決まっている</text>
+<rect x="543" y="290" width="166" height="64" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="626.0" y="317.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">1 行＝行</text>
+<text x="626.0" y="340.2" font-size="12.5" fill="#4b5563" text-anchor="middle">1 人分・1 日分など</text>
+<text x="360" y="384.0" font-size="12.5" fill="#4b5563" text-anchor="middle">Excel と違い、列ごとに「数だけ」「日付だけ」などの決まりがある</text></svg>

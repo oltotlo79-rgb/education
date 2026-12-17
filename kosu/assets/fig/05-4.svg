@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>人員一覧の画面が動く順番</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="560" fill="#ffffff"/><rect x="70" y="20" width="460" height="70" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="86" y="51.0" font-size="14.5" font-weight="700" fill="#1d4f86" text-anchor="start">画面が出る</text>
+<text x="86" y="73.5" font-size="12" fill="#4b5563" text-anchor="start">覚える値を最初の値にする。loading が true なので、読み込み中の絵だけ出す</text>
+<circle cx="79" cy="29" r="13" fill="#2b6cb0"/>
+<text x="79" y="33.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="70" y="108" width="460" height="70" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="86" y="139.0" font-size="14.5" font-weight="700" fill="#1d4f86" text-anchor="start">useEffect が動く</text>
+<text x="86" y="161.5" font-size="12" fill="#4b5563" text-anchor="start">読み込んだ直後と、見張っている値が変わった時に fetchData を呼ぶ</text>
+<circle cx="79" cy="117" r="13" fill="#2b6cb0"/>
+<text x="79" y="121.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="70" y="196" width="460" height="70" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="86" y="227.0" font-size="14.5" font-weight="700" fill="#1d4f86" text-anchor="start">窓口に頼む</text>
+<text x="86" y="249.5" font-size="12" fill="#4b5563" text-anchor="start">api.get(&quot;/api/member_list/&quot;) にページの番号と検索の条件を付ける</text>
+<circle cx="79" cy="205" r="13" fill="#2b6cb0"/>
+<text x="79" y="209.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="70" y="284" width="460" height="70" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="86" y="315.0" font-size="14.5" font-weight="700" fill="#1d4f86" text-anchor="start">返事を覚える</text>
+<text x="86" y="337.5" font-size="12" fill="#4b5563" text-anchor="start">results を setData、count と page_size から全部のページ数を計算</text>
+<circle cx="79" cy="293" r="13" fill="#2b6cb0"/>
+<text x="79" y="297.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="70" y="372" width="460" height="70" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="86" y="403.0" font-size="14.5" font-weight="700" fill="#1d4f86" text-anchor="start">表を描き直す</text>
+<text x="86" y="425.5" font-size="12" fill="#4b5563" text-anchor="start">loading が false になり、覚えた値で表とボタンを描く</text>
+<circle cx="79" cy="381" r="13" fill="#2b6cb0"/>
+<text x="79" y="385.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="70" y="460" width="460" height="70" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="86" y="491.0" font-size="14.5" font-weight="700" fill="#1d4f86" text-anchor="start">「検索」・ページのボタン</text>
+<text x="86" y="513.5" font-size="12" fill="#4b5563" text-anchor="start">条件やページの番号を覚え直す（setCurrentPage など）</text>
+<circle cx="79" cy="469" r="13" fill="#2b6cb0"/>
+<text x="79" y="473.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<line x1="300.0" y1="94" x2="300.0" y2="102" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="300.0" y1="182" x2="300.0" y2="190" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="300.0" y1="270" x2="300.0" y2="278" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="300.0" y1="358" x2="300.0" y2="366" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="300.0" y1="446" x2="300.0" y2="454" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="590" y="196" width="150" height="158" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="665.0" y="243.6" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">裏側の窓口</text>
+<text x="665.0" y="267.0" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">member_list</text>
+<text x="665.0" y="285.1" font-size="12.5" fill="#4b5563" text-anchor="middle">人員の表から</text>
+<text x="665.0" y="303.2" font-size="12.5" fill="#4b5563" text-anchor="middle">1 ページ分を</text>
+<text x="665.0" y="321.4" font-size="12.5" fill="#4b5563" text-anchor="middle">選んで返す</text>
+<line x1="534" y1="231" x2="584" y2="231" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="559.0" y="225.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">頼み</text>
+<line x1="584" y1="319" x2="534" y2="319" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="559.0" y="311.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">返事</text>
+<path d="M 66 515 L 30 515 L 30 143 L 62 143" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="36" y="330" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">もう一度</text></svg>

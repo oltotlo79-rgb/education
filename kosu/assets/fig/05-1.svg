@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>frontend フォルダの地図</title><defs></defs><rect x="0" y="0" width="760" height="560" fill="#ffffff"/><rect x="10" y="10" width="740" height="540" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="32" font-size="14" font-weight="700" fill="#374151">frontend/ フォルダ（画面側のすべて）</text>
+<rect x="26" y="48" width="432" height="488" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="40" y="69" font-size="13" font-weight="700" fill="#1d4f86">src/ ― 画面のもと（直すのは、ほとんどここ）</text>
+<rect x="44" y="84" width="396" height="52" rx="12" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="242.0" y="105.5" font-size="14" font-weight="700" fill="#1d3557" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">index.tsx</text>
+<text x="242.0" y="128.5" font-size="12.5" fill="#4b5563" text-anchor="middle">入口と、住所ごとの行き先の表</text>
+<rect x="44" y="150" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="140.0" y="171.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">MainPage</text>
+<text x="140.0" y="193.8" font-size="12" fill="#4b5563" text-anchor="middle">ログイン・メニュー（3）</text>
+<rect x="248" y="150" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="344.0" y="171.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">KosuPage</text>
+<text x="344.0" y="193.8" font-size="12" fill="#4b5563" text-anchor="middle">工数の画面（9）</text>
+<rect x="44" y="212" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="140.0" y="233.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">DefinitionPage</text>
+<text x="140.0" y="255.8" font-size="12" fill="#4b5563" text-anchor="middle">工数区分定義の画面（11）</text>
+<rect x="248" y="212" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="344.0" y="233.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">MemberPage</text>
+<text x="344.0" y="255.8" font-size="12" fill="#4b5563" text-anchor="middle">人員の画面（5）</text>
+<rect x="44" y="274" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="140.0" y="295.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">TeamPage</text>
+<text x="140.0" y="317.8" font-size="12" fill="#4b5563" text-anchor="middle">班員の画面（7）</text>
+<rect x="248" y="274" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="344.0" y="295.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">InquirPage</text>
+<text x="344.0" y="317.8" font-size="12" fill="#4b5563" text-anchor="middle">問い合わせの画面（5）</text>
+<rect x="44" y="336" width="192" height="52" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="140.0" y="357.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">AdministratorPage</text>
+<text x="140.0" y="379.8" font-size="12" fill="#4b5563" text-anchor="middle">管理者の画面（9）</text>
+<rect x="248" y="336" width="192" height="52" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="344.0" y="357.7" font-size="13.5" font-weight="700" fill="#0b6c61" text-anchor="middle">Components</text>
+<text x="344.0" y="379.8" font-size="12" fill="#4b5563" text-anchor="middle">共通の部品（16）</text>
+<rect x="44" y="398" width="192" height="52" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="140.0" y="419.7" font-size="13.5" font-weight="700" fill="#374151" text-anchor="middle">styles</text>
+<text x="140.0" y="441.8" font-size="12" fill="#4b5563" text-anchor="middle">見た目のファイル（60）</text>
+<rect x="248" y="398" width="192" height="52" rx="12" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="344.0" y="419.7" font-size="13.5" font-weight="700" fill="#1d3557" text-anchor="middle">tests</text>
+<text x="344.0" y="441.8" font-size="12" fill="#4b5563" text-anchor="middle">自動の確かめ（65）</text>
+<rect x="44" y="460" width="192" height="52" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="140.0" y="481.7" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">api</text>
+<text x="140.0" y="503.8" font-size="12" fill="#4b5563" text-anchor="middle">窓口に頼む道具（1）</text>
+<rect x="248" y="460" width="192" height="52" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="344.0" y="481.7" font-size="13.5" font-weight="700" fill="#374151" text-anchor="middle">img</text>
+<text x="344.0" y="503.8" font-size="12" fill="#4b5563" text-anchor="middle">画像（10）</text>
+<text x="242" y="526.0" font-size="12" fill="#4b5563" text-anchor="middle">かっこの中の数は、ファイルの数</text>
+<rect x="476" y="52" width="258" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="605.0" y="76.8" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">index.html</text>
+<text x="605.0" y="99.2" font-size="12" fill="#4b5563" text-anchor="middle">最初に読む画面の骨組み</text>
+<rect x="476" y="121" width="258" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="605.0" y="145.9" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">package.json</text>
+<text x="605.0" y="168.2" font-size="12" fill="#4b5563" text-anchor="middle">使う部品と、命令の一覧</text>
+<rect x="476" y="190" width="258" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="605.0" y="214.9" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">vite.config.mts</text>
+<text x="605.0" y="237.2" font-size="12" fill="#4b5563" text-anchor="middle">立ち上げ・組み立ての決まり</text>
+<rect x="476" y="259" width="258" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="605.0" y="283.9" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">tsconfig.json</text>
+<text x="605.0" y="306.1" font-size="12" fill="#4b5563" text-anchor="middle">TypeScript の確かめの決まり</text>
+<rect x="476" y="328" width="258" height="58" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="605.0" y="352.9" font-size="14" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">public/</text>
+<text x="605.0" y="375.1" font-size="12" fill="#4b5563" text-anchor="middle">そのまま配る物（印の絵など）</text>
+<rect x="476" y="397" width="258" height="58" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="605.0" y="421.9" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">build/</text>
+<text x="605.0" y="444.1" font-size="12" fill="#4b5563" text-anchor="middle">組み立てた結果。裏側が配る</text>
+<rect x="476" y="466" width="258" height="58" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="605.0" y="490.9" font-size="14" font-weight="700" fill="#374151" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">dist/</text>
+<text x="605.0" y="513.1" font-size="12" fill="#4b5563" text-anchor="middle">古い組み立ての結果（使わない）</text></svg>
