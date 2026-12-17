@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>本番に出す流れ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="430" fill="#ffffff"/><rect x="20" y="40" width="200" height="74" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="120.0" y="72.8" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">master に送る</text>
+<text x="120.0" y="96.2" font-size="12.5" fill="#4b5563" text-anchor="middle">合流させた時も同じ</text>
+<rect x="20" y="134" width="200" height="74" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="120.0" y="166.8" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">取り込みのお願い</text>
+<text x="120.0" y="190.2" font-size="12.5" fill="#4b5563" text-anchor="middle">確かめだけ流す</text>
+<rect x="20" y="228" width="200" height="74" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="120.0" y="251.8" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">手で動かす</text>
+<text x="120.0" y="275.1" font-size="12.5" fill="#4b5563" text-anchor="middle">Actions の画面の</text>
+<text x="120.0" y="293.2" font-size="12.5" fill="#4b5563" text-anchor="middle">「Run workflow」</text>
+<rect x="262" y="30" width="200" height="282" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="362.0" y="121.5" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">1. test（確かめ）</text>
+<text x="362.0" y="144.9" font-size="12.5" fill="#4b5563" text-anchor="middle">写しを取ってくる</text>
+<text x="362.0" y="163.0" font-size="12.5" fill="#4b5563" text-anchor="middle">Python 3.12 と</text>
+<text x="362.0" y="181.1" font-size="12.5" fill="#4b5563" text-anchor="middle">Node.js 22 を用意</text>
+<text x="362.0" y="199.2" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側の確かめ 349 個</text>
+<text x="362.0" y="217.4" font-size="12.5" fill="#4b5563" text-anchor="middle">画面側の確かめ 534 個</text>
+<text x="362.0" y="235.5" font-size="12.5" fill="#4b5563" text-anchor="middle">画面の組み立て</text>
+<rect x="530" y="30" width="210" height="282" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="635.0" y="121.5" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">2. build-and-deploy</text>
+<text x="635.0" y="144.9" font-size="12.5" fill="#4b5563" text-anchor="middle">写しを取ってくる</text>
+<text x="635.0" y="163.0" font-size="12.5" fill="#4b5563" text-anchor="middle">画面の組み立て</text>
+<text x="635.0" y="181.1" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側の部品を入れる</text>
+<text x="635.0" y="199.2" font-size="12.5" fill="#4b5563" text-anchor="middle">collectstatic</text>
+<text x="635.0" y="217.4" font-size="12.5" fill="#4b5563" text-anchor="middle">zip にまとめる</text>
+<text x="635.0" y="235.5" font-size="12.5" fill="#4b5563" text-anchor="middle">Azure に送る</text>
+<line x1="224" y1="77.0" x2="256" y2="77.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="224" y1="171.0" x2="256" y2="171.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="224" y1="265.0" x2="256" y2="265.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="466" y1="171.0" x2="524" y2="171.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="495.0" y="165.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">全部 OK</text>
+<text x="362.0" y="336.0" font-size="12.5" fill="#9b2424" text-anchor="middle" font-weight="700">1 つでも落ちたら、ここで止まる</text>
+<text x="635.0" y="336.0" font-size="12.5" fill="#9b2424" text-anchor="middle" font-weight="700">お願いの時は動かない</text>
+<rect x="20" y="352" width="720" height="62" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="380.0" y="378.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">しないこと</text>
+<text x="380.0" y="402.2" font-size="12.5" fill="#4b5563" text-anchor="middle">migrate（表の形を変える手順書を本番に当てる）・Azure の設定を変える</text></svg>

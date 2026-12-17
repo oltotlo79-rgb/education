@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 490" width="760" height="490" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>本番の全体</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="490" fill="#ffffff"/><rect x="410" y="14" width="320" height="60" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="570.0" y="39.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">現場の人のブラウザ</text>
+<text x="570.0" y="63.2" font-size="12.5" fill="#4b5563" text-anchor="middle">本番の住所を開いて使う</text>
+<rect x="390" y="92" width="360" height="388" rx="16" fill="#e9eef5" fill-opacity="0.55" stroke="#1d3557" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="404" y="113" font-size="13" font-weight="700" fill="#1d3557">Azure（本番）</text>
+<rect x="410" y="130" width="320" height="100" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="570.0" y="166.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">App Service（裏側のコンピューター）</text>
+<text x="570.0" y="190.1" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側（Django）と、組み立てた画面を</text>
+<text x="570.0" y="208.2" font-size="12.5" fill="#4b5563" text-anchor="middle">いっしょに配る</text>
+<circle cx="419" cy="139" r="13" fill="#2f855a"/>
+<text x="419" y="143.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="410" y="256" width="210" height="64" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="515.0" y="283.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">「環境変数」</text>
+<text x="515.0" y="307.2" font-size="12.5" fill="#4b5563" text-anchor="middle">秘密の設定 7 つ</text>
+<rect x="410" y="362" width="320" height="100" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="570.0" y="398.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">データの置き場（PostgreSQL）</text>
+<text x="570.0" y="422.1" font-size="12.5" fill="#4b5563" text-anchor="middle">9 つの表。Azure が自動で取る</text>
+<text x="570.0" y="440.2" font-size="12.5" fill="#4b5563" text-anchor="middle">バックアップもある（日数は前任者に）</text>
+<circle cx="419" cy="371" r="13" fill="#b7791f"/>
+<text x="419" y="375.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="10" y="92" width="360" height="236" rx="16" fill="#f2eefc" fill-opacity="0.55" stroke="#6b46c1" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="113" font-size="13" font-weight="700" fill="#51339a">GitHub</text>
+<rect x="30" y="130" width="140" height="100" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="100.0" y="157.7" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">保管庫</text>
+<text x="100.0" y="181.1" font-size="12.5" fill="#4b5563" text-anchor="middle">hozen-kosu-React</text>
+<text x="100.0" y="199.2" font-size="12.5" fill="#4b5563" text-anchor="middle">master＝</text>
+<text x="100.0" y="217.3" font-size="12.5" fill="#4b5563" text-anchor="middle">本番の流れ</text>
+<circle cx="39" cy="139" r="13" fill="#6b46c1"/>
+<text x="39" y="143.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="210" y="130" width="145" height="100" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="282.5" y="157.7" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">GitHub Actions</text>
+<text x="282.5" y="181.1" font-size="12.5" fill="#4b5563" text-anchor="middle">確かめが全部</text>
+<text x="282.5" y="199.2" font-size="12.5" fill="#4b5563" text-anchor="middle">通ったら</text>
+<text x="282.5" y="217.3" font-size="12.5" fill="#4b5563" text-anchor="middle">本番に出す</text>
+<circle cx="219" cy="139" r="13" fill="#6b46c1"/>
+<text x="219" y="143.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="210" y="256" width="145" height="60" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="282.5" y="281.8" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">秘密の控え</text>
+<text x="282.5" y="305.2" font-size="12.5" fill="#4b5563" text-anchor="middle">本番に出す鍵 1 つ</text>
+<rect x="10" y="346" width="360" height="134" rx="16" fill="#e6f6f3" fill-opacity="0.55" stroke="#0f8b7d" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="367" font-size="13" font-weight="700" fill="#0b6c61">あなたの手元のパソコン</text>
+<rect x="30" y="384" width="320" height="78" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="190.0" y="418.8" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">保管庫の写し</text>
+<text x="190.0" y="442.2" font-size="12.5" fill="#4b5563" text-anchor="middle">VS Code で直し、手元で確かめてから送る</text>
+<circle cx="39" cy="393" r="13" fill="#0f8b7d"/>
+<text x="39" y="397.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<line x1="570" y1="78" x2="570" y2="124" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="578.0" y="95.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">使う</text>
+<line x1="174" y1="180.0" x2="204" y2="180.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="189.0" y="174.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">動く</text>
+<line x1="359" y1="180.0" x2="404" y2="180.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="381.5" y="174.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">出す</text>
+<line x1="282" y1="252" x2="282" y2="236" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/>
+<text x="290.0" y="238.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">鍵を使う</text>
+<line x1="515" y1="252" x2="515" y2="236" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/>
+<text x="523.0" y="238.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">読む</text>
+<line x1="690" y1="234" x2="690" y2="356" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="698.0" y="289.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">読み書き</text>
+<line x1="100" y1="380" x2="100" y2="236" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="108.0" y="302.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">送る</text></svg>

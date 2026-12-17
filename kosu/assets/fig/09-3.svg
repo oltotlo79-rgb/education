@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 410" width="760" height="410" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>データ管理のバックアップの流れ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="410" fill="#ffffff"/><rect x="10" y="10" width="740" height="150" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#1d4f86">画面側（データ管理の画面）</text>
+<rect x="10" y="178" width="740" height="170" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="199" font-size="13" font-weight="700" fill="#22643f">裏側（App Service）</text>
+<rect x="30" y="52" width="210" height="88" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="135.0" y="82.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">① ボタンを押す</text>
+<text x="135.0" y="106.1" font-size="12.5" fill="#4b5563" text-anchor="middle">「バックアップ開始」</text>
+<text x="135.0" y="124.2" font-size="12.5" fill="#4b5563" text-anchor="middle">など</text>
+<rect x="275" y="52" width="210" height="88" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="380.0" y="82.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">④ 1 秒ごとに聞く</text>
+<text x="380.0" y="106.1" font-size="12.5" fill="#4b5563" text-anchor="middle">「終わった？」と</text>
+<text x="380.0" y="124.2" font-size="12.5" fill="#4b5563" text-anchor="middle">受付番号で聞く</text>
+<rect x="520" y="52" width="210" height="88" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="625.0" y="82.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">⑤ ダウンロード</text>
+<text x="625.0" y="106.1" font-size="12.5" fill="#4b5563" text-anchor="middle">パソコンに</text>
+<text x="625.0" y="124.2" font-size="12.5" fill="#4b5563" text-anchor="middle">Excel が入る</text>
+<rect x="30" y="222" width="210" height="104" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="135.0" y="251.7" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">② 受付番号を返す</text>
+<text x="135.0" y="275.1" font-size="12.5" fill="#4b5563" text-anchor="middle">裏で動いた仕事の表に</text>
+<text x="135.0" y="293.2" font-size="12.5" fill="#4b5563" text-anchor="middle">「処理中」と書き</text>
+<text x="135.0" y="311.3" font-size="12.5" fill="#4b5563" text-anchor="middle">すぐに返す</text>
+<rect x="275" y="222" width="210" height="104" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="380.0" y="251.7" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">③ 裏で動く仕事</text>
+<text x="380.0" y="275.1" font-size="12.5" fill="#4b5563" text-anchor="middle">Excel を作って</text>
+<text x="380.0" y="293.2" font-size="12.5" fill="#4b5563" text-anchor="middle">media に置き</text>
+<text x="380.0" y="311.3" font-size="12.5" fill="#4b5563" text-anchor="middle">「成功」と書く</text>
+<rect x="520" y="222" width="210" height="104" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="625.0" y="260.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">⑥ ファイルを消す</text>
+<text x="625.0" y="284.1" font-size="12.5" fill="#4b5563" text-anchor="middle">送り終わったら</text>
+<text x="625.0" y="302.2" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側の Excel を消す</text>
+<line x1="135.0" y1="144" x2="135.0" y2="216" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="143.0" y="174.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">頼む</text>
+<line x1="244" y1="274.0" x2="269" y2="274.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="350.0" y1="144" x2="350.0" y2="216" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="342.0" y="174.0" font-size="12" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">聞く</text>
+<line x1="410.0" y1="218" x2="410.0" y2="146" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="418.0" y="176.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">答える</text>
+<line x1="489" y1="96.0" x2="514" y2="96.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="501.5" y="90.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">成功</text>
+<line x1="625.0" y1="144" x2="625.0" y2="216" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="380" y="376.0" font-size="12.5" fill="#9b2424" text-anchor="middle" font-weight="700">30 分たっても「処理中」のままなら、止まったとみなして「エラー」にする</text></svg>
