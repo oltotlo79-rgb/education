@@ -156,12 +156,12 @@ cargo test
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0（`aarch64-pc-windows-msvc`）で取り、2026-10-31 に 1.99.1 でも同じ表示になることを確かめた（版の番号が出る出力は 1.99.1 で取り直し、エラーの中の rustc のソースの場所の番号は 1.99.1 のものにしている） |
+| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0（`aarch64-pc-windows-msvc`）で取り、2026-12-19 に 1.100.1 でも同じ表示になることを確かめた（版の番号が出る出力と、1.100.1 で表示が変わったエラーは 1.100.1 で取り直した。クレートの版が出る出力は、2026-12-19 の crates.io の版で取り直した） |
 | edition | 2024（`cargo new` の既定値） |
 | thiserror | 2.0.21（UNIT 05・09。エラー型を短く書く） |
-| anyhow | 1.0.104（UNIT 05。アプリの入口でエラーをまとめる） |
-| serde | 1.0.229（`derive` 機能つき。UNIT 07・08） |
-| serde_json | 1.0.154（UNIT 08。JSON の読み書き） |
+| anyhow | 1.0.105（UNIT 05。アプリの入口でエラーをまとめる） |
+| serde | 1.0.230（`derive` 機能つき。UNIT 07・08） |
+| serde_json | 1.0.157（UNIT 08。JSON の読み書き） |
 
 手元の Rust の版は `rustc --version` で確かめられます。1.99 より古ければ、`rustup update` で最新の安定版に更新してください。
 
@@ -195,11 +195,11 @@ cargo add serde --features derive
       Adding thiserror v2.0.21 to dependencies
              Features:
              + std
-      Adding anyhow v1.0.104 to dependencies
+      Adding anyhow v1.0.105 to dependencies
              Features:
              + std
              - backtrace
-      Adding serde_json v1.0.154 to dependencies
+      Adding serde_json v1.0.157 to dependencies
              Features:
              + std
              - alloc
@@ -210,9 +210,9 @@ cargo add serde --features derive
              - raw_value
              - unbounded_depth
     Updating crates.io index
-     Locking 14 packages to highest Rust 1.99.1 compatible versions
+     Locking 14 packages to highest Rust 1.100.1 compatible versions
     Updating crates.io index
-      Adding serde v1.0.229 to dependencies
+      Adding serde v1.0.230 to dependencies
              Features:
              + derive
              + serde_derive
@@ -232,9 +232,9 @@ edition = "2024"
 rust-version = "1.99"
 
 [dependencies]
-anyhow = "1.0.104"
-serde = { version = "1.0.229", features = ["derive"] }
-serde_json = "1.0.154"
+anyhow = "1.0.105"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
 thiserror = "2.0.21"
 ```
 
@@ -2259,7 +2259,7 @@ error[E0284]: type annotations needed
   = note: cannot satisfy `<_ as FromStr>::Err == _`
   = note: the type must also implement `FromStr`
 note: required by a bound in `core::str::<impl str>::parse`
- --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\str\mod.rs:2782:4
+ --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\str\mod.rs:2776:4
 help: consider giving `page` an explicit type
   |
 3 |     let page: /* Type */ = "3".parse().unwrap();
@@ -2995,13 +2995,13 @@ error[E0277]: `dyn NoteRepository` cannot be shared between threads safely
    |
    = help: the trait `Sync` is not implemented for `dyn NoteRepository`
    = note: required for `Arc<dyn NoteRepository>` to implement `Send`
-note: required because it's used within this closure
-  --> src\bin\u04_err_send.rs:20:32
+note: required because `r` is used within this closure
+  --> src\bin\u04_err_send.rs:20:40
    |
 20 |     let handle = thread::spawn(move || r.count());
-   |                                ^^^^^^^
+   |                                        ^
 note: required by a bound in `spawn`
-  --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\thread\functions.rs:125:0
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\thread\functions.rs:125:0
 
 error[E0277]: `dyn NoteRepository` cannot be sent between threads safely
   --> src\bin\u04_err_send.rs:20:32
@@ -3013,20 +3013,20 @@ error[E0277]: `dyn NoteRepository` cannot be sent between threads safely
    |
    = help: the trait `Send` is not implemented for `dyn NoteRepository`
    = note: required for `Arc<dyn NoteRepository>` to implement `Send`
-note: required because it's used within this closure
-  --> src\bin\u04_err_send.rs:20:32
+note: required because `r` is used within this closure
+  --> src\bin\u04_err_send.rs:20:40
    |
 20 |     let handle = thread::spawn(move || r.count());
-   |                                ^^^^^^^
+   |                                        ^
 note: required by a bound in `spawn`
-  --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\thread\functions.rs:125:0
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\thread\functions.rs:125:0
 
 For more information about this error, try `rustc --explain E0277`.
 error: could not compile `design_lab` (bin "u04_err_send") due to 2 previous errors
 ```
 
 - **何が起きたか:** `dyn NoteRepository cannot be shared between threads safely`（スレッド間で安全に共有できない）。`dyn NoteRepository` とだけ書くと、中身が `Send` / `Sync` かどうかをコンパイラは知りません。中身が `Rc` や `RefCell`（第3巻。スレッドをまたげない型）かもしれないからです。同じ原因で `Send` と `Sync` の2つのエラーが出ています。
-- `note: required by a bound in spawn` の下に `/rustc/…/library\std\src\thread\functions.rs` という、自分のものではないファイルが出ていますが、これは「標準ライブラリの `thread::spawn` の定義がこの条件を要求している」という参考情報です。読み飛ばしてかまいません。
+- `note: required by a bound in spawn` の下に `/rustc/…/library/std\src\thread\functions.rs` という、自分のものではないファイルが出ていますが、これは「標準ライブラリの `thread::spawn` の定義がこの条件を要求している」という参考情報です。読み飛ばしてかまいません。
 - **直し方:** `Arc<dyn NoteRepository + Send + Sync>` と書きます。こう書くと、`Send + Sync` でない実装を入れようとしたときに、**入れる場所で**コンパイルエラーになってくれます。
 
 ### RustNote ではここで使う
@@ -4729,14 +4729,14 @@ cargo run -p app
     Updating crates.io index
      Locking 6 packages to highest Rust 1.99 compatible versions
    Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
    Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
    Compiling thiserror v2.0.21
-   Compiling syn v3.0.9
+   Compiling syn v3.0.10
    Compiling thiserror-impl v2.0.21
    Compiling domain v0.1.0 (...\domain)
    Compiling app v0.1.0 (...\app)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.14s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.61s
      Running `target\debug\app.exe`
 OK: 牛乳を買う
 NG: タイトルを入力してください
@@ -5060,13 +5060,14 @@ cargo run -p seed
 
 ```text
    Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
    Compiling quote v1.0.47
    Compiling thiserror v2.0.21
-   Compiling syn v3.0.9
+   Compiling syn v3.0.10
    Compiling thiserror-impl v2.0.21
    Compiling domain v0.1.0 (...\domain)
    Compiling seed v0.1.0 (...\seed)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.39s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.87s
      Running `target\debug\seed.exe`
 2 件のタイトルが正しい形です
 ```
@@ -5083,7 +5084,7 @@ cargo run -p seed
 
 ### この単元のゴール
 
-- `Cargo.toml` の版の書き方（`"1.0.229"`・`"=0.11.0"`・`"~1.2.3"`・`"0.10"`）が、どの範囲の版を許すのかを読める
+- `Cargo.toml` の版の書き方（`"1.0.230"`・`"=0.12.1"`・`"~1.2.3"`・`"0.10"`）が、どの範囲の版を許すのかを読める
 - `Cargo.lock` が何を記録し、なぜアプリでは保存（コミット）しておくのか、`--locked` が何を守るのかを説明できる
 - 自分の crate に features（機能の ON/OFF）を作り、`#[cfg(feature = "...")]` と `--features` / `--no-default-features` で切り替えられる
 - 依存クレートの features を必要な分だけ選び、`rust-version` で必要な Rust の版を宣言できる
@@ -5113,8 +5114,8 @@ cargo run -p seed
 </defs>
 <rect x="10" y="30" width="200" height="110" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="110" y="54" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">Cargo.toml（条件）</text>
-<text x="110" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde = "1.0.229"</text>
-<text x="110" y="104" font-size="12" fill="#1e40af" text-anchor="middle">1.0.229 以上</text>
+<text x="110" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde = "1.0.230"</text>
+<text x="110" y="104" font-size="12" fill="#1e40af" text-anchor="middle">1.0.230 以上</text>
 <text x="110" y="124" font-size="12" fill="#1e40af" text-anchor="middle">2.0.0 未満なら可</text>
 <line x1="210" y1="85" x2="266" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-04-14)"/>
 <rect x="270" y="30" width="180" height="110" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
@@ -5125,7 +5126,7 @@ cargo run -p seed
 <line x1="450" y1="85" x2="506" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-04-14)"/>
 <rect x="510" y="30" width="200" height="110" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="610" y="54" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">Cargo.lock（記録）</text>
-<text x="610" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde 1.0.229</text>
+<text x="610" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde 1.0.230</text>
 <text x="610" y="104" font-size="12" fill="#c2410c" text-anchor="middle">実際に使う版を固定</text>
 <text x="610" y="124" font-size="12" fill="#c2410c" text-anchor="middle">＋チェックサム</text>
 <rect x="110" y="172" width="500" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
@@ -5169,16 +5170,16 @@ cargo run -p seed
 
 #### 版の書き方を読む
 
-「はじめに」で `cargo add serde --features derive` を実行すると、`Cargo.toml` に `serde = { version = "1.0.229", features = ["derive"] }` と書き込まれました。この `"1.0.229"` は「ちょうど 1.0.229」という意味**ではありません**。
+「はじめに」で `cargo add serde --features derive` を実行すると、`Cargo.toml` に `serde = { version = "1.0.230", features = ["derive"] }` と書き込まれました。この `"1.0.230"` は「ちょうど 1.0.229」という意味**ではありません**。
 
 | 書き方 | 意味（許される版の範囲） | 使いどころ |
 |---|---|---|
-| `"1.0.229"`（`"^1.0.229"` と同じ） | 1.0.229 以上、2.0.0 未満 | ふつうはこれ。互換性のある更新は受け入れる |
+| `"1.0.230"`（`"^1.0.230"` と同じ） | 1.0.230 以上、2.0.0 未満 | ふつうはこれ。互換性のある更新は受け入れる |
 | `"0.10"`（`"^0.10"` と同じ） | 0.10.0 以上、0.11.0 未満 | 0.x の crate は「中」の数が上がると互換性が壊れる約束 |
-| `"=0.11.0"` | 0.11.0 ちょうど | 変化の激しい crate を固定したいとき（本書では Topcoat を `=0.11.0` に固定） |
+| `"=0.12.1"` | 0.12.1 ちょうど | 変化の激しい crate を固定したいとき（本書では Topcoat を `=0.12.1` に固定） |
 | `"~1.2.3"` | 1.2.3 以上、1.3.0 未満 | バグ修正（「小」）だけ受け入れたいとき |
 
-- SemVer の約束では、「大」の数が同じなら互換性があるはずです。だから cargo は、`"1.0.229"` と書かれたら「1.x.x の中でいちばん新しい版」を選びます。
+- SemVer の約束では、「大」の数が同じなら互換性があるはずです。だから cargo は、`"1.0.230"` と書かれたら「1.x.x の中でいちばん新しい版」を選びます。
 - ただし **0.x の版**は「まだ開発途中」という扱いで、`0.10` → `0.11` のように「中」が上がると壊れる変更が入ってよい約束です。Topcoat のように開発が活発な 0.x の crate は、`=` で版を固定しておくと、教材や手元のコードと食い違いません。
 
 #### 例7-1: 自分の crate に features を作る
@@ -5210,8 +5211,8 @@ edition = "2024"
 rust-version = "1.99"
 
 [dependencies]
-serde = { version = "1.0.229", features = ["derive"], optional = true }
-serde_json = { version = "1.0.154", optional = true }
+serde = { version = "1.0.230", features = ["derive"], optional = true }
+serde_json = { version = "1.0.157", optional = true }
 
 [features]
 # 何も指定しないときに ON になる機能
@@ -5326,18 +5327,18 @@ cargo run --features json
 
 ```text
    Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
    Compiling unicode-ident v1.0.27
-   Compiling serde_core v1.0.229
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
    Compiling zmij v1.0.23
-   Compiling serde v1.0.229
-   Compiling serde_json v1.0.154
-   Compiling memchr v2.8.3
-   Compiling itoa v1.0.18
-   Compiling syn v3.0.9
-   Compiling serde_derive v1.0.229
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
    Compiling feat_lab v0.1.0 (...\feat_lab)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.36s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.85s
      Running `target\debug\feat_lab.exe`
 [text] 牛乳を買う / 低脂肪のもの
 [markdown] # 牛乳を買う
@@ -5435,21 +5436,21 @@ cargo tree --features json
 
 ```text
 feat_lab v0.1.0 (...\feat_lab)
-├── serde v1.0.229
-│   ├── serde_core v1.0.229
-│   └── serde_derive v1.0.229 (proc-macro)
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
 │       ├── proc-macro2 v1.0.107
 │       │   └── unicode-ident v1.0.27
 │       ├── quote v1.0.47
 │       │   └── proc-macro2 v1.0.107 (*)
-│       └── syn v3.0.9
+│       └── syn v3.0.10
 │           ├── proc-macro2 v1.0.107 (*)
 │           ├── quote v1.0.47 (*)
 │           └── unicode-ident v1.0.27
-└── serde_json v1.0.154
-    ├── itoa v1.0.18
-    ├── memchr v2.8.3
-    ├── serde_core v1.0.229
+└── serde_json v1.0.157
+    ├── itoa v1.0.19
+    ├── memchr v2.8.4
+    ├── serde_core v1.0.230
     └── zmij v1.0.23
 ```
 
@@ -5469,16 +5470,16 @@ version = 4
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
  "serde_derive",
 ]
 ```
 
-- `Cargo.toml` が「条件」だったのに対し、`Cargo.lock` には**実際に選ばれた版**（`1.0.229`）と、ダウンロードしたファイルの**チェックサム**（中身が1バイトでも違えば変わる指紋のような値）が記録されています。
+- `Cargo.toml` が「条件」だったのに対し、`Cargo.lock` には**実際に選ばれた版**（`1.0.230`）と、ダウンロードしたファイルの**チェックサム**（中身が1バイトでも違えば変わる指紋のような値）が記録されています。
 - 先頭にあるとおり、cargo が自動で作るファイルなので、**手で編集してはいけません**。
 - **アプリ（実行ファイルを作る package）では、`Cargo.lock` を Git に保存します**。そうすれば、半年後に別のパソコンでビルドしても、Docker の中でビルドしても、まったく同じ版の依存が使われます。「自分のパソコンでは動くのに、サーバーでは動かない」を防ぐ基本です。
 
@@ -5517,7 +5518,7 @@ help: to generate the lock file without accessing the network, remove the --lock
 - 古い Rust でビルドしようとすると、分かりにくいコンパイルエラーが大量に出る代わりに、最初に1行で教えてくれます（よくあるエラー3）。
 - edition 2024 の依存の決め方（resolver 3）では、cargo は依存クレートの版を選ぶときにも `rust-version` を見て、**その Rust で動く版**を優先して選びます。UNIT 06 の workspace で `Locking 6 packages to highest Rust 1.99 compatible versions` と表示されたのはこのためです。
 
-> **注意:** 本書のシリーズは Rust 1.99 以上を基準にしています（RustNote で使う Topcoat 0.11 が Rust 1.99 以上を必要とするため）。
+> **注意:** 本書のシリーズは Rust 1.99 以上を基準にしています（RustNote で使う Topcoat 0.12 が Rust 1.99 以上を必要とするため）。
 
 #### 依存の機能を必要な分だけにする（最小構成）
 
@@ -5537,7 +5538,7 @@ cargo add serde_json --no-default-features --features alloc
 
 ```text
     Updating crates.io index
-      Adding serde_json v1.0.154 to dependencies
+      Adding serde_json v1.0.157 to dependencies
              Features:
              + alloc
              - arbitrary_precision
@@ -5548,13 +5549,13 @@ cargo add serde_json --no-default-features --features alloc
              - std
              - unbounded_depth
     Updating crates.io index
-     Locking 11 packages to highest Rust 1.99.1 compatible versions
+     Locking 11 packages to highest Rust 1.100.1 compatible versions
 ```
 
 `Cargo.toml` には次のように書き込まれます。
 
 ```toml
-serde_json = { version = "1.0.154", default-features = false, features = ["alloc"] }
+serde_json = { version = "1.0.157", default-features = false, features = ["alloc"] }
 ```
 
 - `+ alloc` が ON、`- std` などが OFF になりました。`std`（OS の機能を使う部分）が要らない小さな環境向けの組み合わせです。
@@ -5621,7 +5622,7 @@ error: cannot find derive macro `Serialize` in this scope
     |          ^^^^^^^^^
     |
 note: `Serialize` is a trait, not a derive macro
-   --> ...\serde_core-1.0.229\src\ser\mod.rs:234:1
+   --> ...\serde_core-1.0.230\src\ser\mod.rs:234:1
     |
 234 | pub trait Serialize {
     | ^^^^^^^^^^^^^^^^^^^
@@ -5651,7 +5652,7 @@ error: rustc 1.90.0 is not supported by the following package:
 
 ### RustNote ではここで使う
 
-- RustNote の `Cargo.toml` には `rust-version = "1.99"` を書き、Topcoat は `=0.11.0` で版を固定します。そのほかの依存は、`cargo add` が書く `"1.0.229"` の形（互換性のある更新は受け入れる）で十分です。
+- RustNote の `Cargo.toml` には `rust-version = "1.99"` を書き、Topcoat は `=0.12.1` で版を固定します。そのほかの依存は、`cargo add` が書く `"1.0.230"` の形（互換性のある更新は受け入れる）で十分です。
 - `Cargo.lock` は Git に保存し、Docker イメージを作るときや CI では `cargo build --release --locked` のように `--locked` を付けます（第12巻）。
 - 依存の features は、必要なものだけを ON にします。たとえば serde は `derive` が必要なので `--features derive` を付けます。依存クレートの features の具体的な選び方は、RustNote の `Cargo.toml` を作る第9巻で扱います。
 
@@ -5659,8 +5660,8 @@ error: rustc 1.90.0 is not supported by the following package:
 
 **問題1:** 次の書き方は、それぞれどの範囲の版を許しますか。
 
-- (a) `anyhow = "1.0.104"`
-- (b) `topcoat = "=0.11.0"`
+- (a) `anyhow = "1.0.105"`
+- (b) `topcoat = "=0.12.1"`
 - (c) `foo = "0.10"`
 - (d) `bar = "~1.2.3"`
 
@@ -5674,8 +5675,8 @@ error: rustc 1.90.0 is not supported by the following package:
 
 | 書き方 | 許される範囲 |
 |---|---|
-| (a) `"1.0.104"` | 1.0.104 以上、2.0.0 未満 |
-| (b) `"=0.11.0"` | 0.11.0 ちょうど |
+| (a) `"1.0.105"` | 1.0.105 以上、2.0.0 未満 |
+| (b) `"=0.12.1"` | 0.12.1 ちょうど |
 | (c) `"0.10"` | 0.10.0 以上、0.11.0 未満 |
 | (d) `"~1.2.3"` | 1.2.3 以上、1.3.0 未満 |
 
@@ -5733,7 +5734,7 @@ markdown=false json=false
 
 ### まとめ
 
-- `"1.0.229"` は「1.0.229 以上 2.0.0 未満」、`"=0.11.0"` は「ちょうど」。実際に使う版は `Cargo.lock` に記録され、アプリでは Git に保存して `--locked` でビルドします。
+- `"1.0.230"` は「1.0.230 以上 2.0.0 未満」、`"=0.12.1"` は「ちょうど」。実際に使う版は `Cargo.lock` に記録され、アプリでは Git に保存して `--locked` でビルドします。
 - features は `[features]` で定義し、`#[cfg(feature = "...")]` でコードを、`dep:` で任意の依存を出し入れします。`cargo tree` で依存の増え方を確かめられます。
 - `rust-version` で必要な Rust の版を宣言し、依存の機能は必要なものだけを選びます。
 
@@ -5835,7 +5836,7 @@ markdown=false json=false
 
 ### まず動かす最小コード
 
-serde と serde_json は「はじめに」で `cargo add` 済みです（serde 1.0.229 は `derive` 機能つき、serde_json は 1.0.154）。
+serde と serde_json は「はじめに」で `cargo add` 済みです（serde 1.0.230 は `derive` 機能つき、serde_json は 1.0.157）。
 
 #### 例8-1: 構造体と JSON を行き来する
 
@@ -6313,10 +6314,11 @@ help: the trait `Serialize` is not implemented for `NoteTitle`
                (T0, T1, T2, T3, T4)
              and 130 others
 note: required by a bound in `_serde::ser::SerializeStruct::serialize_field`
-    --> ...\serde_core-1.0.229\src\ser\mod.rs:1917:21
+    --> ...\serde_core-1.0.230\src\ser\mod.rs:1917:21
      |
+1907 | pub trait SerializeStruct {
+...
 1915 |     fn serialize_field<T>(&mut self, key: &'static str, value: &T) -> Result<(), Self::Error>
-     |        --------------- required by a bound in this associated function
 1916 |     where
 1917 |         T: ?Sized + Serialize;
      |                     ^^^^^^^^^ required by this bound in `SerializeStruct::serialize_field`
@@ -8158,7 +8160,7 @@ all doctests ran in 0.52s; merged doctests compilation took 0.42s
 - ☐ 種類で分岐するエラーは thiserror、人に報告するエラーは anyhow（`context`）と使い分けられる（UNIT 05）
 - ☐ `mod`・ファイル分割・`pub` / `pub(crate)` / `pub(super)`・`pub use` で公開範囲を設計できる（UNIT 06）
 - ☐ workspace で複数の package をまとめ、`[workspace.dependencies]` で版をそろえられる（UNIT 06）
-- ☐ 版の指定（`"1.0.229"`・`"=0.11.0"`）を読め、`Cargo.lock` を保存して `--locked` でビルドする理由を説明できる（UNIT 07）
+- ☐ 版の指定（`"1.0.230"`・`"=0.12.1"`）を読め、`Cargo.lock` を保存して `--locked` でビルドする理由を説明できる（UNIT 07）
 - ☐ features を定義して `#[cfg(feature = "...")]` で切り替え、依存の機能を必要な分だけ選べる。`rust-version = "1.99"` を書ける（UNIT 07）
 
 **外との境界と検証**
@@ -8206,7 +8208,7 @@ all doctests ran in 0.52s; merged doctests compilation took 0.42s
 | `Send` / `Sync` | スレッドをまたいで送ってよい／同時に共有してよい、を表す trait | UNIT 04 |
 | `std::error::Error` | エラーを表す型の標準の trait。`source()` で原因をたどれる | UNIT 05 |
 | thiserror | エラー型の `Display` と `Error` を derive で作るクレート（2.0.21） | UNIT 05 |
-| anyhow | どんなエラーでも入れられ、文脈を積み重ねて報告するクレート（1.0.104） | UNIT 05 |
+| anyhow | どんなエラーでも入れられ、文脈を積み重ねて報告するクレート（1.0.105） | UNIT 05 |
 | 文脈（context） | 「何をしようとして失敗したか」をエラーに足した説明 | UNIT 05 |
 | ステータスコード | HTTP の返事に付ける3桁の番号（400・404・409・500 など） | UNIT 05 |
 | 一意制約 | UNIQUE。DB の列に同じ値を2つ入れてはいけない決まり | UNIT 05 |
@@ -8223,7 +8225,7 @@ all doctests ran in 0.52s; merged doctests compilation took 0.42s
 | features | クレートの機能の ON/OFF。`#[cfg(feature = "...")]` でコードを出し入れする | UNIT 07 |
 | 任意の依存 | `optional = true`。feature で ON にしたときだけ使う依存 | UNIT 07 |
 | `rust-version` | その package に必要な Rust の最小の版（本書は `"1.99"`） | UNIT 07 |
-| Serde | サーデ。値と JSON などの形式を相互に変換する仕組み（serde 1.0.229） | UNIT 08 |
+| Serde | サーデ。値と JSON などの形式を相互に変換する仕組み（serde 1.0.230） | UNIT 08 |
 | シリアライズ / デシリアライズ | 値 → 文字列（JSON など）／文字列 → 値 の変換 | UNIT 08 |
 | DTO | Data Transfer Object。外とのやり取りのためだけの入れ物の型 | UNIT 08 |
 | 一括代入の脆弱性 | mass assignment。送られた項目をそのまま使い、`owner_id` などを書き換えられる弱点 | UNIT 08 |

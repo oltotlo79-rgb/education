@@ -415,7 +415,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（本書シリーズの基準）。実行結果は rustc 1.99.0（<code>aarch64-pc-windows-msvc</code>）で取り、2026-10-31 に 1.99.1 でも同じ表示になることを確かめた（版の番号が出る出力は 1.99.1 で取り直し、エラーの中の rustc のソースの場所の番号は 1.99.1 のものにしている）</td>
+<td><strong>1.99 以上</strong>（本書シリーズの基準）。実行結果は rustc 1.99.0（<code>aarch64-pc-windows-msvc</code>）で取り、2026-12-19 に 1.100.1 でも同じ表示になることを確かめた（版の番号が出る出力と、1.100.1 で表示が変わったエラーは 1.100.1 で取り直した。クレートの版が出る出力は、2026-12-19 の crates.io の版で取り直した）</td>
 </tr>
 <tr>
 <td>edition</td>
@@ -427,15 +427,15 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>anyhow</td>
-<td>1.0.104（UNIT 05。アプリの入口でエラーをまとめる）</td>
+<td>1.0.105（UNIT 05。アプリの入口でエラーをまとめる）</td>
 </tr>
 <tr>
 <td>serde</td>
-<td>1.0.229（<code>derive</code> 機能つき。UNIT 07・08）</td>
+<td>1.0.230（<code>derive</code> 機能つき。UNIT 07・08）</td>
 </tr>
 <tr>
 <td>serde_json</td>
-<td>1.0.154（UNIT 08。JSON の読み書き）</td>
+<td>1.0.157（UNIT 08。JSON の読み書き）</td>
 </tr>
 </tbody>
 </table>
@@ -468,11 +468,11 @@ li, tr { page-break-inside: avoid; }
       Adding thiserror v2.0.21 to dependencies
              Features:
              + std
-      Adding anyhow v1.0.104 to dependencies
+      Adding anyhow v1.0.105 to dependencies
              Features:
              + std
              - backtrace
-      Adding serde_json v1.0.154 to dependencies
+      Adding serde_json v1.0.157 to dependencies
              Features:
              + std
              - alloc
@@ -483,9 +483,9 @@ li, tr { page-break-inside: avoid; }
              - raw_value
              - unbounded_depth
     Updating crates.io index
-     Locking 14 packages to highest Rust 1.99.1 compatible versions
+     Locking 14 packages to highest Rust 1.100.1 compatible versions
     Updating crates.io index
-      Adding serde v1.0.229 to dependencies
+      Adding serde v1.0.230 to dependencies
              Features:
              + derive
              + serde_derive
@@ -503,9 +503,9 @@ li, tr { page-break-inside: avoid; }
 <span class="n">rust-version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99&quot;</span>
 
 <span class="k">[dependencies]</span>
-<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.104&quot;</span>
-<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.229&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
-<span class="n">serde_json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.154&quot;</span>
+<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.105&quot;</span>
+<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.230&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">serde_json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.0.157&quot;</span>
 <span class="n">thiserror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2.0.21&quot;</span>
 </code></pre></div></div>
 
@@ -2440,7 +2440,7 @@ error[E0284]: type annotations needed
   = note: cannot satisfy `&lt;_ as FromStr&gt;::Err == _`
   = note: the type must also implement `FromStr`
 note: required by a bound in `core::str::&lt;impl str&gt;::parse`
- --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\str\mod.rs:2782:4
+ --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\str\mod.rs:2776:4
 help: consider giving `page` an explicit type
   |
 3 |     let page: /* Type */ = &quot;3&quot;.parse().unwrap();
@@ -3169,13 +3169,13 @@ error[E0277]: `dyn NoteRepository` cannot be shared between threads safely
    |
    = help: the trait `Sync` is not implemented for `dyn NoteRepository`
    = note: required for `Arc&lt;dyn NoteRepository&gt;` to implement `Send`
-note: required because it&#39;s used within this closure
-  --&gt; src\bin\u04_err_send.rs:20:32
+note: required because `r` is used within this closure
+  --&gt; src\bin\u04_err_send.rs:20:40
    |
 20 |     let handle = thread::spawn(move || r.count());
-   |                                ^^^^^^^
+   |                                        ^
 note: required by a bound in `spawn`
-  --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\thread\functions.rs:125:0
+  --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\thread\functions.rs:125:0
 
 error[E0277]: `dyn NoteRepository` cannot be sent between threads safely
   --&gt; src\bin\u04_err_send.rs:20:32
@@ -3187,13 +3187,13 @@ error[E0277]: `dyn NoteRepository` cannot be sent between threads safely
    |
    = help: the trait `Send` is not implemented for `dyn NoteRepository`
    = note: required for `Arc&lt;dyn NoteRepository&gt;` to implement `Send`
-note: required because it&#39;s used within this closure
-  --&gt; src\bin\u04_err_send.rs:20:32
+note: required because `r` is used within this closure
+  --&gt; src\bin\u04_err_send.rs:20:40
    |
 20 |     let handle = thread::spawn(move || r.count());
-   |                                ^^^^^^^
+   |                                        ^
 note: required by a bound in `spawn`
-  --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\thread\functions.rs:125:0
+  --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\thread\functions.rs:125:0
 
 For more information about this error, try `rustc --explain E0277`.
 error: could not compile `design_lab` (bin &quot;u04_err_send&quot;) due to 2 previous errors
@@ -3201,7 +3201,7 @@ error: could not compile `design_lab` (bin &quot;u04_err_send&quot;) due to 2 pr
 
 <ul>
 <li><strong>何が起きたか:</strong> <code>dyn NoteRepository cannot be shared between threads safely</code>（スレッド間で安全に共有できない）。<code>dyn NoteRepository</code> とだけ書くと、中身が <code>Send</code> / <code>Sync</code> かどうかをコンパイラは知りません。中身が <code>Rc</code> や <code>RefCell</code>（第3巻。スレッドをまたげない型）かもしれないからです。同じ原因で <code>Send</code> と <code>Sync</code> の2つのエラーが出ています。</li>
-<li><code>note: required by a bound in spawn</code> の下に <code>/rustc/…/library\std\src\thread\functions.rs</code> という、自分のものではないファイルが出ていますが、これは「標準ライブラリの <code>thread::spawn</code> の定義がこの条件を要求している」という参考情報です。読み飛ばしてかまいません。</li>
+<li><code>note: required by a bound in spawn</code> の下に <code>/rustc/…/library/std\src\thread\functions.rs</code> という、自分のものではないファイルが出ていますが、これは「標準ライブラリの <code>thread::spawn</code> の定義がこの条件を要求している」という参考情報です。読み飛ばしてかまいません。</li>
 <li><strong>直し方:</strong> <code>Arc&lt;dyn NoteRepository + Send + Sync&gt;</code> と書きます。こう書くと、<code>Send + Sync</code> でない実装を入れようとしたときに、<strong>入れる場所で</strong>コンパイルエラーになってくれます。</li>
 </ul>
 <h3 id="rustnote_3">RustNote ではここで使う</h3>
@@ -4837,14 +4837,14 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 <div class="codehilite"><div class="code-wrap" id="code-170"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
      Locking 6 packages to highest Rust 1.99 compatible versions
    Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
    Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
    Compiling thiserror v2.0.21
-   Compiling syn v3.0.9
+   Compiling syn v3.0.10
    Compiling thiserror-impl v2.0.21
    Compiling domain v0.1.0 (...\domain)
    Compiling app v0.1.0 (...\app)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.14s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.61s
      Running `target\debug\app.exe`
 OK: 牛乳を買う
 NG: タイトルを入力してください
@@ -5140,13 +5140,14 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-189"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
    Compiling quote v1.0.47
    Compiling thiserror v2.0.21
-   Compiling syn v3.0.9
+   Compiling syn v3.0.10
    Compiling thiserror-impl v2.0.21
    Compiling domain v0.1.0 (...\domain)
    Compiling seed v0.1.0 (...\seed)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.39s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.87s
      Running `target\debug\seed.exe`
 2 件のタイトルが正しい形です
 </code></pre></div></div>
@@ -5163,7 +5164,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 <h2 id="unit-07-cargo-featurescargolock">UNIT 07: Cargo features・依存固定（Cargo.lock・バージョン指定）・最小構成</h2>
 <h3 id="_62">この単元のゴール</h3>
 <ul>
-<li><code>Cargo.toml</code> の版の書き方（<code>"1.0.229"</code>・<code>"=0.11.0"</code>・<code>"~1.2.3"</code>・<code>"0.10"</code>）が、どの範囲の版を許すのかを読める</li>
+<li><code>Cargo.toml</code> の版の書き方（<code>"1.0.230"</code>・<code>"=0.12.1"</code>・<code>"~1.2.3"</code>・<code>"0.10"</code>）が、どの範囲の版を許すのかを読める</li>
 <li><code>Cargo.lock</code> が何を記録し、なぜアプリでは保存（コミット）しておくのか、<code>--locked</code> が何を守るのかを説明できる</li>
 <li>自分の crate に features（機能の ON/OFF）を作り、<code>#[cfg(feature = "...")]</code> と <code>--features</code> / <code>--no-default-features</code> で切り替えられる</li>
 <li>依存クレートの features を必要な分だけ選び、<code>rust-version</code> で必要な Rust の版を宣言できる</li>
@@ -5192,8 +5193,8 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 </defs>
 <rect x="10" y="30" width="200" height="110" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="110" y="54" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">Cargo.toml（条件）</text>
-<text x="110" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde = "1.0.229"</text>
-<text x="110" y="104" font-size="12" fill="#1e40af" text-anchor="middle">1.0.229 以上</text>
+<text x="110" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde = "1.0.230"</text>
+<text x="110" y="104" font-size="12" fill="#1e40af" text-anchor="middle">1.0.230 以上</text>
 <text x="110" y="124" font-size="12" fill="#1e40af" text-anchor="middle">2.0.0 未満なら可</text>
 <line x1="210" y1="85" x2="266" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-04-14)"/>
 <rect x="270" y="30" width="180" height="110" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
@@ -5204,7 +5205,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 <line x1="450" y1="85" x2="506" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-04-14)"/>
 <rect x="510" y="30" width="200" height="110" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="610" y="54" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">Cargo.lock（記録）</text>
-<text x="610" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde 1.0.229</text>
+<text x="610" y="80" font-size="12" fill="#0f172a" text-anchor="middle">serde 1.0.230</text>
 <text x="610" y="104" font-size="12" fill="#c2410c" text-anchor="middle">実際に使う版を固定</text>
 <text x="610" y="124" font-size="12" fill="#c2410c" text-anchor="middle">＋チェックサム</text>
 <rect x="110" y="172" width="500" height="60" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
@@ -5246,7 +5247,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 
 <h3 id="_65">まず動かす最小コード</h3>
 <h4 id="_66">版の書き方を読む</h4>
-<p>「はじめに」で <code>cargo add serde --features derive</code> を実行すると、<code>Cargo.toml</code> に <code>serde = { version = "1.0.229", features = ["derive"] }</code> と書き込まれました。この <code>"1.0.229"</code> は「ちょうど 1.0.229」という意味<strong>ではありません</strong>。</p>
+<p>「はじめに」で <code>cargo add serde --features derive</code> を実行すると、<code>Cargo.toml</code> に <code>serde = { version = "1.0.230", features = ["derive"] }</code> と書き込まれました。この <code>"1.0.230"</code> は「ちょうど 1.0.229」という意味<strong>ではありません</strong>。</p>
 <table>
 <thead>
 <tr>
@@ -5257,8 +5258,8 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 </thead>
 <tbody>
 <tr>
-<td><code>"1.0.229"</code>（<code>"^1.0.229"</code> と同じ）</td>
-<td>1.0.229 以上、2.0.0 未満</td>
+<td><code>"1.0.230"</code>（<code>"^1.0.230"</code> と同じ）</td>
+<td>1.0.230 以上、2.0.0 未満</td>
 <td>ふつうはこれ。互換性のある更新は受け入れる</td>
 </tr>
 <tr>
@@ -5267,9 +5268,9 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 <td>0.x の crate は「中」の数が上がると互換性が壊れる約束</td>
 </tr>
 <tr>
-<td><code>"=0.11.0"</code></td>
-<td>0.11.0 ちょうど</td>
-<td>変化の激しい crate を固定したいとき（本書では Topcoat を <code>=0.11.0</code> に固定）</td>
+<td><code>"=0.12.1"</code></td>
+<td>0.12.1 ちょうど</td>
+<td>変化の激しい crate を固定したいとき（本書では Topcoat を <code>=0.12.1</code> に固定）</td>
 </tr>
 <tr>
 <td><code>"~1.2.3"</code></td>
@@ -5279,7 +5280,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 </tbody>
 </table>
 <ul>
-<li>SemVer の約束では、「大」の数が同じなら互換性があるはずです。だから cargo は、<code>"1.0.229"</code> と書かれたら「1.x.x の中でいちばん新しい版」を選びます。</li>
+<li>SemVer の約束では、「大」の数が同じなら互換性があるはずです。だから cargo は、<code>"1.0.230"</code> と書かれたら「1.x.x の中でいちばん新しい版」を選びます。</li>
 <li>ただし <strong>0.x の版</strong>は「まだ開発途中」という扱いで、<code>0.10</code> → <code>0.11</code> のように「中」が上がると壊れる変更が入ってよい約束です。Topcoat のように開発が活発な 0.x の crate は、<code>=</code> で版を固定しておくと、教材や手元のコードと食い違いません。</li>
 </ul>
 <h4 id="7-1-crate-features">例7-1: 自分の crate に features を作る</h4>
@@ -5310,8 +5311,8 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 <span class="n">rust-version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99&quot;</span>
 
 <span class="k">[dependencies]</span>
-<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.229&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
-<span class="n">serde_json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.154&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.230&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">],</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
+<span class="n">serde_json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.157&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">optional</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">true</span><span class="w"> </span><span class="p">}</span>
 
 <span class="k">[features]</span>
 <span class="c1"># 何も指定しないときに ON になる機能</span>
@@ -5424,18 +5425,18 @@ markdown=true json=false
 <!-- /first-use -->
 
 <div class="codehilite"><div class="code-wrap" id="code-196"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling proc-macro2 v1.0.107
-   Compiling quote v1.0.47
    Compiling unicode-ident v1.0.27
-   Compiling serde_core v1.0.229
+   Compiling quote v1.0.47
+   Compiling serde_core v1.0.230
    Compiling zmij v1.0.23
-   Compiling serde v1.0.229
-   Compiling serde_json v1.0.154
-   Compiling memchr v2.8.3
-   Compiling itoa v1.0.18
-   Compiling syn v3.0.9
-   Compiling serde_derive v1.0.229
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.230
+   Compiling itoa v1.0.19
+   Compiling memchr v2.8.4
+   Compiling syn v3.0.10
+   Compiling serde_derive v1.0.230
    Compiling feat_lab v0.1.0 (...\feat_lab)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.36s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.85s
      Running `target\debug\feat_lab.exe`
 [text] 牛乳を買う / 低脂肪のもの
 [markdown] # 牛乳を買う
@@ -5527,21 +5528,21 @@ markdown=false json=false
 <!-- /first-use -->
 
 <div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>feat_lab v0.1.0 (...\feat_lab)
-├── serde v1.0.229
-│   ├── serde_core v1.0.229
-│   └── serde_derive v1.0.229 (proc-macro)
+├── serde v1.0.230
+│   ├── serde_core v1.0.230
+│   └── serde_derive v1.0.230 (proc-macro)
 │       ├── proc-macro2 v1.0.107
 │       │   └── unicode-ident v1.0.27
 │       ├── quote v1.0.47
 │       │   └── proc-macro2 v1.0.107 (*)
-│       └── syn v3.0.9
+│       └── syn v3.0.10
 │           ├── proc-macro2 v1.0.107 (*)
 │           ├── quote v1.0.47 (*)
 │           └── unicode-ident v1.0.27
-└── serde_json v1.0.154
-    ├── itoa v1.0.18
-    ├── memchr v2.8.3
-    ├── serde_core v1.0.229
+└── serde_json v1.0.157
+    ├── itoa v1.0.19
+    ├── memchr v2.8.4
+    ├── serde_core v1.0.230
     └── zmij v1.0.23
 </code></pre></div></div>
 
@@ -5558,9 +5559,9 @@ version = 4
 
 [[package]]
 name = &quot;serde&quot;
-version = &quot;1.0.229&quot;
+version = &quot;1.0.230&quot;
 source = &quot;registry+https://github.com/rust-lang/crates.io-index&quot;
-checksum = &quot;4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba&quot;
+checksum = &quot;8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9&quot;
 dependencies = [
  &quot;serde_core&quot;,
  &quot;serde_derive&quot;,
@@ -5568,7 +5569,7 @@ dependencies = [
 </code></pre></div></div>
 
 <ul>
-<li><code>Cargo.toml</code> が「条件」だったのに対し、<code>Cargo.lock</code> には<strong>実際に選ばれた版</strong>（<code>1.0.229</code>）と、ダウンロードしたファイルの<strong>チェックサム</strong>（中身が1バイトでも違えば変わる指紋のような値）が記録されています。</li>
+<li><code>Cargo.toml</code> が「条件」だったのに対し、<code>Cargo.lock</code> には<strong>実際に選ばれた版</strong>（<code>1.0.230</code>）と、ダウンロードしたファイルの<strong>チェックサム</strong>（中身が1バイトでも違えば変わる指紋のような値）が記録されています。</li>
 <li>先頭にあるとおり、cargo が自動で作るファイルなので、<strong>手で編集してはいけません</strong>。</li>
 <li><strong>アプリ（実行ファイルを作る package）では、<code>Cargo.lock</code> を Git に保存します</strong>。そうすれば、半年後に別のパソコンでビルドしても、Docker の中でビルドしても、まったく同じ版の依存が使われます。「自分のパソコンでは動くのに、サーバーでは動かない」を防ぐ基本です。</li>
 </ul>
@@ -5606,7 +5607,7 @@ help: to generate the lock file without accessing the network, remove the --lock
 <li>edition 2024 の依存の決め方（resolver 3）では、cargo は依存クレートの版を選ぶときにも <code>rust-version</code> を見て、<strong>その Rust で動く版</strong>を優先して選びます。UNIT 06 の workspace で <code>Locking 6 packages to highest Rust 1.99 compatible versions</code> と表示されたのはこのためです。</li>
 </ul>
 <blockquote>
-<p><strong>注意:</strong> 本書のシリーズは Rust 1.99 以上を基準にしています（RustNote で使う Topcoat 0.11 が Rust 1.99 以上を必要とするため）。</p>
+<p><strong>注意:</strong> 本書のシリーズは Rust 1.99 以上を基準にしています（RustNote で使う Topcoat 0.12 が Rust 1.99 以上を必要とするため）。</p>
 </blockquote>
 <h4 id="_68">依存の機能を必要な分だけにする（最小構成）</h4>
 <p>多くのクレートは、よく使われる機能を <code>default</code> で ON にしています。小さな道具だけ欲しいときは、<code>--no-default-features</code> で既定の機能を外し、必要なものだけを <code>--features</code> で選べます。</p>
@@ -5624,7 +5625,7 @@ help: to generate the lock file without accessing the network, remove the --lock
 <!-- /first-use -->
 
 <div class="codehilite"><div class="code-wrap" id="code-209"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
-      Adding serde_json v1.0.154 to dependencies
+      Adding serde_json v1.0.157 to dependencies
              Features:
              + alloc
              - arbitrary_precision
@@ -5635,11 +5636,11 @@ help: to generate the lock file without accessing the network, remove the --lock
              - std
              - unbounded_depth
     Updating crates.io index
-     Locking 11 packages to highest Rust 1.99.1 compatible versions
+     Locking 11 packages to highest Rust 1.100.1 compatible versions
 </code></pre></div></div>
 
 <p><code>Cargo.toml</code> には次のように書き込まれます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">serde_json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.154&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;alloc&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">serde_json</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.0.157&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;alloc&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div></div>
 
 <ul>
@@ -5700,7 +5701,7 @@ error: cannot find derive macro `Serialize` in this scope
     |          ^^^^^^^^^
     |
 note: `Serialize` is a trait, not a derive macro
-   --&gt; ...\serde_core-1.0.229\src\ser\mod.rs:234:1
+   --&gt; ...\serde_core-1.0.230\src\ser\mod.rs:234:1
     |
 234 | pub trait Serialize {
     | ^^^^^^^^^^^^^^^^^^^
@@ -5728,15 +5729,15 @@ error: could not compile `nodrv` (bin &quot;nodrv&quot;) due to 1 previous error
 </ul>
 <h3 id="rustnote_6">RustNote ではここで使う</h3>
 <ul>
-<li>RustNote の <code>Cargo.toml</code> には <code>rust-version = "1.99"</code> を書き、Topcoat は <code>=0.11.0</code> で版を固定します。そのほかの依存は、<code>cargo add</code> が書く <code>"1.0.229"</code> の形（互換性のある更新は受け入れる）で十分です。</li>
+<li>RustNote の <code>Cargo.toml</code> には <code>rust-version = "1.99"</code> を書き、Topcoat は <code>=0.12.1</code> で版を固定します。そのほかの依存は、<code>cargo add</code> が書く <code>"1.0.230"</code> の形（互換性のある更新は受け入れる）で十分です。</li>
 <li><code>Cargo.lock</code> は Git に保存し、Docker イメージを作るときや CI では <code>cargo build --release --locked</code> のように <code>--locked</code> を付けます（第12巻）。</li>
 <li>依存の features は、必要なものだけを ON にします。たとえば serde は <code>derive</code> が必要なので <code>--features derive</code> を付けます。依存クレートの features の具体的な選び方は、RustNote の <code>Cargo.toml</code> を作る第9巻で扱います。</li>
 </ul>
 <h3 id="_70">練習問題</h3>
 <p><strong>問題1:</strong> 次の書き方は、それぞれどの範囲の版を許しますか。</p>
 <ul>
-<li>(a) <code>anyhow = "1.0.104"</code></li>
-<li>(b) <code>topcoat = "=0.11.0"</code></li>
+<li>(a) <code>anyhow = "1.0.105"</code></li>
+<li>(b) <code>topcoat = "=0.12.1"</code></li>
 <li>(c) <code>foo = "0.10"</code></li>
 <li>(d) <code>bar = "~1.2.3"</code></li>
 </ul>
@@ -5753,12 +5754,12 @@ error: could not compile `nodrv` (bin &quot;nodrv&quot;) due to 1 previous error
 </thead>
 <tbody>
 <tr>
-<td>(a) <code>"1.0.104"</code></td>
-<td>1.0.104 以上、2.0.0 未満</td>
+<td>(a) <code>"1.0.105"</code></td>
+<td>1.0.105 以上、2.0.0 未満</td>
 </tr>
 <tr>
-<td>(b) <code>"=0.11.0"</code></td>
-<td>0.11.0 ちょうど</td>
+<td>(b) <code>"=0.12.1"</code></td>
+<td>0.12.1 ちょうど</td>
 </tr>
 <tr>
 <td>(c) <code>"0.10"</code></td>
@@ -5820,7 +5821,7 @@ markdown=false json=false
 </ul>
 <h3 id="_72">まとめ</h3>
 <ul>
-<li><code>"1.0.229"</code> は「1.0.229 以上 2.0.0 未満」、<code>"=0.11.0"</code> は「ちょうど」。実際に使う版は <code>Cargo.lock</code> に記録され、アプリでは Git に保存して <code>--locked</code> でビルドします。</li>
+<li><code>"1.0.230"</code> は「1.0.230 以上 2.0.0 未満」、<code>"=0.12.1"</code> は「ちょうど」。実際に使う版は <code>Cargo.lock</code> に記録され、アプリでは Git に保存して <code>--locked</code> でビルドします。</li>
 <li>features は <code>[features]</code> で定義し、<code>#[cfg(feature = "...")]</code> でコードを、<code>dep:</code> で任意の依存を出し入れします。<code>cargo tree</code> で依存の増え方を確かめられます。</li>
 <li><code>rust-version</code> で必要な Rust の版を宣言し、依存の機能は必要なものだけを選びます。</li>
 </ul>
@@ -5917,7 +5918,7 @@ markdown=false json=false
 </div>
 
 <h3 id="_76">まず動かす最小コード</h3>
-<p>serde と serde_json は「はじめに」で <code>cargo add</code> 済みです（serde 1.0.229 は <code>derive</code> 機能つき、serde_json は 1.0.154）。</p>
+<p>serde と serde_json は「はじめに」で <code>cargo add</code> 済みです（serde 1.0.230 は <code>derive</code> 機能つき、serde_json は 1.0.157）。</p>
 <h4 id="8-1-json">例8-1: 構造体と JSON を行き来する</h4>
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> ノートを表す構造体を JSON の文字列に変換して、1行の形と整形した形で表示します。次に、JSON の文字列から構造体を作り、中のタイトルを取り出します。</p>
@@ -6403,10 +6404,11 @@ help: the trait `Serialize` is not implemented for `NoteTitle`
                (T0, T1, T2, T3, T4)
              and 130 others
 note: required by a bound in `_serde::ser::SerializeStruct::serialize_field`
-    --&gt; ...\serde_core-1.0.229\src\ser\mod.rs:1917:21
+    --&gt; ...\serde_core-1.0.230\src\ser\mod.rs:1917:21
      |
+1907 | pub trait SerializeStruct {
+...
 1915 |     fn serialize_field&lt;T&gt;(&amp;mut self, key: &amp;&#39;static str, value: &amp;T) -&gt; Result&lt;(), Self::Error&gt;
-     |        --------------- required by a bound in this associated function
 1916 |     where
 1917 |         T: ?Sized + Serialize;
      |                     ^^^^^^^^^ required by this bound in `SerializeStruct::serialize_field`
@@ -8178,7 +8180,7 @@ all doctests ran in 0.52s; merged doctests compilation took 0.42s
 <li>☐ 種類で分岐するエラーは thiserror、人に報告するエラーは anyhow（<code>context</code>）と使い分けられる（UNIT 05）</li>
 <li>☐ <code>mod</code>・ファイル分割・<code>pub</code> / <code>pub(crate)</code> / <code>pub(super)</code>・<code>pub use</code> で公開範囲を設計できる（UNIT 06）</li>
 <li>☐ workspace で複数の package をまとめ、<code>[workspace.dependencies]</code> で版をそろえられる（UNIT 06）</li>
-<li>☐ 版の指定（<code>"1.0.229"</code>・<code>"=0.11.0"</code>）を読め、<code>Cargo.lock</code> を保存して <code>--locked</code> でビルドする理由を説明できる（UNIT 07）</li>
+<li>☐ 版の指定（<code>"1.0.230"</code>・<code>"=0.12.1"</code>）を読め、<code>Cargo.lock</code> を保存して <code>--locked</code> でビルドする理由を説明できる（UNIT 07）</li>
 <li>☐ features を定義して <code>#[cfg(feature = "...")]</code> で切り替え、依存の機能を必要な分だけ選べる。<code>rust-version = "1.99"</code> を書ける（UNIT 07）</li>
 </ul>
 <p><strong>外との境界と検証</strong></p>
@@ -8336,7 +8338,7 @@ all doctests ran in 0.52s; merged doctests compilation took 0.42s
 </tr>
 <tr>
 <td>anyhow</td>
-<td>どんなエラーでも入れられ、文脈を積み重ねて報告するクレート（1.0.104）</td>
+<td>どんなエラーでも入れられ、文脈を積み重ねて報告するクレート（1.0.105）</td>
 <td>UNIT 05</td>
 </tr>
 <tr>
@@ -8421,7 +8423,7 @@ all doctests ran in 0.52s; merged doctests compilation took 0.42s
 </tr>
 <tr>
 <td>Serde</td>
-<td>サーデ。値と JSON などの形式を相互に変換する仕組み（serde 1.0.229）</td>
+<td>サーデ。値と JSON などの形式を相互に変換する仕組み（serde 1.0.230）</td>
 <td>UNIT 08</td>
 </tr>
 <tr>

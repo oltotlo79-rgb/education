@@ -459,7 +459,7 @@ String の持ち手の大きさ: 24 バイト
 <tbody>
 <tr>
 <td>Rust</td>
-<td>1.99 以上（本書の実行結果は rustc 1.99.0 で取りました。1.99.1 でも同じ表示になることを確かめています。エラーの中の rustc のソースの場所の番号は、1.99.1 のものにしています）</td>
+<td>1.99 以上（本書の実行結果は rustc 1.99.0 で取りました。2026-12-19 に 1.100.1 でも同じ表示になることを確かめています。1.100.1 で表示が変わったエラーは 1.100.1 で取り直し、エラーの中の rustc のソースの場所も 1.100.1 のものにしています）</td>
 <td><code>rustc --version</code> で確認できます。古い場合は <code>rustup update</code> で更新します</td>
 </tr>
 <tr>
@@ -479,12 +479,12 @@ String の持ち手の大きさ: 24 バイト
 </tr>
 </tbody>
 </table>
-<p>シリーズ全体の基準を「Rust 1.99 以上」にしているのは、第6巻以降で使う Web フレームワーク Topcoat 0.11 が 1.99 以上を必要とするためです。実行結果とエラー文は、すべて 1.99.0 で実際に動かしたものを載せています。2026-10-31 に、この巻の標準ライブラリだけの例を 1.99.0 と 1.99.1 の両方で動かして比べ、同じ表示になることを確かめました（違ったのは、毎回変わるメモリの場所やスレッドの順番と、エラーの中の rustc のソースの場所の番号だけで、その番号は 1.99.1 のものにしています）。</p>
+<p>シリーズ全体の基準を「Rust 1.99 以上」にしているのは、第6巻以降で使う Web フレームワーク Topcoat 0.12 が 1.99 以上を必要とするためです。実行結果とエラー文は、1.99.0 で実際に動かしたものを載せています（下に書いた3か所だけは 1.100.1 で取り直しました）。2026-12-19 に、この巻の標準ライブラリだけの例を 1.99.1 と 1.100.1 の両方で動かして比べました。違ったのは、毎回変わるメモリの場所やスレッドの順番のほかに、エラーの中の rustc のソースの場所の書き方（<code>library\core</code> が <code>library/core</code> に）と、2つのエラーの文（「<code>text</code> is only valid in the function body」と「required because <code>cloned</code> is used within this closure」）だけで、その3か所は 1.100.1 で取り直しています。</p>
 <blockquote>
-<p><strong>ヒント: 本書と同じ版で試したいとき</strong> … <code>ownership-lab</code> フォルダの中に <code>rust-toolchain.toml</code> という名前のファイルを作り、下の2行を書いて保存します。すると、このフォルダの中で <code>cargo</code> を実行したときだけ、指定した版の Rust が使われます。パソコン全体の既定の版は変わりません。その版が入っていないと言われたら、<code>rustup toolchain install 1.99.1</code> で入れてください。</p>
+<p><strong>ヒント: 本書と同じ版で試したいとき</strong> … <code>ownership-lab</code> フォルダの中に <code>rust-toolchain.toml</code> という名前のファイルを作り、下の2行を書いて保存します。すると、このフォルダの中で <code>cargo</code> を実行したときだけ、指定した版の Rust が使われます。パソコン全体の既定の版は変わりません。その版が入っていないと言われたら、<code>rustup toolchain install 1.100.1</code> で入れてください。</p>
 </blockquote>
 <div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[toolchain]</span>
-<span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99.1&quot;</span>
+<span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.100.1&quot;</span>
 </code></pre></div></div>
 
 <blockquote>
@@ -4653,7 +4653,7 @@ error: could not compile `ownership-lab` (bin &quot;u06_err_temporary&quot;) due
 1 | fn remember(cache: &amp;mut Vec&lt;&amp;&#39;static str&gt;, text: &amp;str) {
   |             -----                          ----  - let&#39;s call the lifetime of this reference `&#39;1`
   |             |                              |
-  |             |                              `text` is a reference that is only valid in the function body
+  |             |                              `text` is only valid in the function body
   |             `cache` declared here, outside of the function body
 2 |     cache.push(text);
   |     ^^^^^^^^^^^^^^^^
@@ -7747,13 +7747,13 @@ error: could not compile `ownership-lab` (bin &quot;u10_err_no_move&quot;) due t
   | |_____^ `Rc&lt;String&gt;` cannot be sent between threads safely
   |
   = help: within `{closure@src\bin\u10_err_rc_send.rs:7:32: 7:39}`, the trait `Send` is not implemented for `Rc&lt;String&gt;`
-note: required because it&#39;s used within this closure
- --&gt; src\bin\u10_err_rc_send.rs:7:32
+note: required because `cloned` is used within this closure
+ --&gt; src\bin\u10_err_rc_send.rs:8:20
   |
-7 |     let handle = thread::spawn(move || {
-  |                                ^^^^^^^
+8 |         println!(&quot;{cloned}&quot;);
+  |                    ^^^^^^
 note: required by a bound in `spawn`
- --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\std\src\thread\functions.rs:125:0
+ --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/std\src\thread\functions.rs:125:0
 
 For more information about this error, try `rustc --explain E0277`.
 error: could not compile `ownership-lab` (bin &quot;u10_err_rc_send&quot;) due to 1 previous error

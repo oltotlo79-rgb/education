@@ -665,14 +665,14 @@ False
 
 <p><strong>▼ 実行結果</strong>（<code>cargo run</code>）</p>
 <div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling tools-demo v0.1.0 (C:\Users\you\rust-study\tools-demo)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.26s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.70s
      Running `target\debug\tools-demo.exe`
 Hello, world!
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（<code>cargo check</code>）</p>
 <div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking tools-demo v0.1.0 (C:\Users\you\rust-study\tools-demo)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.12s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.25s
 </code></pre></div></div>
 
 <ul>
@@ -692,8 +692,8 @@ Hello, world!
 <span class="n">cargo</span> <span class="n">clippy</span>
 </code></pre></div></div>
 
-<p><strong>▼ 実行結果</strong>（<code>cargo fmt --check</code>。<code>-</code> の行が今の書き方、<code>+</code> の行が整えたあとの書き方。画面では色が付きます）</p>
-<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Diff in C:\Users\you\rust-study\tools-demo\src\main.rs:1:
+<p><strong>▼ 実行結果</strong>（<code>cargo fmt --check</code>。<code>-</code> の行が今の書き方、<code>+</code> の行が整えたあとの書き方。画面では色が付きます。1行目の <code>\\?\</code> は、Windows で長い場所の名前を扱うときの印で、気にしなくてかまいません）</p>
+<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Diff in \\?\C:\Users\you\rust-study\tools-demo\src\main.rs:1:
  fn main() {
 -let names = vec![&quot;a&quot;, &quot;b&quot;];
 -if names.len() == 0 { println!(&quot;空です&quot;); }
@@ -728,7 +728,7 @@ warning: length comparison to zero
 3 |     if names.len() == 0 {
   |        ^^^^^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `names.is_empty()`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_zero
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
   = note: `#[warn(clippy::len_zero)]` on by default
 
 warning: the loop variable `i` is only used to index `names`
@@ -737,7 +737,12 @@ warning: the loop variable `i` is only used to index `names`
 6 |     for i in 0..names.len() {
   |              ^^^^^^^^^^^^^^
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_range_loop
+note: for this index operation
+ --&gt; src\main.rs:7:24
+  |
+7 |         println!(&quot;{}&quot;, names[i]);
+  |                        ^^^^^^^^
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_range_loop
   = note: `#[warn(clippy::needless_range_loop)]` on by default
 help: consider using an iterator
   |
@@ -751,11 +756,11 @@ warning: useless use of `vec!`
 2 |     let names = vec![&quot;a&quot;, &quot;b&quot;];
   |                 ^^^^^^^^^^^^^^ help: you can use an array directly: `[&quot;a&quot;, &quot;b&quot;]`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#useless_vec
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#useless_vec
   = note: `#[warn(clippy::useless_vec)]` on by default
 
 warning: `tools-demo` (bin &quot;tools-demo&quot;) generated 3 warnings (run `cargo clippy --fix --bin &quot;tools-demo&quot; -p tools-demo -- ` to apply 2 suggestions)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.15s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.31s
 </code></pre></div></div>
 
 <p>clippy は 3 つの「もっと良い書き方」を教えてくれました。</p>
@@ -793,7 +798,7 @@ warning: `tools-demo` (bin &quot;tools-demo&quot;) generated 3 warnings (run `ca
 
 <p><strong>▼ 実行結果</strong>（<code>cargo add serde_json</code>）</p>
 <div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
-      Adding serde_json v1.0.154 to dependencies
+      Adding serde_json v1.0.157 to dependencies
              Features:
              + std
              - alloc
@@ -804,16 +809,16 @@ warning: `tools-demo` (bin &quot;tools-demo&quot;) generated 3 warnings (run `ca
              - raw_value
              - unbounded_depth
     Updating crates.io index
-     Locking 11 packages to highest Rust 1.99.1 compatible versions
-      Adding itoa v1.0.18
-      Adding memchr v2.8.3
+     Locking 11 packages to highest Rust 1.100.1 compatible versions
+      Adding itoa v1.0.19
+      Adding memchr v2.8.4
       Adding proc-macro2 v1.0.107
       Adding quote v1.0.47
-      Adding serde v1.0.229
-      Adding serde_core v1.0.229
-      Adding serde_derive v1.0.229
-      Adding serde_json v1.0.154
-      Adding syn v3.0.9
+      Adding serde v1.0.230
+      Adding serde_core v1.0.230
+      Adding serde_derive v1.0.230
+      Adding serde_json v1.0.157
+      Adding syn v3.0.10
       Adding unicode-ident v1.0.27
       Adding zmij v1.0.23
 </code></pre></div></div>
@@ -830,7 +835,7 @@ warning: `tools-demo` (bin &quot;tools-demo&quot;) generated 3 warnings (run `ca
 
 <p><strong>▼ 実行結果</strong>（<code>cargo tree --depth 1</code>）</p>
 <div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>tools-demo v0.1.0 (C:\Users\you\rust-study\tools-demo)
-└── serde_json v1.0.154
+└── serde_json v1.0.157
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（<code>cargo remove serde_json</code>）</p>
@@ -838,7 +843,7 @@ warning: `tools-demo` (bin &quot;tools-demo&quot;) generated 3 warnings (run `ca
 </code></pre></div></div>
 
 <ul>
-<li><code>cargo add</code> は <code>Cargo.toml</code> の <code>[dependencies]</code> に 1 行足します。版の数字は、その日の最新になります（<code>serde_json v1.0.154</code> の部分は、打った日によって変わります）。</li>
+<li><code>cargo add</code> は <code>Cargo.toml</code> の <code>[dependencies]</code> に 1 行足します。版の数字は、その日の最新になります（<code>serde_json v1.0.157</code> の部分は、打った日によって変わります）。</li>
 <li><code>Features:</code> の <code>+</code> は「入った機能」、<code>-</code> は「入っていない機能（必要なら <code>--features</code> で足せる）」です。</li>
 <li><code>Adding itoa ...</code> などは、<code>serde_json</code> が中で使う部品です。cargo が自動で一緒に入れます。</li>
 </ul>
@@ -887,8 +892,8 @@ warning: `tools-demo` (bin &quot;tools-demo&quot;) generated 3 warnings (run `ca
 </tbody>
 </table>
 <p><strong>▼ 実行結果</strong>（<code>rustup check</code>）</p>
-<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>stable-aarch64-pc-windows-msvc - up to date: 1.99.1 (58cf8f9c3 2026-10-13)
-rustup - up to date : 1.29.2
+<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>stable-aarch64-pc-windows-msvc - up to date: 1.100.1 (20ddd0171 2026-11-25)
+rustup - up to date : 1.29.4
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（<code>rustup component list --installed</code>。この本を書いた PC は Arm 版の Windows なので、名前に <code>aarch64</code> が入ります。多くの PC では <code>x86_64</code> です）</p>
@@ -1123,7 +1128,7 @@ index e7a11a9..1f1cc27 100644
 <li><strong>何に使う:</strong> どんな時に使う機能か。</li>
 <li><strong>▶ 書く所と動かし方:</strong> どのファイルを作って、どう動かすか。</li>
 <li><strong>コード:</strong> 1 行ごとに日本語のコメント付き。<code>//</code> から行の終わりまでがコメント（説明のメモ）で、動きには関係しません。</li>
-<li><strong>▼ 実行結果:</strong> この本を書いた PC（Windows 11・Rust 1.99.1）で実際に動かした結果。</li>
+<li><strong>▼ 実行結果:</strong> この本を書いた PC（Windows 11・Rust 1.100.1）で実際に動かした結果。</li>
 <li><strong>ここがポイント・よくある間違い。</strong></li>
 </ol>
 <p><strong>動かし方はどれも同じです:</strong> <code>cheatsheet</code> の <code>src\bin\</code> に、見出しに書いたファイルを作り、コードを貼り付けて保存して、<code>cargo run -q --bin ファイル名（.rs を除く）</code> を打ちます。</p>
@@ -3906,7 +3911,7 @@ For more information about this error, try `rustc --explain E0308`.
  --&gt; src\main.rs:3:16
   |
 3 |     println!(&quot;{mesage}&quot;);
-  |                ^^^^^^
+  |                ^^^^^^ not found in this scope
   |
 help: a local variable with a similar name exists
   |
