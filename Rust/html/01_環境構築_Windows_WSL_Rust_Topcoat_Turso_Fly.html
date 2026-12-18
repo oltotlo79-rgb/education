@@ -241,7 +241,7 @@ li, tr { page-break-inside: avoid; }
 <li>Windows でのビルドに必要な Build Tools（リンカー）と、CPU の種類の食い違いによるエラーを切り分けられる</li>
 <li><code>cargo fmt</code>・<code>cargo clippy</code>・<code>cargo test</code> を、決まった順番で使える</li>
 <li>WSL2 で Linux のコマンドを使い、Windows 側と Linux 側の違い（PATH・改行・ファイルの場所）を説明できる</li>
-<li>Topcoat 0.11 の CLI、Turso CLI、flyctl を入れ、版の表示と簡単な動作確認ができる</li>
+<li>Topcoat 0.12 の CLI、Turso CLI、flyctl を入れ、版の表示と簡単な動作確認ができる</li>
 </ul>
 <h3 id="_3">学習地図</h3>
 <div style="max-width: 720px; margin: 18px auto; text-align: center;">
@@ -294,7 +294,7 @@ li, tr { page-break-inside: avoid; }
 <line x1="412" y1="185" x2="427" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#ar-01-001)"/>
 <rect x="576" y="150" width="130" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="641" y="174" font-size="12" fill="#475569" text-anchor="middle">RustNote では</text>
-<text x="641" y="194" font-size="12" fill="#475569" text-anchor="middle">Rust 1.99.1 を</text>
+<text x="641" y="194" font-size="12" fill="#475569" text-anchor="middle">Rust 1.100.1 を</text>
 <text x="641" y="212" font-size="12" fill="#475569" text-anchor="middle">フォルダで固定</text>
 <path d="M494,220 V240 H200 V256" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar-01-001)"/>
 <rect x="135" y="260" width="130" height="70" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
@@ -367,7 +367,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>UNIT 08</td>
-<td>Topcoat 0.11 と CLI</td>
+<td>Topcoat 0.12 と CLI</td>
 <td>Web フレームワークの道具を版を固定して入れ、開発サーバーを動かす</td>
 </tr>
 <tr>
@@ -469,12 +469,12 @@ li, tr { page-break-inside: avoid; }
 <tbody>
 <tr>
 <td>Windows 11 Home</td>
-<td>ARM64 版、ビルド 26200。x64 版の Windows は補足で説明します</td>
+<td>ARM64 版、ビルド 26300。x64 版の Windows は補足で説明します</td>
 <td>すべて</td>
 </tr>
 <tr>
 <td>Windows PowerShell</td>
-<td>5.1.26100.9711（Windows に最初から入っているもの）</td>
+<td>5.1.26100.10248（Windows に最初から入っているもの）</td>
 <td>すべて</td>
 </tr>
 <tr>
@@ -499,7 +499,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust（rustup・rustc・cargo）</td>
-<td>rustup 1.29.2。Rust は <strong>1.99 以上</strong>（本書シリーズの基準）、動作確認は 1.99.1</td>
+<td>rustup 1.29.4。Rust は <strong>1.99 以上</strong>（本書シリーズの基準）、動作確認は 1.100.1</td>
 <td>UNIT 04〜</td>
 </tr>
 <tr>
@@ -514,28 +514,28 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Topcoat / topcoat-cli</td>
-<td>0.11.0（<code>=0.11.0</code> で固定）</td>
+<td>0.12.1（<code>=0.12.1</code> で固定）</td>
 <td>UNIT 08</td>
 </tr>
 <tr>
 <td>Turso CLI</td>
-<td>v1.0.34（2026-10-31 の最新。WSL の中で使う。この巻では入れ方の説明だけ）</td>
+<td>v1.0.34（2026-12-19 の最新。WSL の中で使う。この巻では入れ方の説明だけ）</td>
 <td>UNIT 09</td>
 </tr>
 <tr>
 <td>flyctl</td>
-<td>v0.5.1（Windows 用は x64 版。ARM64 の PC ではエミュレーションで動く）</td>
+<td>v0.5.38（Windows 用は x64 版。ARM64 の PC ではエミュレーションで動く）</td>
 <td>UNIT 10</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>ヒント:</strong> Git for Windows と VS Code は、更新の早い道具です。2026-10-31 に <code>winget list</code> で確かめると、Git for Windows は 2.56.0.4、VS Code は 1.143.1 が出ていました。この巻の実行結果は、表の版で取ったものです。新しい版では、表示の細かい所が違うことがあります。</p>
+<p><strong>ヒント:</strong> Git for Windows と VS Code は、更新の早い道具です。2026-12-19 に winget で確かめると、Git for Windows は 2.56.1.2、VS Code は 1.151.0 が出ていました。この巻の実行結果は、表の版で取ったものです。新しい版では、表示の細かい所が違うことがあります。</p>
 </blockquote>
 <!-- -->
 
 <blockquote>
-<p><strong>注意:</strong> このシリーズで使う Topcoat 0.11 は、<strong>Rust 1.99 以上</strong>でないとビルドできません。古い記事の手順で Rust を入れると、版が足りないことがあります。Rust の版の確かめ方と、プロジェクトごとに版を固定する方法は、UNIT 04 で説明します。</p>
+<p><strong>注意:</strong> このシリーズで使う Topcoat 0.12 は、<strong>Rust 1.99 以上</strong>でないとビルドできません。古い記事の手順で Rust を入れると、版が足りないことがあります。Rust の版の確かめ方と、プロジェクトごとに版を固定する方法は、UNIT 04 で説明します。</p>
 </blockquote>
 <h2 id="unit-01-powershell">UNIT 01: 作業フォルダと PowerShell</h2>
 <h3 id="_9">この単元のゴール</h3>
@@ -625,7 +625,7 @@ li, tr { page-break-inside: avoid; }
 <text x="32" y="42" font-size="14" font-weight="700" fill="#1e40af">① シェルとその版</text>
 <text x="32" y="66" font-size="12" fill="#475569">どの係員に頼んでいるか</text>
 <text x="32" y="90" font-size="12" fill="#0f172a" font-family="Consolas, monospace">$PSVersionTable.PSVersion</text>
-<text x="32" y="112" font-size="12" fill="#1e40af">この本の PC: 5.1.26100.9711</text>
+<text x="32" y="112" font-size="12" fill="#1e40af">この本の PC: 5.1.26100.10248</text>
 <rect x="368" y="16" width="336" height="108" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="384" y="42" font-size="14" font-weight="700" fill="#1e40af">② 今いるフォルダ</text>
 <text x="384" y="66" font-size="12" fill="#475569">相対パスの出発点はどこか</text>
@@ -635,7 +635,7 @@ li, tr { page-break-inside: avoid; }
 <text x="32" y="166" font-size="14" font-weight="700" fill="#c2410c">③ OS とその版</text>
 <text x="32" y="190" font-size="12" fill="#475569">どんな建物か</text>
 <text x="32" y="214" font-size="12" fill="#0f172a" font-family="Consolas, monospace">Get-CimInstance Win32_OperatingSystem</text>
-<text x="32" y="236" font-size="12" fill="#c2410c">この本の PC: Windows 11 Home（ビルド 26200）</text>
+<text x="32" y="236" font-size="12" fill="#c2410c">この本の PC: Windows 11 Home（ビルド 26300）</text>
 <rect x="368" y="140" width="336" height="108" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="384" y="166" font-size="14" font-weight="700" fill="#c2410c">④ CPU の種類</text>
 <text x="384" y="190" font-size="12" fill="#475569">PC と、シェルの両方を見る</text>
@@ -748,7 +748,7 @@ li, tr { page-break-inside: avoid; }
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Major  Minor  Build  Revision
 -----  -----  -----  --------
-5      1      26100  9711
+5      1      26100  10248
 
 ARM64
 
@@ -973,9 +973,9 @@ MachinePolicy       Undefined
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\rust-study
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: ARM64
 パスの文字      : OK（半角英数字と記号だけ）
@@ -1077,9 +1077,9 @@ OneDrive        : OK（同期フォルダの外です）
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（<code>mkdir</code> の表示は省いています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\rust-study\Rust の勉強
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: ARM64
 パスの文字      : 注意（空白や日本語が含まれています）
@@ -1093,9 +1093,9 @@ OneDrive        : OK（同期フォルダの外です）
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\OneDrive
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: ARM64
 パスの文字      : OK（半角英数字と記号だけ）
@@ -1208,9 +1208,9 @@ C:\Program Files
 </blockquote>
 <h4 id="4-amd64x64-powershell">エラー4（エラーが出ない落とし穴）: 「このシェルの種類: AMD64」（x64 として動いている PowerShell）</h4>
 <p>ARM64 の PC で、x64 用のアプリから PowerShell を起動すると、PowerShell もエミュレーションで動きます。次は、この本の PC で、x64 用のプログラムである Git Bash（UNIT 02 で入る、Git に付いてくる bash）から <code>powershell</code> と打って起動し、同じスクリプトを実行した結果です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\rust-study
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: AMD64
 パスの文字      : OK（半角英数字と記号だけ）
@@ -1278,10 +1278,10 @@ error: could not compile `hello-rust` (bin &quot;hello-rust&quot;) due to 1 prev
 </blockquote>
 <h3 id="rustnote">RustNote ではここで使う</h3>
 <p>この単元で学んだ「今いるフォルダ」は、RustNote を動かすときにも、そのまま効いてきます。RustNote のフォルダ（<code>Rust/rustnote</code>）には <code>rust-toolchain.toml</code> というファイルがあり、中には次のように書かれています。</p>
-<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># このフォルダの中で cargo を実行すると、Rust 1.99.1 が使われる</span>
+<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># このフォルダの中で cargo を実行すると、Rust 1.100.1 が使われる</span>
 <span class="c1"># （既定のツールチェーンは変更しない）</span>
 <span class="k">[toolchain]</span>
-<span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99.1&quot;</span>
+<span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.100.1&quot;</span>
 <span class="n">components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rustfmt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;clippy&quot;</span><span class="p">]</span>
 </code></pre></div></div>
 
@@ -1292,14 +1292,14 @@ error: could not compile `hello-rust` (bin &quot;hello-rust&quot;) due to 1 prev
 <ul>
 <li><strong><code>#</code></strong>（設定ファイル（TOML））: TOML（<code>Cargo.toml</code> などの設定ファイルの書き方）では、<code>#</code> から行の終わりまでがコメントです。</li>
 <li><strong><code>[toolchain]</code></strong>（設定ファイル（TOML））: <code>rust-toolchain.toml</code> の <code>[toolchain]</code> は、「このフォルダの中で使う Rust の版」を決める見出しです。このファイルがあるフォルダで <code>cargo</code> を打つと、書いた版が自動で使われます。</li>
-<li><strong><code>channel =</code></strong>（設定ファイル（TOML））: <code>channel = "1.99.1"</code> は、使う Rust の版です。<code>"stable"</code>（いちばん新しい安定版）とも書けますが、版を書いておくと、だれのパソコンでも同じ版になります。</li>
+<li><strong><code>channel =</code></strong>（設定ファイル（TOML））: <code>channel = "1.100.1"</code> は、使う Rust の版です。<code>"stable"</code>（いちばん新しい安定版）とも書けますが、版を書いておくと、だれのパソコンでも同じ版になります。</li>
 <li><strong><code>components =</code></strong>（設定ファイル（TOML））: <code>components = ["rustfmt", "clippy"]</code> は、その版と一緒に入れる部品です。</li>
 <li><strong><code>[ … ]</code></strong>（設定ファイル（TOML））: <code>["rustfmt", "clippy"]</code> のように <code>[ ]</code> の中に <code>,</code> で区切って並べると、いくつもの値の並び（配列）になります。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
-<p>このファイルがあると、<strong>RustNote のフォルダの中で実行したときだけ</strong>、Rust 1.99.1 が使われます。この本の PC で、RustNote のフォルダとホームフォルダで、それぞれ「今使われる Rust の版」を表示すると、次のようになりました（Rust を入れるのは UNIT 04 です。ここでは結果だけ見てください）。</p>
+<p>このファイルがあると、<strong>RustNote のフォルダの中で実行したときだけ</strong>、Rust 1.100.1 が使われます。この本の PC で、RustNote のフォルダとホームフォルダで、それぞれ「今使われる Rust の版」を表示すると、次のようになりました（Rust を入れるのは UNIT 04 です。ここでは結果だけ見てください）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダ（Rust/rustnote）の中で、使われる Rust の版を表示する</span>
 <span class="n">rustup</span> <span class="n">show</span> <span class="n">active-toolchain</span>
 <span class="n">cargo</span> <span class="p">-</span><span class="n">-version</span>
@@ -1310,10 +1310,10 @@ error: could not compile `hello-rust` (bin &quot;hello-rust&quot;) due to 1 prev
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.99.1-aarch64-pc-windows-msvc (overridden by &#39;C:\Users\...\rustnote\rust-toolchain.toml&#39;)
-cargo 1.99.1 (5f94df478 2026-08-27)
+<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.100.1-aarch64-pc-windows-msvc (overridden by &#39;C:\Users\...\rustnote\rust-toolchain.toml&#39;)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 stable-aarch64-pc-windows-msvc (default)
-cargo 1.99.1 (5f94df478 2026-08-27)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -1327,16 +1327,16 @@ cargo 1.99.1 (5f94df478 2026-08-27)
 <!-- /first-use -->
 
 <ul>
-<li>RustNote のフォルダでは、<code>rust-toolchain.toml</code> によって <code>1.99.1</code> が選ばれています（<code>overridden by</code> は「このファイルで上書きされています」という意味です）。</li>
-<li>ホームフォルダでは、この PC の既定の版（<code>stable</code>。<code>(default)</code> は「既定なので選ばれました」という意味）が使われました。今は stable も 1.99.1 なので、版の数字は同じですが、<strong>選ばれた理由が違います</strong>。stable は、新しい版が出たあとに <code>rustup update</code> をすると上がります（UNIT 04）。そのときも、RustNote のフォルダの中だけは 1.99.1 のままです。</li>
+<li>RustNote のフォルダでは、<code>rust-toolchain.toml</code> によって <code>1.100.1</code> が選ばれています（<code>overridden by</code> は「このファイルで上書きされています」という意味です）。</li>
+<li>ホームフォルダでは、この PC の既定の版（<code>stable</code>。<code>(default)</code> は「既定なので選ばれました」という意味）が使われました。今は stable も 1.100.1 なので、版の数字は同じですが、<strong>選ばれた理由が違います</strong>。stable は、新しい版が出たあとに <code>rustup update</code> をすると上がります（UNIT 04）。そのときも、RustNote のフォルダの中だけは 1.100.1 のままです。</li>
 <li><strong>同じ <code>cargo</code> というコマンドでも、今いるフォルダによって、動く Rust の版が変わる</strong>のです。RustNote のコマンドは、必ず RustNote のフォルダに <code>cd</code> してから打ちます。RustNote の README（説明書）にも「PowerShell で、このフォルダ（<code>Rust/rustnote</code>）に移動して実行します」と書かれています。</li>
 </ul>
 <p>RustNote は、待ち受けるポートなどの設定を環境変数から読みます（第0巻 UNIT 03）。PowerShell で <code>$env:PORT = "3001"</code> のように設定すると、<strong>その窓から起動した RustNote にだけ</strong>効きます。窓を閉じると消え、ほかの窓には影響しません。設定がうまく効かないときは、「設定した窓と、起動した窓が同じか」を確かめましょう。</p>
 <h3 id="_15">練習問題</h3>
 <p><strong>問1:</strong> ある人が <code>whereami.ps1</code> を実行したら、次のように表示されました。このまま作業を始めてよいでしょうか。直したほうがよい点を2つ挙げて、それぞれどうすればよいか答えてください。</p>
-<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\OneDrive\Rust 勉強
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: AMD64
 パスの文字      : 注意（空白や日本語が含まれています）
@@ -3209,7 +3209,7 @@ Caused by:
 <h3 id="rustnote_2">RustNote ではここで使う</h3>
 <p>RustNote を VS Code で開くときは、<code>Cargo.toml</code> がある RustNote のフォルダ（<code>Rust/rustnote</code>）そのものを開きます。PowerShell で、そのフォルダへ <code>cd</code> で移動してから <code>code .</code> と打つのが確実です。</p>
 <ul>
-<li>RustNote のフォルダには <code>rust-toolchain.toml</code>（UNIT 01）があるので、rust-analyzer が呼び出す <code>cargo</code> も、そのフォルダで決めた Rust 1.99.1 になります。VS Code の赤い波線と、ターミナルの <code>cargo build</code> の結果が食い違わないのは、両方が同じ版の Rust を使うからです。</li>
+<li>RustNote のフォルダには <code>rust-toolchain.toml</code>（UNIT 01）があるので、rust-analyzer が呼び出す <code>cargo</code> も、そのフォルダで決めた Rust 1.100.1 になります。VS Code の赤い波線と、ターミナルの <code>cargo build</code> の結果が食い違わないのは、両方が同じ版の Rust を使うからです。</li>
 <li>RustNote の自動チェック（<code>Rust/rustnote/ci.yml</code>）では、次のように clippy を「警告もエラーとして扱う」設定で実行しています。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-104"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Clippy（警告もエラーとして扱う）</span>
@@ -3286,7 +3286,7 @@ Caused by:
 <ul>
 <li><strong>料理人</strong>（<code>rustc</code>）は、レシピ（ソースコード）を読んで、料理（実行ファイル）を作ります。</li>
 <li><strong>段取り係</strong>（<code>cargo</code>）は、どのレシピを、どの順番で料理人に渡すかを決め、材料（ほかの人が作った部品）を取り寄せ、できた料理を決まった棚（<code>target</code> フォルダ）に並べます。私たちがふだん話しかけるのは、この段取り係です。</li>
-<li><strong>人事係</strong>（<code>rustup</code>）は、料理人を雇い、いろいろな年の料理人（版）をそろえておきます。厨房の入口に「この厨房では 1.99.1 年の料理人を使う」と貼り紙（<code>rust-toolchain.toml</code>）があれば、その料理人を呼びます。貼り紙が無ければ、いつもの料理人（<code>stable</code>）を呼びます。</li>
+<li><strong>人事係</strong>（<code>rustup</code>）は、料理人を雇い、いろいろな年の料理人（版）をそろえておきます。厨房の入口に「この厨房では 1.100.1 年の料理人を使う」と貼り紙（<code>rust-toolchain.toml</code>）があれば、その料理人を呼びます。貼り紙が無ければ、いつもの料理人（<code>stable</code>）を呼びます。</li>
 <li>厨房の受付（<code>.cargo\bin</code>）に「料理人さん」と声をかけると、受付は人事係に「どの料理人を呼ぶか」を聞いてから、その人につなぎます。</li>
 </ul>
 <table>
@@ -3311,7 +3311,7 @@ Caused by:
 </tr>
 <tr>
 <td>いろいろな年の料理人</td>
-<td>ツールチェーン（<code>stable-aarch64-pc-windows-msvc</code>・<code>1.99.1-…</code> など）</td>
+<td>ツールチェーン（<code>stable-aarch64-pc-windows-msvc</code>・<code>1.100.1-…</code> など）</td>
 </tr>
 <tr>
 <td>厨房の入口の貼り紙</td>
@@ -3365,9 +3365,9 @@ Caused by:
 <text font-family="Consolas, Yu Gothic UI, monospace" x="360" y="228" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">本物の道具の置き場: C:\Users\（名前）\.rustup\toolchains</text>
 <rect x="40" y="244" width="200" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
 <text x="140" y="268" font-size="12" fill="#0f172a" text-anchor="middle">stable-aarch64-…</text>
-<text x="140" y="288" font-size="11" fill="#15803d" text-anchor="middle">いつもの版（今は 1.99.1）</text>
+<text x="140" y="288" font-size="11" fill="#15803d" text-anchor="middle">いつもの版（今は 1.100.1）</text>
 <rect x="260" y="244" width="200" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
-<text x="360" y="268" font-size="12" fill="#0f172a" text-anchor="middle">1.99.1-aarch64-…</text>
+<text x="360" y="268" font-size="12" fill="#0f172a" text-anchor="middle">1.100.1-aarch64-…</text>
 <text x="360" y="288" font-size="11" fill="#15803d" text-anchor="middle">RustNote のフォルダで使う版</text>
 <rect x="480" y="244" width="200" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
 <text x="580" y="268" font-size="12" fill="#0f172a" text-anchor="middle">1.98.0-aarch64-…</text>
@@ -3505,11 +3505,11 @@ Current installation options:
 info: profile set to default
 info: default host tuple is aarch64-pc-windows-msvc
 info: syncing channel updates for stable-aarch64-pc-windows-msvc
-info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
 info: downloading 6 components
 info: default toolchain set to stable-aarch64-pc-windows-msvc
 
-  stable-aarch64-pc-windows-msvc installed - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+  stable-aarch64-pc-windows-msvc installed - rustc 1.100.1 (20ddd0171 2026-11-25)
 
 
 Rust is installed now. Great!
@@ -3528,9 +3528,9 @@ Press the Enter key to continue.
 <li><strong>Cargo home</strong>（ふつうは <code>.cargo</code>）の中の <code>bin</code> が受付です。<code>rustc.exe</code>・<code>cargo.exe</code>・<code>rustup.exe</code> がここに置かれ、ここが PATH に足されます。</li>
 <li><code>default host tuple: aarch64-pc-windows-msvc</code> は、「この PC は ARM64 の Windows で、MSVC（UNIT 05）の道具を使う」という意味です。x64 の PC では <code>x86_64-pc-windows-msvc</code> になります。</li>
 </ul>
-<h5 id="2-stable-1991">解説2: 入ったのは stable の 1.99.1</h5>
+<h5 id="2-stable-11001">解説2: 入ったのは stable の 1.100.1</h5>
 <ul>
-<li><code>default toolchain: stable</code> は、「いつもの版は、いちばん新しい安定版（stable）」という意味です。2026-10-31 の stable は <strong>1.99.1</strong> でした。</li>
+<li><code>default toolchain: stable</code> は、「いつもの版は、いちばん新しい安定版（stable）」という意味です。2026-12-19 の stable は <strong>1.100.1</strong> でした。</li>
 <li><code>downloading 6 components</code> は、rustc・cargo・標準ライブラリ・rustfmt（整形）・clippy（注意）・説明書の6つです（例4-2で確かめます）。</li>
 </ul>
 <h5 id="3_2">解説3: 最後は、新しい窓を開く</h5>
@@ -3548,11 +3548,11 @@ Press the Enter key to continue.
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-108"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustc 1.99.1 (58cf8f9c3 2026-10-13)
-cargo 1.99.1 (5f94df478 2026-08-27)
-rustup 1.29.2 (d8c92c676 2026-10-21)
+<div class="codehilite"><div class="code-wrap" id="code-108"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustup 1.29.4 (373310ae7 2026-12-15)
 info: This is the version for the rustup toolchain manager, not the rustc compiler.
-info: the currently active `rustc` version is `rustc 1.99.1 (58cf8f9c3 2026-10-13)`
+info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
 C:\Users\...\rust-try\cargo\bin\rustc.exe
 C:\Users\...\rust-try\cargo\bin\cargo.exe
 C:\Users\...\rust-try\cargo\bin\rustup.exe
@@ -3624,15 +3624,15 @@ rustc-aarch64-pc-windows-msvc
 rustfmt-aarch64-pc-windows-msvc
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-112"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustup.exe 58005A321C5DCB9C
-rustc.exe  58005A321C5DCB9C
-cargo.exe  58005A321C5DCB9C
+<div class="codehilite"><div class="code-wrap" id="code-112"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustup.exe 0D1C9C7694CC96D5
+rustc.exe  0D1C9C7694CC96D5
+cargo.exe  0D1C9C7694CC96D5
 </code></pre></div></div>
 
 <h4 id="1_19">▼ 1つずつ分解して解説</h4>
 <h5 id="1-3">解説1: 3つの版の数字</h5>
 <ul>
-<li><code>rustc 1.99.1</code> と <code>cargo 1.99.1</code> は、同じツールチェーンの中の道具なので、版がそろっています。<code>rustup 1.29.2</code> は人事係そのものの版で、Rust の版とは別に数えます（<code>info:</code> の2行が、そう教えてくれています）。</li>
+<li><code>rustc 1.100.1</code> と <code>cargo 1.100.1</code> は、同じツールチェーンの中の道具なので、版がそろっています。<code>rustup 1.29.4</code> は人事係そのものの版で、Rust の版とは別に数えます（<code>info:</code> の2行が、そう教えてくれています）。</li>
 <li><code>where.exe</code> の結果は、3つとも同じ <code>cargo\bin</code> のフォルダでした。ここが受付です。</li>
 </ul>
 <h5 id="2-exe-rustup">解説2: 受付の .exe は、中身がみな rustup</h5>
@@ -3684,7 +3684,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 
 <p><strong>▼ 実行結果</strong>（1回目の <code>cargo run</code>）</p>
 <div class="codehilite"><div class="code-wrap" id="code-118"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling hello v0.1.0 (C:\Users\...\rust-study\hello)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.33s
      Running `target\debug\hello.exe`
 Hello, world!
 </code></pre></div></div>
@@ -3703,7 +3703,7 @@ Hello, world!
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-121"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Name      Length
 ----      ------
-hello.exe 131584
+hello.exe 130048
 Hello, world!
 </code></pre></div></div>
 
@@ -3727,12 +3727,12 @@ Hello, world!
 </ul>
 <h5 id="2-12">解説2: 1回目と2回目の違い</h5>
 <ul>
-<li>1回目は <code>Compiling hello</code> と出て、作るのに 0.48 秒かかりました。<code>Finished</code> の行の <code>dev</code> profile は「開発用の作り方（速く作れるが、実行は遅め）」という意味です（本番用の作り方は第12巻 UNIT 01）。</li>
+<li>1回目は <code>Compiling hello</code> と出て、作るのに 0.33 秒かかりました。<code>Finished</code> の行の <code>dev</code> profile は「開発用の作り方（速く作れるが、実行は遅め）」という意味です（本番用の作り方は第12巻 UNIT 01）。</li>
 <li>2回目は <code>Compiling</code> の行が無く、0.01 秒でした。cargo は、ソースが変わっていなければ作り直さず、前に作った <code>target\debug\hello.exe</code> をすぐ動かします。</li>
 </ul>
 <h5 id="3-target">解説3: <code>target</code> フォルダ</h5>
 <ul>
-<li>できた実行ファイルは <code>target\debug\hello.exe</code>（131,584 バイト）でした。<code>cargo run</code> を使わずに、直接動かすこともできます。</li>
+<li>できた実行ファイルは <code>target\debug\hello.exe</code>（130,048 バイト）でした。<code>cargo run</code> を使わずに、直接動かすこともできます。</li>
 <li><code>target</code> には、作る途中のファイルもたくさん置かれます。消しても、次の <code>cargo build</code> でまた作られます（<code>cargo clean</code> で消せます）。</li>
 </ul>
 <h3 id="_40">もう一歩: 実務に近い形</h3>
@@ -3760,7 +3760,7 @@ warn: to install the active toolchain, use `rustup install` instead
 warn: see &lt;https://github.com/rust-lang/rustup/issues/4836&gt; for more info
 1.98.0-aarch64-pc-windows-msvc (overridden by &#39;C:\Users\...\rust-study\old\rust-toolchain.toml&#39;)
 rustc 1.98.0 (88d9e12ae 2026-08-18)
-（かかった時間: 65 秒）
+（かかった時間: 26 秒）
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -3781,36 +3781,34 @@ rustc 1.98.0 (88d9e12ae 2026-08-18)
 <h4 id="1_21">▼ 1つずつ分解して解説</h4>
 <h5 id="1_22">解説1: 入っていない版は、その場で入れてくれた（けれど、その動きは古くなる）</h5>
 <ul>
-<li>1.98.0 は入っていなかったので、rustup が<strong>その場でダウンロードして入れました</strong>（65 秒）。そのあと、<code>overridden by '…\old\rust-toolchain.toml'</code>（このファイルで上書きされた）と、<code>rustc 1.98.0</code> が表示されました。</li>
-<li>ただし、<code>warn:</code> の行のとおり、この「自動で入れる」動きは、rustup 1.29.2 では<strong>非推奨</strong>（いずれ無くなる予定）です。ふつうのコマンドの途中で、急に大きなダウンロードが始まるのを避けるためです。これからは、フォルダに入ったら、先に <code>rustup install</code>（貼り紙に書かれた版を入れる）を打つ習慣にします。</li>
+<li>1.98.0 は入っていなかったので、rustup が<strong>その場でダウンロードして入れました</strong>（26 秒）。そのあと、<code>overridden by '…\old\rust-toolchain.toml'</code>（このファイルで上書きされた）と、<code>rustc 1.98.0</code> が表示されました。</li>
+<li>ただし、<code>warn:</code> の行のとおり、この「自動で入れる」動きは、rustup 1.29.4 では<strong>非推奨</strong>（いずれ無くなる予定）です。ふつうのコマンドの途中で、急に大きなダウンロードが始まるのを避けるためです。これからは、フォルダに入ったら、先に <code>rustup install</code>（貼り紙に書かれた版を入れる）を打つ習慣にします。</li>
 </ul>
 <h5 id="2-pc">解説2: 同じ PC の中で、版を使い分ける</h5>
 <ul>
-<li><code>hello</code> では <code>stable</code>（既定）、<code>old</code> では 1.98.0（貼り紙）が選ばれました。フォルダを移るだけで、使う Rust が変わります。UNIT 01 の「RustNote のフォルダでは 1.99.1」と同じしくみです。</li>
+<li><code>hello</code> では <code>stable</code>（既定）、<code>old</code> では 1.98.0（貼り紙）が選ばれました。フォルダを移るだけで、使う Rust が変わります。UNIT 01 の「RustNote のフォルダでは 1.100.1」と同じしくみです。</li>
 </ul>
 <h4 id="4-5-stable">例4-5: いつもの版（stable）を新しくする</h4>
 <blockquote>
-<p><strong>▼ この手順がやること（先に日本語で）:</strong> この本の PC のいつもの Rust（stable）は 1.97.1 のままでした。<code>rustup update</code> で、いちばん新しい stable にします。</p>
+<p><strong>▼ この手順がやること（先に日本語で）:</strong> stable が古いままの Rust を、<code>rustup update</code> で、いちばん新しい stable にします。この本では、試し用の置き場（<code>rust-try</code>）に、2026年10月の stable（1.99.1）を入れておいてから、2026-12-19 に試しました。</p>
 </blockquote>
 <div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">rustup</span> <span class="n">update</span> <span class="n">stable</span>
 </code></pre></div></div>
 
-<p><strong>▼ 実行結果</strong>（この本の PC の、いつもの Rust）</p>
+<p><strong>▼ 実行結果</strong>（試し用の置き場 <code>rust-try</code> の Rust）</p>
 <div class="codehilite"><div class="code-wrap" id="code-126"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>info: syncing channel updates for stable-aarch64-pc-windows-msvc
-info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
-info: removing previous version of component rust-std for target x86_64-pc-windows-msvc
-info: removing previous version of component rust-std for target wasm32-unknown-unknown
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
 info: removing previous version of component cargo
 info: removing previous version of component clippy
 info: removing previous version of component rust-docs
 info: removing previous version of component rust-std
 info: removing previous version of component rustc
 info: removing previous version of component rustfmt
-info: downloading 8 components
+info: downloading 6 components
 
-  stable-aarch64-pc-windows-msvc updated - rustc 1.99.1 (58cf8f9c3 2026-10-13) (from rustc 1.97.1 (8bab26f4f 2026-07-14))
+  stable-aarch64-pc-windows-msvc updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.99.1 (58cf8f9c3 2026-10-13))
 
-info: checking for self-update (current version: 1.29.2)
+info: checking for self-update (current version: 1.29.4)
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -3823,6 +3821,7 @@ info: checking for self-update (current version: 1.29.2)
 </blockquote>
 <!-- /first-use -->
 
+<p>この本の PC のいつもの Rust で、入っている版の一覧を出しました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-127"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">rustup</span> <span class="n">toolchain</span> <span class="n">list</span>
 </code></pre></div></div>
 
@@ -3831,6 +3830,7 @@ info: checking for self-update (current version: 1.29.2)
 1.90.0-aarch64-pc-windows-msvc
 1.99.0-aarch64-pc-windows-msvc
 1.99.1-aarch64-pc-windows-msvc
+1.100.1-aarch64-pc-windows-msvc
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -3844,8 +3844,8 @@ info: checking for self-update (current version: 1.29.2)
 <!-- /first-use -->
 
 <ul>
-<li>stable が 1.97.1 から <strong>1.99.1</strong> になりました。前の版の部品を消してから、新しい部品を入れています。この PC の stable には、x64 用（<code>x86_64-pc-windows-msvc</code>）と WebAssembly 用（<code>wasm32-unknown-unknown</code>）の部品も入っていたので、それも一緒に新しくなりました。</li>
-<li><code>rustup toolchain list</code> には、stable のほかに、貼り紙のために入れた版（1.90.0・1.99.0・1.99.1）が並びます。使わなくなった版は、<code>rustup toolchain uninstall 1.90.0</code> のように消せます。</li>
+<li>stable が 1.99.1 から <strong>1.100.1</strong> になりました。前の版の部品（6つ）を消してから、新しい部品を入れています。ほかの CPU 用の部品（UNIT 05 の <code>rustup target add</code> で足す物）が入っている stable では、その部品も一緒に新しくなるので、<code>downloading</code> の数が増えます。</li>
+<li><code>rustup toolchain list</code> には、stable のほかに、貼り紙のために入れた版（1.90.0・1.99.0・1.99.1・1.100.1）が並びます。使わなくなった版は、<code>rustup toolchain uninstall 1.90.0</code> のように消せます。</li>
 <li><strong>stable は、新しい版が出るたびに <code>rustup update</code> で上がります</strong>（だいたい6週ごと）。一方、<code>rust-toolchain.toml</code> で決めたフォルダの版は変わりません。RustNote を、決めた版で確かめ続けられるのは、このためです。</li>
 </ul>
 <h3 id="_41">よくあるエラーと読み方</h3>
@@ -3880,8 +3880,8 @@ At line:1 char:140
 </ul>
 <h3 id="rustnote_3">RustNote ではここで使う</h3>
 <ul>
-<li>RustNote のフォルダの <code>rust-toolchain.toml</code> には、<code>channel = "1.99.1"</code> と <code>components = ["rustfmt", "clippy"]</code> が書かれています（UNIT 01）。RustNote のフォルダに入ったら、最初に <code>rustup install</code> を打つと、1.99.1 と、整形・注意の道具がそろいます。</li>
-<li>RustNote の <code>Cargo.toml</code> には <code>rust-version = "1.99"</code> と書かれています。Topcoat 0.11 が Rust 1.99 以上を求めるからです（UNIT 08）。</li>
+<li>RustNote のフォルダの <code>rust-toolchain.toml</code> には、<code>channel = "1.100.1"</code> と <code>components = ["rustfmt", "clippy"]</code> が書かれています（UNIT 01）。RustNote のフォルダに入ったら、最初に <code>rustup install</code> を打つと、1.100.1 と、整形・注意の道具がそろいます。</li>
+<li>RustNote の <code>Cargo.toml</code> には <code>rust-version = "1.99"</code> と書かれています。Topcoat 0.12 が Rust 1.99 以上を求めるからです（UNIT 08）。</li>
 <li><code>cargo run</code> で RustNote を動かすのは、UNIT 08 です。</li>
 </ul>
 <h3 id="_42">練習問題</h3>
@@ -3905,7 +3905,7 @@ At line:1 char:140
 <h3 id="_44">まとめ</h3>
 <ul>
 <li><code>rustup</code> は版を管理する人事係、<code>rustc</code> はコンパイラ、<code>cargo</code> はビルドと部品の段取り係。受付（<code>.cargo\bin</code>）の <code>rustc.exe</code>・<code>cargo.exe</code> は、中身が rustup で、フォルダの <code>rust-toolchain.toml</code> か既定の stable から版を選ぶ。</li>
-<li><code>rustup-init.exe</code> は CPU に合ったものを <code>https://rustup.rs/</code> から入れる。入れたら新しい窓で <code>rustc --version</code>・<code>rustup show</code> を確かめる。2026-10-31 の stable は 1.99.1。</li>
+<li><code>rustup-init.exe</code> は CPU に合ったものを <code>https://rustup.rs/</code> から入れる。入れたら新しい窓で <code>rustc --version</code>・<code>rustup show</code> を確かめる。2026-12-19 の stable は 1.100.1。</li>
 <li><code>cargo new</code> で <code>Cargo.toml</code>・<code>src\main.rs</code>・<code>.gitignore</code> ができ、<code>cargo run</code> で <code>target\debug\hello.exe</code> が作られて動く。2回目は作り直さない。</li>
 <li>貼り紙の版が無いと、rustup は自動で入れるが、その動きは非推奨。<code>rustup install</code> で先に入れる。stable は <code>rustup update</code> で新しくする。</li>
 </ul>
@@ -4137,13 +4137,13 @@ True
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustc 1.99.1 (58cf8f9c3 2026-10-13)
+<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustc 1.100.1 (20ddd0171 2026-11-25)
 binary: rustc
-commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
-commit-date: 2026-10-13
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
 host: aarch64-pc-windows-msvc
-release: 1.99.1
-LLVM version: 23.1.1
+release: 1.100.1
+LLVM version: 23.1.5
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -4164,7 +4164,7 @@ ARM64  0xAA64  target\debug\hello.exe
 <h5 id="1-host-aarch64-pc-windows-msvc">解説1: host は aarch64-pc-windows-msvc</h5>
 <ul>
 <li><code>host:</code> の行が、rustc が動いている PC の target です。何も指定しないと、cargo はこの host 用の実行ファイルを作ります。</li>
-<li><code>LLVM version: 23.1.1</code> は、rustc の中で機械語を作る部品（LLVM）の版です。</li>
+<li><code>LLVM version: 23.1.5</code> は、rustc の中で機械語を作る部品（LLVM）の版です。</li>
 </ul>
 <h5 id="2-0xaa64-arm64">解説2: <code>0xAA64</code> は ARM64 の印</h5>
 <ul>
@@ -4506,7 +4506,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking quality v0.1.0 (C:\Users\...\rust-study\quality)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.37s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -4520,7 +4520,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 <!-- /first-use -->
 
 <ul>
-<li><code>Checking quality</code> と出て、0.37 秒ほどで終わりました。<code>exit=0</code>（終了コード 0）は成功です。この本では、終了コードを <code>'exit=' + $LASTEXITCODE</code> で表示しています。</li>
+<li><code>Checking quality</code> と出て、0.32 秒ほどで終わりました。<code>exit=0</code>（終了コード 0）は成功です。この本では、終了コードを <code>'exit=' + $LASTEXITCODE</code> で表示しています。</li>
 <li><strong>3つの問題があるのに、check は通りました。</strong> 型と文法は正しいからです。体裁・書き方・答えの間違いは、ほかの3つのコマンドで見つけます。</li>
 </ul>
 <h4 id="6-2-cargo-fmt">例6-2: cargo fmt で体裁を整える</h4>
@@ -4584,7 +4584,7 @@ warning: unneeded `return` statement
 3 |     return title.len();
   |     ^^^^^^^^^^^^^^^^^^
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_return
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_return
   = note: `#[warn(clippy::needless_return)]` on by default
 help: remove `return`
   |
@@ -4598,11 +4598,11 @@ warning: length comparison to zero
 8 |     title.trim().len() == 0
   |     ^^^^^^^^^^^^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `title.trim().is_empty()`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_zero
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
   = note: `#[warn(clippy::len_zero)]` on by default
 
 warning: `quality` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p quality -- ` to apply 2 suggestions)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（<code>cargo clippy -- -D warnings</code>）</p>
@@ -4613,7 +4613,7 @@ error: unneeded `return` statement
 3 |     return title.len();
   |     ^^^^^^^^^^^^^^^^^^
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_return
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_return
   = note: `-D clippy::needless-return` implied by `-D warnings`
   = help: to override `-D warnings` add `#[allow(clippy::needless_return)]`
 help: remove `return`
@@ -4628,7 +4628,7 @@ error: length comparison to zero
 8 |     title.trim().len() == 0
   |     ^^^^^^^^^^^^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `title.trim().is_empty()`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_zero
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
   = note: `-D clippy::len-zero` implied by `-D warnings`
   = help: to override `-D warnings` add `#[allow(clippy::len_zero)]`
 
@@ -4653,8 +4653,8 @@ error: could not compile `quality` (lib) due to 2 previous errors
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling quality v0.1.0 (C:\Users\...\rust-study\quality)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
-     Running unittests src\lib.rs (target\debug\deps\quality-c31da7b9e94c39ed.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.44s
+     Running unittests src\lib.rs (target\debug\build\quality/b373fb0a36791b1f\out\quality-b373fb0a36791b1f.exe)
 
 running 2 tests
 test tests::blank_title ... ok
@@ -4664,7 +4664,7 @@ failures:
 
 ---- tests::counts_japanese_title stdout ----
 
-thread &#39;tests::counts_japanese_title&#39; (69460) panicked at src\lib.rs:17:9:
+thread &#39;tests::counts_japanese_title&#39; (3724) panicked at src\lib.rs:17:9:
 assertion `left == right` failed
   left: 9
  right: 3
@@ -4674,13 +4674,14 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     tests::counts_japanese_title
 
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 error: test failed, to rerun pass `--lib`
 </code></pre></div></div>
 
 <ul>
 <li><code>counts_japanese_title</code> が <code>FAILED</code> になりました。<code>left: 9</code>（実際の値）、<code>right: 3</code>（期待した値）です。</li>
+<li><code>Running unittests src\lib.rs (…)</code> の括弧の中は、テスト用に作った実行ファイルの置き場所です。Rust 1.100 からは <code>target\debug\build\…\out\</code> の下になりました（それより前の版では <code>target\debug\deps\</code> の下です）。</li>
 <li><code>title.len()</code> は<strong>バイト数</strong>を返します。日本語の1文字は UTF-8 で 3 バイトなので、「買い物」は 9 でした。文字数を数えるには <code>title.chars().count()</code> を使います（第2巻）。</li>
 <li>check も fmt も clippy も、この間違いには気づきませんでした。<strong>答えの間違いは、テストでしか見つかりません。</strong></li>
 </ul>
@@ -4762,29 +4763,29 @@ test: 0
 <li><strong>順番:</strong> 速くて安い物から先に通します。体裁（fmt）は一瞬で、clippy は check の分の時間、test は作って動かす分の時間がかかります。</li>
 </ul>
 <h4 id="6-6-check-build">例6-6: 大きなプロジェクトで、check と build の時間を比べる</h4>
-<p>RustNote で、何も作っていない（<code>target</code> が空の）状態から、<code>cargo check</code> と <code>cargo build</code> の時間を測りました（この本の PC のいつもの Rust。測った時間は、PC によって違います）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 59.49s
-cargo check: 61.3 s
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 04s
-cargo build: 64.9 s
+<p>RustNote で、何も作っていない（<code>target</code> が空の）状態から、<code>cargo check</code> と <code>cargo build</code> の時間を測りました（2026-12-19。この本の PC のいつもの Rust 1.100.1。測った時間は、PC によって違います）。このときは C ドライブの空きが足りなかったので、<code>target</code> の置き場を、C ドライブより遅い D ドライブにして測りました。そのため、ふつうより時間がかかっています。</p>
+<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 16s
+cargo check: 256.7 s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6m 43s
+cargo build: 403.6 s
 rustnote.exe in check target: 0
 rustnote.exe in build target: 2
 </code></pre></div></div>
 
 <p>続けて、<code>src\main.rs</code> を保存し直して（中身は変えずに）、もう一度それぞれをかけました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- cargo check（src\main.rs を保存し直したあと）
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.95s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.95s
 --- cargo build（src\main.rs を保存し直したあと）
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.40s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 41.30s
 </code></pre></div></div>
 
 <ul>
-<li>最初は、check も build も約 1 分でした。どちらも、使う部品（クレート）を全部用意する時間がほとんどだからです。check の <code>target</code> には <code>rustnote.exe</code> が1つもできず、build の方には2つ（<code>target\debug</code> と、途中の置き場の <code>deps</code>）できました。</li>
-<li>自分のコードを少し直したあとは、check が 0.95 秒、build が 3.40 秒でした。書きながら確かめるときは check（VS Code の rust-analyzer も、保存のたびに check か clippy をかけています。UNIT 03）、動かすときに build や run、と使い分けます。</li>
+<li>最初は、check が約 4 分、build が約 7 分でした。どちらも、使う部品（クレート）を全部用意する時間がほとんどです。check は機械語を作らない分だけ速く終わります。check の <code>target</code> には <code>rustnote.exe</code> が1つもできず、build の方には2つ（<code>target\debug</code> と、途中の置き場の <code>target\debug\build\rustnote\…\out</code>）できました。</li>
+<li>自分のコードを少し直したあとは、check が 14.95 秒、build が 41.30 秒でした。書きながら確かめるときは check（VS Code の rust-analyzer も、保存のたびに check か clippy をかけています。UNIT 03）、動かすときに build や run、と使い分けます。</li>
 </ul>
 <h3 id="_59">よくあるエラーと読み方</h3>
 <h4 id="cargo-fmtexe-is-not-installed">エラー: <code>'cargo-fmt.exe' is not installed</code>（部品が入っていない）</h4>
-<p>rustup で、いちばん小さい組み合わせ（<code>--profile minimal</code>）で入れた Rust には、rustfmt と clippy が入っていません。この本で、1つ前の版の <code>1.99.0</code> をそうやって入れ、<code>cargo +1.99.0 fmt --check</code> を打ったときです。</p>
+<p>rustup で、いちばん小さい組み合わせ（<code>--profile minimal</code>）で入れた Rust には、rustfmt と clippy が入っていません。この本で、前の版の <code>1.99.0</code> をそうやって入れ、<code>cargo +1.99.0 fmt --check</code> を打ったときです。</p>
 <div class="codehilite"><div class="code-wrap" id="code-167"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">rustup</span> <span class="n">toolchain</span> <span class="n">install</span> <span class="n">1</span><span class="p">.</span><span class="n">99</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-profile</span> <span class="n">minimal</span>
 <span class="n">cargo</span> <span class="p">+</span><span class="n">1</span><span class="p">.</span><span class="n">99</span><span class="p">.</span><span class="n">0</span> <span class="n">fmt</span> <span class="p">-</span><span class="n">-check</span>
 <span class="n">cargo</span> <span class="p">+</span><span class="n">1</span><span class="p">.</span><span class="n">99</span><span class="p">.</span><span class="n">0</span> <span class="n">clippy</span>
@@ -4797,7 +4798,7 @@ info: downloading 3 components
 
   1.99.0-aarch64-pc-windows-msvc installed - rustc 1.99.0 (b940084d7 2026-09-28)
 
-info: checking for self-update (current version: 1.29.2)
+info: checking for self-update (current version: 1.29.4)
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -4847,7 +4848,7 @@ help: run `rustup component add --toolchain 1.99.0-aarch64-pc-windows-msvc clipp
 
 <h3 id="rustnote_5">RustNote ではここで使う</h3>
 <ul>
-<li>RustNote の <code>rust-toolchain.toml</code> には <code>components = ["rustfmt", "clippy"]</code> と書かれています（UNIT 01）。RustNote のフォルダで使う 1.99.1 には、この2つが必ずそろうので、このエラーにはなりません。</li>
+<li>RustNote の <code>rust-toolchain.toml</code> には <code>components = ["rustfmt", "clippy"]</code> と書かれています（UNIT 01）。RustNote のフォルダで使う 1.100.1 には、この2つが必ずそろうので、このエラーにはなりません。</li>
 <li>RustNote の CI の見本（<code>ci.yml</code>）は、<code>cargo fmt --check</code>・<code>cargo clippy --all-targets --locked -- -D warnings</code>・<code>cargo test --locked</code> を順に動かします（第11巻）。clippy は check の確かめも一緒にするので、check は別には動かしていません。</li>
 <li>VS Code の設定で <code>rust-analyzer.check.command</code> を <code>clippy</code> にしたのは（UNIT 03）、保存のたびに、この赤ペンを見るためです。</li>
 </ul>
@@ -5001,7 +5002,7 @@ WSLg バージョン: 1.0.71
 MSRDC バージョン: 1.2.6353
 Direct3D バージョン: 1.611.1-81528511
 DXCore バージョン: 10.0.26100.1-240331-1435.ge-release
-Windows バージョン: 10.0.26200.9711
+Windows バージョン: 10.0.26300.10251
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5321,7 +5322,7 @@ Run &#39;docker run --help&#39; for more information
 <li>Docker Desktop 4.68.0（Client は <code>windows/arm64</code>、Server は <code>linux/arm64</code>）で <code>hello-world</code> が動いた。<code>--platform linux/amd64</code> で x64 用も動くが、通訳になる。</li>
 <li>名前の打ち間違いは「ディストリビューションはありません」、同じポートは <code>port is already allocated</code>。</li>
 </ul>
-<h2 id="unit-08-topcoat-011-cli">UNIT 08: Topcoat 0.11 と CLI</h2>
+<h2 id="unit-08-topcoat-012-cli">UNIT 08: Topcoat 0.12 と CLI</h2>
 <h3 id="_72">この単元のゴール</h3>
 <ul>
 <li>Topcoat の CLI（<code>topcoat</code>）を、版を決めて <code>cargo install … --locked</code> で入れ、<code>topcoat --version</code> で確かめられる</li>
@@ -5330,13 +5331,13 @@ Run &#39;docker run --help&#39; for more information
 <li>古い Rust（1.99 より前）や、使われているポートのエラーを読んで直せる</li>
 </ul>
 <h3 id="_73">たとえ話でつかむ</h3>
-<p><img src="../images/R01-08_analogy.webp" alt="たとえ話の絵（Topcoat 0.11 と CLI）: 組み立て家具のお店を考えます。" style="width: 100%;"></p>
+<p><img src="../images/R01-08_analogy.webp" alt="たとえ話の絵（Topcoat 0.12 と CLI）: 組み立て家具のお店を考えます。" style="width: 100%;"></p>
 <p><strong>組み立て家具のお店</strong>を考えます。</p>
 <ul>
-<li><strong>Topcoat</strong> は、Web アプリを組み立てるための<strong>部品の箱</strong>（ライブラリ）です。アプリの <code>Cargo.toml</code> に「Topcoat 0.11.0 を使う」と書くと、cargo が取り寄せます。</li>
+<li><strong>Topcoat</strong> は、Web アプリを組み立てるための<strong>部品の箱</strong>（ライブラリ）です。アプリの <code>Cargo.toml</code> に「Topcoat 0.12.1 を使う」と書くと、cargo が取り寄せます。</li>
 <li><strong>Topcoat の CLI</strong>（<code>topcoat</code> コマンド）は、<strong>お店の店員さん</strong>です。「新しい家具を作りたい」と言うと、最初の形を用意してくれます（<code>topcoat new</code>）。組み立て中に、ねじを1本替えると、すぐに組み直して見せてくれます（<code>topcoat dev</code>）。</li>
 <li>家具には、<strong>説明書と飾り</strong>（CSS などのアセット）も要ります。アプリの本体（実行ファイル）とは別に、飾りを<strong>束</strong>にしてそろえておかないと、アプリは「飾りがありません」と言って止まります。店員さん（<code>topcoat dev</code>・<code>topcoat asset bundle</code>）は、この束も作ってくれます。</li>
-<li>部品の箱（Topcoat 0.11）は、<strong>新しい工具</strong>（Rust 1.99 以上）でないと開けられません。</li>
+<li>部品の箱（Topcoat 0.12）は、<strong>新しい工具</strong>（Rust 1.99 以上）でないと開けられません。</li>
 </ul>
 <table>
 <thead>
@@ -5373,7 +5374,7 @@ Run &#39;docker run --help&#39; for more information
 </tbody>
 </table>
 <blockquote>
-<p><strong>用語:</strong> Topcoat（トップコート：Rust で Web アプリを作るためのライブラリ。このシリーズの RustNote は Topcoat 0.11 で作る。くわしくは第6巻）</p>
+<p><strong>用語:</strong> Topcoat（トップコート：Rust で Web アプリを作るためのライブラリ。このシリーズの RustNote は Topcoat 0.12 で作る。くわしくは第6巻）</p>
 </blockquote>
 <!-- -->
 
@@ -5388,7 +5389,7 @@ Run &#39;docker run --help&#39; for more information
 </defs>
 <rect x="20" y="20" width="200" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
 <text x="120" y="46" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">hello-topcoat</text>
-<text x="120" y="70" font-size="11" fill="#0f172a" text-anchor="middle">Cargo.toml（topcoat 0.11.0）</text>
+<text x="120" y="70" font-size="11" fill="#0f172a" text-anchor="middle">Cargo.toml（topcoat 0.12.1）</text>
 <text x="120" y="90" font-size="11" fill="#0f172a" text-anchor="middle">src の .rs・styles.css</text>
 <text x="120" y="112" font-size="11" fill="#475569" text-anchor="middle">topcoat new で作る</text>
 <rect x="270" y="20" width="200" height="110" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
@@ -5414,9 +5415,9 @@ Run &#39;docker run --help&#39; for more information
 <h3 id="_75">まず動かす最小コード</h3>
 <h4 id="8-1-topcoat-cli">例8-1: Topcoat の CLI を入れる</h4>
 <blockquote>
-<p><strong>▼ この手順がやること（先に日本語で）:</strong> <code>cargo install</code> で、Topcoat の CLI（パッケージの名前は <code>topcoat-cli</code>）の <strong>0.11.0</strong> を入れます。<code>--locked</code> は、CLI を作った人が確かめた部品の版（<code>Cargo.lock</code>）のとおりに作る、という指定です。</p>
+<p><strong>▼ この手順がやること（先に日本語で）:</strong> <code>cargo install</code> で、Topcoat の CLI（パッケージの名前は <code>topcoat-cli</code>）の <strong>0.12.1</strong> を入れます。<code>--locked</code> は、CLI を作った人が確かめた部品の版（<code>Cargo.lock</code>）のとおりに作る、という指定です。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-197"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">topcoat-cli</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">11</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
+<div class="codehilite"><div class="code-wrap" id="code-197"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">topcoat-cli</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">12</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-locked</span>
 <span class="n">topcoat</span> <span class="p">-</span><span class="n">-version</span>
 <span class="n">where</span><span class="p">.</span><span class="n">exe</span> <span class="n">topcoat</span>
 <span class="n">topcoat</span> <span class="p">-</span><span class="n">-help</span>
@@ -5427,8 +5428,8 @@ Run &#39;docker run --help&#39; for more information
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>cargo install</code></strong>（cargo のコマンド）: Rust で作られた道具（コマンド）を、パソコンに入れるコマンド。<code>cargo install topcoat-cli --version 0.11.0 --locked</code> は、Topcoat の道具 <code>topcoat</code> を、決まった版で入れます。</li>
-<li><strong><code>cargo install --version</code></strong>（cargo のコマンド）: <code>cargo install topcoat-cli --version 0.11.0</code> の <code>--version</code> は、入れる道具の版を指定します。付けないと、いちばん新しい版を入れます。</li>
+<li><strong><code>cargo install</code></strong>（cargo のコマンド）: Rust で作られた道具（コマンド）を、パソコンに入れるコマンド。<code>cargo install topcoat-cli --version 0.12.1 --locked</code> は、Topcoat の道具 <code>topcoat</code> を、決まった版で入れます。</li>
+<li><strong><code>cargo install --version</code></strong>（cargo のコマンド）: <code>cargo install topcoat-cli --version 0.12.1</code> の <code>--version</code> は、入れる道具の版を指定します。付けないと、いちばん新しい版を入れます。</li>
 <li><strong><code>cargo install --locked</code></strong>（cargo のコマンド）: <code>--locked</code> は、道具を作る時に、道具に付いている <code>Cargo.lock</code> の版のまま作る指定です。部品の新しい版のせいで作れない、ということを防げます。</li>
 <li><strong><code>topcoat</code></strong>（Topcoat）: Topcoat の道具のコマンド（<code>cargo install topcoat-cli</code> で入る）。<code>topcoat dev</code>（コードを直すと自動で作り直して読み直す開発用の起動）・<code>topcoat asset bundle</code>（CSS などの束を作る）などがあります（第6巻）。</li>
 <li><strong><code>topcoat --version</code></strong>（Topcoat）: <code>topcoat --version</code> は、topcoat CLI（Topcoat の道具）の版を表示します。アプリで使う Topcoat の版と同じかを確かめます。</li>
@@ -5437,23 +5438,25 @@ Run &#39;docker run --help&#39; for more information
 </blockquote>
 <!-- /first-use -->
 
-<p>この本では、PC のいつもの Rust とは別の置き場（<code>rsb</code>）の Rust で試しました（UNIT 04 の <code>rust-try</code> と同じ考え方です）。</p>
+<p>この本では、PC のいつもの Rust とは別の置き場（UNIT 04 の <code>rust-try</code>）の Rust で試しました。</p>
 <p><strong>▼ 実行結果</strong>（<code>cargo install</code>。最初と最後の行だけ）</p>
 <div class="codehilite"><div class="code-wrap" id="code-198"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
  Downloading crates ...
-  Downloaded topcoat-cli v0.11.0
-  Installing topcoat-cli v0.11.0
-（ここに、部品をダウンロードする行と、243 個の部品の Compiling の行が続く）
-    Finished `release` profile [optimized] target(s) in 1m 43s
-  Installing C:\Users\...\rsb\cargo\bin\cargo-topcoat.exe
-  Installing C:\Users\...\rsb\cargo\bin\topcoat.exe
-   Installed package `topcoat-cli v0.11.0` (executables `cargo-topcoat.exe`, `topcoat.exe`)
+  Downloaded topcoat-cli v0.12.1
+  Installing topcoat-cli v0.12.1
+    Updating crates.io index
+warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`
+（ここに、部品をダウンロードする行と、229 個の部品の Compiling の行が続く）
+    Finished `release` profile [optimized] target(s) in 1m 14s
+  Installing C:\Users\...\rust-try\cargo\bin\cargo-topcoat.exe
+  Installing C:\Users\...\rust-try\cargo\bin\topcoat.exe
+   Installed package `topcoat-cli v0.12.1` (executables `cargo-topcoat.exe`, `topcoat.exe`)
 exit=0
-（かかった時間: 107 秒）
+（かかった時間: 76 秒）
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-199"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>topcoat 0.11.0
-C:\Users\...\rsb\cargo\bin\topcoat.exe
+<div class="codehilite"><div class="code-wrap" id="code-199"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>topcoat 0.12.1
+C:\Users\...\rust-try\cargo\bin\topcoat.exe
 Usage: topcoat.exe &lt;COMMAND&gt;
 
 Commands:
@@ -5473,12 +5476,20 @@ Options:
 <h4 id="1_30">▼ 1つずつ分解して解説</h4>
 <h5 id="1-cargo-install">解説1: <code>cargo install</code> は、その場でビルドする</h5>
 <ul>
-<li><code>cargo install</code> は、crates.io から <code>topcoat-cli</code> のソースを取ってきて、この PC で<strong>ビルド</strong>してから、<code>.cargo\bin</code> に置きます。243 個の部品をビルドして、107 秒かかりました。入ったのは <code>topcoat.exe</code> と <code>cargo-topcoat.exe</code> の2つです。</li>
-<li><code>.cargo\bin</code> は UNIT 04 の受付と同じフォルダなので、新しい窓を開かなくても、すぐに <code>topcoat</code> と打てます。</li>
+<li><code>cargo install</code> は、crates.io から <code>topcoat-cli</code> のソースを取ってきて、この PC で<strong>ビルド</strong>してから、<code>.cargo\bin</code> に置きます。229 個の部品をビルドして、76 秒かかりました。入ったのは <code>topcoat.exe</code> と <code>cargo-topcoat.exe</code> の2つです。</li>
+<li>
+<p><code>.cargo\bin</code> は UNIT 04 の受付と同じフォルダなので、新しい窓を開かなくても、すぐに <code>topcoat</code> と打てます。</p>
+</li>
+<li>
+<p>途中の <code>warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`</code> は、「CLI に付いている <code>Cargo.lock</code> に書かれた部品の版が、作った人によって取り下げられています（yanked）」というお知らせです。<code>--locked</code> を付けたので、CLI を作った人が確かめた版のまま作りました。取り下げられた版でも、<code>Cargo.lock</code> に書かれていれば使えるので、最後は <code>exit=0</code>（成功）でした。</p>
+</li>
 </ul>
+<blockquote>
+<p><strong>用語:</strong> yanked（ヤンクト：crates.io で、作った人が「この版は、新しく使い始めないでください」と取り下げた状態。消されたわけではなく、<code>Cargo.lock</code> に書かれていれば、今までどおり使える）</p>
+</blockquote>
 <h5 id="2_5">解説2: 版を決めて入れる</h5>
 <ul>
-<li><code>--version 0.11.0</code> を付けないと、そのときのいちばん新しい版が入ります。アプリの <code>Cargo.toml</code> の Topcoat の版と、CLI の版は<strong>そろえます</strong>（版が違うと、CLI が注意を出します。第12巻 UNIT 03）。</li>
+<li><code>--version 0.12.1</code> を付けないと、そのときのいちばん新しい版が入ります。アプリの <code>Cargo.toml</code> の Topcoat の版と、CLI の版は<strong>そろえます</strong>（版が違うと、CLI が注意を出します。第12巻 UNIT 03）。</li>
 <li><code>topcoat --help</code> の <code>Commands:</code> が、店員さんのできることの一覧です。この単元では <code>new</code>・<code>dev</code>・<code>asset</code> を使います。</li>
 </ul>
 <h4 id="8-2">例8-2: 新しいアプリを作る</h4>
@@ -5530,7 +5541,7 @@ o  Initialized a Git repository
 
 <span class="k">[dependencies]</span>
 <span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;1.51.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;macros&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
-<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;0.11.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;asset&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;discover&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;router&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;serve&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;view&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;0.12.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;asset&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;discover&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;router&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;serve&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;view&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 
 <span class="c1"># Speed up compilation while keeping file and line numbers in error backtraces.</span>
 <span class="k">[profile.dev]</span>
@@ -5564,6 +5575,7 @@ o  Initialized a Git repository
 <div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">asset</span><span class="p">::{</span><span class="n">AssetBundle</span><span class="p">,</span><span class="w"> </span><span class="n">RouterBuilderAssetExt</span><span class="p">,</span><span class="w"> </span><span class="n">asset</span><span class="p">},</span>
+<span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
 <span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">Router</span><span class="p">,</span><span class="w"> </span><span class="n">Slot</span><span class="p">,</span><span class="w"> </span><span class="n">layout</span><span class="p">,</span><span class="w"> </span><span class="n">module_router</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">},</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
@@ -5578,7 +5590,7 @@ o  Initialized a Git repository
 <span class="p">}</span>
 
 <span class="cp">#[layout]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="n">slot</span><span class="p">:</span><span class="w"> </span><span class="nc">Slot</span><span class="o">&lt;&#39;</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">root</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">slot</span><span class="p">:</span><span class="w"> </span><span class="nc">Slot</span><span class="o">&lt;&#39;</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;!</span><span class="n">DOCTYPE</span><span class="w"> </span><span class="n">html</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">html</span><span class="w"> </span><span class="n">lang</span><span class="o">=</span><span class="s">&quot;en&quot;</span><span class="o">&gt;</span>
@@ -5595,7 +5607,7 @@ o  Initialized a Git repository
 <span class="p">}</span>
 
 <span class="cp">#[page]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">home</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">home</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">main</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span><span class="s">&quot;hello-topcoat&quot;</span><span class="o">&lt;/</span><span class="n">h1</span><span class="o">&gt;</span>
@@ -5614,6 +5626,7 @@ o  Initialized a Git repository
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
+<li><strong><code>Cx</code></strong>（Topcoat）: Topcoat 0.12 の型。「今来ている頼み（リクエスト）と、アプリの設定」をまとめて持つ物です。ページ（<code>#[page]</code>）や外枠（<code>#[layout]</code>）の関数は、最初の引数で <code>cx: &amp;Cx</code> と受け取ります。使わなくても、この形で書く決まりです（第6巻）。</li>
 <li><strong><code>module_router!</code></strong>（Topcoat）: Topcoat のマクロ。Rust のモジュール（ファイル）の並びを、そのまま URL の並びにしたルーター（URL ごとに、どの関数に答えさせるかの名簿）を作ります（第6巻 UNIT 03）。</li>
 <li><strong><code>view!</code></strong>（Topcoat）: Topcoat のマクロ。中に HTML をほぼそのままの形で書いて、画面（<code>View</code>）を作ります。文字は <code>"…"</code> で囲み、Rust の値は <code>(値)</code> で埋め込みます。埋め込んだ文字の <code>&lt;</code> などは、自動で安全な形に置きかえられます（第6巻 UNIT 05）。</li>
 <li><strong><code>asset!</code></strong>（Topcoat）: Topcoat のマクロ。CSS や画像などのファイル（アセット）を「このファイルを配る」と宣言し、ブラウザーから読める URL を作ります。<code>asset!("styles.css")</code> を、<code>&lt;link&gt;</code> の <code>href</code> などに入れて使います（第6巻 UNIT 08）。</li>
@@ -5655,8 +5668,8 @@ o  Initialized a Git repository
 <!-- /first-use -->
 
 <ul>
-<li><code>Cargo.toml</code> には <code>topcoat = { version = "0.11.0", … }</code> と、非同期の部品の <code>tokio</code> が書かれています。</li>
-<li><code>src\app.rs</code> の <code>#[page] async fn home()</code> が、トップページ（<code>/</code>）です。<code>view! { … }</code> の中に、HTML の形でページを書きます（第6巻）。<code>asset!("styles.css")</code> は、<code>styles.css</code> を束に入れて、その URL を書き込む、という意味です。</li>
+<li><code>Cargo.toml</code> には <code>topcoat = { version = "0.12.1", … }</code> と、非同期の部品の <code>tokio</code> が書かれています。</li>
+<li><code>src\app.rs</code> の <code>#[page] async fn home(cx: &amp;Cx)</code> が、トップページ（<code>/</code>）です。<code>view! { … }</code> の中に、HTML の形でページを書きます（第6巻）。<code>asset!("styles.css")</code> は、<code>styles.css</code> を束に入れて、その URL を書き込む、という意味です。</li>
 <li><code>Next steps</code> のとおり、次は <code>cd hello-topcoat</code> と <code>topcoat dev</code> です。</li>
 </ul>
 <h4 id="8-3-cargo-run">例8-3: まず <code>cargo run</code> で動かしてみる</h4>
@@ -5667,18 +5680,23 @@ o  Initialized a Git repository
 <span class="n">cargo</span> <span class="n">run</span>
 </code></pre></div></div>
 
-<p><strong>▼ 実行結果</strong>（部品のダウンロードとビルドの行は除いています。101 個をダウンロードし、108 個をビルドしました）</p>
+<p><strong>▼ 実行結果</strong>（部品のダウンロードとビルドの行は除いています。103 個をダウンロードし、108 個をビルドしました）</p>
 <div class="codehilite"><div class="code-wrap" id="code-206"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
-     Locking 198 packages to highest Rust 1.99.1 compatible versions
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.70s
+     Locking 179 packages to highest Rust 1.100.1 compatible versions
+      Adding generic-array v0.14.7 (available: v0.14.9)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.14s
      Running `target\debug\hello-topcoat.exe`
-thread &#39;main&#39; (165724) panicked at src\app.rs:13:37:
+
+thread &#39;main&#39; (34276) panicked at src\app.rs:14:37:
 called `Result::unwrap()` on an `Err` value: Custom { kind: NotFound, error: &quot;no asset bundle at C:\\Users\\...\\rust-study\\hello-topcoat\\target\\debug\\assets&quot; }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
 error: process didn&#39;t exit successfully: `target\debug\hello-topcoat.exe` (exit code: 101)
 </code></pre></div></div>
 
 <ul>
-<li>ビルドはできましたが、動かした直後に <code>panicked</code>（プログラムが止まった）になりました。<code>no asset bundle at …\target\debug\assets</code> は、「<code>target\debug\assets</code> に、アセットの束が無い」という意味です。<code>src\app.rs</code> の 13 行目の <code>AssetBundle::load().unwrap()</code> で止まっています。</li>
+<li>ビルドはできましたが、動かした直後に <code>panicked</code>（プログラムが止まった）になりました。<code>no asset bundle at …\target\debug\assets</code> は、「<code>target\debug\assets</code> に、アセットの束が無い」という意味です。<code>src\app.rs</code> の 14 行目の <code>AssetBundle::load().unwrap()</code> で止まっています。</li>
+<li>3行目の <code>Adding generic-array v0.14.7 (available: v0.14.9)</code> は、「もっと新しい 0.14.9 もありますが、0.14.7 を使います」というお知らせで、エラーではありません。使っている部品の1つ（<code>crypto-common</code>）が、<code>Cargo.toml</code> で <code>=0.14.7</code>（ちょうどこの版）と決めているためです。</li>
 <li><code>cargo run</code> は Rust のビルドだけをして、Topcoat のアセットの束は作らないからです（図）。束は <code>topcoat asset bundle</code> か <code>topcoat dev</code> が作ります。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-207"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 束を作ってから、もう一度 cargo run</span>
@@ -5695,7 +5713,7 @@ error: process didn&#39;t exit successfully: `target\debug\hello-topcoat.exe` (e
 styles-febf4a331db9519b.css
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s
+<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
      Running `target\debug\hello-topcoat.exe`
 </code></pre></div></div>
 
@@ -5720,6 +5738,9 @@ vary: Accept
 <div class="codehilite"><div class="code-wrap" id="code-213"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">dev</span>
 </code></pre></div></div>
 
+<blockquote>
+<p><strong>注意:</strong> 例8-4の3つの表示（<code>topcoat dev</code> の窓・書き換える前・書き換えた後）は、Topcoat 0.11 のときに、この PC で取った物です。0.12.1 に上げた 2026年12月には、この PC で <code>topcoat dev</code> が動かなかったため（下の「エラー3」）、取り直せていません。</p>
+</blockquote>
 <p><strong>▼ 実行結果</strong>（<code>topcoat dev</code> の窓）</p>
 <div class="codehilite"><div class="code-wrap" id="code-214"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  topcoat dev server
   watching for file changes...
@@ -5743,10 +5764,10 @@ vary: Accept
 
 <ul>
 <li><code>topcoat dev</code> は、ファイルの変化を見張り（<code>watching for file changes...</code>）、保存されると、ビルド・束・起動をやり直します。<code>ready on http://127.0.0.1:3000</code> が2回出ているのは、最初の起動と、保存のあとの起動です。</li>
-<li><code>src\app.rs</code> の <code>&lt;head&gt;</code> の中の <code>topcoat::dev::script()</code> は、<code>topcoat dev</code> で動いているときだけ、小さなスクリプトを入れます。Topcoat 0.11 のソースの説明によると、作り直しが成功すると、ブラウザのページを自動で新しくします。<code>topcoat dev</code> で動いていないときは、何も入れません。</li>
+<li><code>src\app.rs</code> の <code>&lt;head&gt;</code> の中の <code>topcoat::dev::script()</code> は、<code>topcoat dev</code> で動いているときだけ、小さなスクリプトを入れます。Topcoat 0.12 のソースの説明によると、作り直しが成功すると、ページを自動で新しくします（入力欄に打った文字などは、なるべくそのまま残します）。作り直しの様子を知らせる、小さな表示も出ます。<code>topcoat dev</code> で動いていないときは、何も入れません。</li>
 </ul>
 <h3 id="_77">よくあるエラーと読み方</h3>
-<h4 id="1-rust-topcoat-011">エラー1: 古い Rust で、Topcoat 0.11 を使う</h4>
+<h4 id="1-rust-topcoat-012">エラー1: 古い Rust で、Topcoat 0.12 を使う</h4>
 <p>この本の PC には、古い Rust 1.90.0 も入っています（UNIT 04 の <code>rustup toolchain list</code>）。RustNote のフォルダで、<code>cargo +1.90.0 check</code> と、版を指定して確かめました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="p">+</span><span class="n">1</span><span class="p">.</span><span class="n">90</span><span class="p">.</span><span class="n">0</span> <span class="n">check</span>
 </code></pre></div></div>
@@ -5764,15 +5785,15 @@ vary: Accept
 <div class="codehilite"><div class="code-wrap" id="code-219"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: rustc 1.90.0 is not supported by the following packages:
   rustnote@0.1.0 requires rustc 1.99
   rustnote@0.1.0 requires rustc 1.99
-  topcoat@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
+  topcoat@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
 （Topcoat の部品の名前が、同じように続く）
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> 「rustc 1.90.0 では使えない部品がある」というエラーです。RustNote も、Topcoat 0.11 の部品も、<code>requires rustc 1.99</code>（Rust 1.99 以上が要る）と書かれていました。部品の <code>Cargo.toml</code> の <code>rust-version</code> を、cargo がビルドの前に確かめています。</li>
-<li><strong>直し方:</strong> <code>rustup update</code> で Rust を新しくします（UNIT 04）。RustNote のフォルダでは、<code>rust-toolchain.toml</code> の 1.99.1 が使われるので、<code>+1.90.0</code> のように<strong>わざと古い版を選ばない限り</strong>、このエラーにはなりません。</li>
+<li><strong>何が起きたか:</strong> 「rustc 1.90.0 では使えない部品がある」というエラーです。RustNote も、Topcoat 0.12 の部品も、<code>requires rustc 1.99</code>（Rust 1.99 以上が要る）と書かれていました。部品の <code>Cargo.toml</code> の <code>rust-version</code> を、cargo がビルドの前に確かめています。</li>
+<li><strong>直し方:</strong> <code>rustup update</code> で Rust を新しくします（UNIT 04）。RustNote のフォルダでは、<code>rust-toolchain.toml</code> の 1.100.1 が使われるので、<code>+1.90.0</code> のように<strong>わざと古い版を選ばない限り</strong>、このエラーにはなりません。</li>
 </ul>
 <h4 id="2-10048">エラー2: ポートが使われている（10048）</h4>
 <p>1つ目の <code>hello-topcoat</code> が動いている間に、2つ目を動かしました。</p>
@@ -5789,7 +5810,7 @@ vary: Accept
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;main&#39; (32604) panicked at src\main.rs:6:41:
+<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;main&#39; (26388) panicked at src\main.rs:6:41:
 called `Result::unwrap()` on an `Err` value: Os { code: 10048, kind: AddrInUse, message: &quot;通常、各ソケット アドレスに対してプロトコル、ネットワーク アドレス、またはポートのどれか 1 つのみを使用できます。&quot; }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre></div></div>
@@ -5798,11 +5819,22 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <li><strong>何が起きたか:</strong> <code>src\main.rs</code> の 6 行目（<code>topcoat::start(...).await.unwrap()</code>）で止まりました。<code>AddrInUse</code>（アドレスが使用中）、<code>code: 10048</code> は、ポート 3000 が、もう使われているという意味です。</li>
 <li><strong>直し方:</strong> 前に動かしたアプリを <code>Ctrl + C</code> で止めます。両方動かしたいときは、<code>$env:PORT = "3001"</code> のように、別のポートにします（Topcoat の <code>start</code> は、<code>HOST</code>・<code>PORT</code> を読みます）。なお、<code>topcoat dev</code> は、3000 が使われていると、自分で 3001 を使います。</li>
 </ul>
+<h4 id="3-topcoat-dev">エラー3: topcoat dev が、開発用のポートを押さえられなかった</h4>
+<p>例8-4の <code>topcoat dev</code> を、2026年12月にこの PC で実行したら、すぐに止まりました（場所の途中は <code>...</code> で縮めています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;main&#39; (8892) panicked at ...\topcoat-cli-0.12.1\src\dev\broadcast_server.rs:98:5:
+failed to bind dev server port (59039-59139)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+</code></pre></div></div>
+
+<ul>
+<li><strong>何が起きたか:</strong> 「開発サーバーのポート（59039〜59139 番）を押さえられませんでした」という panic です。<code>topcoat dev</code> は、ブラウザに「読み直して」と知らせるための小さなサーバーを、この範囲の空いている番号で立てます。この PC では、その番号が全部、Windows に予約されていました（WSL や Docker Desktop などの仕組みが、自動で予約します）。</li>
+<li><strong>直し方:</strong> パソコンを再起動すると、予約の範囲が決め直されて、動くことがあります。確かめ方（<code>netsh interface ipv4 show excludedportrange protocol=tcp</code>）と、くわしい読み方は、第6巻 UNIT 08 の「エラー4」で説明します。<code>topcoat dev</code> が使えない間も、例8-3のように <code>topcoat asset bundle</code> と <code>cargo run</code> を順に動かせば、ページを確かめられます。</li>
+</ul>
 <h3 id="rustnote_7">RustNote ではここで使う</h3>
 <ul>
-<li>RustNote の <code>Cargo.toml</code> には <code>topcoat = "=0.11.0"</code> と、<code>=</code> 付きで版が固定されています。CLI も 0.11.0 をそろえます。</li>
+<li>RustNote の <code>Cargo.toml</code> には <code>topcoat = "=0.12.1"</code> と、<code>=</code> 付きで版が固定されています。CLI も 0.12.1 をそろえます。</li>
 <li>RustNote を開発するときは、RustNote のフォルダで <code>topcoat dev</code> を使います。本番用の束は <code>topcoat asset bundle --release</code> で作ります（第12巻 UNIT 03）。</li>
-<li>RustNote の画面や部品の書き方は、第6巻（Topcoat 0.11 完全ガイド）でくわしく学びます。</li>
+<li>RustNote の画面や部品の書き方は、第6巻（Topcoat 0.12 完全ガイド）でくわしく学びます。</li>
 </ul>
 <h3 id="_78">練習問題</h3>
 <p><strong>問1:</strong> <code>topcoat-cli</code> を <code>--version</code> を付けずに入れると、どうなる可能性があるでしょうか。</p>
@@ -5811,7 +5843,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <h3 id="_79">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
 <ul>
-<li>そのときのいちばん新しい版が入ります。アプリの Topcoat が 0.11.0 なのに、CLI が新しい版になると、束の作り方が合わないことがあります。第12巻 UNIT 03 では、版が違うと CLI が注意を出すことを確かめました。版は <code>--version 0.11.0</code> でそろえます。</li>
+<li>そのときのいちばん新しい版が入ります。アプリの Topcoat が 0.12.1 なのに、CLI が新しい版になると、束の作り方が合わないことがあります。第12巻 UNIT 03 では、版が違うと CLI が注意を出すことを確かめました。版は <code>--version 0.12.1</code> でそろえます。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
 <ul>
@@ -5823,10 +5855,10 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </ul>
 <h3 id="_80">まとめ</h3>
 <ul>
-<li>Topcoat の CLI は <code>cargo install topcoat-cli --version 0.11.0 --locked</code> で入れる（243 個の部品をビルドして 107 秒）。<code>topcoat --version</code> で確かめる。アプリの Topcoat と CLI の版はそろえる。</li>
+<li>Topcoat の CLI は <code>cargo install topcoat-cli --version 0.12.1 --locked</code> で入れる（229 個の部品をビルドして 76 秒）。<code>topcoat --version</code> で確かめる。アプリの Topcoat と CLI の版はそろえる。</li>
 <li><code>topcoat new</code> で、<code>Cargo.toml</code>・<code>src\app.rs</code>・<code>styles.css</code> などができる。<code>cargo run</code> だけだとアセットの束が無くて止まる。<code>topcoat asset bundle</code> か <code>topcoat dev</code> で束を作る。</li>
-<li><code>topcoat dev</code> は、ビルド・束・起動をして、保存のたびにやり直す。見出しを書き換えて保存すると、ページも変わった。</li>
-<li>Topcoat 0.11 は Rust 1.99 以上が要る（<code>requires rustc 1.99</code>）。同じポートは <code>AddrInUse</code>（10048）。</li>
+<li><code>topcoat dev</code> は、ビルド・束・起動をして、保存のたびにやり直す。見出しを書き換えて保存すると、ページも変わった（Topcoat 0.11 で確かめた。0.12.1 では、この PC のポートの予約のせいで動かなかった。エラー3）。</li>
+<li>Topcoat 0.12 は Rust 1.99 以上が要る（<code>requires rustc 1.99</code>）。同じポートは <code>AddrInUse</code>（10048）。</li>
 </ul>
 <h2 id="unit-09-turso-cli-libsql">UNIT 09: Turso CLI と libSQL の確認</h2>
 <h3 id="_81">この単元のゴール</h3>
@@ -5926,11 +5958,11 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <h3 id="_84">まず動かす最小コード</h3>
 <h4 id="9-1-turso-cli">例9-1: Turso CLI の入れ方（公式のドキュメントで確かめた手順）</h4>
 <p>Turso CLI には Windows 版が無く、公式のドキュメントでは、WSL（UNIT 07）の中で、次のコマンドを打つように案内されています（2026-10-31 に確かめたもの）。入ったかどうかは、<strong>新しいシェル</strong>を開いて <code>turso</code> と打って確かめます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># PowerShell から Ubuntu に入る</span>
+<div class="codehilite"><div class="code-wrap" id="code-223"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># PowerShell から Ubuntu に入る</span>
 <span class="n">wsl</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-223"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ここからは Ubuntu の中</span>
+<div class="codehilite"><div class="code-wrap" id="code-224"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># ここからは Ubuntu の中</span>
 curl<span class="w"> </span>-sSfL<span class="w"> </span>https://get.tur.so/install.sh<span class="w"> </span><span class="p">|</span><span class="w"> </span>bash
 </code></pre></div></div>
 
@@ -5952,7 +5984,7 @@ curl<span class="w"> </span>-sSfL<span class="w"> </span>https://get.tur.so/inst
 <li><code>~/.bashrc</code> の最後に、<code>.turso</code> を PATH に足す行を書き足す（だから、新しいシェルで使えるようになる）</li>
 <li>最後に、<code>turso auth signup</code>（会員になる）と <code>turso auth login</code>（ログイン）を案内する</li>
 </ul>
-<p>2026-10-31 の Turso CLI のいちばん新しい版は <strong>v1.0.34</strong> でした（GitHub の公開の一覧で確かめたもの）。<strong>この巻では、Turso CLI を動かした結果は載せません。</strong> アカウントにつながる操作（<code>turso auth login</code>・<code>turso db create</code> など）は、第12巻と同じく、手順の説明だけにします。手元での確かめは、Turso CLI が入れるのと同じ libSQL のサーバー（sqld）を、Docker で動かして行います（例9-2）。</p>
+<p>2026-12-19 の Turso CLI のいちばん新しい版は <strong>v1.0.34</strong> でした（GitHub の公開の一覧で確かめたもの）。<strong>この巻では、Turso CLI を動かした結果は載せません。</strong> アカウントにつながる操作（<code>turso auth login</code>・<code>turso db create</code> など）は、第12巻と同じく、手順の説明だけにします。手元での確かめは、Turso CLI が入れるのと同じ libSQL のサーバー（sqld）を、Docker で動かして行います（例9-2）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 公式のドキュメント（Local Development）によると、<code>turso dev</code> は手元で libSQL のサーバーを動かし、<code>turso dev --db-file local.db</code> とすると、中身をファイルに残せます。つなぐ先の例は <code>http://127.0.0.1:8080</code> です。ログインは要りません、とは書かれていないので、使うときに確かめてください。</p>
 </blockquote>
@@ -5960,14 +5992,14 @@ curl<span class="w"> </span>-sSfL<span class="w"> </span>https://get.tur.so/inst
 <blockquote>
 <p><strong>▼ この手順がやること（先に日本語で）:</strong> libSQL のサーバー（sqld）の公式のイメージを、Docker で動かします。PC のポート 8080 を、コンテナの 8080 につなぎます。動いたら、<code>/health</code>（元気か）と <code>/version</code>（版）を開きます。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-224"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">u09sqld</span> <span class="n">-p</span> <span class="n">8080</span><span class="p">:</span><span class="n">8080</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">tursodatabase</span><span class="p">/</span><span class="n">libsql-server</span><span class="p">:</span><span class="n">latest</span>
+<div class="codehilite"><div class="code-wrap" id="code-225"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">u09sqld</span> <span class="n">-p</span> <span class="n">8080</span><span class="p">:</span><span class="n">8080</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">tursodatabase</span><span class="p">/</span><span class="n">libsql-server</span><span class="p">:</span><span class="n">latest</span>
 <span class="n">docker</span> <span class="nb">ps </span><span class="p">-</span><span class="n">-filter</span> <span class="n">name</span><span class="p">=</span><span class="n">u09sqld</span> <span class="p">-</span><span class="n">-format</span> <span class="s1">&#39;{{.Image}}  {{.Status}}  {{.Ports}}&#39;</span>
 <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-w</span> <span class="s1">&#39;%{http_code}&#39;</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">health</span>
 <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span><span class="n">version</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-225"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>6c6d2042c2bbde64b90c7b5e0725ccd27e4c8a6de90d6b2eefada6b37816df7c
+<div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>6c6d2042c2bbde64b90c7b5e0725ccd27e4c8a6de90d6b2eefada6b37816df7c
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5983,7 +6015,7 @@ curl<span class="w"> </span>-sSfL<span class="w"> </span>https://get.tur.so/inst
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ghcr.io/tursodatabase/libsql-server:latest  Up 1 second  0.0.0.0:8080-&gt;8080/tcp, [::]:8080-&gt;8080/tcp
+<div class="codehilite"><div class="code-wrap" id="code-227"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ghcr.io/tursodatabase/libsql-server:latest  Up 1 second  0.0.0.0:8080-&gt;8080/tcp, [::]:8080-&gt;8080/tcp
 200
 sqld 0.24.33 (d6c75af6 2026-08-23)
 </code></pre></div></div>
@@ -5995,14 +6027,17 @@ sqld 0.24.33 (d6c75af6 2026-08-23)
 <blockquote>
 <p><strong>▼ この手順がやること（先に日本語で）:</strong> RustNote のフォルダで、本番用の作り方（release）のアセットの束を作り、<code>DATABASE_URL</code> を <code>http://127.0.0.1:8080</code> にしてから <code>cargo run --release</code> で起動します（開発用の <code>cargo run</code> ではない理由は、エラー1で説明します）。別の窓から、<code>/health</code> を開き、ユーザーを1人登録します。最後に、libSQL のサーバーに HTTP で直接 SQL を送って、登録されたかを確かめます。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-227"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダで（1つ目の窓）</span>
+<div class="codehilite"><div class="code-wrap" id="code-228"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダで（1つ目の窓）</span>
 <span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-release</span>
 <span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;http://127.0.0.1:8080&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span> <span class="p">-</span><span class="n">-release</span>
 </code></pre></div></div>
 
+<blockquote>
+<p><strong>注意:</strong> 例9-3 と、このあとのエラー1・エラー2 の表示は、RustNote が Topcoat 0.11 で動いていた 2026-10-31 に、この PC で取った物です。RustNote を Topcoat 0.12.1 に上げた後の表示は、第9巻と第12巻で取り直して載せています。</p>
+</blockquote>
 <p><strong>▼ 実行結果</strong>（RustNote のログ。最初のビルドの行は省いています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-228"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-229"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3000
@@ -6019,7 +6054,7 @@ POST /signup -&gt; 303 See Other (45.1347ms)
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-229"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 2つ目の窓</span>
+<div class="codehilite"><div class="code-wrap" id="code-230"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 2つ目の窓</span>
 <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-i</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3000</span><span class="p">/</span><span class="n">health</span>
 <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-s</span> <span class="n">-o</span> <span class="n">NUL</span> <span class="n">-w</span> <span class="s1">&#39;%{http_code} %{redirect_url}&#39;</span> <span class="p">`</span>
   <span class="n">-d</span> <span class="s1">&#39;email=alice%40example.com&amp;password=correct+horse+battery&amp;password_confirm=correct+horse+battery&#39;</span> <span class="p">`</span>
@@ -6027,7 +6062,7 @@ POST /signup -&gt; 303 See Other (45.1347ms)
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-230"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
+<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
 date: Sat, 31 Oct 2026 02:03:54 GMT
@@ -6046,13 +6081,13 @@ date: Sat, 31 Oct 2026 02:03:54 GMT
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># libSQL のサーバーに、HTTP で SQL を2つ送る</span>
+<div class="codehilite"><div class="code-wrap" id="code-232"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># libSQL のサーバーに、HTTP で SQL を2つ送る</span>
 <span class="nv">$body</span> <span class="p">=</span> <span class="s1">&#39;{&quot;statements&quot;:[&quot;SELECT id, email FROM users&quot;,&quot;SELECT version FROM schema_migrations ORDER BY version&quot;]}&#39;</span>
 <span class="nb">Invoke-RestMethod</span> <span class="n">-Method</span> <span class="n">Post</span> <span class="n">-Uri</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">8080</span><span class="p">/</span> <span class="n">-Body</span> <span class="nv">$body</span> <span class="n">-ContentType</span> <span class="n">application</span><span class="p">/</span><span class="n">json</span> <span class="p">|</span> <span class="nb">ConvertTo-Json</span> <span class="n">-Depth</span> <span class="n">6</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-232"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{
+<div class="codehilite"><div class="code-wrap" id="code-233"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{
     &quot;value&quot;:  [
                   {
                       &quot;results&quot;:  {
@@ -6131,12 +6166,12 @@ date: Sat, 31 Oct 2026 02:03:54 GMT
 <h3 id="_85">よくあるエラーと読み方</h3>
 <h4 id="1-windows">エラー1: 開発用のビルドで、スタックがあふれる（Windows）</h4>
 <p>この本の PC で、開発用の作り方（<code>cargo run</code>）のまま、手元のサーバーにつなぎました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-233"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span>
+<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span>
 <span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;http://127.0.0.1:8080&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.67s
+<div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.67s
      Running `C:\Users\...\t06build\debug\rustnote.exe`
 
 thread &#39;main&#39; (2604) has overflowed its stack
@@ -6149,31 +6184,31 @@ error: process didn&#39;t exit successfully: `C:\Users\...\t06build\debug\rustno
 <li><strong>直し方1:</strong> <code>cargo run --release</code> で動かします（例9-3）。</li>
 <li><strong>直し方2:</strong> 開発用のビルドのまま、main のスタックを 8 MiB にします。<code>RUSTFLAGS</code> を変えると、部品も全部ビルドし直しになります。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUSTFLAGS</span> <span class="p">=</span> <span class="s2">&quot;-C link-arg=/STACK:8388608&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUSTFLAGS</span> <span class="p">=</span> <span class="s2">&quot;-C link-arg=/STACK:8388608&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running `C:\Users\...\t09stack\debug\rustnote.exe`
+<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running `C:\Users\...\t09stack\debug\rustnote.exe`
 RustNote を起動しました: http://127.0.0.1:3000
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /health: 200
+<div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /health: 200
 </code></pre></div></div>
 
 <h4 id="2-http">エラー2: <code>http://</code> を付け忘れた（エラーにならないのが落とし穴）</h4>
-<div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;127.0.0.1:8080&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-239"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;127.0.0.1:8080&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span> <span class="p">-</span><span class="n">-release</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-239"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running `C:\Users\...\t06build\release\rustnote.exe`
+<div class="codehilite"><div class="code-wrap" id="code-240"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running `C:\Users\...\t06build\release\rustnote.exe`
 RustNote を起動しました: http://127.0.0.1:3000
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-240"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 15 秒後の http://127.0.0.1:3000/health: 200
+<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 15 秒後の http://127.0.0.1:3000/health: 200
 </code></pre></div></div>
 
 <p><strong>エラーにならず、起動してしまいました。</strong> RustNote のフォルダを見ると、<code>127.0.0.1</code> という名前のファイルができていました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Name</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s1">&#39;127*&#39;</span> <span class="p">}</span>
+<div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">Get-ChildItem</span> <span class="n">-Name</span> <span class="p">|</span> <span class="nb">Where-Object</span> <span class="p">{</span> <span class="nv">$_</span> <span class="o">-like</span> <span class="s1">&#39;127*&#39;</span> <span class="p">}</span>
 <span class="nb">Get-Item</span> <span class="p">.\</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="n">-Stream</span> <span class="p">*</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">Stream</span><span class="p">,</span> <span class="n">Length</span> <span class="p">|</span> <span class="nb">Format-Table</span> <span class="n">-AutoSize</span>
 </code></pre></div></div>
 
@@ -6193,7 +6228,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>127.0.0.1
+<div class="codehilite"><div class="code-wrap" id="code-243"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>127.0.0.1
 Stream Length
 ------ ------
 :$DATA      0
@@ -6206,11 +6241,11 @@ Stream Length
 <li><strong>直し方:</strong> <code>http://127.0.0.1:8080</code> のように、<code>http://</code> から書きます。できてしまったファイルは、RustNote を止めてから <code>Remove-Item -LiteralPath .\127.0.0.1</code> で消します。</li>
 </ul>
 <h4 id="3-turso-url">エラー3: Turso の URL なのに、トークンが無い</h4>
-<div class="codehilite"><div class="code-wrap" id="code-243"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;libsql://rustnote-example.turso.io&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-244"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;libsql://rustnote-example.turso.io&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span> <span class="p">-</span><span class="n">-release</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-244"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 設定を読み込めませんでした
+<div class="codehilite"><div class="code-wrap" id="code-245"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 設定を読み込めませんでした
 Caused by:
     DATABASE_URL が Turso（libsql://rustnote-example.turso.io）なのに DATABASE_AUTH_TOKEN が設定されていません
 error: process didn&#39;t exit successfully: `C:\Users\...\t06build\release\rustnote.exe` (exit code: 1)
@@ -6244,7 +6279,7 @@ error: process didn&#39;t exit successfully: `C:\Users\...\t06build\release\rust
 <ul>
 <li>残っていません。この本で、コンテナを消して動かし直してから、例9-3と同じ SQL を送ると、次のようになりました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-245"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{
+<div class="codehilite"><div class="code-wrap" id="code-246"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{
     &quot;value&quot;:  [
                   {
                       &quot;error&quot;:  &quot;no such table: users&quot;
@@ -6261,7 +6296,7 @@ error: process didn&#39;t exit successfully: `C:\Users\...\t06build\release\rust
 <h3 id="_88">まとめ</h3>
 <ul>
 <li>libSQL は SQLite がもとの DB。sqld はその HTTP のサーバー（この本では 0.24.33）、Turso はそれを貸すクラウド、Turso CLI はクラウドを操作する道具（WSL の中で使う。ログインが要る）。</li>
-<li>Turso CLI は、WSL の中で <code>curl -sSfL https://get.tur.so/install.sh | bash</code> で入れる。スクリプトは sqld と turso を <code>~/.turso</code> に置き、<code>~/.bashrc</code> に PATH を足す。2026-10-31 の最新は v1.0.34。</li>
+<li>Turso CLI は、WSL の中で <code>curl -sSfL https://get.tur.so/install.sh | bash</code> で入れる。スクリプトは sqld と turso を <code>~/.turso</code> に置き、<code>~/.bashrc</code> に PATH を足す。2026-12-19 の最新は v1.0.34。</li>
 <li>手元の sqld（Docker の <code>libsql-server</code>）に、<code>DATABASE_URL=http://127.0.0.1:8080</code> と <code>cargo run --release</code> で RustNote をつなぐと、3つのマイグレーションが適用され、登録は 303。サーバーに HTTP で SQL を送って確かめられる。</li>
 <li>Windows の開発用ビルドでは、リモートの DB につなぐと main のスタックがあふれる（release か <code>/STACK:8388608</code> で動く）。<code>http://</code> を忘れるとエラーにならずに <code>127.0.0.1</code> のファイル（の別の流れ）に DB ができ、<code>libsql://</code> でトークンを忘れると、つなぐ前に止まる。</li>
 </ul>
@@ -6327,7 +6362,7 @@ error: process didn&#39;t exit successfully: `C:\Users\...\t06build\release\rust
 <text x="36" y="98" font-size="12" fill="#0f172a">UNIT 04〜06: rustc・使われる版・rustfmt・clippy</text>
 <text x="36" y="124" font-size="12" fill="#0f172a">UNIT 05: MSVC Build Tools（ARM64・x64 の道具）</text>
 <text x="36" y="150" font-size="12" fill="#0f172a">UNIT 07: WSL の Ubuntu・Docker</text>
-<text x="36" y="176" font-size="12" fill="#0f172a">UNIT 08: topcoat CLI（0.11.0）</text>
+<text x="36" y="176" font-size="12" fill="#0f172a">UNIT 08: topcoat CLI（0.12.1）</text>
 <text x="36" y="202" font-size="12" fill="#0f172a">UNIT 09: Turso CLI（WSL の中）</text>
 <text x="36" y="228" font-size="12" fill="#0f172a">UNIT 10: flyctl（fly version）</text>
 <text x="36" y="262" font-size="12" font-weight="700" fill="#15803d">→ doctor.ps1 で、まとめて OK・NG を出す</text>
@@ -6351,7 +6386,7 @@ error: process didn&#39;t exit successfully: `C:\Users\...\t06build\release\rust
 <p><strong>▼ この手順がやること（先に日本語で）:</strong> Fly.io の公式の手順で flyctl を入れます。新しい窓で <code>fly version</code> を打ち、版と、どの CPU 用の flyctl かを確かめます。</p>
 </blockquote>
 <p><strong>入れ方:</strong> Fly.io の公式のドキュメントでは、PowerShell で次のコマンドを打つように案内されています（2026-10-31 に確かめたもの）。<code>pwsh</code>（PowerShell 7）が無いときは、<code>powershell</code> でもよい、とあります。入る場所は、ホームフォルダの <code>.fly</code> です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-246"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">pwsh</span> <span class="n">-Command</span> <span class="s2">&quot;iwr https://fly.io/install.ps1 -useb | iex&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-247"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">pwsh</span> <span class="n">-Command</span> <span class="s2">&quot;iwr https://fly.io/install.ps1 -useb | iex&quot;</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -6365,14 +6400,26 @@ error: process didn&#39;t exit successfully: `C:\Users\...\t06build\release\rust
 </blockquote>
 <!-- /first-use -->
 
-<p>この本の PC には、すでに flyctl v0.5.1 が入っていたので、版を確かめた結果だけを載せます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-247"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">fly</span> <span class="n">version</span>
+<p>この本の PC には flyctl v0.5.1 が入っていたので、2026-12-19 に、公式のコマンドで新しい版に入れ直しました（この PC には <code>pwsh</code> が無いので、<code>powershell</code> で動かしました）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-248"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">powershell</span> <span class="n">-Command</span> <span class="s2">&quot;iwr https://fly.io/install.ps1 -useb | iex&quot;</span>
+</code></pre></div></div>
+
+<p><strong>▼ 実行結果</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-249"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Downloading flyctl...
+flyctl was installed successfully to C:\Users\...\.fly\bin\flyctl.exe
+Restart your shell, then run &#39;flyctl --help&#39; to get started
+</code></pre></div></div>
+
+<ul>
+<li>「flyctl を、ホームフォルダの <code>.fly\bin</code> に入れました。窓を開き直してから使ってください」という意味です。新しい窓を開いて、版を確かめます。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-250"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">fly</span> <span class="n">version</span>
 <span class="n">where</span><span class="p">.</span><span class="n">exe</span> <span class="n">fly</span> <span class="n">flyctl</span>
 <span class="p">&amp;</span> <span class="p">~\</span><span class="n">rust-study</span><span class="p">\</span><span class="n">machine</span><span class="p">.</span><span class="n">ps1</span> <span class="p">(</span><span class="nb">Get-Command</span> <span class="n">fly</span><span class="p">).</span><span class="n">Source</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-248"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>fly.exe v0.5.1 windows/amd64 Commit: fc5174919aea834930ca9aba72f271cc54409a06 BuildDate: 2026-10-29T17:46:27Z
+<div class="codehilite"><div class="code-wrap" id="code-251"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>fly.exe v0.5.38 windows/amd64 Commit: 5b6579e337f76c7c031c8fbeea2436c7d4efa052 BuildDate: 2026-12-18T01:11:52Z
 C:\Users\...\.fly\bin\fly.exe
 C:\Users\...\.fly\bin\flyctl.exe
 x64    0x8664  C:\Users\...\.fly\bin\fly.exe
@@ -6391,7 +6438,7 @@ x64    0x8664  C:\Users\...\.fly\bin\fly.exe
 <h4 id="1_33">▼ 1つずつ分解して解説</h4>
 <h5 id="1-cpu">解説1: 版と CPU の種類</h5>
 <ul>
-<li><code>v0.5.1</code> が版、<code>windows/amd64</code> が「Windows の x64 用」という意味です。Windows 用の公式の配布は x64 版だけなので、ARM64 の PC でも x64 版が入り、通訳（エミュレーション）で動きます（UNIT 05 の例5-4）。</li>
+<li><code>v0.5.38</code> が版、<code>windows/amd64</code> が「Windows の x64 用」という意味です。Windows 用の公式の配布は x64 版だけなので、ARM64 の PC でも x64 版が入り、通訳（エミュレーション）で動きます（UNIT 05 の例5-4）。</li>
 <li><code>Commit:</code> と <code>BuildDate:</code> は、その版を作ったときの番号と日時です。困ったことを調べるときに、版と一緒に伝えます。</li>
 </ul>
 <h5 id="2-fly-flyctl">解説2: <code>fly</code> と <code>flyctl</code> は同じもの</h5>
@@ -6446,7 +6493,7 @@ x64    0x8664  C:\Users\...\.fly\bin\fly.exe
 <p><strong>▼ この手順がやること（先に日本語で）:</strong> この巻でそろえた道具を、1つずつ確かめるスクリプトを <code>rust-study</code> に置きます。RustNote のフォルダで動かし、全部 <code>OK</code> になるかを見ます。アカウントが要る確かめはしません。</p>
 </blockquote>
 <p><code>doctor.ps1</code>（BOM 付きの UTF-8 で保存します）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-249"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># この巻でそろえた道具を、順番に確かめる（環境の診断）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-252"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># この巻でそろえた道具を、順番に確かめる（環境の診断）。</span>
 <span class="c"># 使い方: RustNote のフォルダで  powershell -ExecutionPolicy Bypass -File $HOME\rust-study\doctor.ps1</span>
 <span class="c"># 1つでも NG なら、終了コード 1 で終わる。ログインが要る確かめ（fly auth whoami など）はしない。</span>
 <span class="no">[Console]</span><span class="p">::</span><span class="n">OutputEncoding</span> <span class="p">=</span> <span class="no">[Text.Encoding]</span><span class="p">::</span><span class="n">UTF8</span>
@@ -6504,7 +6551,7 @@ x64    0x8664  C:\Users\...\.fly\bin\fly.exe
 
 <span class="c"># ---- Topcoat・Turso・Fly.io（UNIT 08〜10）</span>
 <span class="nv">$topcoat</span> <span class="p">=</span> <span class="n">FirstLine</span> <span class="p">{</span> <span class="n">topcoat</span> <span class="p">-</span><span class="n">-version</span> <span class="p">}</span>
-<span class="n">Show</span> <span class="s2">&quot;topcoat CLI&quot;</span> <span class="p">(</span><span class="nv">$topcoat</span> <span class="o">-eq</span> <span class="s2">&quot;topcoat 0.11.0&quot;</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$topcoat</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$topcoat</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">&quot;見つからない（UNIT 08）&quot;</span> <span class="p">})</span>
+<span class="n">Show</span> <span class="s2">&quot;topcoat CLI&quot;</span> <span class="p">(</span><span class="nv">$topcoat</span> <span class="o">-eq</span> <span class="s2">&quot;topcoat 0.12.1&quot;</span><span class="p">)</span> <span class="p">$(</span><span class="k">if</span> <span class="p">(</span><span class="nv">$topcoat</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$topcoat</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="s2">&quot;見つからない（UNIT 08）&quot;</span> <span class="p">})</span>
 <span class="c"># Turso CLI は、Turso のクラウドを操作するときだけ使う（無くても RustNote は動く）ので、無くても NG にしない</span>
 <span class="nv">$turso</span> <span class="p">=</span> <span class="n">FirstLine</span> <span class="p">{</span> <span class="n">wsl</span> <span class="n">-d</span> <span class="n">Ubuntu</span> <span class="p">--</span> <span class="n">bash</span> <span class="n">-ic</span> <span class="s2">&quot;turso --version&quot;</span> <span class="p">}</span>
 <span class="k">if</span> <span class="p">(</span><span class="nv">$turso</span><span class="p">)</span> <span class="p">{</span>
@@ -6559,26 +6606,26 @@ x64    0x8664  C:\Users\...\.fly\bin\fly.exe
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-250"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="err">（</span><span class="n">RustNote</span> <span class="n">のフォルダ</span><span class="err">）</span>
+<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="err">（</span><span class="n">RustNote</span> <span class="n">のフォルダ</span><span class="err">）</span>
 <span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="nv">$HOME</span><span class="p">\</span><span class="n">rust-study</span><span class="p">\</span><span class="n">doctor</span><span class="p">.</span><span class="n">ps1</span>
 <span class="s2">&quot;終了コード: $LASTEXITCODE&quot;</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-251"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  PowerShell             5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  PowerShell             5.1.26100.10248
 OK  このシェルの CPU             ARM64
 OK  Git                    git version 2.53.0.windows.2
 OK  VS Code                1.129.1（arm64）
-OK  rustc                  rustc 1.99.1 (58cf8f9c3 2026-10-13)
-OK  使われる版                  1.99.1-aarch64-pc-windows-msvc
-OK  rustfmt                rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)
-OK  clippy                 clippy 0.1.99 (58cf8f9c35 2026-10-13)
+OK  rustc                  rustc 1.100.1 (20ddd0171 2026-11-25)
+OK  使われる版                  1.100.1-aarch64-pc-windows-msvc
+OK  rustfmt                rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+OK  clippy                 clippy 0.1.100 (20ddd01716 2026-11-25)
 OK  MSVC Build Tools       Visual Studio Build Tools 2022
 OK  WSL の Ubuntu           動く（aarch64）
 OK  Docker                 29.3.1 linux/arm64
-OK  topcoat CLI            topcoat 0.11.0
+OK  topcoat CLI            topcoat 0.12.1
 --  Turso CLI（WSL）         入っていない（UNIT 09。使うときに入れる）
-OK  flyctl                 fly.exe v0.5.1 windows/amd64
+OK  flyctl                 fly.exe v0.5.38 windows/amd64
 
 全部 OK
 終了コード: 0
@@ -6601,7 +6648,7 @@ OK  flyctl                 fly.exe v0.5.1 windows/amd64
 <h5 id="1_35">解説1: 何を確かめているか</h5>
 <ul>
 <li>上から、この巻の単元の順に並んでいます。行の最後の括弧の中は、NG のときに戻る単元です。</li>
-<li><code>使われる版</code> は、今いるフォルダで選ばれる Rust です。RustNote のフォルダで動かしたので、<code>rust-toolchain.toml</code> の <code>1.99.1</code> が選ばれました（UNIT 04）。</li>
+<li><code>使われる版</code> は、今いるフォルダで選ばれる Rust です。RustNote のフォルダで動かしたので、<code>rust-toolchain.toml</code> の <code>1.100.1</code> が選ばれました（UNIT 04）。</li>
 <li><code>Turso CLI（WSL）</code> は、WSL の中の対話のシェル（<code>bash -ic</code>）で確かめています。Turso CLI のインストールのスクリプトは、PATH を <code>.bashrc</code> に足すからです（UNIT 09）。この本の PC には入れていないので <code>--</code> でした。Turso CLI は、Turso のクラウドを操作するときだけ使う道具で、無くても RustNote は手元で動くので、NG にはしていません。</li>
 <li><code>このシェルの CPU</code> は <code>ARM64</code> でした。Git Bash のような x64 の道具から開いた PowerShell では <code>AMD64</code> になり、PATH も変わることがあります（UNIT 01・05）。診断は、スタートメニューから開いた PowerShell で動かします。</li>
 </ul>
@@ -6612,18 +6659,18 @@ OK  flyctl                 fly.exe v0.5.1 windows/amd64
 <h3 id="_94">よくあるエラーと読み方</h3>
 <h4 id="1-ng">エラー1: NG の行が出た（道具が見つからない）</h4>
 <p>flyctl を入れる前の PC の代わりに、PATH から <code>.fly\bin</code> を抜いた PowerShell で <code>doctor.ps1</code> を動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-252"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  PowerShell             5.1.26100.9711
+<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  PowerShell             5.1.26100.10248
 OK  このシェルの CPU             ARM64
 OK  Git                    git version 2.53.0.windows.2
 OK  VS Code                1.129.1（arm64）
-OK  rustc                  rustc 1.99.1 (58cf8f9c3 2026-10-13)
-OK  使われる版                  1.99.1-aarch64-pc-windows-msvc
-OK  rustfmt                rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)
-OK  clippy                 clippy 0.1.99 (58cf8f9c35 2026-10-13)
+OK  rustc                  rustc 1.100.1 (20ddd0171 2026-11-25)
+OK  使われる版                  1.100.1-aarch64-pc-windows-msvc
+OK  rustfmt                rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+OK  clippy                 clippy 0.1.100 (20ddd01716 2026-11-25)
 OK  MSVC Build Tools       Visual Studio Build Tools 2022
 OK  WSL の Ubuntu           動く（aarch64）
 OK  Docker                 29.3.1 linux/arm64
-OK  topcoat CLI            topcoat 0.11.0
+OK  topcoat CLI            topcoat 0.12.1
 --  Turso CLI（WSL）         入っていない（UNIT 09。使うときに入れる）
 NG  flyctl                 見つからない（UNIT 10）
 
@@ -6636,12 +6683,12 @@ NG の数: 1
 <li><strong>直し方:</strong> 行の括弧の中の単元（ここでは UNIT 10）に戻って、入れ直すか、PATH を確かめます（UNIT 04 のエラー1と同じく、新しい窓を開き直すのが最初の一手です）。</li>
 </ul>
 <h4 id="2-file">エラー2: <code>-File</code> に <code>~</code> を書いた</h4>
-<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="p">~\</span><span class="n">rust-study</span><span class="p">\</span><span class="n">doctor</span><span class="p">.</span><span class="n">ps1</span>
+<div class="codehilite"><div class="code-wrap" id="code-256"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">powershell</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="p">~\</span><span class="n">rust-study</span><span class="p">\</span><span class="n">doctor</span><span class="p">.</span><span class="n">ps1</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（エラーの文の所）</p>
-<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>The argument &#39;~\rust-study\doctor.ps1&#39; to the -File parameter does not exist. Provide the path to an existing &#39;.ps1&#39; file as an argument to the -File parameter.
-Windows PowerShell
+<div class="codehilite"><div class="code-wrap" id="code-257"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>The argument &#39;~\rust-study\doctor.ps1&#39; to the -File parameter does not exist. Provide the path to an existing &#39;.ps1&#39; file as an argument to the -File parameter.
+Windows PowerShell 5.1
 Copyright (C) Microsoft Corporation. All rights reserved.
 
 終了コード: -196608
@@ -6663,7 +6710,7 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 <h3 id="_96">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
 <ul>
-<li><code>使われる版</code> の行です。RustNote のフォルダでは <code>rust-toolchain.toml</code> の <code>1.99.1</code>、ホームフォルダでは既定の <code>stable</code> が表示されます（UNIT 04）。この本の PC では、どちらも中身は 1.99.1 ですが、名前が違います。</li>
+<li><code>使われる版</code> の行です。RustNote のフォルダでは <code>rust-toolchain.toml</code> の <code>1.100.1</code>、ホームフォルダでは既定の <code>stable</code> が表示されます（UNIT 04）。この本の PC では、どちらも中身は 1.100.1 ですが、名前が違います。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
 <ul>
@@ -6671,9 +6718,9 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 </ul>
 <p><strong>問3の解答（例）:</strong></p>
 <ul>
-<li><code>rustc --version</code> の2つ目の言葉（<code>1.99.1</code>）を <code>[version]</code> に変えて、<code>1.99</code> と比べます。</li>
+<li><code>rustc --version</code> の2つ目の言葉（<code>1.100.1</code>）を <code>[version]</code> に変えて、<code>1.99</code> と比べます。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$ver</span> <span class="p">=</span> <span class="no">[version]</span><span class="p">((</span><span class="nv">$rustc</span> <span class="n">-split</span> <span class="s2">&quot; &quot;</span><span class="p">)[</span><span class="n">1</span><span class="p">])</span>
+<div class="codehilite"><div class="code-wrap" id="code-258"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$ver</span> <span class="p">=</span> <span class="no">[version]</span><span class="p">((</span><span class="nv">$rustc</span> <span class="n">-split</span> <span class="s2">&quot; &quot;</span><span class="p">)[</span><span class="n">1</span><span class="p">])</span>
 <span class="n">Show</span> <span class="s2">&quot;Rust の版&quot;</span> <span class="p">(</span><span class="nv">$ver</span> <span class="o">-ge</span> <span class="no">[version]</span><span class="s2">&quot;1.99&quot;</span><span class="p">)</span> <span class="nv">$ver</span><span class="p">.</span><span class="n">ToString</span><span class="p">()</span>
 </code></pre></div></div>
 
@@ -6682,17 +6729,17 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>[version]</code></strong>（PowerShell）: <code>[version]"1.99.1"</code> は、文字を「版」の値に変えます。版どうしは <code>-ge</code>（以上）などで、正しく大きさを比べられます（文字のままだと <code>"1.10"</code> が <code>"1.9"</code> より小さいことになります）。</li>
+<li><strong><code>[version]</code></strong>（PowerShell）: <code>[version]"1.100.1"</code> は、文字を「版」の値に変えます。版どうしは <code>-ge</code>（以上）などで、正しく大きさを比べられます（文字のままだと <code>"1.10"</code> が <code>"1.9"</code> より小さいことになります）。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
 <ul>
-<li>Topcoat 0.11 は Rust 1.99 以上を求めるので（UNIT 08）、この行があると、古い Rust に早く気づけます。</li>
+<li>Topcoat 0.12 は Rust 1.99 以上を求めるので（UNIT 08）、この行があると、古い Rust に早く気づけます。</li>
 </ul>
 <h3 id="_97">まとめ</h3>
 <ul>
-<li>flyctl は、公式の <code>iwr https://fly.io/install.ps1 -useb | iex</code> で入れる。この本の PC は v0.5.1 の <code>windows/amd64</code> で、ARM64 の PC でも通訳で動く。<code>fly</code> と <code>flyctl</code> は同じ。</li>
+<li>flyctl は、公式の <code>iwr https://fly.io/install.ps1 -useb | iex</code> で入れる。この本の PC は v0.5.38 の <code>windows/amd64</code> で、ARM64 の PC でも通訳で動く。<code>fly</code> と <code>flyctl</code> は同じ。</li>
 <li><code>fly version</code> はアカウント不要。<code>fly auth login</code>・<code>whoami</code>・<code>logout</code>・<code>signup</code> はアカウントにつながる。トークンは <code>.fly\config.yml</code> に保存されるので、人に見せない。</li>
 <li><code>doctor.ps1</code> で、PowerShell・Git・VS Code・Rust（rustfmt・clippy）・MSVC・WSL・Docker・topcoat CLI・flyctl を順に確かめる（Turso CLI は任意）。NG の行の括弧の単元に戻る。動かすときは <code>-File $HOME\…</code> と書き、x64 の道具からではなく、ふつうの PowerShell で動かす。</li>
 </ul>
@@ -6745,9 +6792,9 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 <li>☐ Linux の作業のファイルを Linux 側に置く理由を、測った数（小さなファイル 2000 個で約 3.6 秒と 0.1 秒）で言える（UNIT 07）</li>
 <li>☐ Docker Desktop で <code>hello-world</code> を動かし、コンテナの CPU の種類（arm64・amd64）を確かめられる。「port is already allocated」を直せる（UNIT 07）</li>
 </ul>
-<p><strong>UNIT 08: Topcoat 0.11 と CLI</strong></p>
+<p><strong>UNIT 08: Topcoat 0.12 と CLI</strong></p>
 <ul>
-<li>☐ <code>cargo install topcoat-cli --version 0.11.0 --locked</code> で CLI を入れ、<code>topcoat --version</code> で確かめられる。アプリの Topcoat と CLI の版をそろえる理由を言える（UNIT 08）</li>
+<li>☐ <code>cargo install topcoat-cli --version 0.12.1 --locked</code> で CLI を入れ、<code>topcoat --version</code> で確かめられる。アプリの Topcoat と CLI の版をそろえる理由を言える（UNIT 08）</li>
 <li>☐ <code>topcoat new</code> で新しいアプリを作り、<code>Cargo.toml</code>・<code>src\app.rs</code>・<code>styles.css</code> の役目を言える（UNIT 08）</li>
 <li>☐ <code>cargo run</code> だけでは「no asset bundle」で止まる理由を説明し、<code>topcoat asset bundle</code> か <code>topcoat dev</code> で動かせる（UNIT 08）</li>
 <li>☐ <code>requires rustc 1.99</code>（古い Rust）と <code>AddrInUse</code>・10048（使われているポート）のエラーを読んで直せる（UNIT 08）</li>
@@ -7114,7 +7161,7 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 </tr>
 <tr>
 <td>Topcoat</td>
-<td>Rust で Web アプリを作るライブラリ。このシリーズは 0.11.0</td>
+<td>Rust で Web アプリを作るライブラリ。このシリーズは 0.12.1</td>
 <td>UNIT 08</td>
 </tr>
 <tr>

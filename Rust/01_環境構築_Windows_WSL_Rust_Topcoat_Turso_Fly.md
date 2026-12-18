@@ -35,7 +35,7 @@
 - Windows でのビルドに必要な Build Tools（リンカー）と、CPU の種類の食い違いによるエラーを切り分けられる
 - `cargo fmt`・`cargo clippy`・`cargo test` を、決まった順番で使える
 - WSL2 で Linux のコマンドを使い、Windows 側と Linux 側の違い（PATH・改行・ファイルの場所）を説明できる
-- Topcoat 0.11 の CLI、Turso CLI、flyctl を入れ、版の表示と簡単な動作確認ができる
+- Topcoat 0.12 の CLI、Turso CLI、flyctl を入れ、版の表示と簡単な動作確認ができる
 
 ### 学習地図
 
@@ -89,7 +89,7 @@
 <line x1="412" y1="185" x2="427" y2="185" stroke="#475569" stroke-width="2" marker-end="url(#ar-01-001)"/>
 <rect x="576" y="150" width="130" height="70" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-dasharray="5 4"/>
 <text x="641" y="174" font-size="12" fill="#475569" text-anchor="middle">RustNote では</text>
-<text x="641" y="194" font-size="12" fill="#475569" text-anchor="middle">Rust 1.99.1 を</text>
+<text x="641" y="194" font-size="12" fill="#475569" text-anchor="middle">Rust 1.100.1 を</text>
 <text x="641" y="212" font-size="12" fill="#475569" text-anchor="middle">フォルダで固定</text>
 <path d="M494,220 V240 H200 V256" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar-01-001)"/>
 <rect x="135" y="260" width="130" height="70" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
@@ -125,7 +125,7 @@
 | UNIT 05 | MSVC Build Tools と CPU の種類 | Windows でビルドするためのリンカーを入れ、ARM64 と x64 の食い違いを見分ける |
 | UNIT 06 | Cargo の品質コマンド | `check`・`fmt`・`clippy`・`test` を目的ごとに使い分ける |
 | UNIT 07 | WSL2 と Docker | Windows の中で Linux を動かし、アプリを箱（コンテナ）に入れる |
-| UNIT 08 | Topcoat 0.11 と CLI | Web フレームワークの道具を版を固定して入れ、開発サーバーを動かす |
+| UNIT 08 | Topcoat 0.12 と CLI | Web フレームワークの道具を版を固定して入れ、開発サーバーを動かす |
 | UNIT 09 | Turso CLI と libSQL の確認 | データベースの道具を WSL に入れ、Rust から libSQL につながるか確かめる |
 | UNIT 10 | flyctl と環境の診断 | 公開の道具を入れ、ログイン・版・つながりを順番に確かめる |
 
@@ -208,24 +208,24 @@
 
 | 道具 | 版（この本で確かめたもの） | 使う単元 |
 |---|---|---|
-| Windows 11 Home | ARM64 版、ビルド 26200。x64 版の Windows は補足で説明します | すべて |
-| Windows PowerShell | 5.1.26100.9711（Windows に最初から入っているもの） | すべて |
+| Windows 11 Home | ARM64 版、ビルド 26300。x64 版の Windows は補足で説明します | すべて |
+| Windows PowerShell | 5.1.26100.10248（Windows に最初から入っているもの） | すべて |
 | Windows Terminal | Windows 11 に最初から入っているもの | すべて |
 | Git for Windows | 2.53.0.windows.2（ARM64 版） | UNIT 02〜 |
 | Visual Studio Code | 1.129.1（arm64 版） | UNIT 03〜 |
 | rust-analyzer（VS Code の拡張機能） | 0.3.3097 | UNIT 03〜 |
-| Rust（rustup・rustc・cargo） | rustup 1.29.2。Rust は **1.99 以上**（本書シリーズの基準）、動作確認は 1.99.1 | UNIT 04〜 |
+| Rust（rustup・rustc・cargo） | rustup 1.29.4。Rust は **1.99 以上**（本書シリーズの基準）、動作確認は 1.100.1 | UNIT 04〜 |
 | Build Tools for Visual Studio | MSVC の C++ ビルドツール（ARM64 用）。版と選び方は UNIT 05 で説明します | UNIT 05〜 |
 | WSL2 | Ubuntu 24.04.1 LTS | UNIT 07・09 |
-| Topcoat / topcoat-cli | 0.11.0（`=0.11.0` で固定） | UNIT 08 |
-| Turso CLI | v1.0.34（2026-10-31 の最新。WSL の中で使う。この巻では入れ方の説明だけ） | UNIT 09 |
-| flyctl | v0.5.1（Windows 用は x64 版。ARM64 の PC ではエミュレーションで動く） | UNIT 10 |
+| Topcoat / topcoat-cli | 0.12.1（`=0.12.1` で固定） | UNIT 08 |
+| Turso CLI | v1.0.34（2026-12-19 の最新。WSL の中で使う。この巻では入れ方の説明だけ） | UNIT 09 |
+| flyctl | v0.5.38（Windows 用は x64 版。ARM64 の PC ではエミュレーションで動く） | UNIT 10 |
 
-> **ヒント:** Git for Windows と VS Code は、更新の早い道具です。2026-10-31 に `winget list` で確かめると、Git for Windows は 2.56.0.4、VS Code は 1.143.1 が出ていました。この巻の実行結果は、表の版で取ったものです。新しい版では、表示の細かい所が違うことがあります。
+> **ヒント:** Git for Windows と VS Code は、更新の早い道具です。2026-12-19 に winget で確かめると、Git for Windows は 2.56.1.2、VS Code は 1.151.0 が出ていました。この巻の実行結果は、表の版で取ったものです。新しい版では、表示の細かい所が違うことがあります。
 
 <!-- -->
 
-> **注意:** このシリーズで使う Topcoat 0.11 は、**Rust 1.99 以上**でないとビルドできません。古い記事の手順で Rust を入れると、版が足りないことがあります。Rust の版の確かめ方と、プロジェクトごとに版を固定する方法は、UNIT 04 で説明します。
+> **注意:** このシリーズで使う Topcoat 0.12 は、**Rust 1.99 以上**でないとビルドできません。古い記事の手順で Rust を入れると、版が足りないことがあります。Rust の版の確かめ方と、プロジェクトごとに版を固定する方法は、UNIT 04 で説明します。
 
 ## UNIT 01: 作業フォルダと PowerShell
 
@@ -281,7 +281,7 @@
 <text x="32" y="42" font-size="14" font-weight="700" fill="#1e40af">① シェルとその版</text>
 <text x="32" y="66" font-size="12" fill="#475569">どの係員に頼んでいるか</text>
 <text x="32" y="90" font-size="12" fill="#0f172a" font-family="Consolas, monospace">$PSVersionTable.PSVersion</text>
-<text x="32" y="112" font-size="12" fill="#1e40af">この本の PC: 5.1.26100.9711</text>
+<text x="32" y="112" font-size="12" fill="#1e40af">この本の PC: 5.1.26100.10248</text>
 <rect x="368" y="16" width="336" height="108" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="384" y="42" font-size="14" font-weight="700" fill="#1e40af">② 今いるフォルダ</text>
 <text x="384" y="66" font-size="12" fill="#475569">相対パスの出発点はどこか</text>
@@ -291,7 +291,7 @@
 <text x="32" y="166" font-size="14" font-weight="700" fill="#c2410c">③ OS とその版</text>
 <text x="32" y="190" font-size="12" fill="#475569">どんな建物か</text>
 <text x="32" y="214" font-size="12" fill="#0f172a" font-family="Consolas, monospace">Get-CimInstance Win32_OperatingSystem</text>
-<text x="32" y="236" font-size="12" fill="#c2410c">この本の PC: Windows 11 Home（ビルド 26200）</text>
+<text x="32" y="236" font-size="12" fill="#c2410c">この本の PC: Windows 11 Home（ビルド 26300）</text>
 <rect x="368" y="140" width="336" height="108" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="384" y="166" font-size="14" font-weight="700" fill="#c2410c">④ CPU の種類</text>
 <text x="384" y="190" font-size="12" fill="#475569">PC と、シェルの両方を見る</text>
@@ -410,7 +410,7 @@ Get-Location
 ```text
 Major  Minor  Build  Revision
 -----  -----  -----  --------
-5      1      26100  9711
+5      1      26100  10248
 
 ARM64
 
@@ -656,9 +656,9 @@ MachinePolicy       Undefined
 **▼ 実行結果**
 
 ```text
-シェル          : PowerShell 5.1.26100.9711
+シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\rust-study
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: ARM64
 パスの文字      : OK（半角英数字と記号だけ）
@@ -762,9 +762,9 @@ cd "Rust の勉強"
 **▼ 実行結果**（`mkdir` の表示は省いています）
 
 ```text
-シェル          : PowerShell 5.1.26100.9711
+シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\rust-study\Rust の勉強
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: ARM64
 パスの文字      : 注意（空白や日本語が含まれています）
@@ -782,9 +782,9 @@ cd $env:OneDrive
 **▼ 実行結果**
 
 ```text
-シェル          : PowerShell 5.1.26100.9711
+シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\OneDrive
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: ARM64
 パスの文字      : OK（半角英数字と記号だけ）
@@ -908,9 +908,9 @@ C:\Program Files
 ARM64 の PC で、x64 用のアプリから PowerShell を起動すると、PowerShell もエミュレーションで動きます。次は、この本の PC で、x64 用のプログラムである Git Bash（UNIT 02 で入る、Git に付いてくる bash）から `powershell` と打って起動し、同じスクリプトを実行した結果です。
 
 ```text
-シェル          : PowerShell 5.1.26100.9711
+シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\rust-study
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: AMD64
 パスの文字      : OK（半角英数字と記号だけ）
@@ -961,10 +961,10 @@ error: could not compile `hello-rust` (bin "hello-rust") due to 1 previous error
 この単元で学んだ「今いるフォルダ」は、RustNote を動かすときにも、そのまま効いてきます。RustNote のフォルダ（`Rust/rustnote`）には `rust-toolchain.toml` というファイルがあり、中には次のように書かれています。
 
 ```toml
-# このフォルダの中で cargo を実行すると、Rust 1.99.1 が使われる
+# このフォルダの中で cargo を実行すると、Rust 1.100.1 が使われる
 # （既定のツールチェーンは変更しない）
 [toolchain]
-channel = "1.99.1"
+channel = "1.100.1"
 components = ["rustfmt", "clippy"]
 ```
 
@@ -974,13 +974,13 @@ components = ["rustfmt", "clippy"]
 >
 > - **`#`**（設定ファイル（TOML））: TOML（`Cargo.toml` などの設定ファイルの書き方）では、`#` から行の終わりまでがコメントです。
 > - **`[toolchain]`**（設定ファイル（TOML））: `rust-toolchain.toml` の `[toolchain]` は、「このフォルダの中で使う Rust の版」を決める見出しです。このファイルがあるフォルダで `cargo` を打つと、書いた版が自動で使われます。
-> - **`channel =`**（設定ファイル（TOML））: `channel = "1.99.1"` は、使う Rust の版です。`"stable"`（いちばん新しい安定版）とも書けますが、版を書いておくと、だれのパソコンでも同じ版になります。
+> - **`channel =`**（設定ファイル（TOML））: `channel = "1.100.1"` は、使う Rust の版です。`"stable"`（いちばん新しい安定版）とも書けますが、版を書いておくと、だれのパソコンでも同じ版になります。
 > - **`components =`**（設定ファイル（TOML））: `components = ["rustfmt", "clippy"]` は、その版と一緒に入れる部品です。
 > - **`[ … ]`**（設定ファイル（TOML））: `["rustfmt", "clippy"]` のように `[ ]` の中に `,` で区切って並べると、いくつもの値の並び（配列）になります。
 
 <!-- /first-use -->
 
-このファイルがあると、**RustNote のフォルダの中で実行したときだけ**、Rust 1.99.1 が使われます。この本の PC で、RustNote のフォルダとホームフォルダで、それぞれ「今使われる Rust の版」を表示すると、次のようになりました（Rust を入れるのは UNIT 04 です。ここでは結果だけ見てください）。
+このファイルがあると、**RustNote のフォルダの中で実行したときだけ**、Rust 1.100.1 が使われます。この本の PC で、RustNote のフォルダとホームフォルダで、それぞれ「今使われる Rust の版」を表示すると、次のようになりました（Rust を入れるのは UNIT 04 です。ここでは結果だけ見てください）。
 
 ```powershell
 # RustNote のフォルダ（Rust/rustnote）の中で、使われる Rust の版を表示する
@@ -995,10 +995,10 @@ cargo --version
 **▼ 実行結果**
 
 ```text
-1.99.1-aarch64-pc-windows-msvc (overridden by 'C:\Users\...\rustnote\rust-toolchain.toml')
-cargo 1.99.1 (5f94df478 2026-08-27)
+1.100.1-aarch64-pc-windows-msvc (overridden by 'C:\Users\...\rustnote\rust-toolchain.toml')
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 stable-aarch64-pc-windows-msvc (default)
-cargo 1.99.1 (5f94df478 2026-08-27)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 ```
 
 <!-- first-use -->
@@ -1009,8 +1009,8 @@ cargo 1.99.1 (5f94df478 2026-08-27)
 
 <!-- /first-use -->
 
-- RustNote のフォルダでは、`rust-toolchain.toml` によって `1.99.1` が選ばれています（`overridden by` は「このファイルで上書きされています」という意味です）。
-- ホームフォルダでは、この PC の既定の版（`stable`。`(default)` は「既定なので選ばれました」という意味）が使われました。今は stable も 1.99.1 なので、版の数字は同じですが、**選ばれた理由が違います**。stable は、新しい版が出たあとに `rustup update` をすると上がります（UNIT 04）。そのときも、RustNote のフォルダの中だけは 1.99.1 のままです。
+- RustNote のフォルダでは、`rust-toolchain.toml` によって `1.100.1` が選ばれています（`overridden by` は「このファイルで上書きされています」という意味です）。
+- ホームフォルダでは、この PC の既定の版（`stable`。`(default)` は「既定なので選ばれました」という意味）が使われました。今は stable も 1.100.1 なので、版の数字は同じですが、**選ばれた理由が違います**。stable は、新しい版が出たあとに `rustup update` をすると上がります（UNIT 04）。そのときも、RustNote のフォルダの中だけは 1.100.1 のままです。
 - **同じ `cargo` というコマンドでも、今いるフォルダによって、動く Rust の版が変わる**のです。RustNote のコマンドは、必ず RustNote のフォルダに `cd` してから打ちます。RustNote の README（説明書）にも「PowerShell で、このフォルダ（`Rust/rustnote`）に移動して実行します」と書かれています。
 
 RustNote は、待ち受けるポートなどの設定を環境変数から読みます（第0巻 UNIT 03）。PowerShell で `$env:PORT = "3001"` のように設定すると、**その窓から起動した RustNote にだけ**効きます。窓を閉じると消え、ほかの窓には影響しません。設定がうまく効かないときは、「設定した窓と、起動した窓が同じか」を確かめましょう。
@@ -1020,9 +1020,9 @@ RustNote は、待ち受けるポートなどの設定を環境変数から読�
 **問1:** ある人が `whereami.ps1` を実行したら、次のように表示されました。このまま作業を始めてよいでしょうか。直したほうがよい点を2つ挙げて、それぞれどうすればよいか答えてください。
 
 ```text
-シェル          : PowerShell 5.1.26100.9711
+シェル          : PowerShell 5.1.26100.10248
 現在のフォルダ  : C:\Users\...\OneDrive\Rust 勉強
-OS              : Microsoft Windows 11 Home (ビルド 26200)
+OS              : Microsoft Windows 11 Home (ビルド 26300)
 PC の CPU       : ARM64
 このシェルの種類: AMD64
 パスの文字      : 注意（空白や日本語が含まれています）
@@ -2760,7 +2760,7 @@ Caused by:
 
 RustNote を VS Code で開くときは、`Cargo.toml` がある RustNote のフォルダ（`Rust/rustnote`）そのものを開きます。PowerShell で、そのフォルダへ `cd` で移動してから `code .` と打つのが確実です。
 
-- RustNote のフォルダには `rust-toolchain.toml`（UNIT 01）があるので、rust-analyzer が呼び出す `cargo` も、そのフォルダで決めた Rust 1.99.1 になります。VS Code の赤い波線と、ターミナルの `cargo build` の結果が食い違わないのは、両方が同じ版の Rust を使うからです。
+- RustNote のフォルダには `rust-toolchain.toml`（UNIT 01）があるので、rust-analyzer が呼び出す `cargo` も、そのフォルダで決めた Rust 1.100.1 になります。VS Code の赤い波線と、ターミナルの `cargo build` の結果が食い違わないのは、両方が同じ版の Rust を使うからです。
 - RustNote の自動チェック（`Rust/rustnote/ci.yml`）では、次のように clippy を「警告もエラーとして扱う」設定で実行しています。
 
 ```yaml
@@ -2844,7 +2844,7 @@ RustNote を VS Code で開くときは、`Cargo.toml` がある RustNote のフ
 
 - **料理人**（`rustc`）は、レシピ（ソースコード）を読んで、料理（実行ファイル）を作ります。
 - **段取り係**（`cargo`）は、どのレシピを、どの順番で料理人に渡すかを決め、材料（ほかの人が作った部品）を取り寄せ、できた料理を決まった棚（`target` フォルダ）に並べます。私たちがふだん話しかけるのは、この段取り係です。
-- **人事係**（`rustup`）は、料理人を雇い、いろいろな年の料理人（版）をそろえておきます。厨房の入口に「この厨房では 1.99.1 年の料理人を使う」と貼り紙（`rust-toolchain.toml`）があれば、その料理人を呼びます。貼り紙が無ければ、いつもの料理人（`stable`）を呼びます。
+- **人事係**（`rustup`）は、料理人を雇い、いろいろな年の料理人（版）をそろえておきます。厨房の入口に「この厨房では 1.100.1 年の料理人を使う」と貼り紙（`rust-toolchain.toml`）があれば、その料理人を呼びます。貼り紙が無ければ、いつもの料理人（`stable`）を呼びます。
 - 厨房の受付（`.cargo\bin`）に「料理人さん」と声をかけると、受付は人事係に「どの料理人を呼ぶか」を聞いてから、その人につなぎます。
 
 | 厨房 | Rust の道具 |
@@ -2852,7 +2852,7 @@ RustNote を VS Code で開くときは、`Cargo.toml` がある RustNote のフ
 | 料理人 | `rustc`（コンパイラ） |
 | 段取り係 | `cargo`（ビルドと部品の管理） |
 | 人事係 | `rustup`（Rust の版の管理） |
-| いろいろな年の料理人 | ツールチェーン（`stable-aarch64-pc-windows-msvc`・`1.99.1-…` など） |
+| いろいろな年の料理人 | ツールチェーン（`stable-aarch64-pc-windows-msvc`・`1.100.1-…` など） |
 | 厨房の入口の貼り紙 | `rust-toolchain.toml` |
 | 受付 | `C:\Users\（名前）\.cargo\bin` の `rustc.exe`・`cargo.exe` |
 | 料理を並べる棚 | `target` フォルダ |
@@ -2895,9 +2895,9 @@ RustNote を VS Code で開くときは、`Cargo.toml` がある RustNote のフ
 <text font-family="Consolas, Yu Gothic UI, monospace" x="360" y="228" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">本物の道具の置き場: C:\Users\（名前）\.rustup\toolchains</text>
 <rect x="40" y="244" width="200" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
 <text x="140" y="268" font-size="12" fill="#0f172a" text-anchor="middle">stable-aarch64-…</text>
-<text x="140" y="288" font-size="11" fill="#15803d" text-anchor="middle">いつもの版（今は 1.99.1）</text>
+<text x="140" y="288" font-size="11" fill="#15803d" text-anchor="middle">いつもの版（今は 1.100.1）</text>
 <rect x="260" y="244" width="200" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
-<text x="360" y="268" font-size="12" fill="#0f172a" text-anchor="middle">1.99.1-aarch64-…</text>
+<text x="360" y="268" font-size="12" fill="#0f172a" text-anchor="middle">1.100.1-aarch64-…</text>
 <text x="360" y="288" font-size="11" fill="#15803d" text-anchor="middle">RustNote のフォルダで使う版</text>
 <rect x="480" y="244" width="200" height="56" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
 <text x="580" y="268" font-size="12" fill="#0f172a" text-anchor="middle">1.98.0-aarch64-…</text>
@@ -3022,11 +3022,11 @@ Current installation options:
 info: profile set to default
 info: default host tuple is aarch64-pc-windows-msvc
 info: syncing channel updates for stable-aarch64-pc-windows-msvc
-info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
 info: downloading 6 components
 info: default toolchain set to stable-aarch64-pc-windows-msvc
 
-  stable-aarch64-pc-windows-msvc installed - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+  stable-aarch64-pc-windows-msvc installed - rustc 1.100.1 (20ddd0171 2026-11-25)
 
 
 Rust is installed now. Great!
@@ -3046,9 +3046,9 @@ Press the Enter key to continue.
 - **Cargo home**（ふつうは `.cargo`）の中の `bin` が受付です。`rustc.exe`・`cargo.exe`・`rustup.exe` がここに置かれ、ここが PATH に足されます。
 - `default host tuple: aarch64-pc-windows-msvc` は、「この PC は ARM64 の Windows で、MSVC（UNIT 05）の道具を使う」という意味です。x64 の PC では `x86_64-pc-windows-msvc` になります。
 
-##### 解説2: 入ったのは stable の 1.99.1
+##### 解説2: 入ったのは stable の 1.100.1
 
-- `default toolchain: stable` は、「いつもの版は、いちばん新しい安定版（stable）」という意味です。2026-10-31 の stable は **1.99.1** でした。
+- `default toolchain: stable` は、「いつもの版は、いちばん新しい安定版（stable）」という意味です。2026-12-19 の stable は **1.100.1** でした。
 - `downloading 6 components` は、rustc・cargo・標準ライブラリ・rustfmt（整形）・clippy（注意）・説明書の6つです（例4-2で確かめます）。
 
 ##### 解説3: 最後は、新しい窓を開く
@@ -3069,11 +3069,11 @@ where.exe rustc cargo rustup
 **▼ 実行結果**
 
 ```text
-rustc 1.99.1 (58cf8f9c3 2026-10-13)
-cargo 1.99.1 (5f94df478 2026-08-27)
-rustup 1.29.2 (d8c92c676 2026-10-21)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+rustup 1.29.4 (373310ae7 2026-12-15)
 info: This is the version for the rustup toolchain manager, not the rustc compiler.
-info: the currently active `rustc` version is `rustc 1.99.1 (58cf8f9c3 2026-10-13)`
+info: the currently active `rustc` version is `rustc 1.100.1 (20ddd0171 2026-11-25)`
 C:\Users\...\rust-try\cargo\bin\rustc.exe
 C:\Users\...\rust-try\cargo\bin\cargo.exe
 C:\Users\...\rust-try\cargo\bin\rustup.exe
@@ -3146,16 +3146,16 @@ rustfmt-aarch64-pc-windows-msvc
 ```
 
 ```text
-rustup.exe 58005A321C5DCB9C
-rustc.exe  58005A321C5DCB9C
-cargo.exe  58005A321C5DCB9C
+rustup.exe 0D1C9C7694CC96D5
+rustc.exe  0D1C9C7694CC96D5
+cargo.exe  0D1C9C7694CC96D5
 ```
 
 #### ▼ 1つずつ分解して解説
 
 ##### 解説1: 3つの版の数字
 
-- `rustc 1.99.1` と `cargo 1.99.1` は、同じツールチェーンの中の道具なので、版がそろっています。`rustup 1.29.2` は人事係そのものの版で、Rust の版とは別に数えます（`info:` の2行が、そう教えてくれています）。
+- `rustc 1.100.1` と `cargo 1.100.1` は、同じツールチェーンの中の道具なので、版がそろっています。`rustup 1.29.4` は人事係そのものの版で、Rust の版とは別に数えます（`info:` の2行が、そう教えてくれています）。
 - `where.exe` の結果は、3つとも同じ `cargo\bin` のフォルダでした。ここが受付です。
 
 ##### 解説2: 受付の .exe は、中身がみな rustup
@@ -3218,7 +3218,7 @@ fn main() {
 
 ```text
    Compiling hello v0.1.0 (C:\Users\...\rust-study\hello)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.33s
      Running `target\debug\hello.exe`
 Hello, world!
 ```
@@ -3242,7 +3242,7 @@ Get-ChildItem target\debug -Filter *.exe | Select-Object Name, Length
 ```text
 Name      Length
 ----      ------
-hello.exe 131584
+hello.exe 130048
 Hello, world!
 ```
 
@@ -3265,12 +3265,12 @@ Hello, world!
 
 ##### 解説2: 1回目と2回目の違い
 
-- 1回目は `Compiling hello` と出て、作るのに 0.48 秒かかりました。`Finished` の行の `dev` profile は「開発用の作り方（速く作れるが、実行は遅め）」という意味です（本番用の作り方は第12巻 UNIT 01）。
+- 1回目は `Compiling hello` と出て、作るのに 0.33 秒かかりました。`Finished` の行の `dev` profile は「開発用の作り方（速く作れるが、実行は遅め）」という意味です（本番用の作り方は第12巻 UNIT 01）。
 - 2回目は `Compiling` の行が無く、0.01 秒でした。cargo は、ソースが変わっていなければ作り直さず、前に作った `target\debug\hello.exe` をすぐ動かします。
 
 ##### 解説3: `target` フォルダ
 
-- できた実行ファイルは `target\debug\hello.exe`（131,584 バイト）でした。`cargo run` を使わずに、直接動かすこともできます。
+- できた実行ファイルは `target\debug\hello.exe`（130,048 バイト）でした。`cargo run` を使わずに、直接動かすこともできます。
 - `target` には、作る途中のファイルもたくさん置かれます。消しても、次の `cargo build` でまた作られます（`cargo clean` で消せます）。
 
 ### もう一歩: 実務に近い形
@@ -3302,7 +3302,7 @@ warn: to install the active toolchain, use `rustup install` instead
 warn: see <https://github.com/rust-lang/rustup/issues/4836> for more info
 1.98.0-aarch64-pc-windows-msvc (overridden by 'C:\Users\...\rust-study\old\rust-toolchain.toml')
 rustc 1.98.0 (88d9e12ae 2026-08-18)
-（かかった時間: 65 秒）
+（かかった時間: 26 秒）
 ```
 
 <!-- first-use -->
@@ -3324,39 +3324,37 @@ stable-aarch64-pc-windows-msvc (default)
 
 ##### 解説1: 入っていない版は、その場で入れてくれた（けれど、その動きは古くなる）
 
-- 1.98.0 は入っていなかったので、rustup が**その場でダウンロードして入れました**（65 秒）。そのあと、`overridden by '…\old\rust-toolchain.toml'`（このファイルで上書きされた）と、`rustc 1.98.0` が表示されました。
-- ただし、`warn:` の行のとおり、この「自動で入れる」動きは、rustup 1.29.2 では**非推奨**（いずれ無くなる予定）です。ふつうのコマンドの途中で、急に大きなダウンロードが始まるのを避けるためです。これからは、フォルダに入ったら、先に `rustup install`（貼り紙に書かれた版を入れる）を打つ習慣にします。
+- 1.98.0 は入っていなかったので、rustup が**その場でダウンロードして入れました**（26 秒）。そのあと、`overridden by '…\old\rust-toolchain.toml'`（このファイルで上書きされた）と、`rustc 1.98.0` が表示されました。
+- ただし、`warn:` の行のとおり、この「自動で入れる」動きは、rustup 1.29.4 では**非推奨**（いずれ無くなる予定）です。ふつうのコマンドの途中で、急に大きなダウンロードが始まるのを避けるためです。これからは、フォルダに入ったら、先に `rustup install`（貼り紙に書かれた版を入れる）を打つ習慣にします。
 
 ##### 解説2: 同じ PC の中で、版を使い分ける
 
-- `hello` では `stable`（既定）、`old` では 1.98.0（貼り紙）が選ばれました。フォルダを移るだけで、使う Rust が変わります。UNIT 01 の「RustNote のフォルダでは 1.99.1」と同じしくみです。
+- `hello` では `stable`（既定）、`old` では 1.98.0（貼り紙）が選ばれました。フォルダを移るだけで、使う Rust が変わります。UNIT 01 の「RustNote のフォルダでは 1.100.1」と同じしくみです。
 
 #### 例4-5: いつもの版（stable）を新しくする
 
-> **▼ この手順がやること（先に日本語で）:** この本の PC のいつもの Rust（stable）は 1.97.1 のままでした。`rustup update` で、いちばん新しい stable にします。
+> **▼ この手順がやること（先に日本語で）:** stable が古いままの Rust を、`rustup update` で、いちばん新しい stable にします。この本では、試し用の置き場（`rust-try`）に、2026年10月の stable（1.99.1）を入れておいてから、2026-12-19 に試しました。
 
 ```powershell
 rustup update stable
 ```
 
-**▼ 実行結果**（この本の PC の、いつもの Rust）
+**▼ 実行結果**（試し用の置き場 `rust-try` の Rust）
 
 ```text
 info: syncing channel updates for stable-aarch64-pc-windows-msvc
-info: latest update on 2026-10-15 for version 1.99.1 (58cf8f9c3 2026-10-13)
-info: removing previous version of component rust-std for target x86_64-pc-windows-msvc
-info: removing previous version of component rust-std for target wasm32-unknown-unknown
+info: latest update on 2026-11-27 for version 1.100.1 (20ddd0171 2026-11-25)
 info: removing previous version of component cargo
 info: removing previous version of component clippy
 info: removing previous version of component rust-docs
 info: removing previous version of component rust-std
 info: removing previous version of component rustc
 info: removing previous version of component rustfmt
-info: downloading 8 components
+info: downloading 6 components
 
-  stable-aarch64-pc-windows-msvc updated - rustc 1.99.1 (58cf8f9c3 2026-10-13) (from rustc 1.97.1 (8bab26f4f 2026-07-14))
+  stable-aarch64-pc-windows-msvc updated - rustc 1.100.1 (20ddd0171 2026-11-25) (from rustc 1.99.1 (58cf8f9c3 2026-10-13))
 
-info: checking for self-update (current version: 1.29.2)
+info: checking for self-update (current version: 1.29.4)
 ```
 
 <!-- first-use -->
@@ -3366,6 +3364,8 @@ info: checking for self-update (current version: 1.29.2)
 > - **`rustup update`**（Rust の道具）: 入っている Rust を、新しい版にするコマンド。`rustup update stable` で、安定版を最新にします。
 
 <!-- /first-use -->
+
+この本の PC のいつもの Rust で、入っている版の一覧を出しました。
 
 ```powershell
 rustup toolchain list
@@ -3378,6 +3378,7 @@ stable-aarch64-pc-windows-msvc (active, default)
 1.90.0-aarch64-pc-windows-msvc
 1.99.0-aarch64-pc-windows-msvc
 1.99.1-aarch64-pc-windows-msvc
+1.100.1-aarch64-pc-windows-msvc
 ```
 
 <!-- first-use -->
@@ -3388,8 +3389,8 @@ stable-aarch64-pc-windows-msvc (active, default)
 
 <!-- /first-use -->
 
-- stable が 1.97.1 から **1.99.1** になりました。前の版の部品を消してから、新しい部品を入れています。この PC の stable には、x64 用（`x86_64-pc-windows-msvc`）と WebAssembly 用（`wasm32-unknown-unknown`）の部品も入っていたので、それも一緒に新しくなりました。
-- `rustup toolchain list` には、stable のほかに、貼り紙のために入れた版（1.90.0・1.99.0・1.99.1）が並びます。使わなくなった版は、`rustup toolchain uninstall 1.90.0` のように消せます。
+- stable が 1.99.1 から **1.100.1** になりました。前の版の部品（6つ）を消してから、新しい部品を入れています。ほかの CPU 用の部品（UNIT 05 の `rustup target add` で足す物）が入っている stable では、その部品も一緒に新しくなるので、`downloading` の数が増えます。
+- `rustup toolchain list` には、stable のほかに、貼り紙のために入れた版（1.90.0・1.99.0・1.99.1・1.100.1）が並びます。使わなくなった版は、`rustup toolchain uninstall 1.90.0` のように消せます。
 - **stable は、新しい版が出るたびに `rustup update` で上がります**（だいたい6週ごと）。一方、`rust-toolchain.toml` で決めたフォルダの版は変わりません。RustNote を、決めた版で確かめ続けられるのは、このためです。
 
 ### よくあるエラーと読み方
@@ -3428,8 +3429,8 @@ At line:1 char:140
 
 ### RustNote ではここで使う
 
-- RustNote のフォルダの `rust-toolchain.toml` には、`channel = "1.99.1"` と `components = ["rustfmt", "clippy"]` が書かれています（UNIT 01）。RustNote のフォルダに入ったら、最初に `rustup install` を打つと、1.99.1 と、整形・注意の道具がそろいます。
-- RustNote の `Cargo.toml` には `rust-version = "1.99"` と書かれています。Topcoat 0.11 が Rust 1.99 以上を求めるからです（UNIT 08）。
+- RustNote のフォルダの `rust-toolchain.toml` には、`channel = "1.100.1"` と `components = ["rustfmt", "clippy"]` が書かれています（UNIT 01）。RustNote のフォルダに入ったら、最初に `rustup install` を打つと、1.100.1 と、整形・注意の道具がそろいます。
+- RustNote の `Cargo.toml` には `rust-version = "1.99"` と書かれています。Topcoat 0.12 が Rust 1.99 以上を求めるからです（UNIT 08）。
 - `cargo run` で RustNote を動かすのは、UNIT 08 です。
 
 ### 練習問題
@@ -3458,7 +3459,7 @@ At line:1 char:140
 ### まとめ
 
 - `rustup` は版を管理する人事係、`rustc` はコンパイラ、`cargo` はビルドと部品の段取り係。受付（`.cargo\bin`）の `rustc.exe`・`cargo.exe` は、中身が rustup で、フォルダの `rust-toolchain.toml` か既定の stable から版を選ぶ。
-- `rustup-init.exe` は CPU に合ったものを `https://rustup.rs/` から入れる。入れたら新しい窓で `rustc --version`・`rustup show` を確かめる。2026-10-31 の stable は 1.99.1。
+- `rustup-init.exe` は CPU に合ったものを `https://rustup.rs/` から入れる。入れたら新しい窓で `rustc --version`・`rustup show` を確かめる。2026-12-19 の stable は 1.100.1。
 - `cargo new` で `Cargo.toml`・`src\main.rs`・`.gitignore` ができ、`cargo run` で `target\debug\hello.exe` が作られて動く。2回目は作り直さない。
 - 貼り紙の版が無いと、rustup は自動で入れるが、その動きは非推奨。`rustup install` で先に入れる。stable は `rustup update` で新しくする。
 
@@ -3677,13 +3678,13 @@ cargo build
 **▼ 実行結果**
 
 ```text
-rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc 1.100.1 (20ddd0171 2026-11-25)
 binary: rustc
-commit-hash: 58cf8f9c35b355199727627d07ae34a4e2846d67
-commit-date: 2026-10-13
+commit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf
+commit-date: 2026-11-25
 host: aarch64-pc-windows-msvc
-release: 1.99.1
-LLVM version: 23.1.1
+release: 1.100.1
+LLVM version: 23.1.5
 ```
 
 <!-- first-use -->
@@ -3704,7 +3705,7 @@ ARM64  0xAA64  target\debug\hello.exe
 ##### 解説1: host は aarch64-pc-windows-msvc
 
 - `host:` の行が、rustc が動いている PC の target です。何も指定しないと、cargo はこの host 用の実行ファイルを作ります。
-- `LLVM version: 23.1.1` は、rustc の中で機械語を作る部品（LLVM）の版です。
+- `LLVM version: 23.1.5` は、rustc の中で機械語を作る部品（LLVM）の版です。
 
 ##### 解説2: `0xAA64` は ARM64 の印
 
@@ -4044,7 +4045,7 @@ cargo check
 
 ```text
     Checking quality v0.1.0 (C:\Users\...\rust-study\quality)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.37s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.32s
 ```
 
 <!-- first-use -->
@@ -4055,7 +4056,7 @@ cargo check
 
 <!-- /first-use -->
 
-- `Checking quality` と出て、0.37 秒ほどで終わりました。`exit=0`（終了コード 0）は成功です。この本では、終了コードを `'exit=' + $LASTEXITCODE` で表示しています。
+- `Checking quality` と出て、0.32 秒ほどで終わりました。`exit=0`（終了コード 0）は成功です。この本では、終了コードを `'exit=' + $LASTEXITCODE` で表示しています。
 - **3つの問題があるのに、check は通りました。** 型と文法は正しいからです。体裁・書き方・答えの間違いは、ほかの3つのコマンドで見つけます。
 
 #### 例6-2: cargo fmt で体裁を整える
@@ -4128,7 +4129,7 @@ warning: unneeded `return` statement
 3 |     return title.len();
   |     ^^^^^^^^^^^^^^^^^^
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_return
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_return
   = note: `#[warn(clippy::needless_return)]` on by default
 help: remove `return`
   |
@@ -4142,11 +4143,11 @@ warning: length comparison to zero
 8 |     title.trim().len() == 0
   |     ^^^^^^^^^^^^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `title.trim().is_empty()`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_zero
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
   = note: `#[warn(clippy::len_zero)]` on by default
 
 warning: `quality` (lib) generated 2 warnings (run `cargo clippy --fix --lib -p quality -- ` to apply 2 suggestions)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.36s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.27s
 ```
 
 **▼ 実行結果**（`cargo clippy -- -D warnings`）
@@ -4159,7 +4160,7 @@ error: unneeded `return` statement
 3 |     return title.len();
   |     ^^^^^^^^^^^^^^^^^^
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#needless_return
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#needless_return
   = note: `-D clippy::needless-return` implied by `-D warnings`
   = help: to override `-D warnings` add `#[allow(clippy::needless_return)]`
 help: remove `return`
@@ -4174,7 +4175,7 @@ error: length comparison to zero
 8 |     title.trim().len() == 0
   |     ^^^^^^^^^^^^^^^^^^^^^^^ help: using `is_empty` is clearer and more explicit: `title.trim().is_empty()`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#len_zero
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#len_zero
   = note: `-D clippy::len-zero` implied by `-D warnings`
   = help: to override `-D warnings` add `#[allow(clippy::len_zero)]`
 
@@ -4204,8 +4205,8 @@ cargo test
 
 ```text
    Compiling quality v0.1.0 (C:\Users\...\rust-study\quality)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.72s
-     Running unittests src\lib.rs (target\debug\deps\quality-c31da7b9e94c39ed.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.44s
+     Running unittests src\lib.rs (target\debug\build\quality/b373fb0a36791b1f\out\quality-b373fb0a36791b1f.exe)
 
 running 2 tests
 test tests::blank_title ... ok
@@ -4215,7 +4216,7 @@ failures:
 
 ---- tests::counts_japanese_title stdout ----
 
-thread 'tests::counts_japanese_title' (69460) panicked at src\lib.rs:17:9:
+thread 'tests::counts_japanese_title' (3724) panicked at src\lib.rs:17:9:
 assertion `left == right` failed
   left: 9
  right: 3
@@ -4225,12 +4226,13 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     tests::counts_japanese_title
 
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
 error: test failed, to rerun pass `--lib`
 ```
 
 - `counts_japanese_title` が `FAILED` になりました。`left: 9`（実際の値）、`right: 3`（期待した値）です。
+- `Running unittests src\lib.rs (…)` の括弧の中は、テスト用に作った実行ファイルの置き場所です。Rust 1.100 からは `target\debug\build\…\out\` の下になりました（それより前の版では `target\debug\deps\` の下です）。
 - `title.len()` は**バイト数**を返します。日本語の1文字は UTF-8 で 3 バイトなので、「買い物」は 9 でした。文字数を数えるには `title.chars().count()` を使います（第2巻）。
 - check も fmt も clippy も、この間違いには気づきませんでした。**答えの間違いは、テストでしか見つかりません。**
 
@@ -4315,13 +4317,13 @@ test: 0
 
 #### 例6-6: 大きなプロジェクトで、check と build の時間を比べる
 
-RustNote で、何も作っていない（`target` が空の）状態から、`cargo check` と `cargo build` の時間を測りました（この本の PC のいつもの Rust。測った時間は、PC によって違います）。
+RustNote で、何も作っていない（`target` が空の）状態から、`cargo check` と `cargo build` の時間を測りました（2026-12-19。この本の PC のいつもの Rust 1.100.1。測った時間は、PC によって違います）。このときは C ドライブの空きが足りなかったので、`target` の置き場を、C ドライブより遅い D ドライブにして測りました。そのため、ふつうより時間がかかっています。
 
 ```text
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 59.49s
-cargo check: 61.3 s
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 04s
-cargo build: 64.9 s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4m 16s
+cargo check: 256.7 s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6m 43s
+cargo build: 403.6 s
 rustnote.exe in check target: 0
 rustnote.exe in build target: 2
 ```
@@ -4330,19 +4332,19 @@ rustnote.exe in build target: 2
 
 ```text
 --- cargo check（src\main.rs を保存し直したあと）
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.95s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 14.95s
 --- cargo build（src\main.rs を保存し直したあと）
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 3.40s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 41.30s
 ```
 
-- 最初は、check も build も約 1 分でした。どちらも、使う部品（クレート）を全部用意する時間がほとんどだからです。check の `target` には `rustnote.exe` が1つもできず、build の方には2つ（`target\debug` と、途中の置き場の `deps`）できました。
-- 自分のコードを少し直したあとは、check が 0.95 秒、build が 3.40 秒でした。書きながら確かめるときは check（VS Code の rust-analyzer も、保存のたびに check か clippy をかけています。UNIT 03）、動かすときに build や run、と使い分けます。
+- 最初は、check が約 4 分、build が約 7 分でした。どちらも、使う部品（クレート）を全部用意する時間がほとんどです。check は機械語を作らない分だけ速く終わります。check の `target` には `rustnote.exe` が1つもできず、build の方には2つ（`target\debug` と、途中の置き場の `target\debug\build\rustnote\…\out`）できました。
+- 自分のコードを少し直したあとは、check が 14.95 秒、build が 41.30 秒でした。書きながら確かめるときは check（VS Code の rust-analyzer も、保存のたびに check か clippy をかけています。UNIT 03）、動かすときに build や run、と使い分けます。
 
 ### よくあるエラーと読み方
 
 #### エラー: `'cargo-fmt.exe' is not installed`（部品が入っていない）
 
-rustup で、いちばん小さい組み合わせ（`--profile minimal`）で入れた Rust には、rustfmt と clippy が入っていません。この本で、1つ前の版の `1.99.0` をそうやって入れ、`cargo +1.99.0 fmt --check` を打ったときです。
+rustup で、いちばん小さい組み合わせ（`--profile minimal`）で入れた Rust には、rustfmt と clippy が入っていません。この本で、前の版の `1.99.0` をそうやって入れ、`cargo +1.99.0 fmt --check` を打ったときです。
 
 ```powershell
 rustup toolchain install 1.99.0 --profile minimal
@@ -4359,7 +4361,7 @@ info: downloading 3 components
 
   1.99.0-aarch64-pc-windows-msvc installed - rustc 1.99.0 (b940084d7 2026-09-28)
 
-info: checking for self-update (current version: 1.29.2)
+info: checking for self-update (current version: 1.29.4)
 ```
 
 <!-- first-use -->
@@ -4410,7 +4412,7 @@ info: downloading 2 components
 
 ### RustNote ではここで使う
 
-- RustNote の `rust-toolchain.toml` には `components = ["rustfmt", "clippy"]` と書かれています（UNIT 01）。RustNote のフォルダで使う 1.99.1 には、この2つが必ずそろうので、このエラーにはなりません。
+- RustNote の `rust-toolchain.toml` には `components = ["rustfmt", "clippy"]` と書かれています（UNIT 01）。RustNote のフォルダで使う 1.100.1 には、この2つが必ずそろうので、このエラーにはなりません。
 - RustNote の CI の見本（`ci.yml`）は、`cargo fmt --check`・`cargo clippy --all-targets --locked -- -D warnings`・`cargo test --locked` を順に動かします（第11巻）。clippy は check の確かめも一緒にするので、check は別には動かしていません。
 - VS Code の設定で `rust-analyzer.check.command` を `clippy` にしたのは（UNIT 03）、保存のたびに、この赤ペンを見るためです。
 
@@ -4551,7 +4553,7 @@ WSLg バージョン: 1.0.71
 MSRDC バージョン: 1.2.6353
 Direct3D バージョン: 1.611.1-81528511
 DXCore バージョン: 10.0.26100.1-240331-1435.ge-release
-Windows バージョン: 10.0.26200.9711
+Windows バージョン: 10.0.26300.10251
 ```
 
 <!-- first-use -->
@@ -4895,7 +4897,7 @@ Run 'docker run --help' for more information
 - Docker Desktop 4.68.0（Client は `windows/arm64`、Server は `linux/arm64`）で `hello-world` が動いた。`--platform linux/amd64` で x64 用も動くが、通訳になる。
 - 名前の打ち間違いは「ディストリビューションはありません」、同じポートは `port is already allocated`。
 
-## UNIT 08: Topcoat 0.11 と CLI
+## UNIT 08: Topcoat 0.12 と CLI
 
 ### この単元のゴール
 
@@ -4906,14 +4908,14 @@ Run 'docker run --help' for more information
 
 ### たとえ話でつかむ
 
-<img src="images/R01-08_analogy.webp" alt="たとえ話の絵（Topcoat 0.11 と CLI）: 組み立て家具のお店を考えます。" style="width: 100%;">
+<img src="images/R01-08_analogy.webp" alt="たとえ話の絵（Topcoat 0.12 と CLI）: 組み立て家具のお店を考えます。" style="width: 100%;">
 
 **組み立て家具のお店**を考えます。
 
-- **Topcoat** は、Web アプリを組み立てるための**部品の箱**（ライブラリ）です。アプリの `Cargo.toml` に「Topcoat 0.11.0 を使う」と書くと、cargo が取り寄せます。
+- **Topcoat** は、Web アプリを組み立てるための**部品の箱**（ライブラリ）です。アプリの `Cargo.toml` に「Topcoat 0.12.1 を使う」と書くと、cargo が取り寄せます。
 - **Topcoat の CLI**（`topcoat` コマンド）は、**お店の店員さん**です。「新しい家具を作りたい」と言うと、最初の形を用意してくれます（`topcoat new`）。組み立て中に、ねじを1本替えると、すぐに組み直して見せてくれます（`topcoat dev`）。
 - 家具には、**説明書と飾り**（CSS などのアセット）も要ります。アプリの本体（実行ファイル）とは別に、飾りを**束**にしてそろえておかないと、アプリは「飾りがありません」と言って止まります。店員さん（`topcoat dev`・`topcoat asset bundle`）は、この束も作ってくれます。
-- 部品の箱（Topcoat 0.11）は、**新しい工具**（Rust 1.99 以上）でないと開けられません。
+- 部品の箱（Topcoat 0.12）は、**新しい工具**（Rust 1.99 以上）でないと開けられません。
 
 | 家具のお店 | この単元の言葉 |
 |---|---|
@@ -4924,7 +4926,7 @@ Run 'docker run --help' for more information
 | 説明書と飾りの束 | アセットの束（`target\debug\assets`） |
 | 新しい工具 | Rust 1.99 以上 |
 
-> **用語:** Topcoat（トップコート：Rust で Web アプリを作るためのライブラリ。このシリーズの RustNote は Topcoat 0.11 で作る。くわしくは第6巻）
+> **用語:** Topcoat（トップコート：Rust で Web アプリを作るためのライブラリ。このシリーズの RustNote は Topcoat 0.12 で作る。くわしくは第6巻）
 
 <!-- -->
 
@@ -4939,7 +4941,7 @@ Run 'docker run --help' for more information
 </defs>
 <rect x="20" y="20" width="200" height="110" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
 <text x="120" y="46" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">hello-topcoat</text>
-<text x="120" y="70" font-size="11" fill="#0f172a" text-anchor="middle">Cargo.toml（topcoat 0.11.0）</text>
+<text x="120" y="70" font-size="11" fill="#0f172a" text-anchor="middle">Cargo.toml（topcoat 0.12.1）</text>
 <text x="120" y="90" font-size="11" fill="#0f172a" text-anchor="middle">src の .rs・styles.css</text>
 <text x="120" y="112" font-size="11" fill="#475569" text-anchor="middle">topcoat new で作る</text>
 <rect x="270" y="20" width="200" height="110" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
@@ -4966,10 +4968,10 @@ Run 'docker run --help' for more information
 
 #### 例8-1: Topcoat の CLI を入れる
 
-> **▼ この手順がやること（先に日本語で）:** `cargo install` で、Topcoat の CLI（パッケージの名前は `topcoat-cli`）の **0.11.0** を入れます。`--locked` は、CLI を作った人が確かめた部品の版（`Cargo.lock`）のとおりに作る、という指定です。
+> **▼ この手順がやること（先に日本語で）:** `cargo install` で、Topcoat の CLI（パッケージの名前は `topcoat-cli`）の **0.12.1** を入れます。`--locked` は、CLI を作った人が確かめた部品の版（`Cargo.lock`）のとおりに作る、という指定です。
 
 ```powershell
-cargo install topcoat-cli --version 0.11.0 --locked
+cargo install topcoat-cli --version 0.12.1 --locked
 topcoat --version
 where.exe topcoat
 topcoat --help
@@ -4979,8 +4981,8 @@ topcoat --help
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`cargo install`**（cargo のコマンド）: Rust で作られた道具（コマンド）を、パソコンに入れるコマンド。`cargo install topcoat-cli --version 0.11.0 --locked` は、Topcoat の道具 `topcoat` を、決まった版で入れます。
-> - **`cargo install --version`**（cargo のコマンド）: `cargo install topcoat-cli --version 0.11.0` の `--version` は、入れる道具の版を指定します。付けないと、いちばん新しい版を入れます。
+> - **`cargo install`**（cargo のコマンド）: Rust で作られた道具（コマンド）を、パソコンに入れるコマンド。`cargo install topcoat-cli --version 0.12.1 --locked` は、Topcoat の道具 `topcoat` を、決まった版で入れます。
+> - **`cargo install --version`**（cargo のコマンド）: `cargo install topcoat-cli --version 0.12.1` の `--version` は、入れる道具の版を指定します。付けないと、いちばん新しい版を入れます。
 > - **`cargo install --locked`**（cargo のコマンド）: `--locked` は、道具を作る時に、道具に付いている `Cargo.lock` の版のまま作る指定です。部品の新しい版のせいで作れない、ということを防げます。
 > - **`topcoat`**（Topcoat）: Topcoat の道具のコマンド（`cargo install topcoat-cli` で入る）。`topcoat dev`（コードを直すと自動で作り直して読み直す開発用の起動）・`topcoat asset bundle`（CSS などの束を作る）などがあります（第6巻）。
 > - **`topcoat --version`**（Topcoat）: `topcoat --version` は、topcoat CLI（Topcoat の道具）の版を表示します。アプリで使う Topcoat の版と同じかを確かめます。
@@ -4988,27 +4990,29 @@ topcoat --help
 
 <!-- /first-use -->
 
-この本では、PC のいつもの Rust とは別の置き場（`rsb`）の Rust で試しました（UNIT 04 の `rust-try` と同じ考え方です）。
+この本では、PC のいつもの Rust とは別の置き場（UNIT 04 の `rust-try`）の Rust で試しました。
 
 **▼ 実行結果**（`cargo install`。最初と最後の行だけ）
 
 ```text
     Updating crates.io index
  Downloading crates ...
-  Downloaded topcoat-cli v0.11.0
-  Installing topcoat-cli v0.11.0
-（ここに、部品をダウンロードする行と、243 個の部品の Compiling の行が続く）
-    Finished `release` profile [optimized] target(s) in 1m 43s
-  Installing C:\Users\...\rsb\cargo\bin\cargo-topcoat.exe
-  Installing C:\Users\...\rsb\cargo\bin\topcoat.exe
-   Installed package `topcoat-cli v0.11.0` (executables `cargo-topcoat.exe`, `topcoat.exe`)
+  Downloaded topcoat-cli v0.12.1
+  Installing topcoat-cli v0.12.1
+    Updating crates.io index
+warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`
+（ここに、部品をダウンロードする行と、229 個の部品の Compiling の行が続く）
+    Finished `release` profile [optimized] target(s) in 1m 14s
+  Installing C:\Users\...\rust-try\cargo\bin\cargo-topcoat.exe
+  Installing C:\Users\...\rust-try\cargo\bin\topcoat.exe
+   Installed package `topcoat-cli v0.12.1` (executables `cargo-topcoat.exe`, `topcoat.exe`)
 exit=0
-（かかった時間: 107 秒）
+（かかった時間: 76 秒）
 ```
 
 ```text
-topcoat 0.11.0
-C:\Users\...\rsb\cargo\bin\topcoat.exe
+topcoat 0.12.1
+C:\Users\...\rust-try\cargo\bin\topcoat.exe
 Usage: topcoat.exe <COMMAND>
 
 Commands:
@@ -5029,12 +5033,16 @@ Options:
 
 ##### 解説1: `cargo install` は、その場でビルドする
 
-- `cargo install` は、crates.io から `topcoat-cli` のソースを取ってきて、この PC で**ビルド**してから、`.cargo\bin` に置きます。243 個の部品をビルドして、107 秒かかりました。入ったのは `topcoat.exe` と `cargo-topcoat.exe` の2つです。
+- `cargo install` は、crates.io から `topcoat-cli` のソースを取ってきて、この PC で**ビルド**してから、`.cargo\bin` に置きます。229 個の部品をビルドして、76 秒かかりました。入ったのは `topcoat.exe` と `cargo-topcoat.exe` の2つです。
 - `.cargo\bin` は UNIT 04 の受付と同じフォルダなので、新しい窓を開かなくても、すぐに `topcoat` と打てます。
+
+- 途中の `` warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io` `` は、「CLI に付いている `Cargo.lock` に書かれた部品の版が、作った人によって取り下げられています（yanked）」というお知らせです。`--locked` を付けたので、CLI を作った人が確かめた版のまま作りました。取り下げられた版でも、`Cargo.lock` に書かれていれば使えるので、最後は `exit=0`（成功）でした。
+
+> **用語:** yanked（ヤンクト：crates.io で、作った人が「この版は、新しく使い始めないでください」と取り下げた状態。消されたわけではなく、`Cargo.lock` に書かれていれば、今までどおり使える）
 
 ##### 解説2: 版を決めて入れる
 
-- `--version 0.11.0` を付けないと、そのときのいちばん新しい版が入ります。アプリの `Cargo.toml` の Topcoat の版と、CLI の版は**そろえます**（版が違うと、CLI が注意を出します。第12巻 UNIT 03）。
+- `--version 0.12.1` を付けないと、そのときのいちばん新しい版が入ります。アプリの `Cargo.toml` の Topcoat の版と、CLI の版は**そろえます**（版が違うと、CLI が注意を出します。第12巻 UNIT 03）。
 - `topcoat --help` の `Commands:` が、店員さんのできることの一覧です。この単元では `new`・`dev`・`asset` を使います。
 
 #### 例8-2: 新しいアプリを作る
@@ -5091,7 +5099,7 @@ edition = "2024"
 
 [dependencies]
 tokio = { version = "1.51.1", features = ["macros", "rt-multi-thread"] }
-topcoat = { version = "0.11.0", default-features = false, features = ["asset", "discover", "router", "serve", "view"] }
+topcoat = { version = "0.12.1", default-features = false, features = ["asset", "discover", "router", "serve", "view"] }
 
 # Speed up compilation while keeping file and line numbers in error backtraces.
 [profile.dev]
@@ -5125,6 +5133,7 @@ debug = false
 use topcoat::{
     Result,
     asset::{AssetBundle, RouterBuilderAssetExt, asset},
+    context::Cx,
     router::{Router, Slot, layout, module_router, page},
     view::{View, view},
 };
@@ -5139,7 +5148,7 @@ pub fn router() -> Router {
 }
 
 #[layout]
-async fn root(slot: Slot<'_>) -> Result<impl View> {
+async fn root(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="en">
@@ -5156,7 +5165,7 @@ async fn root(slot: Slot<'_>) -> Result<impl View> {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <main>
             <h1>"hello-topcoat"</h1>
@@ -5174,6 +5183,7 @@ async fn home() -> Result<impl View> {
 
 > **▶ ここで初めて出てくるコード**
 >
+> - **`Cx`**（Topcoat）: Topcoat 0.12 の型。「今来ている頼み（リクエスト）と、アプリの設定」をまとめて持つ物です。ページ（`#[page]`）や外枠（`#[layout]`）の関数は、最初の引数で `cx: &Cx` と受け取ります。使わなくても、この形で書く決まりです（第6巻）。
 > - **`module_router!`**（Topcoat）: Topcoat のマクロ。Rust のモジュール（ファイル）の並びを、そのまま URL の並びにしたルーター（URL ごとに、どの関数に答えさせるかの名簿）を作ります（第6巻 UNIT 03）。
 > - **`view!`**（Topcoat）: Topcoat のマクロ。中に HTML をほぼそのままの形で書いて、画面（`View`）を作ります。文字は `"…"` で囲み、Rust の値は `(値)` で埋め込みます。埋め込んだ文字の `<` などは、自動で安全な形に置きかえられます（第6巻 UNIT 05）。
 > - **`asset!`**（Topcoat）: Topcoat のマクロ。CSS や画像などのファイル（アセット）を「このファイルを配る」と宣言し、ブラウザーから読める URL を作ります。`asset!("styles.css")` を、`<link>` の `href` などに入れて使います（第6巻 UNIT 08）。
@@ -5213,8 +5223,8 @@ async fn home() -> Result<impl View> {
 
 <!-- /first-use -->
 
-- `Cargo.toml` には `topcoat = { version = "0.11.0", … }` と、非同期の部品の `tokio` が書かれています。
-- `src\app.rs` の `#[page] async fn home()` が、トップページ（`/`）です。`view! { … }` の中に、HTML の形でページを書きます（第6巻）。`asset!("styles.css")` は、`styles.css` を束に入れて、その URL を書き込む、という意味です。
+- `Cargo.toml` には `topcoat = { version = "0.12.1", … }` と、非同期の部品の `tokio` が書かれています。
+- `src\app.rs` の `#[page] async fn home(cx: &Cx)` が、トップページ（`/`）です。`view! { … }` の中に、HTML の形でページを書きます（第6巻）。`asset!("styles.css")` は、`styles.css` を束に入れて、その URL を書き込む、という意味です。
 - `Next steps` のとおり、次は `cd hello-topcoat` と `topcoat dev` です。
 
 #### 例8-3: まず `cargo run` で動かしてみる
@@ -5226,19 +5236,24 @@ cd hello-topcoat
 cargo run
 ```
 
-**▼ 実行結果**（部品のダウンロードとビルドの行は除いています。101 個をダウンロードし、108 個をビルドしました）
+**▼ 実行結果**（部品のダウンロードとビルドの行は除いています。103 個をダウンロードし、108 個をビルドしました）
 
 ```text
     Updating crates.io index
-     Locking 198 packages to highest Rust 1.99.1 compatible versions
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.70s
+     Locking 179 packages to highest Rust 1.100.1 compatible versions
+      Adding generic-array v0.14.7 (available: v0.14.9)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.14s
      Running `target\debug\hello-topcoat.exe`
-thread 'main' (165724) panicked at src\app.rs:13:37:
+
+thread 'main' (34276) panicked at src\app.rs:14:37:
 called `Result::unwrap()` on an `Err` value: Custom { kind: NotFound, error: "no asset bundle at C:\\Users\\...\\rust-study\\hello-topcoat\\target\\debug\\assets" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
 error: process didn't exit successfully: `target\debug\hello-topcoat.exe` (exit code: 101)
 ```
 
-- ビルドはできましたが、動かした直後に `panicked`（プログラムが止まった）になりました。`no asset bundle at …\target\debug\assets` は、「`target\debug\assets` に、アセットの束が無い」という意味です。`src\app.rs` の 13 行目の `AssetBundle::load().unwrap()` で止まっています。
+- ビルドはできましたが、動かした直後に `panicked`（プログラムが止まった）になりました。`no asset bundle at …\target\debug\assets` は、「`target\debug\assets` に、アセットの束が無い」という意味です。`src\app.rs` の 14 行目の `AssetBundle::load().unwrap()` で止まっています。
+- 3行目の `Adding generic-array v0.14.7 (available: v0.14.9)` は、「もっと新しい 0.14.9 もありますが、0.14.7 を使います」というお知らせで、エラーではありません。使っている部品の1つ（`crypto-common`）が、`Cargo.toml` で `=0.14.7`（ちょうどこの版）と決めているためです。
 - `cargo run` は Rust のビルドだけをして、Topcoat のアセットの束は作らないからです（図）。束は `topcoat asset bundle` か `topcoat dev` が作ります。
 
 ```powershell
@@ -5260,7 +5275,7 @@ styles-febf4a331db9519b.css
 ```
 
 ```text
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.30s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.14s
      Running `target\debug\hello-topcoat.exe`
 ```
 
@@ -5289,6 +5304,8 @@ vary: Accept
 ```powershell
 topcoat dev
 ```
+
+> **注意:** 例8-4の3つの表示（`topcoat dev` の窓・書き換える前・書き換えた後）は、Topcoat 0.11 のときに、この PC で取った物です。0.12.1 に上げた 2026年12月には、この PC で `topcoat dev` が動かなかったため（下の「エラー3」）、取り直せていません。
 
 **▼ 実行結果**（`topcoat dev` の窓）
 
@@ -5321,11 +5338,11 @@ curl.exe -s http://127.0.0.1:3000/
 ```
 
 - `topcoat dev` は、ファイルの変化を見張り（`watching for file changes...`）、保存されると、ビルド・束・起動をやり直します。`ready on http://127.0.0.1:3000` が2回出ているのは、最初の起動と、保存のあとの起動です。
-- `src\app.rs` の `<head>` の中の `topcoat::dev::script()` は、`topcoat dev` で動いているときだけ、小さなスクリプトを入れます。Topcoat 0.11 のソースの説明によると、作り直しが成功すると、ブラウザのページを自動で新しくします。`topcoat dev` で動いていないときは、何も入れません。
+- `src\app.rs` の `<head>` の中の `topcoat::dev::script()` は、`topcoat dev` で動いているときだけ、小さなスクリプトを入れます。Topcoat 0.12 のソースの説明によると、作り直しが成功すると、ページを自動で新しくします（入力欄に打った文字などは、なるべくそのまま残します）。作り直しの様子を知らせる、小さな表示も出ます。`topcoat dev` で動いていないときは、何も入れません。
 
 ### よくあるエラーと読み方
 
-#### エラー1: 古い Rust で、Topcoat 0.11 を使う
+#### エラー1: 古い Rust で、Topcoat 0.12 を使う
 
 この本の PC には、古い Rust 1.90.0 も入っています（UNIT 04 の `rustup toolchain list`）。RustNote のフォルダで、`cargo +1.90.0 check` と、版を指定して確かめました。
 
@@ -5345,14 +5362,14 @@ cargo +1.90.0 check
 error: rustc 1.90.0 is not supported by the following packages:
   rustnote@0.1.0 requires rustc 1.99
   rustnote@0.1.0 requires rustc 1.99
-  topcoat@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
+  topcoat@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
 （Topcoat の部品の名前が、同じように続く）
 ```
 
-- **何が起きたか:** 「rustc 1.90.0 では使えない部品がある」というエラーです。RustNote も、Topcoat 0.11 の部品も、`requires rustc 1.99`（Rust 1.99 以上が要る）と書かれていました。部品の `Cargo.toml` の `rust-version` を、cargo がビルドの前に確かめています。
-- **直し方:** `rustup update` で Rust を新しくします（UNIT 04）。RustNote のフォルダでは、`rust-toolchain.toml` の 1.99.1 が使われるので、`+1.90.0` のように**わざと古い版を選ばない限り**、このエラーにはなりません。
+- **何が起きたか:** 「rustc 1.90.0 では使えない部品がある」というエラーです。RustNote も、Topcoat 0.12 の部品も、`requires rustc 1.99`（Rust 1.99 以上が要る）と書かれていました。部品の `Cargo.toml` の `rust-version` を、cargo がビルドの前に確かめています。
+- **直し方:** `rustup update` で Rust を新しくします（UNIT 04）。RustNote のフォルダでは、`rust-toolchain.toml` の 1.100.1 が使われるので、`+1.90.0` のように**わざと古い版を選ばない限り**、このエラーにはなりません。
 
 #### エラー2: ポートが使われている（10048）
 
@@ -5372,7 +5389,7 @@ error: rustc 1.90.0 is not supported by the following packages:
 
 ```text
 
-thread 'main' (32604) panicked at src\main.rs:6:41:
+thread 'main' (26388) panicked at src\main.rs:6:41:
 called `Result::unwrap()` on an `Err` value: Os { code: 10048, kind: AddrInUse, message: "通常、各ソケット アドレスに対してプロトコル、ネットワーク アドレス、またはポートのどれか 1 つのみを使用できます。" }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -5380,11 +5397,24 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 - **何が起きたか:** `src\main.rs` の 6 行目（`topcoat::start(...).await.unwrap()`）で止まりました。`AddrInUse`（アドレスが使用中）、`code: 10048` は、ポート 3000 が、もう使われているという意味です。
 - **直し方:** 前に動かしたアプリを `Ctrl + C` で止めます。両方動かしたいときは、`$env:PORT = "3001"` のように、別のポートにします（Topcoat の `start` は、`HOST`・`PORT` を読みます）。なお、`topcoat dev` は、3000 が使われていると、自分で 3001 を使います。
 
+#### エラー3: topcoat dev が、開発用のポートを押さえられなかった
+
+例8-4の `topcoat dev` を、2026年12月にこの PC で実行したら、すぐに止まりました（場所の途中は `...` で縮めています）。
+
+```text
+thread 'main' (8892) panicked at ...\topcoat-cli-0.12.1\src\dev\broadcast_server.rs:98:5:
+failed to bind dev server port (59039-59139)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+- **何が起きたか:** 「開発サーバーのポート（59039〜59139 番）を押さえられませんでした」という panic です。`topcoat dev` は、ブラウザに「読み直して」と知らせるための小さなサーバーを、この範囲の空いている番号で立てます。この PC では、その番号が全部、Windows に予約されていました（WSL や Docker Desktop などの仕組みが、自動で予約します）。
+- **直し方:** パソコンを再起動すると、予約の範囲が決め直されて、動くことがあります。確かめ方（`netsh interface ipv4 show excludedportrange protocol=tcp`）と、くわしい読み方は、第6巻 UNIT 08 の「エラー4」で説明します。`topcoat dev` が使えない間も、例8-3のように `topcoat asset bundle` と `cargo run` を順に動かせば、ページを確かめられます。
+
 ### RustNote ではここで使う
 
-- RustNote の `Cargo.toml` には `topcoat = "=0.11.0"` と、`=` 付きで版が固定されています。CLI も 0.11.0 をそろえます。
+- RustNote の `Cargo.toml` には `topcoat = "=0.12.1"` と、`=` 付きで版が固定されています。CLI も 0.12.1 をそろえます。
 - RustNote を開発するときは、RustNote のフォルダで `topcoat dev` を使います。本番用の束は `topcoat asset bundle --release` で作ります（第12巻 UNIT 03）。
-- RustNote の画面や部品の書き方は、第6巻（Topcoat 0.11 完全ガイド）でくわしく学びます。
+- RustNote の画面や部品の書き方は、第6巻（Topcoat 0.12 完全ガイド）でくわしく学びます。
 
 ### 練習問題
 
@@ -5398,7 +5428,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 **問1の解答:**
 
-- そのときのいちばん新しい版が入ります。アプリの Topcoat が 0.11.0 なのに、CLI が新しい版になると、束の作り方が合わないことがあります。第12巻 UNIT 03 では、版が違うと CLI が注意を出すことを確かめました。版は `--version 0.11.0` でそろえます。
+- そのときのいちばん新しい版が入ります。アプリの Topcoat が 0.12.1 なのに、CLI が新しい版になると、束の作り方が合わないことがあります。第12巻 UNIT 03 では、版が違うと CLI が注意を出すことを確かめました。版は `--version 0.12.1` でそろえます。
 
 **問2の解答:**
 
@@ -5410,10 +5440,10 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ### まとめ
 
-- Topcoat の CLI は `cargo install topcoat-cli --version 0.11.0 --locked` で入れる（243 個の部品をビルドして 107 秒）。`topcoat --version` で確かめる。アプリの Topcoat と CLI の版はそろえる。
+- Topcoat の CLI は `cargo install topcoat-cli --version 0.12.1 --locked` で入れる（229 個の部品をビルドして 76 秒）。`topcoat --version` で確かめる。アプリの Topcoat と CLI の版はそろえる。
 - `topcoat new` で、`Cargo.toml`・`src\app.rs`・`styles.css` などができる。`cargo run` だけだとアセットの束が無くて止まる。`topcoat asset bundle` か `topcoat dev` で束を作る。
-- `topcoat dev` は、ビルド・束・起動をして、保存のたびにやり直す。見出しを書き換えて保存すると、ページも変わった。
-- Topcoat 0.11 は Rust 1.99 以上が要る（`requires rustc 1.99`）。同じポートは `AddrInUse`（10048）。
+- `topcoat dev` は、ビルド・束・起動をして、保存のたびにやり直す。見出しを書き換えて保存すると、ページも変わった（Topcoat 0.11 で確かめた。0.12.1 では、この PC のポートの予約のせいで動かなかった。エラー3）。
+- Topcoat 0.12 は Rust 1.99 以上が要る（`requires rustc 1.99`）。同じポートは `AddrInUse`（10048）。
 
 ## UNIT 09: Turso CLI と libSQL の確認
 
@@ -5519,7 +5549,7 @@ curl -sSfL https://get.tur.so/install.sh | bash
 - `~/.bashrc` の最後に、`.turso` を PATH に足す行を書き足す（だから、新しいシェルで使えるようになる）
 - 最後に、`turso auth signup`（会員になる）と `turso auth login`（ログイン）を案内する
 
-2026-10-31 の Turso CLI のいちばん新しい版は **v1.0.34** でした（GitHub の公開の一覧で確かめたもの）。**この巻では、Turso CLI を動かした結果は載せません。** アカウントにつながる操作（`turso auth login`・`turso db create` など）は、第12巻と同じく、手順の説明だけにします。手元での確かめは、Turso CLI が入れるのと同じ libSQL のサーバー（sqld）を、Docker で動かして行います（例9-2）。
+2026-12-19 の Turso CLI のいちばん新しい版は **v1.0.34** でした（GitHub の公開の一覧で確かめたもの）。**この巻では、Turso CLI を動かした結果は載せません。** アカウントにつながる操作（`turso auth login`・`turso db create` など）は、第12巻と同じく、手順の説明だけにします。手元での確かめは、Turso CLI が入れるのと同じ libSQL のサーバー（sqld）を、Docker で動かして行います（例9-2）。
 
 > **ヒント:** 公式のドキュメント（Local Development）によると、`turso dev` は手元で libSQL のサーバーを動かし、`turso dev --db-file local.db` とすると、中身をファイルに残せます。つなぐ先の例は `http://127.0.0.1:8080` です。ログインは要りません、とは書かれていないので、使うときに確かめてください。
 
@@ -5569,6 +5599,8 @@ topcoat asset bundle --release
 $env:DATABASE_URL = "http://127.0.0.1:8080"
 cargo run --release
 ```
+
+> **注意:** 例9-3 と、このあとのエラー1・エラー2 の表示は、RustNote が Topcoat 0.11 で動いていた 2026-10-31 に、この PC で取った物です。RustNote を Topcoat 0.12.1 に上げた後の表示は、第9巻と第12巻で取り直して載せています。
 
 **▼ 実行結果**（RustNote のログ。最初のビルドの行は省いています）
 
@@ -5851,7 +5883,7 @@ error: process didn't exit successfully: `C:\Users\...\t06build\release\rustnote
 ### まとめ
 
 - libSQL は SQLite がもとの DB。sqld はその HTTP のサーバー（この本では 0.24.33）、Turso はそれを貸すクラウド、Turso CLI はクラウドを操作する道具（WSL の中で使う。ログインが要る）。
-- Turso CLI は、WSL の中で `curl -sSfL https://get.tur.so/install.sh | bash` で入れる。スクリプトは sqld と turso を `~/.turso` に置き、`~/.bashrc` に PATH を足す。2026-10-31 の最新は v1.0.34。
+- Turso CLI は、WSL の中で `curl -sSfL https://get.tur.so/install.sh | bash` で入れる。スクリプトは sqld と turso を `~/.turso` に置き、`~/.bashrc` に PATH を足す。2026-12-19 の最新は v1.0.34。
 - 手元の sqld（Docker の `libsql-server`）に、`DATABASE_URL=http://127.0.0.1:8080` と `cargo run --release` で RustNote をつなぐと、3つのマイグレーションが適用され、登録は 303。サーバーに HTTP で SQL を送って確かめられる。
 - Windows の開発用ビルドでは、リモートの DB につなぐと main のスタックがあふれる（release か `/STACK:8388608` で動く）。`http://` を忘れるとエラーにならずに `127.0.0.1` のファイル（の別の流れ）に DB ができ、`libsql://` でトークンを忘れると、つなぐ前に止まる。
 
@@ -5897,7 +5929,7 @@ error: process didn't exit successfully: `C:\Users\...\t06build\release\rustnote
 <text x="36" y="98" font-size="12" fill="#0f172a">UNIT 04〜06: rustc・使われる版・rustfmt・clippy</text>
 <text x="36" y="124" font-size="12" fill="#0f172a">UNIT 05: MSVC Build Tools（ARM64・x64 の道具）</text>
 <text x="36" y="150" font-size="12" fill="#0f172a">UNIT 07: WSL の Ubuntu・Docker</text>
-<text x="36" y="176" font-size="12" fill="#0f172a">UNIT 08: topcoat CLI（0.11.0）</text>
+<text x="36" y="176" font-size="12" fill="#0f172a">UNIT 08: topcoat CLI（0.12.1）</text>
 <text x="36" y="202" font-size="12" fill="#0f172a">UNIT 09: Turso CLI（WSL の中）</text>
 <text x="36" y="228" font-size="12" fill="#0f172a">UNIT 10: flyctl（fly version）</text>
 <text x="36" y="262" font-size="12" font-weight="700" fill="#15803d">→ doctor.ps1 で、まとめて OK・NG を出す</text>
@@ -5936,7 +5968,21 @@ pwsh -Command "iwr https://fly.io/install.ps1 -useb | iex"
 
 <!-- /first-use -->
 
-この本の PC には、すでに flyctl v0.5.1 が入っていたので、版を確かめた結果だけを載せます。
+この本の PC には flyctl v0.5.1 が入っていたので、2026-12-19 に、公式のコマンドで新しい版に入れ直しました（この PC には `pwsh` が無いので、`powershell` で動かしました）。
+
+```powershell
+powershell -Command "iwr https://fly.io/install.ps1 -useb | iex"
+```
+
+**▼ 実行結果**
+
+```text
+Downloading flyctl...
+flyctl was installed successfully to C:\Users\...\.fly\bin\flyctl.exe
+Restart your shell, then run 'flyctl --help' to get started
+```
+
+- 「flyctl を、ホームフォルダの `.fly\bin` に入れました。窓を開き直してから使ってください」という意味です。新しい窓を開いて、版を確かめます。
 
 ```powershell
 fly version
@@ -5947,7 +5993,7 @@ where.exe fly flyctl
 **▼ 実行結果**
 
 ```text
-fly.exe v0.5.1 windows/amd64 Commit: fc5174919aea834930ca9aba72f271cc54409a06 BuildDate: 2026-10-29T17:46:27Z
+fly.exe v0.5.38 windows/amd64 Commit: 5b6579e337f76c7c031c8fbeea2436c7d4efa052 BuildDate: 2026-12-18T01:11:52Z
 C:\Users\...\.fly\bin\fly.exe
 C:\Users\...\.fly\bin\flyctl.exe
 x64    0x8664  C:\Users\...\.fly\bin\fly.exe
@@ -5965,7 +6011,7 @@ x64    0x8664  C:\Users\...\.fly\bin\fly.exe
 
 ##### 解説1: 版と CPU の種類
 
-- `v0.5.1` が版、`windows/amd64` が「Windows の x64 用」という意味です。Windows 用の公式の配布は x64 版だけなので、ARM64 の PC でも x64 版が入り、通訳（エミュレーション）で動きます（UNIT 05 の例5-4）。
+- `v0.5.38` が版、`windows/amd64` が「Windows の x64 用」という意味です。Windows 用の公式の配布は x64 版だけなので、ARM64 の PC でも x64 版が入り、通訳（エミュレーション）で動きます（UNIT 05 の例5-4）。
 - `Commit:` と `BuildDate:` は、その版を作ったときの番号と日時です。困ったことを調べるときに、版と一緒に伝えます。
 
 ##### 解説2: `fly` と `flyctl` は同じもの
@@ -6054,7 +6100,7 @@ Show "Docker" ($null -ne $docker) $(if ($docker) { $docker } else { "Docker Desk
 
 # ---- Topcoat・Turso・Fly.io（UNIT 08〜10）
 $topcoat = FirstLine { topcoat --version }
-Show "topcoat CLI" ($topcoat -eq "topcoat 0.11.0") $(if ($topcoat) { $topcoat } else { "見つからない（UNIT 08）" })
+Show "topcoat CLI" ($topcoat -eq "topcoat 0.12.1") $(if ($topcoat) { $topcoat } else { "見つからない（UNIT 08）" })
 # Turso CLI は、Turso のクラウドを操作するときだけ使う（無くても RustNote は動く）ので、無くても NG にしない
 $turso = FirstLine { wsl -d Ubuntu -- bash -ic "turso --version" }
 if ($turso) {
@@ -6116,20 +6162,20 @@ powershell -ExecutionPolicy Bypass -File $HOME\rust-study\doctor.ps1
 **▼ 実行結果**
 
 ```text
-OK  PowerShell             5.1.26100.9711
+OK  PowerShell             5.1.26100.10248
 OK  このシェルの CPU             ARM64
 OK  Git                    git version 2.53.0.windows.2
 OK  VS Code                1.129.1（arm64）
-OK  rustc                  rustc 1.99.1 (58cf8f9c3 2026-10-13)
-OK  使われる版                  1.99.1-aarch64-pc-windows-msvc
-OK  rustfmt                rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)
-OK  clippy                 clippy 0.1.99 (58cf8f9c35 2026-10-13)
+OK  rustc                  rustc 1.100.1 (20ddd0171 2026-11-25)
+OK  使われる版                  1.100.1-aarch64-pc-windows-msvc
+OK  rustfmt                rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+OK  clippy                 clippy 0.1.100 (20ddd01716 2026-11-25)
 OK  MSVC Build Tools       Visual Studio Build Tools 2022
 OK  WSL の Ubuntu           動く（aarch64）
 OK  Docker                 29.3.1 linux/arm64
-OK  topcoat CLI            topcoat 0.11.0
+OK  topcoat CLI            topcoat 0.12.1
 --  Turso CLI（WSL）         入っていない（UNIT 09。使うときに入れる）
-OK  flyctl                 fly.exe v0.5.1 windows/amd64
+OK  flyctl                 fly.exe v0.5.38 windows/amd64
 
 全部 OK
 終了コード: 0
@@ -6151,7 +6197,7 @@ OK  flyctl                 fly.exe v0.5.1 windows/amd64
 ##### 解説1: 何を確かめているか
 
 - 上から、この巻の単元の順に並んでいます。行の最後の括弧の中は、NG のときに戻る単元です。
-- `使われる版` は、今いるフォルダで選ばれる Rust です。RustNote のフォルダで動かしたので、`rust-toolchain.toml` の `1.99.1` が選ばれました（UNIT 04）。
+- `使われる版` は、今いるフォルダで選ばれる Rust です。RustNote のフォルダで動かしたので、`rust-toolchain.toml` の `1.100.1` が選ばれました（UNIT 04）。
 - `Turso CLI（WSL）` は、WSL の中の対話のシェル（`bash -ic`）で確かめています。Turso CLI のインストールのスクリプトは、PATH を `.bashrc` に足すからです（UNIT 09）。この本の PC には入れていないので `--` でした。Turso CLI は、Turso のクラウドを操作するときだけ使う道具で、無くても RustNote は手元で動くので、NG にはしていません。
 - `このシェルの CPU` は `ARM64` でした。Git Bash のような x64 の道具から開いた PowerShell では `AMD64` になり、PATH も変わることがあります（UNIT 01・05）。診断は、スタートメニューから開いた PowerShell で動かします。
 
@@ -6166,18 +6212,18 @@ OK  flyctl                 fly.exe v0.5.1 windows/amd64
 flyctl を入れる前の PC の代わりに、PATH から `.fly\bin` を抜いた PowerShell で `doctor.ps1` を動かしました。
 
 ```text
-OK  PowerShell             5.1.26100.9711
+OK  PowerShell             5.1.26100.10248
 OK  このシェルの CPU             ARM64
 OK  Git                    git version 2.53.0.windows.2
 OK  VS Code                1.129.1（arm64）
-OK  rustc                  rustc 1.99.1 (58cf8f9c3 2026-10-13)
-OK  使われる版                  1.99.1-aarch64-pc-windows-msvc
-OK  rustfmt                rustfmt 1.10.0-stable (58cf8f9c35 2026-10-13)
-OK  clippy                 clippy 0.1.99 (58cf8f9c35 2026-10-13)
+OK  rustc                  rustc 1.100.1 (20ddd0171 2026-11-25)
+OK  使われる版                  1.100.1-aarch64-pc-windows-msvc
+OK  rustfmt                rustfmt 1.11.0-stable (20ddd01716 2026-11-25)
+OK  clippy                 clippy 0.1.100 (20ddd01716 2026-11-25)
 OK  MSVC Build Tools       Visual Studio Build Tools 2022
 OK  WSL の Ubuntu           動く（aarch64）
 OK  Docker                 29.3.1 linux/arm64
-OK  topcoat CLI            topcoat 0.11.0
+OK  topcoat CLI            topcoat 0.12.1
 --  Turso CLI（WSL）         入っていない（UNIT 09。使うときに入れる）
 NG  flyctl                 見つからない（UNIT 10）
 
@@ -6198,7 +6244,7 @@ powershell -ExecutionPolicy Bypass -File ~\rust-study\doctor.ps1
 
 ```text
 The argument '~\rust-study\doctor.ps1' to the -File parameter does not exist. Provide the path to an existing '.ps1' file as an argument to the -File parameter.
-Windows PowerShell
+Windows PowerShell 5.1
 Copyright (C) Microsoft Corporation. All rights reserved.
 
 終了コード: -196608
@@ -6224,7 +6270,7 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 
 **問1の解答:**
 
-- `使われる版` の行です。RustNote のフォルダでは `rust-toolchain.toml` の `1.99.1`、ホームフォルダでは既定の `stable` が表示されます（UNIT 04）。この本の PC では、どちらも中身は 1.99.1 ですが、名前が違います。
+- `使われる版` の行です。RustNote のフォルダでは `rust-toolchain.toml` の `1.100.1`、ホームフォルダでは既定の `stable` が表示されます（UNIT 04）。この本の PC では、どちらも中身は 1.100.1 ですが、名前が違います。
 
 **問2の解答:**
 
@@ -6232,7 +6278,7 @@ Copyright (C) Microsoft Corporation. All rights reserved.
 
 **問3の解答（例）:**
 
-- `rustc --version` の2つ目の言葉（`1.99.1`）を `[version]` に変えて、`1.99` と比べます。
+- `rustc --version` の2つ目の言葉（`1.100.1`）を `[version]` に変えて、`1.99` と比べます。
 
 ```powershell
 $ver = [version](($rustc -split " ")[1])
@@ -6243,15 +6289,15 @@ Show "Rust の版" ($ver -ge [version]"1.99") $ver.ToString()
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`[version]`**（PowerShell）: `[version]"1.99.1"` は、文字を「版」の値に変えます。版どうしは `-ge`（以上）などで、正しく大きさを比べられます（文字のままだと `"1.10"` が `"1.9"` より小さいことになります）。
+> - **`[version]`**（PowerShell）: `[version]"1.100.1"` は、文字を「版」の値に変えます。版どうしは `-ge`（以上）などで、正しく大きさを比べられます（文字のままだと `"1.10"` が `"1.9"` より小さいことになります）。
 
 <!-- /first-use -->
 
-- Topcoat 0.11 は Rust 1.99 以上を求めるので（UNIT 08）、この行があると、古い Rust に早く気づけます。
+- Topcoat 0.12 は Rust 1.99 以上を求めるので（UNIT 08）、この行があると、古い Rust に早く気づけます。
 
 ### まとめ
 
-- flyctl は、公式の `iwr https://fly.io/install.ps1 -useb | iex` で入れる。この本の PC は v0.5.1 の `windows/amd64` で、ARM64 の PC でも通訳で動く。`fly` と `flyctl` は同じ。
+- flyctl は、公式の `iwr https://fly.io/install.ps1 -useb | iex` で入れる。この本の PC は v0.5.38 の `windows/amd64` で、ARM64 の PC でも通訳で動く。`fly` と `flyctl` は同じ。
 - `fly version` はアカウント不要。`fly auth login`・`whoami`・`logout`・`signup` はアカウントにつながる。トークンは `.fly\config.yml` に保存されるので、人に見せない。
 - `doctor.ps1` で、PowerShell・Git・VS Code・Rust（rustfmt・clippy）・MSVC・WSL・Docker・topcoat CLI・flyctl を順に確かめる（Turso CLI は任意）。NG の行の括弧の単元に戻る。動かすときは `-File $HOME\…` と書き、x64 の道具からではなく、ふつうの PowerShell で動かす。
 
@@ -6306,9 +6352,9 @@ Show "Rust の版" ($ver -ge [version]"1.99") $ver.ToString()
 - ☐ Linux の作業のファイルを Linux 側に置く理由を、測った数（小さなファイル 2000 個で約 3.6 秒と 0.1 秒）で言える（UNIT 07）
 - ☐ Docker Desktop で `hello-world` を動かし、コンテナの CPU の種類（arm64・amd64）を確かめられる。「port is already allocated」を直せる（UNIT 07）
 
-**UNIT 08: Topcoat 0.11 と CLI**
+**UNIT 08: Topcoat 0.12 と CLI**
 
-- ☐ `cargo install topcoat-cli --version 0.11.0 --locked` で CLI を入れ、`topcoat --version` で確かめられる。アプリの Topcoat と CLI の版をそろえる理由を言える（UNIT 08）
+- ☐ `cargo install topcoat-cli --version 0.12.1 --locked` で CLI を入れ、`topcoat --version` で確かめられる。アプリの Topcoat と CLI の版をそろえる理由を言える（UNIT 08）
 - ☐ `topcoat new` で新しいアプリを作り、`Cargo.toml`・`src\app.rs`・`styles.css` の役目を言える（UNIT 08）
 - ☐ `cargo run` だけでは「no asset bundle」で止まる理由を説明し、`topcoat asset bundle` か `topcoat dev` で動かせる（UNIT 08）
 - ☐ `requires rustc 1.99`（古い Rust）と `AddrInUse`・10048（使われているポート）のエラーを読んで直せる（UNIT 08）
@@ -6401,7 +6447,7 @@ Show "Rust の版" ($ver -ge [version]"1.99") $ver.ToString()
 | コンテナ | アプリと、その動きに要る物をまとめて、切り分けて動かす箱 | UNIT 07 |
 | イメージ | コンテナの設計図。Docker Hub などから取ってくる | UNIT 07 |
 | Docker Desktop | Windows でコンテナを動かすアプリ。WSL2 の上で動く | UNIT 07 |
-| Topcoat | Rust で Web アプリを作るライブラリ。このシリーズは 0.11.0 | UNIT 08 |
+| Topcoat | Rust で Web アプリを作るライブラリ。このシリーズは 0.12.1 | UNIT 08 |
 | topcoat-cli | Topcoat の CLI（`topcoat` コマンド）のパッケージ名 | UNIT 08 |
 | `cargo install` | crates.io からソースを取ってきてビルドし、`.cargo\bin` に置く | UNIT 08 |
 | `--locked` | 作った人が確かめた `Cargo.lock` のとおりの版で作る指定 | UNIT 08 |

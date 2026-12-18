@@ -3343,14 +3343,14 @@ APP_LOG_LEVEL = debug
 <div class="codehilite"><div class="code-wrap" id="code-75"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-bin</span> <span class="n">a18_tests</span>
 </code></pre></div></div>
 
-<p><strong>▼ 実行結果</strong>（<code>a18_tests-640774359cab3b66.exe</code> の英数字の部分は、PC によって変わります）</p>
+<p><strong>▼ 実行結果</strong>（<code>18d8030f7313c905</code> の英数字の部分は、PC によって変わります。<code>Running</code> の行の括弧の中は、テスト用に作った実行ファイルの置き場所で、Rust 1.99 までは <code>target\debug\deps\</code> の下でした）</p>
 <div class="codehilite"><div class="code-wrap" id="code-76"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling cheatsheet v0.1.0 (C:\Users\you\rust-study\cheatsheet)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.35s
-     Running unittests src\bin\a18_tests.rs (target\debug\deps\a18_tests-640774359cab3b66.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.47s
+     Running unittests src\bin\a18_tests.rs (target\debug\build\cheatsheet/18d8030f7313c905\out\a18_tests-18d8030f7313c905.exe)
 
 running 3 tests
-test tests::grade_boundaries ... ok
 test tests::divide_ok_and_err ... ok
+test tests::grade_boundaries ... ok
 test tests::grade_rejects_over_100 - should panic ... ok
 
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -3376,10 +3376,11 @@ failures:
 
 ---- tests::grade_boundaries stdout ----
 
-thread &#39;tests::grade_boundaries&#39; (4996) panicked at src\bin\a18_tests.rs:36:9:
+thread &#39;tests::grade_boundaries&#39; (13372) panicked at src\bin\a18_tests.rs:36:9:
 assertion `left == right` failed
   left: &quot;B&quot;
  right: &quot;A&quot;
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 
 failures:

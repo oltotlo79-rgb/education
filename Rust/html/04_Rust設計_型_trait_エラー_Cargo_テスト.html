@@ -415,7 +415,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（本書シリーズの基準）。実行結果は rustc 1.99.0（<code>aarch64-pc-windows-msvc</code>）で取り、2026-12-19 に 1.100.1 でも同じ表示になることを確かめた（版の番号が出る出力と、1.100.1 で表示が変わったエラーは 1.100.1 で取り直した。クレートの版が出る出力は、2026-12-19 の crates.io の版で取り直した）</td>
+<td><strong>1.99 以上</strong>（本書シリーズの基準）。実行結果は rustc 1.99.0（<code>aarch64-pc-windows-msvc</code>）で取り、2026-12-19 に 1.100.1 でも同じ表示になることを確かめた（版の番号が出る出力と、1.100.1 で表示が変わったエラーと、<code>cargo test</code> の表示（テストの実行ファイルの置き場所が変わった）は 1.100.1 で取り直した。クレートの版が出る出力は、2026-12-19 の crates.io の版で取り直した）</td>
 </tr>
 <tr>
 <td>edition</td>
@@ -7301,8 +7301,8 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-272"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling note_domain v0.1.0 (...\note_domain)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.00s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running unittests src\lib.rs (target\debug\build\note_domain/579c639737704c53\out\note_domain-579c639737704c53.exe)
 
 running 1 test
 test tests::it_works ... ok
@@ -7341,7 +7341,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h5 id="3_4">解説3: 実行結果の読み方</h5>
 <ul>
-<li><code>Running unittests src\lib.rs</code> の下が単体テストの結果、<code>Doc-tests note_domain</code> の下が doctest（ドキュメントの例）の結果です。まだ例を書いていないので <code>running 0 tests</code> です。</li>
+<li><code>Running unittests src\lib.rs</code> の下が単体テストの結果、<code>Doc-tests note_domain</code> の下が doctest（ドキュメントの例）の結果です。<code>Running</code> の行の括弧の中は、テスト用に作った実行ファイルの置き場所です。Rust 1.100 からは <code>target\debug\build\…\out\</code> の下になりました（それより前の版では <code>target\debug\deps\</code> の下です）。まだ例を書いていないので <code>running 0 tests</code> です。</li>
 <li><code>test result: ok. 1 passed; 0 failed; ...</code> の <code>passed</code> が成功、<code>failed</code> が失敗の数です。<code>ignored</code>（<code>#[ignore]</code> で飛ばしたもの）、<code>filtered out</code>（名前で絞り込んで除いたもの）もここに出ます。</li>
 </ul>
 <h4 id="10-2">例10-2: テストが失敗したときの表示</h4>
@@ -7351,8 +7351,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-276"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling note_domain v0.1.0 (...\tmpl_fail)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.31s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running unittests src\lib.rs (target\debug\build\note_domain/579c639737704c53\out\note_domain-579c639737704c53.exe)
 
 running 1 test
 test tests::it_works ... FAILED
@@ -7361,7 +7361,7 @@ failures:
 
 ---- tests::it_works stdout ----
 
-thread &#39;tests::it_works&#39; (42500) panicked at src\lib.rs:12:9:
+thread &#39;tests::it_works&#39; (19308) panicked at src\lib.rs:12:9:
 assertion `left == right` failed
   left: 4
  right: 5
@@ -7696,22 +7696,22 @@ error: test failed, to rerun pass `--lib`
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-283"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling note_domain v0.1.0 (...\note_domain)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.78s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running unittests src\lib.rs (target\debug\build\note_domain/bc1d59eca7671168\out\note_domain-bc1d59eca7671168.exe)
 
 running 8 tests
 test status::tests::only_draft_is_editable ... ok
 test status::tests::publish_then_archive_then_restore ... ok
 test status::tests::transition_table ... ok
 test title::tests::boundary_80_and_81_chars ... ok
-test title::tests::rejects_empty_and_spaces_only ... ok
-test title::tests::trims_spaces ... ok
-test title::tests::unwrap_on_empty_panics - should panic ... ok
 test title::tests::single_char_is_ok ... ok
+test title::tests::trims_spaces ... ok
+test title::tests::rejects_empty_and_spaces_only ... ok
+test title::tests::unwrap_on_empty_panics - should panic ... ok
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests\note_flow.rs (target\debug\deps\note_flow-e135a213709d78f8.exe)
+     Running tests\note_flow.rs (target\debug\build\note_domain/21c814c53b286163\out\note_flow-21c814c53b286163.exe)
 
 running 2 tests
 test error_message_for_too_long_title ... ok
@@ -7722,12 +7722,12 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
    Doc-tests note_domain
 
 running 2 tests
-test src\status.rs - status::NoteStatus::apply (line 40) ... ok
 test src\title.rs - title::NoteTitle::parse (line 35) ... ok
+test src\status.rs - status::NoteStatus::apply (line 40) ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
-all doctests ran in 0.57s; merged doctests compilation took 0.39s
+all doctests ran in 0.55s; merged doctests compilation took 0.45s
 </code></pre></div></div>
 
 <blockquote>
@@ -7851,15 +7851,15 @@ all doctests ran in 0.57s; merged doctests compilation took 0.39s
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-293"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling note_domain v0.1.0 (...\note_domain)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.60s
+     Running unittests src\lib.rs (target\debug\build\note_domain/bc1d59eca7671168\out\note_domain-bc1d59eca7671168.exe)
 
 running 1 test
 test status::tests::transition_table ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
 
-     Running tests\note_flow.rs (target\debug\deps\note_flow-e135a213709d78f8.exe)
+     Running tests\note_flow.rs (target\debug\build\note_domain/21c814c53b286163\out\note_flow-21c814c53b286163.exe)
 
 running 0 tests
 
@@ -8093,8 +8093,8 @@ error: doctest failed, to rerun pass `--doc`
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-301"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling toggle v0.1.0 (...\toggle)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
-     Running unittests src\lib.rs (target\debug\deps\toggle-cea6960573bc22ad.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src\lib.rs (target\debug\build\toggle/cf87079f503ae9b0\out\toggle-cf87079f503ae9b0.exe)
 
 running 3 tests
 test tests::from_done_column ... ok

@@ -156,7 +156,7 @@ cargo test
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0（`aarch64-pc-windows-msvc`）で取り、2026-12-19 に 1.100.1 でも同じ表示になることを確かめた（版の番号が出る出力と、1.100.1 で表示が変わったエラーは 1.100.1 で取り直した。クレートの版が出る出力は、2026-12-19 の crates.io の版で取り直した） |
+| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0（`aarch64-pc-windows-msvc`）で取り、2026-12-19 に 1.100.1 でも同じ表示になることを確かめた（版の番号が出る出力と、1.100.1 で表示が変わったエラーと、`cargo test` の表示（テストの実行ファイルの置き場所が変わった）は 1.100.1 で取り直した。クレートの版が出る出力は、2026-12-19 の crates.io の版で取り直した） |
 | edition | 2024（`cargo new` の既定値） |
 | thiserror | 2.0.21（UNIT 05・09。エラー型を短く書く） |
 | anyhow | 1.0.105（UNIT 05。アプリの入口でエラーをまとめる） |
@@ -7275,8 +7275,8 @@ cargo test
 
 ```text
    Compiling note_domain v0.1.0 (...\note_domain)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.00s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running unittests src\lib.rs (target\debug\build\note_domain/579c639737704c53\out\note_domain-579c639737704c53.exe)
 
 running 1 test
 test tests::it_works ... ok
@@ -7318,7 +7318,7 @@ fn it_works() {
 
 ##### 解説3: 実行結果の読み方
 
-- `Running unittests src\lib.rs` の下が単体テストの結果、`Doc-tests note_domain` の下が doctest（ドキュメントの例）の結果です。まだ例を書いていないので `running 0 tests` です。
+- `Running unittests src\lib.rs` の下が単体テストの結果、`Doc-tests note_domain` の下が doctest（ドキュメントの例）の結果です。`Running` の行の括弧の中は、テスト用に作った実行ファイルの置き場所です。Rust 1.100 からは `target\debug\build\…\out\` の下になりました（それより前の版では `target\debug\deps\` の下です）。まだ例を書いていないので `running 0 tests` です。
 - `test result: ok. 1 passed; 0 failed; ...` の `passed` が成功、`failed` が失敗の数です。`ignored`（`#[ignore]` で飛ばしたもの）、`filtered out`（名前で絞り込んで除いたもの）もここに出ます。
 
 #### 例10-2: テストが失敗したときの表示
@@ -7333,8 +7333,8 @@ cargo test
 
 ```text
    Compiling note_domain v0.1.0 (...\tmpl_fail)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.31s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.51s
+     Running unittests src\lib.rs (target\debug\build\note_domain/579c639737704c53\out\note_domain-579c639737704c53.exe)
 
 running 1 test
 test tests::it_works ... FAILED
@@ -7343,7 +7343,7 @@ failures:
 
 ---- tests::it_works stdout ----
 
-thread 'tests::it_works' (42500) panicked at src\lib.rs:12:9:
+thread 'tests::it_works' (19308) panicked at src\lib.rs:12:9:
 assertion `left == right` failed
   left: 4
  right: 5
@@ -7685,22 +7685,22 @@ cargo test
 
 ```text
    Compiling note_domain v0.1.0 (...\note_domain)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.78s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running unittests src\lib.rs (target\debug\build\note_domain/bc1d59eca7671168\out\note_domain-bc1d59eca7671168.exe)
 
 running 8 tests
 test status::tests::only_draft_is_editable ... ok
 test status::tests::publish_then_archive_then_restore ... ok
 test status::tests::transition_table ... ok
 test title::tests::boundary_80_and_81_chars ... ok
-test title::tests::rejects_empty_and_spaces_only ... ok
-test title::tests::trims_spaces ... ok
-test title::tests::unwrap_on_empty_panics - should panic ... ok
 test title::tests::single_char_is_ok ... ok
+test title::tests::trims_spaces ... ok
+test title::tests::rejects_empty_and_spaces_only ... ok
+test title::tests::unwrap_on_empty_panics - should panic ... ok
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 
-     Running tests\note_flow.rs (target\debug\deps\note_flow-e135a213709d78f8.exe)
+     Running tests\note_flow.rs (target\debug\build\note_domain/21c814c53b286163\out\note_flow-21c814c53b286163.exe)
 
 running 2 tests
 test error_message_for_too_long_title ... ok
@@ -7711,12 +7711,12 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
    Doc-tests note_domain
 
 running 2 tests
-test src\status.rs - status::NoteStatus::apply (line 40) ... ok
 test src\title.rs - title::NoteTitle::parse (line 35) ... ok
+test src\status.rs - status::NoteStatus::apply (line 40) ... ok
 
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 
-all doctests ran in 0.57s; merged doctests compilation took 0.39s
+all doctests ran in 0.55s; merged doctests compilation took 0.45s
 ```
 
 > **注意:** 単体テストの並び順は、実行するたびに変わることがあります。`cargo test` は、速く終わるようにテストを**同時に（並列に）**実行するためです。だから、テスト同士が順番や共有の状態（ファイル・環境変数など）に頼らないように書きます（UNIT 09 の `set_var` が unsafe な理由の1つです）。
@@ -7850,15 +7850,15 @@ cargo test transition
 
 ```text
    Compiling note_domain v0.1.0 (...\note_domain)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
-     Running unittests src\lib.rs (target\debug\deps\note_domain-5281fd8cc8224548.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.60s
+     Running unittests src\lib.rs (target\debug\build\note_domain/bc1d59eca7671168\out\note_domain-bc1d59eca7671168.exe)
 
 running 1 test
 test status::tests::transition_table ... ok
 
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.00s
 
-     Running tests\note_flow.rs (target\debug\deps\note_flow-e135a213709d78f8.exe)
+     Running tests\note_flow.rs (target\debug\build\note_domain/21c814c53b286163\out\note_flow-21c814c53b286163.exe)
 
 running 0 tests
 
@@ -8068,8 +8068,8 @@ cargo test
 
 ```text
    Compiling toggle v0.1.0 (...\toggle)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.26s
-     Running unittests src\lib.rs (target\debug\deps\toggle-cea6960573bc22ad.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.57s
+     Running unittests src\lib.rs (target\debug\build\toggle/cf87079f503ae9b0\out\toggle-cf87079f503ae9b0.exe)
 
 running 3 tests
 test tests::from_done_column ... ok
