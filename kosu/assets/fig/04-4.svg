@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>Login.tsx が借りてくる物</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="400" fill="#ffffff"/><rect x="10" y="10" width="210" height="262" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#374151">借りてきた部品</text>
+<rect x="22" y="44" width="186" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="115.0" y="69.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">react</text>
+<text x="115.0" y="91.5" font-size="12" fill="#4b5563" text-anchor="middle">useState など</text>
+<rect x="22" y="122" width="186" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="115.0" y="147.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">react-router-dom</text>
+<text x="115.0" y="169.5" font-size="12" fill="#4b5563" text-anchor="middle">Link・useNavigate</text>
+<rect x="22" y="200" width="186" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="115.0" y="225.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">axios</text>
+<text x="115.0" y="247.5" font-size="12" fill="#4b5563" text-anchor="middle">isAxiosError</text>
+<rect x="540" y="10" width="210" height="262" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="554" y="31" font-size="13" font-weight="700" fill="#1d4f86">このアプリの中（./ や ../）</text>
+<rect x="552" y="44" width="186" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="645.0" y="69.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">../api/axios</text>
+<text x="645.0" y="91.5" font-size="12" fill="#4b5563" text-anchor="middle">api（窓口に頼む係）</text>
+<rect x="552" y="122" width="186" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="645.0" y="147.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">../img/TitleRogo.png</text>
+<text x="645.0" y="169.5" font-size="12" fill="#4b5563" text-anchor="middle">ロゴの絵の住所</text>
+<rect x="552" y="200" width="186" height="60" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="645.0" y="225.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">Login.module.css</text>
+<text x="645.0" y="247.5" font-size="12" fill="#4b5563" text-anchor="middle">styles（名札の表）</text>
+<rect x="305" y="112" width="150" height="80" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="380.0" y="147.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">Login.tsx</text>
+<text x="380.0" y="171.2" font-size="12.5" fill="#4b5563" text-anchor="middle">ログインの画面</text>
+<line x1="226" y1="74.0" x2="299" y2="126.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="226" y1="152.0" x2="299" y2="152.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="226" y1="230.0" x2="299" y2="178.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="534" y1="74.0" x2="461" y2="126.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="534" y1="152.0" x2="461" y2="152.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="534" y1="230.0" x2="461" y2="178.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="290" y="306" width="180" height="76" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="380.0" y="331.2" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">index.tsx</text>
+<text x="380.0" y="353.4" font-size="12" fill="#4b5563" text-anchor="middle">import Login from</text>
+<text x="380.0" y="370.9" font-size="12" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">&#x27;./MainPage/Login&#x27;</text>
+<line x1="380.0" y1="196" x2="380.0" y2="300" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="392.0" y="252.0" font-size="12" fill="#4b5563" text-anchor="start">外に出した Login を</text>
+<text x="392.0" y="270.0" font-size="12" fill="#4b5563" text-anchor="start">index.tsx が借りる</text>
+<text x="22" y="300.0" font-size="12" fill="#4b5563" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">frontend/node_modules/</text>
+<text x="22" y="318.0" font-size="12" fill="#4b5563" text-anchor="start">の中（npm ci で入れた物）</text>
+<text x="552" y="300.0" font-size="12" fill="#4b5563" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">frontend/src/</text>
+<text x="552" y="318.0" font-size="12" fill="#4b5563" text-anchor="start">の中（自分たちで書いた物）</text></svg>

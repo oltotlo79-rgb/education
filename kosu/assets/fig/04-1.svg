@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>.tsx から本番で動く JavaScript まで</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ahc53030" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c53030"/></marker></defs><rect x="0" y="0" width="720" height="340" fill="#ffffff"/><rect x="168" y="14" width="388" height="162" rx="16" fill="#e9eef5" fill-opacity="0.55" stroke="#1d3557" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="182" y="35" font-size="13" font-weight="700" fill="#1d3557">npm run build（組み立て）</text>
+<rect x="10" y="60" width="150" height="104" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="85.0" y="98.4" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">書いたファイル</text>
+<text x="85.0" y="121.5" font-size="12.5" fill="#4b5563" text-anchor="middle">frontend/src/ の</text>
+<text x="85.0" y="139.6" font-size="12.5" fill="#4b5563" text-anchor="middle">.tsx と .ts</text>
+<circle cx="19" cy="69" r="13" fill="#2b6cb0"/>
+<text x="19" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="184" y="60" width="150" height="104" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="259.0" y="89.4" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="middle">札の確かめ</text>
+<text x="259.0" y="112.4" font-size="12.5" fill="#4b5563" text-anchor="middle">tsc --noEmit</text>
+<text x="259.0" y="130.5" font-size="12.5" fill="#4b5563" text-anchor="middle">値の種類の札が</text>
+<text x="259.0" y="148.6" font-size="12.5" fill="#4b5563" text-anchor="middle">合っているか</text>
+<circle cx="193" cy="69" r="13" fill="#0f8b7d"/>
+<text x="193" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="394" y="60" width="150" height="104" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="469.0" y="89.4" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="middle">札を外して直す</text>
+<text x="469.0" y="112.4" font-size="12.5" fill="#4b5563" text-anchor="middle">vite build</text>
+<text x="469.0" y="130.5" font-size="12.5" fill="#4b5563" text-anchor="middle">JavaScript だけの</text>
+<text x="469.0" y="148.6" font-size="12.5" fill="#4b5563" text-anchor="middle">1 つのファイルに</text>
+<circle cx="403" cy="69" r="13" fill="#0f8b7d"/>
+<text x="403" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="564" y="60" width="146" height="104" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="637.0" y="89.4" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">できた物</text>
+<text x="637.0" y="112.4" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">frontend/build/</text>
+<text x="637.0" y="130.5" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">static/</text>
+<text x="637.0" y="148.6" font-size="12.5" fill="#4b5563" text-anchor="middle">index-….js</text>
+<circle cx="573" cy="69" r="13" fill="#2b6cb0"/>
+<text x="573" y="73.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<line x1="164" y1="112.0" x2="178" y2="112.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="338" y1="112.0" x2="388" y2="112.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="363.0" y="102.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">通った</text>
+<line x1="548" y1="112.0" x2="558" y2="112.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="120" y="226" width="290" height="100" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2"/>
+<text x="265.0" y="254.1" font-size="13" font-weight="700" fill="#9b2424" text-anchor="middle">札の間違いがあると、ここで止まる</text>
+<text x="265.0" y="276.1" font-size="12" fill="#4b5563" text-anchor="middle">エラーの場所（ファイル・行）が出る</text>
+<text x="265.0" y="293.5" font-size="12" fill="#4b5563" text-anchor="middle">本番に出す時も、ここで止まり</text>
+<text x="265.0" y="310.9" font-size="12" fill="#4b5563" text-anchor="middle">本番には出ない</text>
+<line x1="259.0" y1="168" x2="259.0" y2="220" stroke="#c53030" stroke-width="2.2" marker-end="url(#ahc53030)"/>
+<text x="267.0" y="198.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">間違い</text>
+<rect x="436" y="226" width="274" height="100" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="573.0" y="254.1" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">ブラウザが読むのは 4 だけ</text>
+<text x="573.0" y="276.1" font-size="12" fill="#4b5563" text-anchor="middle">ブラウザは TypeScript の札を</text>
+<text x="573.0" y="293.5" font-size="12" fill="#4b5563" text-anchor="middle">読めないので、札を外した</text>
+<text x="573.0" y="310.9" font-size="12" fill="#4b5563" text-anchor="middle">JavaScript を読む</text></svg>

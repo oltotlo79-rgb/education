@@ -209,197 +209,263 @@ li, tr { page-break-inside: avoid; }
 </style>
 </head>
 <body>
-<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/15_%E7%9B%B4%E3%81%99%E3%81%B9%E3%81%8D%E6%89%80%E3%81%A8%E7%9B%B4%E3%81%97%E6%96%B9.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><h1 id="15-直すべき所と直し方改修の一覧">15 直すべき所と直し方（改修の一覧）</h1>
-<blockquote>
-<p>この巻は、業務工数システムのプログラムを読み直して見つけた、<strong>今も直すべき所だけ</strong> を並べた物です。直った所は書いていません。今回読んだのは、GitHub の <code>master</code> の <strong>2026 年 12 月 15 日のコミット <code>0f85f3c</code></strong> です。前任者の PC の作業フォルダも同じで、まだコミットしていない変更はありませんでした。12 月 9 日から 15 日の間に、前の版の B-22・B-23・D-5・D-12 が、この巻の直し方のとおりに直ったので、外しました。</p>
-<p>どの項目にも、次を書いています。</p>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/15_%E7%9B%B4%E3%81%99%E3%81%B9%E3%81%8D%E6%89%80%E3%81%A8%E7%9B%B4%E3%81%97%E6%96%B9.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div class="kosu-style" hidden><link rel="stylesheet" href="../assets/kosu.css"></div>
+
+<div class="cover">
+<p class="vol">15 巻</p>
+<h1 id="直すべき所と直し方">直すべき所と直し方</h1>
+<p class="lead">アプリのプログラムを読み直して見つけた、今も直すべき所だけを並べた巻です。項目ごとに、何が困るか、今のコードと直した後のコード、直ったことの確かめ方を書いています。</p>
+<p class="meta">読む時間の目安: 60 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
+</div>
+<div class="goals">
+<p>この巻で分かること</p>
 <ul>
-<li><strong>どこ:</strong> ファイルと行番号（<code>0f85f3c</code> の行番号）</li>
-<li><strong>何が困るか</strong>と、手元で確かめた結果</li>
-<li><strong>直し方:</strong> 直す場所ごとに、「<strong>今</strong>」のコードと「<strong>直した後</strong>」のコードを、全部。S-6・B-16・D-3・D-7 の直した後のコードは、11 月 28 日の版（<code>6338cfa</code>）の写しに全部入れて、アプリのテストと画面のテストが全部通ることを確かめた物です。「今」のコードは、<code>0f85f3c</code> と一字一句同じことを確かめ直しました（§8）。新しい D-15・D-16 は、コードを読んで書いた物です</li>
-<li><strong>直ったことの確かめ方</strong></li>
+<li>今の <code>master</code>（＝今の本番）で、直さないと困る所の全部と、その場所が分かる</li>
+<li>どれから先に直せばよいか（急ぐ度と、おすすめの順番）が分かる</li>
+<li>直す場所ごとに、「今」のコードと「直した後」のコードが分かる</li>
+<li>作業用の枝で直し、自動の確かめを流し、取り込みのお願いを出す、という直し方の手順が分かる</li>
+<li>直ったことを、どう確かめればよいかが分かる</li>
 </ul>
-<p>⚠️ <strong>いちばん急ぐこと:</strong></p>
+</div>
+<div class="toc">
+<p>目次</p>
 <ul>
-<li><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>: リポジトリの履歴に残っている Excel を、コードとは別に、すぐ確かめてください。</li>
+<li><a href="#1-この巻の読み方">1. この巻の読み方</a></li>
+<li><a href="#2-直すべき所の一覧">2. 直すべき所の一覧</a></li>
+<li><a href="#3-直す前の準備">3. 直す前の準備</a></li>
+<li><a href="#4-安全の問題s">4. 安全の問題（S）</a></li>
+<li><a href="#5-不具合b">5. 不具合（B）</a></li>
+<li><a href="#6-開発運用の整理d">6. 開発・運用の整理（D）</a></li>
+<li><a href="#7-直す順番おすすめ">7. 直す順番（おすすめ）</a></li>
+<li><a href="#8-この巻で確かめたこと">8. この巻で確かめたこと</a></li>
+</ul>
+</div>
+<h2 id="1-この巻の読み方">1. この巻の読み方</h2>
+<p>この巻は、業務工数システムのプログラムを読み直して見つけた、<strong>今も直すべき所だけ</strong> を並べた物です。直った所は書いていません。</p>
+<p>今回読んだのは、GitHub の <code>master</code>（本番の流れ）の、<strong>2026 年 12 月 15 日の記録（周りの人は「コミット」と呼びます）<code>0f85f3c</code></strong> です。前任者のパソコンの作業フォルダも同じで、まだ記録していない変更はありませんでした。12 月 9 日から 15 日の間に、前の版の B-22・B-23・D-5・D-12 が、この巻の直し方のとおりに直ったので、外しました。</p>
+<p>どの項目にも、次の 4 つを書いています。</p>
+<table>
+<thead>
+<tr>
+<th>見出し</th>
+<th>書いてあること</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>どこ</td>
+<td>ファイルと行番号（<code>0f85f3c</code> の行番号）</td>
+</tr>
+<tr>
+<td>何が困るか</td>
+<td>困ることと、手元で確かめた結果</td>
+</tr>
+<tr>
+<td>直し方</td>
+<td>直す場所ごとに、「今」のコードと「直した後」のコードを、全部</td>
+</tr>
+<tr>
+<td>直ったかの確かめ方</td>
+<td>直した後に、何を見ればよいか</td>
+</tr>
+</tbody>
+</table>
+<p>S-6・B-16・D-3・D-7 の「直した後」のコードは、11 月 28 日の版（<code>6338cfa</code>）の写しに全部入れて、裏側と画面側の自動の確かめ（周りの人は「テスト」と呼びます）が全部通ることを確かめた物です。「今」のコードは、<code>0f85f3c</code> と一字一句同じことを確かめ直しました（<a href="#8-この巻で確かめたこと">8.</a>）。新しい D-15 は 12 月 19 日に手元で動かして確かめ、D-16 はコードを読んで書きました。</p>
+<div class="box danger">
+<p><strong>いちばん急ぐこと</strong></p>
+<ul>
+<li><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>: 保管庫（周りの人は「リポジトリ」と呼びます）の履歴に残っている Excel を、コードとは別に、すぐ確かめてください。</li>
 <li><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a>: ログインにパスワードが無く、一度ログインすると 10 年そのままです。やり方を決めて直してください。</li>
 </ul>
-<p><strong>今は、<code>master</code> に入れた物は、テストが通ると、そのまま本番に出ます。</strong> 直す時は、必ず作業用のブランチで直し、Pull Request で見てもらってから <code>master</code> に入れてください（§3）。</p>
-<p>🔰 <strong>初めての方へ:</strong> 全部をいっぺんに直す必要はありません。§2 の一覧で「🔴 すぐ」の物から、1 つずつ直してください。直した後のコードは、そのまま貼れば動くように書いてあります。コードの枠の右上の「コピー」で写せます。</p>
-<p>📌 <strong>ほかの巻について:</strong> ほかの巻も 2026 年 12 月に新しいアプリに合わせて書き直しています（一部はまだ途中）。今のコードと違う所があったら、この巻を正としてください。</p>
-</blockquote>
-<h3 id="この巻で分かること">この巻で分かること</h3>
-<ul>
-<li>今の <code>master</code>（＝今の本番）で、直さないと困る所の全部と、その場所</li>
-<li>直す場所ごとの「今のコード」と「直した後のコード」（手元で動かして確かめた物）</li>
-<li>直す順番と、直す時の手順</li>
-</ul>
-<h2 id="目次">目次</h2>
-<ol>
-<li><a href="#1-この巻の読み方">この巻の読み方</a></li>
-<li><a href="#2-直すべき所の一覧">直すべき所の一覧</a></li>
-<li><a href="#3-直す前の準備">直す前の準備</a></li>
-<li><a href="#4-安全の問題s">安全の問題（S）</a></li>
-<li><a href="#5-不具合b">不具合（B）</a></li>
-<li><a href="#6-開発運用の整理d">開発・運用の整理（D）</a></li>
-<li><a href="#7-直す順番おすすめ">直す順番（おすすめ）</a></li>
-<li><a href="#8-この巻で確かめたこと">この巻で確かめたこと</a></li>
-<li><a href="#9-この巻のまとめ">この巻のまとめ</a></li>
-</ol>
-<hr>
-<h2 id="1-この巻の読み方">1. この巻の読み方</h2>
+<p><strong>今は、<code>master</code> に入れた物は、自動の確かめが通ると、そのまま本番に出ます（周りの人は「デプロイ」と呼びます）。</strong> 直す時は、必ず作業用の枝（周りの人は「ブランチ」と呼びます）で直し、取り込みのお願い（周りの人は「Pull Request」と呼びます）で見てもらってから、<code>master</code> に入れてください（<a href="#3-直す前の準備">3.</a>）。</p>
+</div>
+<div class="box tip">
+<p>全部をいっぺんに直す必要はありません。<a href="#2-直すべき所の一覧">2.</a> の一覧で <span class="tag must">すぐ</span> の物から、1 つずつ直してください。直した後のコードは、そのまま貼れば動くように書いてあります。コードの枠の右上の「コピー」で写せます。</p>
+</div>
+<div class="box memo">
+<p>ほかの巻も、2026 年 12 月に新しいアプリに合わせて書き直しています（一部はまだ途中）。今のコードと違う所があったら、この巻を正としてください。</p>
+</div>
 <h3 id="11-印の意味">1.1 印の意味</h3>
 <p><strong>急ぐ度</strong></p>
-<table>
-<thead>
-<tr>
-<th>印</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>🔴 すぐ</td>
-<td>本番のデータが守られていない、または使えなくなる。ほかの作業より先に直す</td>
-</tr>
-<tr>
-<td>🟠 早めに</td>
-<td>動かない、または壊れやすい。使う人が困る</td>
-</tr>
-<tr>
-<td>🟡 余裕のある時に</td>
-<td>整理・改善。直さなくても、すぐには困らない</td>
-</tr>
-</tbody>
-</table>
+<ul>
+<li><span class="tag must">すぐ</span> 本番のデータが守られていない、または使えなくなる。ほかの作業より先に直す。</li>
+<li><span class="tag should">早めに</span> 動かない、または壊れやすい。使う人が困る。</li>
+<li><span class="tag easy">余裕のある時に</span> 整理・改善。直さなくても、すぐには困らない。</li>
+</ul>
 <p><strong>どうやって分かったか</strong></p>
-<table>
-<thead>
-<tr>
-<th>印</th>
-<th>意味</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>✅ 手元で再現</td>
-<td>アプリを別のフォルダに写し、メモリの中だけのデータベースで動かして、本当にそうなることを確かめた（本番には一切触っていない。§8）</td>
-</tr>
-<tr>
-<td>📖 コードから</td>
-<td>コードを読んで分かった。動かしては確かめていない</td>
-</tr>
-</tbody>
-</table>
-<p><strong>番号:</strong> S ＝ 安全（Security）、B ＝ 不具合（Bug）、D ＝ 開発・運用の整理（Development）。番号は前の版と同じ物を使っています（直った物と、直さないと決めた物は、この巻から外したので、番号が飛んでいます）。新しい番号は <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a> と <a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> の 2 つです。</p>
+<ul>
+<li><span class="tag info">手元で確かめた</span> アプリを別のフォルダに写して手元で動かし、本当にそうなることを確かめた（本番には一切触っていない。<a href="#8-この巻で確かめたこと">8.</a>）。</li>
+<li><span class="tag info">数えた</span> 保管庫のファイルを、<code>0f85f3c</code> の写しで数えた。</li>
+<li><span class="tag info">コードから</span> コードを読んで分かった。動かしては確かめていない。</li>
+</ul>
+<p><strong>番号:</strong> S ＝ 安全（Security）、B ＝ 不具合（Bug）、D ＝ 作り方・運用の整理（Development）です。番号は前の版と同じ物を使っています。直った物と、直さないと決めた物は、この巻から外したので、番号が飛んでいます。新しい番号は <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>・<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a>・<a href="#66-d-17-ホーム画面に追加の説明書きmanifestが読まれていない">D-17</a>・<a href="#67-d-18-画面側の確かめの-1-つが時々落ちる">D-18</a> の 4 つです。</p>
 <h3 id="12-今と直した後の読み方">1.2 「今」と「直した後」の読み方</h3>
 <ul>
-<li><strong>場所:</strong> ファイルと、<code>0f85f3c</code> での行番号。たとえば「<code>kosu/tasks.py</code> の 124〜126 行目」。</li>
-<li><strong>今:</strong> その行の、今のコード（コメントも含めて、ファイルのとおり）。</li>
+<li><strong>場所:</strong> ファイルと、<code>0f85f3c</code> での行番号です。たとえば「<code>kosu/views/kosu_views.py</code> の 1736〜1741 行目」。</li>
+<li><strong>今:</strong> 「今は、次のとおりです。」の後の枠が、その行の今のコードです（説明書きも含めて、ファイルのとおり）。枠のすぐ上に、ファイルの名前と行番号を書いています。</li>
 <li><strong>直した後:</strong> 「今」の行を、全部これに置き換えます。</li>
 <li>「この行の前に入れる」と書いてある物は、何も消さずに、その行の前に足します。</li>
 </ul>
-<blockquote>
-<p>⚠️ <strong>行番号は、上から直していくと、ずれます。</strong> 1 つのファイルの中で何か所も直す時は、<strong>下の方の場所から</strong> 直すか、行番号ではなく「今」のコードを、エディターの検索（<code>Ctrl</code> ＋ <code>F</code>）で探して置き換えてください。</p>
-<p>⚠️ <strong>本番のホスト名（住所）は、この資料には書いていません。</strong> コードの中で <code>&lt;本番のホスト名&gt;</code> と書いた所は、今のファイルに書いてある名前を、そのまま使ってください。</p>
-</blockquote>
+<div class="box warn">
+<p><strong>行番号は、上から直していくと、ずれます。</strong> 1 つのファイルの中で何か所も直す時は、<strong>下の方の場所から</strong> 直します。または、行番号ではなく「今」のコードを、VS Code の検索（<kbd>Ctrl</kbd> + <kbd>F</kbd>）で探して置き換えます。</p>
+</div>
+<div class="box warn">
+<p><strong>本番の住所（ホスト名）は、この資料には書いていません。</strong> 本文では「本番の住所」と書きます。ただし、<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> の「今」の枠にある <code>&lt;本番のホスト名&gt;</code> は、伏せ字のような文字が、アプリのファイルにそのまま入っている物です（それを直すのが D-16 です）。</p>
+</div>
 <h3 id="13-この巻で使う言葉">1.3 この巻で使う言葉</h3>
+<p>この巻でよく使う言葉を、先にまとめます。どれも、初めて出る所で、かっこの中に周りの人の呼び方を添えています。</p>
+<div class="box term">
 <table>
 <thead>
 <tr>
-<th>言葉</th>
+<th>この巻の言葉</th>
+<th>周りの人の呼び方</th>
 <th>意味</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>保管庫</td>
+<td>リポジトリ</td>
+<td>プログラムと変更の記録をしまう所。GitHub の上と手元にある</td>
+</tr>
+<tr>
+<td>記録する</td>
+<td>コミット</td>
+<td>変更を、説明を付けて保管庫に記録すること。<code>0f85f3c</code> のような番号が付く</td>
+</tr>
+<tr>
+<td>送る・取ってくる</td>
+<td>push・pull</td>
+<td>手元の記録を GitHub に送る・GitHub から手元に取ってくる</td>
+</tr>
+<tr>
+<td>作業用の枝</td>
+<td>ブランチ</td>
+<td>本番の流れ（<code>master</code>）を汚さずに作業するための、記録の枝分かれ</td>
+</tr>
+<tr>
+<td>取り込みのお願い・合流</td>
+<td>Pull Request・マージ</td>
+<td>枝の変更を <code>master</code> に取り込むよう GitHub で頼み、見てもらってから取り込むこと</td>
+</tr>
+<tr>
+<td>自動の確かめ</td>
+<td>テスト</td>
+<td>プログラムが思ったとおりに動くかを、プログラムで確かめること。裏側 350 個・画面側 534 個（12 巻）</td>
+</tr>
+<tr>
+<td>自動の確かめと本番出し</td>
+<td>GitHub Actions</td>
+<td><code>master</code> に送ると、自動の確かめを流し、全部通った時だけ本番に出す仕組み（09 巻）</td>
+</tr>
+<tr>
+<td>本番に出す</td>
+<td>デプロイ</td>
+<td>直したプログラムを本番に置いて、皆が使えるようにすること</td>
+</tr>
+<tr>
+<td>組み立て</td>
+<td>ビルド</td>
+<td>画面側のファイルを、本番で使える形に 1 まとめにすること（<code>npm run build</code>）</td>
+</tr>
+<tr>
+<td>裏側のコンピューター</td>
+<td>サーバー</td>
+<td>皆のブラウザからの頼みを受け付けるコンピューター</td>
+</tr>
+<tr>
+<td>データの置き場</td>
+<td>データベース</td>
+<td>データを表の形でしまっておく所（このアプリは PostgreSQL）</td>
+</tr>
+<tr>
+<td>表の形の決まり</td>
+<td>モデル</td>
+<td>どんな表に、どんな列があるかを書いた物（<code>kosu/models.py</code>）</td>
+</tr>
+<tr>
+<td>表の形を変える手順書</td>
 <td>マイグレーション</td>
-<td>データベースの表の形の変更を書いたファイル（<code>kosu/migrations/</code>）。<code>migrate</code> で本物のデータベースに当てる（08 巻）</td>
+<td>表の形を変えた時に当てる手順書（<code>kosu/migrations/</code>）。<code>migrate</code> で当てる（08 巻）</td>
+</tr>
+<tr>
+<td>ログインの覚え書き</td>
+<td>セッション</td>
+<td>ログインした人を裏側が覚えておく物。ブラウザは、その番号をブラウザの覚え書き（Cookie の <code>sessionid</code>）で持つ</td>
 </tr>
 <tr>
 <td>バックアップ・ロード</td>
-<td>データ管理画面で、表の中身を Excel に書き出す（バックアップ）・Excel から表に入れ直す（ロード）こと（000 巻 §8.2・09 巻）</td>
+<td>同じ</td>
+<td>データ管理の画面で、表の中身を Excel に書き出す・Excel から入れ直すこと（09 巻）</td>
 </tr>
 <tr>
-<td>セッション</td>
-<td>ログインした人をサーバーが覚えておく、その人用のメモ。ブラウザは、その番号を Cookie（<code>sessionid</code>）で持つ</td>
+<td>部品の記録（lock）</td>
+<td><code>package-lock.json</code></td>
+<td>画面側の部品の版を、全部書いた物。<code>npm ci</code> は、これのとおりに入れる</td>
 </tr>
 <tr>
-<td>GitHub Actions</td>
-<td>GitHub が、決めたきっかけ（<code>master</code> への push など）で、テストや本番へのデプロイを自動で動かす仕組み（<code>.github/workflows/</code>。09 巻）</td>
-</tr>
-<tr>
-<td>記録（lock）</td>
-<td><code>frontend/package-lock.json</code>。画面の部品を、どの版で入れるかを全部書いた物。<code>npm ci</code> は、これのとおりに入れる</td>
+<td>信頼できる送信元の一覧</td>
+<td><code>CSRF_TRUSTED_ORIGINS</code></td>
+<td>書き込みの頼みを、どの送り元から受け付けてよいかの一覧（D-15・D-16）</td>
 </tr>
 </tbody>
 </table>
-<hr>
+</div>
 <h2 id="2-直すべき所の一覧">2. 直すべき所の一覧</h2>
 <table>
 <thead>
 <tr>
-<th>番号</th>
-<th>急ぐ度</th>
-<th>何が困るか（ひとことで）</th>
+<th>番号・急ぐ度・何が困るか（ひとことで）</th>
 <th>主な場所</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a></td>
-<td>🔴（要相談）</td>
-<td>ログインにパスワードが無い（従業員番号だけ）。一度ログインすると 10 年そのまま</td>
-<td><code>main_views.py</code> 146〜224 行目・<code>settings.py</code> 160〜162 行目</td>
+<td><strong><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a></strong> <span class="tag must">すぐ</span>（やり方は相談） ログインにパスワードが無い（従業員番号だけ）。一度ログインすると 10 年そのまま</td>
+<td><code>main_views.py</code> 146〜191 行目・<code>settings.py</code> 160〜162 行目</td>
 </tr>
 <tr>
-<td><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a></td>
-<td>🔴</td>
-<td>氏名入りの Excel と、<code>media/</code> に入れた Excel が、リポジトリの履歴に残っている</td>
-<td>リポジトリの履歴</td>
+<td><strong><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a></strong> <span class="tag must">すぐ</span> 氏名入りの Excel と、<code>media/</code> に入れた Excel が、保管庫の履歴に残っている</td>
+<td>保管庫の履歴</td>
 </tr>
 <tr>
-<td><a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a></td>
-<td>🟡</td>
-<td>月間・年間の集計で、最初の 1 件の定義 Ver で全部を数える</td>
+<td><strong><a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a></strong> <span class="tag easy">余裕のある時に</span> 月間・年間の集計で、最初の 1 件の定義 Ver で全部を数える</td>
 <td><code>kosu_views.py</code> 1736〜1741 行目</td>
 </tr>
 <tr>
-<td><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a></td>
-<td>🟡</td>
-<td>リポジトリの 1,526 ファイルのうち 1,257（175 MB）が、入れなくてよい物</td>
+<td><strong><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a></strong> <span class="tag easy">余裕のある時に</span> 保管庫の 1,527 ファイルのうち 1,257（175 MB）が、入れなくてよい物</td>
 <td><code>.gitignore</code>・<code>staticfiles/</code> など</td>
 </tr>
 <tr>
-<td><a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a></td>
-<td>🟡</td>
-<td>画面の部品の記録（lock）が、部品の一覧と食い違っている。テストの部品が一覧から抜けた。テスト用の設定に Django-Q の名残</td>
+<td><strong><a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a></strong> <span class="tag easy">余裕のある時に</span> 画面側の部品の記録（lock）が、部品の一覧と食い違っている。確かめ用の部品が一覧から抜けた。確かめ用の設定に Django-Q の名残</td>
 <td><code>frontend/package.json</code>・<code>package-lock.json</code>・<code>test_settings.py</code></td>
 </tr>
 <tr>
-<td><a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a></td>
-<td>🟠</td>
-<td>Django 4.2 はサポートが終わった</td>
+<td><strong><a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a></strong> <span class="tag should">早めに</span> Django 4.2 は、安全の直しが出る期間（サポート）が終わった</td>
 <td><code>requirements.txt</code></td>
 </tr>
 <tr>
-<td><a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a></td>
-<td>🟡</td>
-<td>手元の画面（5173）から書き込むと 403。<code>.env</code> に 1 行足せば直る</td>
+<td><strong><a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a></strong> <span class="tag easy">余裕のある時に</span> 手元の画面（5173 番）から書き込むと 403。<code>.env</code> に 1 行足せば直る</td>
 <td>手元の <code>.env</code>・<code>settings.py</code> 287〜294 行目</td>
 </tr>
 <tr>
-<td><a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a></td>
-<td>🟡</td>
-<td><code>CSRF_TRUSTED_ORIGINS</code> の初めの値に、伏せ字 <code>&lt;本番のホスト名&gt;</code> がそのまま入っている</td>
+<td><strong><a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a></strong> <span class="tag easy">余裕のある時に</span> <code>CSRF_TRUSTED_ORIGINS</code> の初めの値に、伏せ字 <code>&lt;本番のホスト名&gt;</code> がそのまま入っている</td>
 <td><code>settings.py</code> 291 行目</td>
+</tr>
+<tr>
+<td><strong><a href="#66-d-17-ホーム画面に追加の説明書きmanifestが読まれていない">D-17</a></strong> <span class="tag easy">余裕のある時に</span> 「ホーム画面に追加」の説明書き（manifest）を、画面の骨組みが読んでいない</td>
+<td><code>frontend/index.html</code> 3〜7 行目</td>
+</tr>
+<tr>
+<td><strong><a href="#67-d-18-画面側の確かめの-1-つが時々落ちる">D-18</a></strong> <span class="tag easy">余裕のある時に</span> 画面側の確かめの 1 つ（工数の編集の「行削除」）が、時々落ちる。落ちると本番に出ない</td>
+<td><code>KosuEdit.test.tsx</code> 291〜305 行目</td>
 </tr>
 </tbody>
 </table>
-<hr>
 <h2 id="3-直す前の準備">3. 直す前の準備</h2>
 <h3 id="31-今はmaster-に入れると本番に出る">3.1 今は、<code>master</code> に入れると本番に出る</h3>
-<p><code>.github/workflows/master_hozen-kosu-react.yml</code> は、次のように動きます（11 月 25〜27 日の実行の記録を、GitHub の API で読んで確かめた）。</p>
+<p><code>.github/workflows/master_hozen-kosu-react.yml</code>（本番に出す手順書）は、次のように動きます（11 月 25〜27 日の実行の記録を、GitHub の窓口〔API〕で読んで確かめた）。</p>
 <table>
 <thead>
 <tr>
@@ -409,56 +475,113 @@ li, tr { page-break-inside: avoid; }
 </thead>
 <tbody>
 <tr>
-<td><code>master</code> への push</td>
-<td>テスト（アプリ・画面・ビルド）→ <strong>通ったら、そのまま本番に出す</strong></td>
+<td><code>master</code> に送る（push）</td>
+<td>自動の確かめ（裏側・画面側・組み立て〔ビルド〕）→ <strong>通ったら、そのまま本番に出す</strong></td>
 </tr>
 <tr>
-<td><code>master</code> への Pull Request</td>
-<td>テストだけ（本番には出さない）</td>
+<td><code>master</code> への取り込みのお願い</td>
+<td>自動の確かめだけ（本番には出さない）</td>
 </tr>
 <tr>
 <td>Actions の画面の「Run workflow」</td>
-<td>push と同じ（テスト → 本番）</td>
+<td>送った時と同じ（確かめ → 本番）</td>
 </tr>
 </tbody>
 </table>
-<p>11 月 25 日には、テストが落ちた 5 回は本番に出ずに止まり、通った 4 回が本番に出ました。だからこそ、<strong><code>master</code> に直接 push せず、作業用のブランチ → Pull Request（テストが緑になるのを見る）→ <code>master</code></strong> の順にしてください。</p>
-<blockquote>
-<p>📌 <strong>ワークフローは <code>migrate</code> をしません。</strong> モデル（<code>models.py</code>）を変えて新しいマイグレーションを作った時は、本番に出た後に、Azure の SSH（000 巻 §10）で <code>python manage.py showmigrations kosu</code>（どこまで当たっているかを見る）→ <code>python manage.py migrate kosu</code> を打って当てます。当てる前に、本番のデータベースのバックアップを取ります（§3.2）。</p>
-</blockquote>
+<p>11 月 25 日には、自動の確かめが落ちた 5 回は本番に出ずに止まり、通った 4 回が本番に出ました。だからこそ、<strong><code>master</code> に直接送らず、作業用の枝 → 取り込みのお願い（自動の確かめが緑になるのを見る）→ <code>master</code> に合流</strong>（周りの人は「マージ」と呼びます）の順にしてください。</p>
+<figure class="fig"><img src="../assets/fig/15-1.svg" alt="直してから本番に出るまで。手元で、枝を作る・直す・確かめる・記録して送る。GitHub で、取り込みのお願いを出し、確かめが緑なのを見て master に合流すると、確かめが全部通った時だけ本番に出る。最後に本番で確かめる"><figcaption><b>図 15-1</b>直してから本番に出るまで。master に入った物は、確かめが通るとそのまま本番に出る</figcaption></figure>
+
+<p>直し始める時は、次の命令で、手元の <code>master</code> を GitHub と同じにしてから、作業用の枝を作ります。</p>
 <div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">hozen-kosu-React</span>
 <span class="n">git</span> <span class="k">switch</span> <span class="n">master</span>
 <span class="n">git</span> <span class="n">pull</span>
 <span class="n">git</span> <span class="k">switch</span> <span class="n">-c</span> <span class="n">fix</span><span class="p">/</span><span class="n">b23</span>
 </code></pre></div></div>
 
-<blockquote>
-<p>📌 <strong>前任者の PC の作業フォルダ（2026 年 12 月 17 日の時点）:</strong> 作業中のブランチ <code>unify-comments-and-bugfix</code> が GitHub の <code>master</code> と同じ <code>0f85f3c</code> です。手元の <code>master</code> ブランチが古いままのことがあるので、上の <code>git switch master</code> の後に、必ず <code>git pull</code> で GitHub と同じにしてください。</p>
-</blockquote>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cd hozen-kosu-React</code></td>
+<td>保管庫のフォルダに入る</td>
+</tr>
+<tr>
+<td><code>git switch master</code></td>
+<td>手元の <code>master</code> の枝に移る</td>
+</tr>
+<tr>
+<td><code>git pull</code></td>
+<td>GitHub の新しい記録を取ってくる（手元の <code>master</code> を GitHub と同じにする）</td>
+</tr>
+<tr>
+<td><code>git switch -c fix/b23</code></td>
+<td>新しい作業用の枝を作って、そこに移る。<code>fix/b23</code> は名前の見本（B-23 は 12 月 15 日の版で直った）。直す番号に合わせて <code>fix/s6</code> のように付ける</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box memo">
+<p><strong>前任者のパソコンの作業フォルダ（2026 年 12 月 17 日の時点）:</strong> 作業中の枝 <code>unify-comments-and-bugfix</code> が、GitHub の <code>master</code> と同じ <code>0f85f3c</code> です。手元の <code>master</code> の枝が古いままのことがあるので、上の <code>git switch master</code> の後に、必ず <code>git pull</code> で GitHub と同じにしてください。</p>
+</div>
+<div class="box warn">
+<p><strong>本番に出す手順書は、<code>migrate</code> をしません。</strong> 表の形の決まり（周りの人は「モデル」と呼びます。<code>models.py</code>）を変えて、新しい表の形を変える手順書（周りの人は「マイグレーション」と呼びます）を作った時は、本番に出た後に、Azure の SSH（000 巻）で <code>python manage.py showmigrations kosu</code>（どこまで当たっているかを見る）→ <code>python manage.py migrate kosu</code> を打って当てます。当てる前に、本番のデータの置き場（周りの人は「データベース」と呼びます）のバックアップを取ります（<a href="#32-本番のデータを先にバックアップする">3.2</a>）。</p>
+</div>
 <h3 id="32-本番のデータを先にバックアップする">3.2 本番のデータを、先にバックアップする</h3>
 <ul>
-<li><strong>Azure のバックアップ:</strong> 本番のデータベース（Azure Database for PostgreSQL）には、Azure が自動で取るバックアップがあります。何日分残っているか、戻す手順を、前任者に確かめておきます（000 巻 §10）。</li>
-<li><strong>データ管理画面のバックアップ:</strong> 000 巻 §8.2 の 9 種類。ダウンロードしたファイルが Excel で開けるかを、必ず確かめてください。</li>
+<li><strong>Azure のバックアップ:</strong> 本番のデータの置き場（Azure Database for PostgreSQL）には、Azure が自動で取るバックアップがあります。何日分残っているか、戻す手順を、前任者に確かめておきます（000 巻）。</li>
+<li><strong>データ管理の画面のバックアップ:</strong> 000 巻にある 9 種類です（取り方は 09 巻）。ダウンロードしたファイルが Excel で開けるかを、必ず確かめてください。</li>
 </ul>
-<h3 id="33-今のテストの結果を確かめる">3.3 今のテストの結果を確かめる</h3>
+<h3 id="33-今の自動の確かめが通ることを見ておく">3.3 今の自動の確かめが通ることを見ておく</h3>
+<p>直し始める前に、今のコードのままで自動の確かめを流し、全部通ることを見ておきます。</p>
 <div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">test</span> <span class="n">kosu</span> <span class="p">-</span><span class="n">-settings</span><span class="p">=</span><span class="n">hozen_another</span><span class="p">.</span><span class="n">test_settings</span>
 <span class="nb">cd </span><span class="n">frontend</span>
 <span class="n">npm</span> <span class="n">run</span> <span class="n">test</span><span class="p">:</span><span class="n">run</span>
 </code></pre></div></div>
 
-<p>前の版の時（2026 年 11 月 28 日）に流した結果と、今の数は次のとおりです。</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>python manage.py test kosu --settings=hozen_another.test_settings</code></td>
+<td>裏側の自動の確かめを全部流す。<code>--settings=…</code> で、確かめ用の決まり（<code>test_settings.py</code>）を使う</td>
+</tr>
+<tr>
+<td><code>cd frontend</code></td>
+<td>画面側のフォルダに入る</td>
+</tr>
+<tr>
+<td><code>npm run test:run</code></td>
+<td>画面側の自動の確かめを、1 回だけ全部流す</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>アプリの <code>README.md</code> では、裏側の確かめの前に、<code>$env:SECRET_KEY</code>・<code>$env:DEBUG</code>・<code>$env:HELP_PATH</code> の 3 つを決める手順になっています（12 巻『自動の確かめ』）。</p>
+<p>今の版と、この巻の直しを入れた写しで流した結果は、次のとおりです。</p>
 <table>
 <thead>
 <tr>
 <th>どのコード</th>
-<th>アプリのテスト</th>
-<th>画面のテスト</th>
+<th>裏側の自動の確かめ</th>
+<th>画面側の自動の確かめ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td><code>0f85f3c</code>（今の <code>master</code>）</td>
-<td>350 個（数えた。今回は流していない。GitHub Actions で確かめる）</td>
+<td>350 個 全部 OK（12 月 19 日に流した。<code>Ran 350 tests</code>・<code>OK</code>）</td>
 <td>534 個</td>
 </tr>
 <tr>
@@ -468,24 +591,23 @@ li, tr { page-break-inside: avoid; }
 </tr>
 </tbody>
 </table>
-<p><strong>テストが落ちたら、それは自分の直しのせいです。</strong></p>
-<blockquote>
-<p>💡 <strong>Node.js 25 以上で画面のテストを流すと、<code>localStorage.getItem is not a function</code> で 50 個ほど余計に落ちます。</strong> GitHub Actions と同じ Node.js 22 を使うか、<code>$env:NODE_OPTIONS = "--no-experimental-webstorage"</code> としてから流してください。</p>
-</blockquote>
+<p><strong>自動の確かめが落ちたら、それは自分の直しのせいです。</strong></p>
+<div class="box tip">
+<p>Node.js 25 以上で画面側の確かめを流すと、<code>localStorage.getItem is not a function</code> で 51 個が余計に落ちます。GitHub Actions と同じ Node.js 22 を使うか、<code>$env:NODE_OPTIONS = "--no-experimental-webstorage"</code> としてから流してください（12 月 19 日に、こうして流すと 534 個全部通ることを確かめた。12 巻）。</p>
+</div>
 <h3 id="34-1-つ直したらすぐ確かめてコミットする">3.4 1 つ直したら、すぐ確かめて、コミットする</h3>
 <ul>
-<li>1 つの番号（例: <a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>）を直したら、テストを流し、手元でその画面を動かしてから、コミットします。</li>
-<li>コミットのメッセージに番号を書きます（例: <code>B-16: 月間・年間の集計を、工数データごとの定義 Ver で数える</code>）。今の履歴は、ほとんどのメッセージが「バグ修正」なので、後から何を直したかを探せません。</li>
-<li>いくつもの番号を 1 つのコミットに混ぜないでください。</li>
-<li>テストを足す時は、そのテストが確かめるコードの直しと、同じコミット（または同じ Pull Request）に入れます。テストだけを先に入れると、<code>master</code> のテストが落ち、本番に出せなくなります。</li>
+<li>1 つの番号（例: <a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>）を直したら、自動の確かめを流し、手元でその画面を動かしてから、記録します。</li>
+<li>記録の説明（メッセージ）に、番号を書きます（例: <code>B-16: 月間・年間の集計を、工数データごとの定義 Ver で数える</code>）。今の履歴は、ほとんどの説明が「バグ修正」なので、後から何を直したかを探せません。</li>
+<li>いくつもの番号を、1 つの記録に混ぜないでください。</li>
+<li>自動の確かめを足す時は、その確かめが見るコードの直しと、同じ記録（または同じ取り込みのお願い）に入れます。確かめだけを先に入れると、<code>master</code> の確かめが落ち、本番に出せなくなります。</li>
 </ul>
-<hr>
 <h2 id="4-安全の問題s">4. 安全の問題（S）</h2>
 <h3 id="41-s-6-ログインにパスワードが無い従業員番号だけ">4.1 S-6 ログインにパスワードが無い（従業員番号だけ）</h3>
-<p>🔴 すぐ（ただし、やり方は決める必要がある） ／ 📖 コードから</p>
-<p><strong>どこ:</strong> <code>kosu/views/main_views.py</code> 146〜224 行目（<code>Login</code>）、<code>hozen_another/settings.py</code> 160〜162 行目（<code>SESSION_COOKIE_AGE = 315360000</code> ＝ 10 年）、<code>main_views.py</code> 300〜302 行目あたり（ヘルプの初期化で作る従業員番号 <code>12345</code> の管理者。<code>Help</code> の中）</p>
-<p><strong>今:</strong> 人員の表にある従業員番号を入れれば、その人としてログインできます（000 巻 §2.2）。管理者の番号を知っていれば、管理者として入れます。一度ログインすると、10 年間ログインしたままです。</p>
-<p><strong>何が困るか:</strong> 従業員番号は、名札・書類・メールなどで、ほかの人も知っている物です。共用の PC では、前の人のログインがそのまま残ります。</p>
+<p><span class="tag must">すぐ</span>（ただし、やり方は決める必要がある） <span class="tag info">コードから</span></p>
+<p><strong>どこ:</strong> <code>kosu/views/main_views.py</code> 146〜191 行目（<code>Login</code>）、<code>hozen_another/settings.py</code> 160〜162 行目（<code>SESSION_COOKIE_AGE = 315360000</code> ＝ 10 年）、<code>main_views.py</code> 300〜302 行目あたり（ヘルプの初めに戻す操作で作る、従業員番号 <code>12345</code> の管理者。<code>Help</code> の中）</p>
+<p><strong>今:</strong> 人員の表にある従業員番号を入れれば、その人としてログインできます（000 巻）。管理者の番号を知っていれば、管理者として入れます。一度ログインすると、10 年間ログインしたままです。</p>
+<p><strong>何が困るか:</strong> 従業員番号は、名札・書類・メールなどで、ほかの人も知っている物です。共用のパソコンでは、前の人のログインがそのまま残ります。</p>
 <p><strong>直し方（どれにするかは、前任者・会社の IT 担当と決める）:</strong></p>
 <table>
 <thead>
@@ -497,86 +619,137 @@ li, tr { page-break-inside: avoid; }
 </thead>
 <tbody>
 <tr>
-<td>A（おすすめ）</td>
-<td><strong>会社の Microsoft アカウント（Entra ID）でサインインする。</strong> Azure App Service の「認証」という機能を有効にすると、アプリの手前で Microsoft のサインインを求めるようになる。アプリは、サインインした人の名前（メールアドレスなど）を、<code>X-MS-CLIENT-PRINCIPAL-NAME</code> という見出しで受け取れるので、人員の表にその列を足して結び付ける</td>
+<td>A</td>
+<td><strong>（おすすめ）会社の Microsoft アカウント（Entra ID）でサインインする。</strong> Azure App Service の「認証」という仕組みをオンにすると、アプリの手前で Microsoft のサインインを求めるようになる。アプリは、サインインした人の名前（メールアドレスなど）を、<code>X-MS-CLIENT-PRINCIPAL-NAME</code> という見出しで受け取れるので、人員の表にその列を足して結び付ける</td>
 <td>会社の Entra ID の管理者の協力が要る。アプリの直しは中くらい</td>
 </tr>
 <tr>
 <td>B</td>
-<td><strong>パスワードを足す。</strong> 人員の表に <code>password</code> の列を足し（Django の <code>make_password</code> で、元に戻せない形にして保存）、ログインで <code>check_password</code> で比べる。初めのパスワードの配り方と、変える画面を作る</td>
+<td><strong>パスワードを足す。</strong> 人員の表に <code>password</code> の列を足し（Django の <code>make_password</code> で、元に戻せない形にしてしまう）、ログインで <code>check_password</code> を使って比べる。初めのパスワードの配り方と、変える画面を作る</td>
 <td>中くらい。<code>migrate</code> が要る</td>
 </tr>
 <tr>
-<td>C（すぐできる最低限）</td>
-<td>セッションを短くする（下）。ヘルプの初期化で作る <code>12345</code> を、すぐ消す決まりにする</td>
+<td>C</td>
+<td><strong>（すぐできる最低限）</strong> ログインの覚え書き（周りの人は「セッション」と呼びます）を短くする（下）。ヘルプの初めに戻す操作で作る <code>12345</code> を、すぐ消す決まりにする</td>
 <td>小さい</td>
 </tr>
 </tbody>
 </table>
-<p>C は、A・B のどちらにするにしても先にやっておけます。セッションの長さは、勤務の長さに合わせて、使う人と決めてください（例は 12 時間。毎日ログインし直すことになります）。</p>
-<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 160〜162 行目（セッションの有効期間）</p>
-<p>今:</p>
+<p>C は、A・B のどちらにするにしても、先にやっておけます。ログインの覚え書きの長さは、勤務の長さに合わせて、使う人と決めてください（例は 12 時間。毎日ログインし直すことになります）。</p>
+<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 160〜162 行目（ログインの覚え書きの長さ）。今は、次のとおりです。</p>
+<div class="code-title">hozen_another/settings.py（160〜162 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># セッションCookieの有効期間（秒）</span>
 <span class="c1">#   315,360,000秒 = 3,650日（約10年）。実質的に「ログアウトするまでログイン状態を保つ」設定</span>
 <span class="n">SESSION_COOKIE_AGE</span> <span class="o">=</span> <span class="mi">315360000</span>
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の 3 行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># セッションCookieの有効期間（秒）</span>
 <span class="c1">#   60秒 × 60分 × 12時間 = 12時間。勤務が終わる頃には切れ、次の勤務でログインし直す</span>
 <span class="c1">#   （前は 10 年＝ログアウトしない限りずっとログインしたままで、共用の PC では他人に使われやすかった）</span>
 <span class="n">SESSION_COOKIE_AGE</span> <span class="o">=</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">60</span> <span class="o">*</span> <span class="mi">12</span>
 </code></pre></div></div>
 
-<p><strong>直ったかの確かめ方:</strong> ログインして、開発者ツールの「Application」→「Cookies」で、<code>sessionid</code> の「Expires」が 12 時間後になっていること。</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SESSION_COOKIE_AGE</code></td>
+<td>ログインの覚え書きを、何秒で切れるようにするか</td>
+</tr>
+<tr>
+<td><code>60 * 60 * 12</code></td>
+<td>60 秒 × 60 分 × 12 時間（43,200 秒）。<code>*</code> はかけ算。前は <code>315360000</code>（約 10 年）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box check">
+<p>ログインして、ブラウザの開発者ツール（<kbd>F12</kbd>）の「Application」→「Cookies」を開きます。<code>sessionid</code> の「Expires」が 12 時間後になっていれば、直っています。</p>
+</div>
 <h3 id="42-s-9-リポジトリの履歴に残っている-excel">4.2 S-9 リポジトリの履歴に残っている Excel</h3>
-<p>🔴 すぐ ／ 📖 コードから（ファイルの見出しと行数だけ確かめた）</p>
-<p><strong>どこ:</strong> リポジトリの履歴（今のファイルには無い）</p>
+<p><span class="tag must">すぐ</span> <span class="tag info">コードから</span>（ファイルの見出しと行数だけ確かめた）</p>
+<p><strong>どこ:</strong> 保管庫の履歴（今のファイルには無い）</p>
 <p><strong>今:</strong></p>
 <ul>
-<li>氏名入りのバックアップの Excel 5 つ（リポジトリの直下・2026 年 4 月 17 日の物）は、9 月 3 日のコミット <code>ea674d4</code> で消されました。<strong>ただし、それより前のコミットには残っています。</strong></li>
-<li>11 月 11 日の <code>dffdeaf</code> で <code>media/新規 Microsoft Excel ワークシート.xlsx</code> が、11 月 12 日の <code>aee68fa</code> で名前を変えた <code>media/123.xlsx</code> が入り、11 月 16 日の <code>7b4810f</code> で消されました。<strong>この 2 つのコミットにも残っています。</strong> <code>aee68fa</code> の物は、壊れずに記録されていて、Excel として開けます。</li>
+<li>氏名入りのバックアップの Excel 5 つ（保管庫のいちばん上・2026 年 4 月 17 日の物）は、9 月 3 日の記録 <code>ea674d4</code> で消されました。<strong>ただし、それより前の記録には残っています。</strong></li>
+<li>11 月 11 日の <code>dffdeaf</code> で <code>media/新規 Microsoft Excel ワークシート.xlsx</code> が、11 月 12 日の <code>aee68fa</code> で名前を変えた <code>media/123.xlsx</code> が入り、11 月 16 日の <code>7b4810f</code> で消されました。<strong>この 2 つの記録にも残っています。</strong> <code>aee68fa</code> の物は、壊れずに記録されていて、Excel として開けます。</li>
 </ul>
 <p>履歴を見られる人は、だれでも、これらの Excel を取り出せます。</p>
 <p><strong>直し方:</strong></p>
+<div class="steps">
 <ol>
-<li><strong>GitHub で、リポジトリを見られる人の範囲を確かめます。</strong> リポジトリの Settings → General のいちばん下（Danger Zone）の「Change repository visibility」に、今の範囲が出ます。だれでも見られる（Public）なら、組織の管理者と相談して、Private にします。</li>
+<li><strong>GitHub で、保管庫を見られる人の範囲を確かめます。</strong> 保管庫の Settings → General のいちばん下（Danger Zone）の「Change repository visibility」に、今の範囲が出ます。だれでも見られる（Public）なら、組織の管理者と相談して、Private にします。</li>
 <li>会社の決まり（個人情報・社内の情報の扱い）に従って、担当の人に知らせます。</li>
 <li>11 月 11・12 日に <code>media/</code> に入れた Excel が何のファイルで、会社の外に出てよい物かを、前任者に確かめます。出てはいけない物なら、2 の連絡に含めます。</li>
-<li><strong>履歴からも消すか</strong> を決めます（4 月の Excel 5 つと、3 の Excel）。消すなら、GitHub の説明「Removing sensitive data from a repository」の手順（<code>git filter-repo</code> という道具を使う）に従います。履歴を書き換えると、全員が clone し直す必要があり、GitHub Actions の実行の記録とも合わなくなります。<strong>必ず前任者・組織の管理者と相談し、時間を決めてから</strong> やります。</li>
-<li>これからは、データ管理画面でダウンロードしたバックアップや、作業用の Excel を、<strong>リポジトリのフォルダの中に保存しない</strong> でください。<code>media/</code> も <code>.gitignore</code> に入れます（<a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a>）。</li>
+<li><strong>履歴からも消すか</strong> を決めます（4 月の Excel 5 つと、3 の Excel）。消すなら、GitHub の説明「Removing sensitive data from a repository」の手順（<code>git filter-repo</code> という道具を使う）に従います。</li>
+<li>これからは、データ管理の画面でダウンロードしたバックアップや、作業用の Excel を、<strong>保管庫のフォルダの中にしまわない</strong> でください。<code>media/</code> も <code>.gitignore</code> に入れます（<a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a>）。</li>
 </ol>
-<hr>
+</div>
+<div class="box danger">
+<p><strong>履歴を書き換えると、全員が保管庫の写しを作り直す必要があり、GitHub Actions の実行の記録とも合わなくなります。</strong> 必ず前任者・組織の管理者と相談し、時間を決めてからやります。</p>
+</div>
 <h2 id="5-不具合b">5. 不具合（B）</h2>
 <h3 id="51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">5.1 B-16 月間・年間の集計で、最初の 1 件の定義 Ver で全部を数える</h3>
-<p>🟡 余裕のある時に ／ 📖 コードから</p>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">コードから</span></p>
 <p><strong>どこ:</strong> <code>kosu/views/kosu_views.py</code> 1736〜1741 行目（<code>KosuTotal.post</code>）、<code>frontend/src/KosuPage/KosuTotal.tsx</code></p>
 <p><strong>今:</strong> 月間・年間の集計では、期間の中の工数を、最初の 1 件の定義 Ver の工数区分名で数えます。途中で定義の Ver を変えた月は、区分の記号（A・B…）が同じでも中身の違う物を、同じ区分として足してしまいます。</p>
-<p><strong>直し方（まず、気付けるようにする）:</strong> 期間の中に違う Ver が混ざっている時は、サーバーが注意の文（<code>warning</code>）を返し、集計の画面に出します。Ver ごとに分けて数えるかどうかは、使う人と決めてください。</p>
-<p>① サーバー（<code>kosu_views.py</code>）の 3 か所:</p>
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1696 行目（KosuTotal.post）</p>
-<p>今:</p>
+<p><strong>直し方（まず、気付けるようにする）:</strong> 期間の中に違う Ver が混ざっている時は、裏側が注意の文（<code>warning</code>）を返し、集計の画面に出します。Ver ごとに分けて数えるかどうかは、使う人と決めてください。</p>
+<p>直す場所は、裏側の <code>kosu_views.py</code> に 3 か所、画面側の <code>KosuTotal.tsx</code> に 2 か所の、合わせて 5 か所です。同じファイルの中は、行番号がずれないように、下の場所から直すと楽です（<a href="#12-今と直した後の読み方">1.2</a>）。</p>
+<p><strong>① 裏側（<code>kosu_views.py</code>）の 1 か所目:</strong> <code>kosu/views/kosu_views.py</code> の 1696 行目（<code>KosuTotal.post</code> の初め）。今は、次のとおりです。</p>
+<div class="code-title">kosu/views/kosu_views.py（1696 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
 </code></pre></div></div>
 
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>.user</code></strong>（Django）: <code>request.user</code> は、今ログインしている人。このアプリでは、<code>kosu/permissions.py</code> の <code>LoginNoAuthentication</code> が、セッションの従業員番号（<code>login_No</code>）から探した人員データ（<code>member</code>）を入れます。ログインしていない時は <code>None</code> です（<code>settings.py</code> の <code>UNAUTHENTICATED_USER</code>）。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request.user</code></td>
+<td>今ログインしている人。このアプリでは、<code>kosu/permissions.py</code> の <code>LoginNoAuthentication</code> が、ログインの覚え書きの従業員番号（<code>login_No</code>）から探した人員のデータ（<code>member</code>）を入れる。ログインしていない時は <code>None</code>（<code>settings.py</code> の <code>UNAUTHENTICATED_USER</code>）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">member_data</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">user</span>
     <span class="c1"># 画面に出す注意（違う Ver が混ざっている時だけ入れる）</span>
     <span class="n">warning</span> <span class="o">=</span> <span class="kc">None</span>
 </code></pre></div></div>
 
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1736〜1741 行目（KosuTotal.post の中ほど）</p>
-<p>今:</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>warning = None</code></td>
+<td>画面に出す注意の文を入れておく入れ物。初めは空（<code>None</code>）で、違う Ver が混ざっている時だけ文を入れる</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>② 裏側の 2 か所目:</strong> <code>kosu/views/kosu_views.py</code> の 1736〜1741 行目（<code>KosuTotal.post</code> の中ほど）。今は、次のとおりです。</p>
+<div class="code-title">kosu/views/kosu_views.py（1736〜1741 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="k">else</span><span class="p">:</span>
       <span class="n">first_kosu_with_def</span> <span class="o">=</span> <span class="n">kosu_data</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">def_ver2__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">def_ver2__exact</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
       <span class="k">if</span> <span class="n">first_kosu_with_def</span><span class="p">:</span>
@@ -585,17 +758,31 @@ li, tr { page-break-inside: avoid; }
         <span class="n">def_ver_to_filter</span> <span class="o">=</span> <span class="n">def_ver_session</span>
 </code></pre></div></div>
 
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>.exclude()</code></strong>（Django）: 問い合わせから、条件に合う行を除くメソッド（<code>filter</code> の逆）。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.exclude(def_ver2__isnull=True)</code></td>
+<td>条件に合う行を除く（<code>filter</code> の逆）。ここでは、定義の Ver 名が入っていない工数を除く</td>
+</tr>
+<tr>
+<td><code>.order_by('id').first()</code></td>
+<td>入れた順に並べて、最初の 1 件を取る</td>
+</tr>
+<tr>
+<td><code>def_ver_to_filter = first_kosu_with_def.def_ver2</code></td>
+<td>最初の 1 件の Ver 名で、期間の全部を数えることになる（これが B-16）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="k">else</span><span class="p">:</span>
       <span class="n">first_kosu_with_def</span> <span class="o">=</span> <span class="n">kosu_data</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">def_ver2__isnull</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">exclude</span><span class="p">(</span><span class="n">def_ver2__exact</span><span class="o">=</span><span class="s1">&#39;&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">&#39;id&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
       <span class="k">if</span> <span class="n">first_kosu_with_def</span><span class="p">:</span>
@@ -609,19 +796,33 @@ li, tr { page-break-inside: avoid; }
         <span class="n">warning</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">&#39;この期間には </span><span class="si">{</span><span class="n">ver_count</span><span class="si">}</span><span class="s1"> 種類の工数区分定義Verの工数が混ざっています。区分ごとの合計は「</span><span class="si">{</span><span class="n">def_ver_to_filter</span><span class="si">}</span><span class="s1">」の区分名で数えています。&#39;</span>
 </code></pre></div></div>
 
-<!-- first-use -->
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.values('def_ver2')</code></td>
+<td>行を、決めた列だけのひとまとめの値で受け取る。ここでは、定義の Ver 名の列だけを取り出す</td>
+</tr>
+<tr>
+<td><code>.distinct().count()</code></td>
+<td>重なった値を 1 つにして（<code>.distinct</code>）、何種類あるかを数える（<code>.count</code>）</td>
+</tr>
+<tr>
+<td><code>if ver_count &gt; 1:</code></td>
+<td>2 種類以上混ざっている時だけ、注意の文を作る</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>③ 裏側の 3 か所目:</strong> <code>kosu/views/kosu_views.py</code> の 1760〜1766 行目（<code>KosuTotal.post</code> の最後）。今は、次のとおりです。</p>
+<div class="code-title">kosu/views/kosu_views.py（1760〜1766 行目）</div>
 
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
-<ul>
-<li><strong><code>.values()</code></strong>（Django）: 行を、モデルではなく、決めた列だけの辞書で受け取るメソッド。<code>kosu_data.values('def_ver2').distinct()</code> は、工数データから定義の Ver 名の列だけを取り出し、重なりを除く書き方です。</li>
-<li><strong><code>.distinct()</code></strong>（Django）: 問い合わせの結果から、重なった値を 1 つにするメソッド。<code>.values_list('def_ver2', flat=True).distinct()</code> は、使われている定義の Ver 名を、重ならないように並べます。</li>
-</ul>
-</blockquote>
-<!-- /first-use -->
-
-<p><strong>場所:</strong> <code>kosu/views/kosu_views.py</code> の 1760〜1766 行目（KosuTotal.post の最後）</p>
-<p>今:</p>
 <div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
       <span class="s1">&#39;member_data&#39;</span><span class="p">:</span> <span class="n">member_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
       <span class="s1">&#39;kosu_data&#39;</span><span class="p">:</span> <span class="n">kosu_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
@@ -631,7 +832,7 @@ li, tr { page-break-inside: avoid; }
     <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">response_data</span><span class="p">)</span>
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="n">response_data</span> <span class="o">=</span> <span class="p">{</span>
       <span class="s1">&#39;member_data&#39;</span><span class="p">:</span> <span class="n">member_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
       <span class="s1">&#39;kosu_data&#39;</span><span class="p">:</span> <span class="n">kosu_serializer</span><span class="o">.</span><span class="n">data</span><span class="p">,</span>
@@ -643,25 +844,62 @@ li, tr { page-break-inside: avoid; }
     <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">response_data</span><span class="p">)</span>
 </code></pre></div></div>
 
-<p>② 画面（<code>KosuTotal.tsx</code>）の 2 か所:</p>
-<p><strong>場所:</strong> <code>frontend/src/KosuPage/KosuTotal.tsx</code> の 79〜80 行目（ApiResponseData）</p>
-<p>今:</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>if warning:</code></td>
+<td>注意の文がある時だけ、次の行をする</td>
+</tr>
+<tr>
+<td><code>response_data['warning'] = warning</code></td>
+<td>返事に <code>warning</code> を足す。注意が無い時の返事は、今と同じ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>④ 画面側（<code>KosuTotal.tsx</code>）の 1 か所目:</strong> <code>frontend/src/KosuPage/KosuTotal.tsx</code> の 79〜80 行目（<code>ApiResponseData</code>。裏側から届く返事の形）。今は、次のとおりです。</p>
+<div class="code-title">frontend/src/KosuPage/KosuTotal.tsx（79〜80 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="nx">session_day</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// 基準となる就業日（&quot;YYYY-MM-DD&quot;）</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="nx">session_day</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// 基準となる就業日（&quot;YYYY-MM-DD&quot;）</span>
 <span class="w">  </span><span class="nx">warning?</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">;</span><span class="w"> </span><span class="c1">// 注意（期間の中に違う工数区分定義Verの工数が混ざっている時だけ届く）</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<p><strong>場所:</strong> <code>frontend/src/KosuPage/KosuTotal.tsx</code> の 461 行目（工数MENU のリンクの後ろ）</p>
-<p>今:</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>warning?: string;</code></td>
+<td>返事に <code>warning</code>（文字）が入ることがある、と書き足す。<code>?</code> は「無いこともある」の印</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>⑤ 画面側の 2 か所目:</strong> <code>frontend/src/KosuPage/KosuTotal.tsx</code> の 461 行目（工数MENU のリンクの後ろ）。今は、次のとおりです。</p>
+<div class="code-title">frontend/src/KosuPage/KosuTotal.tsx（461 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
 <span class="w">      </span><span class="p">{</span><span class="cm">/* 注意: 期間の中に違う工数区分定義Verの工数が混ざっている時だけ、サーバーから届いた文を出す */</span><span class="p">}</span>
 <span class="w">      </span><span class="p">{</span><span class="nx">apiData</span><span class="p">.</span><span class="nx">warning</span><span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span><span class="p">(</span>
@@ -669,18 +907,39 @@ li, tr { page-break-inside: avoid; }
 <span class="w">      </span><span class="p">)}</span>
 </code></pre></div></div>
 
-<p><strong>直ったかの確かめ方:</strong> 手元で、同じ月に 2 つの Ver で工数を入れ、月間の集計を開くと、注意の文が出ること。Ver が 1 つだけの月には出ないこと。</p>
-<hr>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>{apiData.warning &amp;&amp; ( … )}</code></td>
+<td><code>warning</code> が届いた時だけ、かっこの中の物を画面に出す</td>
+</tr>
+<tr>
+<td><code>&lt;div role="alert"&gt;</code></td>
+<td>注意の文を出す箱。<code>role="alert"</code> は、画面を読み上げる道具にも「注意」だと伝える印</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box check">
+<p>手元で、同じ月に 2 つの Ver で工数を入れ、月間の集計を開くと、注意の文が出ること。Ver が 1 つだけの月には出ないこと。</p>
+</div>
 <h2 id="6-開発運用の整理d">6. 開発・運用の整理（D）</h2>
 <h3 id="61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">6.1 D-3 リポジトリに、入れなくてよい物が 1,257 ファイル（175 MB）ある</h3>
-<p>🟡 余裕のある時に ／ ✅ 数えた</p>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">数えた</span></p>
 <p><strong>どこ:</strong> <code>.gitignore</code>（11 行）と、下の表のファイル</p>
-<p><strong>今:</strong> <code>0f85f3c</code> のリポジトリは 1,527 ファイル・182 MB です。そのうち、次の物は、作り直せる・動かすと増える・人の PC の物で、リポジトリに入れなくてよい物です。</p>
+<p><strong>今:</strong> <code>0f85f3c</code> の保管庫は、1,527 ファイル・182 MB です。そのうち、次の物は、作り直せる・動かすと増える・人のパソコンの物で、保管庫に入れなくてよい物です。</p>
 <table>
 <thead>
 <tr>
 <th>物</th>
-<th>ファイル数</th>
+<th>数</th>
 <th>大きさ</th>
 <th>何か</th>
 </tr>
@@ -689,52 +948,53 @@ li, tr { page-break-inside: avoid; }
 <tr>
 <td><code>staticfiles/</code></td>
 <td>1,035</td>
-<td>124.2 MB</td>
+<td>124.2&nbsp;MB</td>
 <td><code>collectstatic</code> の結果。Actions が毎回作り直す</td>
 </tr>
 <tr>
 <td><code>frontend/node-v22.17.1-linux-x64.tar.xz</code></td>
 <td>1</td>
-<td>29.1 MB</td>
+<td>29.1&nbsp;MB</td>
 <td>Linux 用の Node.js の一式。どこからも使っていない</td>
 </tr>
 <tr>
 <td><code>.vs/</code></td>
 <td>13</td>
-<td>8.6 MB</td>
-<td>Visual Studio の作業用のファイル（コードの索引のデータベースも入っている）</td>
+<td>8.6&nbsp;MB</td>
+<td>Visual Studio の作業用のファイル（コードの索引をしまうファイルも入っている）</td>
 </tr>
 <tr>
-<td><code>node_modules/</code>（リポジトリの直下）</td>
+<td><code>node_modules/</code>（保管庫のいちばん上）</td>
 <td>171</td>
-<td>6.2 MB</td>
-<td>直下で <code>npm install</code> した時の物（画面の部品は <code>frontend/</code> にある）</td>
+<td>6.2&nbsp;MB</td>
+<td>いちばん上で <code>npm install</code> した時の物（画面側の部品は <code>frontend/</code> にある）</td>
 </tr>
 <tr>
 <td><code>frontend/build/</code></td>
 <td>16</td>
-<td>3.7 MB</td>
-<td>画面のビルドの結果。Actions が毎回作り直す</td>
+<td>3.7&nbsp;MB</td>
+<td>画面側の組み立ての結果。Actions が毎回作り直す</td>
 </tr>
 <tr>
 <td><code>frontend/dist/</code></td>
 <td>16</td>
-<td>3.7 MB</td>
-<td>9 月に Vite が出力先を決める前のビルドの結果</td>
+<td>3.7&nbsp;MB</td>
+<td>9 月に、Vite の組み立ての出し先を決める前の結果</td>
 </tr>
 <tr>
-<td><code>.coverage</code>・<code>web_console.log</code>・<code>frontend/package.json.save</code>・直下の <code>package.json</code>・<code>package-lock.json</code></td>
+<td><code>.coverage</code>・<code>web_console.log</code>・<code>frontend/package.json.save</code>・いちばん上の <code>package.json</code>・<code>package-lock.json</code></td>
 <td>5</td>
-<td>0.1 MB</td>
-<td>テストの記録・ログ（<code>web_console.log</code> は 11 月 26 日に空にされたが、記録には入ったまま）・エディターの控え・直下の部品の一覧</td>
+<td>0.1&nbsp;MB</td>
+<td>自動の確かめの記録・動いた記録（<code>web_console.log</code> は 11 月 26 日に空にされたが、記録には入ったまま）・エディターの控え・いちばん上の部品の一覧</td>
 </tr>
 </tbody>
 </table>
-<p><strong>何が困るか:</strong> clone に時間がかかり、ビルドの結果をだれかが作り直してコミットするたびに、変わっていない所まで差分に出ます。デプロイの zip にも全部入るので、<code>web_console.log</code>（今は空）は、デプロイのたびに本番のログを空のファイルで上書きします（管理者のログの画面から、前のログが消える）。</p>
+<p><strong>何が困るか:</strong> 保管庫の写しを作る（周りの人は「clone」と呼びます）のに、時間がかかります。組み立ての結果を、だれかが作り直して記録するたびに、変わっていない所まで違いに出ます。本番に出す時の zip にも全部入るので、<code>web_console.log</code>（今は空）は、本番に出すたびに、本番の動いた記録を空のファイルで上書きします（管理者の画面で見る記録から、前の記録が消える）。</p>
 <p><strong>直し方:</strong></p>
-<p>① <code>.gitignore</code> を、次に置き換えます。</p>
-<p><strong>場所:</strong> <code>.gitignore</code> の 1〜11 行目（.gitignore 全体）</p>
-<p>今:</p>
+<p><strong>① <code>.gitignore</code> を、次に置き換えます。</strong></p>
+<p><strong>場所:</strong> <code>.gitignore</code> の 1〜11 行目（<code>.gitignore</code> の全部）。今は、次のとおりです。</p>
+<div class="code-title">.gitignore（1〜11 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>.env
 **/__pycache__/
 *.py[cod]
@@ -748,7 +1008,7 @@ node_modules/
 frontend/node_modules/  
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>.env
 **/__pycache__/
 *.py[cod]
@@ -773,44 +1033,97 @@ media/
 *.save
 </code></pre></div></div>
 
-<p>② 記録から外します（手元のファイルは消えません）。</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#</code> で始まる行</td>
+<td>説明書き。動きには関係しない</td>
+</tr>
+<tr>
+<td><code>.vs/</code>・<code>.coverage</code></td>
+<td>Visual Studio の作業用のフォルダと、自動の確かめの結果のファイルを、記録しない</td>
+</tr>
+<tr>
+<td><code>frontend/build/</code>・<code>frontend/dist/</code>・<code>staticfiles/</code></td>
+<td>組み立ての結果。GitHub Actions が毎回作り直すので、記録しない</td>
+</tr>
+<tr>
+<td><code>web_console.log*</code></td>
+<td>動いた記録。<code>*</code> は「後ろに何が付いてもよい」の印で、<code>web_console.log.1</code> も入る</td>
+</tr>
+<tr>
+<td><code>media/</code></td>
+<td>バックアップの Excel などを置くフォルダ</td>
+</tr>
+<tr>
+<td><code>*.save</code></td>
+<td>エディターが残す控えのファイル</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>② 記録から外します（手元のファイルは消えません）。</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">git</span> <span class="nb">rm </span><span class="n">-r</span> <span class="p">-</span><span class="n">-cached</span> <span class="n">staticfiles</span> <span class="n">frontend</span><span class="p">/</span><span class="n">build</span> <span class="n">frontend</span><span class="p">/</span><span class="n">dist</span> <span class="n">node_modules</span> <span class="p">.</span><span class="n">vs</span>
 <span class="n">git</span> <span class="nb">rm </span><span class="p">-</span><span class="n">-cached</span> <span class="p">.</span><span class="n">coverage</span> <span class="n">web_console</span><span class="p">.</span><span class="n">log</span> <span class="n">package</span><span class="p">.</span><span class="n">json</span> <span class="n">package-lock</span><span class="p">.</span><span class="n">json</span> <span class="n">frontend</span><span class="p">/</span><span class="n">package</span><span class="p">.</span><span class="n">json</span><span class="p">.</span><span class="n">save</span> <span class="s2">&quot;frontend/node-v22.17.1-linux-x64.tar.xz&quot;</span>
 <span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">&quot;D-3: ビルドの結果・作業用のファイルをリポジトリから外す&quot;</span>
 </code></pre></div></div>
 
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>git rm -r --cached staticfiles …</code></td>
+<td>書いたフォルダを、Git の記録から外す。<code>-r</code> は「フォルダの中を全部」、<code>--cached</code> は「手元のファイルは残す」の印</td>
+</tr>
+<tr>
+<td><code>git rm --cached .coverage …</code></td>
+<td>書いたファイルを、Git の記録から外す（手元には残る）</td>
+</tr>
+<tr>
+<td><code>git commit -m "…"</code></td>
+<td>ここまでの変更を、説明を付けて記録する</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box memo">
 <ul>
-<li><strong><code>git rm -r</code></strong>（Git）: <code>git rm</code> の <code>-r</code> は、フォルダの中を全部、という指定です。<code>git rm -r --cached staticfiles</code> は、<code>staticfiles</code> フォルダの中を全部、Git の記録から外します（手元のファイルは残る）。</li>
+<li><code>frontend/build/</code> を外しても、Actions は組み立ててから zip を作るので、本番は変わりません。手元で <code>python manage.py runserver</code> だけで画面を見る時は、先に <code>cd frontend</code> → <code>npm run build</code> が要ります（ふだんの作業は <code>npm start</code>。Vite が <code>/api</code> を Django へ中継する）。</li>
+<li>履歴の中の大きなファイルは、外しても残ります（保管庫の大きさは減りません）。減らしたい時は、<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a> の 4 と一緒に考えます。</li>
 </ul>
-</blockquote>
-<!-- /first-use -->
-
-<blockquote>
-<ul>
-<li><code>frontend/build/</code> を外しても、Actions はビルドしてから zip を作るので、本番には影響しません。手元で <code>python manage.py runserver</code> だけで画面を見る時は、先に <code>cd frontend</code> → <code>npm run build</code> が要ります（ふだんの開発は <code>npm start</code>。Vite が <code>/api</code> を Django へ中継する）。</li>
-<li>履歴の中の大きなファイルは、外しても残ります（リポジトリの大きさは減りません）。減らしたい時は、<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a> の 4 と一緒に考えます。</li>
-</ul>
-</blockquote>
-<p><strong>直ったかの確かめ方:</strong> <code>git ls-files | Measure-Object -Line</code> が 270 行くらいになること。Pull Request の Actions の <code>test</code> が緑になること。</p>
+</div>
+<div class="box check">
+<p><code>git ls-files | Measure-Object -Line</code> が 270 行くらいになること。取り込みのお願いの Actions の <code>test</code> が緑になること。</p>
+</div>
 <h3 id="62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">6.2 D-7 画面の部品の記録（lock）が、部品の一覧と食い違っている</h3>
-<p>🟡 余裕のある時に ／ ✅ 手元で確かめた</p>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">手元で確かめた</span></p>
 <p><strong>どこ:</strong> <code>frontend/package.json</code> 29〜49 行目、<code>frontend/package-lock.json</code>、<code>hozen_another/test_settings.py</code> 13 行目・35〜46 行目</p>
 <p><strong>今:</strong></p>
 <ul>
-<li>11 月 25 日に、<code>package.json</code> から使っていない部品が外されましたが、記録（<code>package-lock.json</code>）は作り直されていません。✅ 記録のいちばん上（<code>packages[""]</code>）には、外した 9 個（<code>@fullcalendar/*</code> の 4 つ・<code>dayjs</code>・<code>react-calendar</code>・<code>web-vitals</code>・<code>@testing-library/dom</code>・<code>@types/jest</code>）が、まだ書いてあります。</li>
-<li><code>@testing-library/dom</code> も一緒に外されました。これは、テストで使っている <code>@testing-library/react</code>（16 版）が「別に入れておくこと」と決めている部品です（今は、npm が自動で入れているので動いている）。</li>
-<li><code>eslintConfig</code>（<code>"react-app"</code>）・<code>browserslist</code> は、Create React App の時の設定の名残で、今は使っていません。</li>
-<li>サーバー側では、11 月 25 日に Django-Q（<code>django-q</code>）を外しましたが、テスト用の設定（<code>test_settings.py</code>）に、Django-Q のテスト用の設定（<code>Q_CLUSTER</code>）と、その説明が残っています。</li>
+<li>11 月 25 日に、<code>package.json</code>（画面側の部品の一覧）から使っていない部品が外されましたが、記録（<code>package-lock.json</code>）は作り直されていません。記録のいちばん上（<code>packages[""]</code>）には、外した 9 個（<code>@fullcalendar/*</code> の 4 つ・<code>dayjs</code>・<code>react-calendar</code>・<code>web-vitals</code>・<code>@testing-library/dom</code>・<code>@types/jest</code>）が、まだ書いてあります（手元で確かめた）。</li>
+<li><code>@testing-library/dom</code> も一緒に外されました。これは、自動の確かめで使っている <code>@testing-library/react</code>（16 版）が「別に入れておくこと」と決めている部品です（今は、npm が自動で入れているので動いている）。</li>
+<li><code>eslintConfig</code>（<code>"react-app"</code>）・<code>browserslist</code> は、Create React App（前に使っていた、画面側を作る道具）の時の設定の名残で、今は使っていません。</li>
+<li>裏側では、11 月 25 日に Django-Q（<code>django-q</code>。前に使っていた、裏で動く仕事の道具）を外しましたが、確かめ用の決まり（<code>test_settings.py</code>）に、Django-Q の設定（<code>Q_CLUSTER</code>）と、その説明が残っています。</li>
 </ul>
-<p><strong>何が困るか:</strong> <code>package.json</code> と記録が違うと、<code>npm ci</code>（記録のとおりに入れる）と <code>npm install</code>（一覧から入れ直す）で入る物が違ってきて、人の PC と Actions で動きが変わる元になります。</p>
+<p><strong>何が困るか:</strong> <code>package.json</code> と記録が違うと、<code>npm ci</code>（記録のとおりに入れる）と <code>npm install</code>（一覧から入れ直す）で入る物が違ってきます。人のパソコンと Actions で、動きが変わる元になります。</p>
 <p><strong>直し方:</strong></p>
-<p>① <code>package.json</code> の、<code>scripts</code> の後ろから <code>devDependencies</code> の最初までを、次に置き換えます（<code>eslintConfig</code>・<code>browserslist</code> を消し、<code>@testing-library/dom</code> をテスト用の部品に足す）。</p>
-<p><strong>場所:</strong> <code>frontend/package.json</code> の 29〜49 行目（scripts の後ろから devDependencies の最初まで）</p>
-<p>今:</p>
+<p><strong>① <code>package.json</code> の、<code>scripts</code> の後ろから <code>devDependencies</code> の最初までを、次に置き換えます</strong>（<code>eslintConfig</code>・<code>browserslist</code> を消し、<code>@testing-library/dom</code> を確かめ用の部品に足す）。</p>
+<p><strong>場所:</strong> <code>frontend/package.json</code> の 29〜49 行目。今は、次のとおりです。</p>
+<div class="code-title">frontend/package.json（29〜49 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;eslintConfig&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;extends&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
@@ -834,32 +1147,74 @@ media/
 <span class="w">    </span><span class="nt">&quot;@testing-library/jest-dom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^6.9.1&quot;</span><span class="p">,</span><span class="w">  </span>
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="p">},</span>
 <span class="w">  </span><span class="nt">&quot;devDependencies&quot;</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nt">&quot;@testing-library/dom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^10.4.0&quot;</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">&quot;@testing-library/jest-dom&quot;</span><span class="p">:</span><span class="w"> </span><span class="s2">&quot;^6.9.1&quot;</span><span class="p">,</span>
 </code></pre></div></div>
 
-<p>② 記録を作り直して、2 つとも一緒にコミットします。</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>"devDependencies": {</code></td>
+<td>作る時・確かめる時だけ使う部品の一覧（本番の画面には入らない）</td>
+</tr>
+<tr>
+<td><code>"@testing-library/dom": "^10.4.0",</code></td>
+<td>足す部品。<code>^10.4.0</code> は「10 系の、10.4.0 より新しい版」の意味</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>② 記録（<code>package-lock.json</code>）を作り直して、2 つとも一緒に記録します。</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">frontend</span>
 <span class="n">npm</span> <span class="n">install</span>
 <span class="n">git</span> <span class="n">add</span> <span class="n">package</span><span class="p">.</span><span class="n">json</span> <span class="n">package-lock</span><span class="p">.</span><span class="n">json</span>
 <span class="n">git</span> <span class="n">commit</span> <span class="n">-m</span> <span class="s2">&quot;D-7: package-lock.json を package.json に合わせて作り直す&quot;</span>
 </code></pre></div></div>
 
-<p>③ <code>test_settings.py</code> の、Django-Q の名残を消します（頭の説明の 1 行は、11 月 26 日に足されたログの設定の説明に替える）。</p>
-<p><strong>場所:</strong> <code>hozen_another/test_settings.py</code> の 13 行目（ファイルの頭の説明。Django-Q の行を、ログの行に替える）</p>
-<p>今:</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm install</code></td>
+<td><code>package.json</code> を見て部品を入れ直し、<code>package-lock.json</code> も作り直す</td>
+</tr>
+<tr>
+<td><code>git add package.json package-lock.json</code></td>
+<td>次の記録に入れるファイルを選ぶ</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>③ <code>test_settings.py</code> の、Django-Q の名残を消します</strong>（頭の説明の 1 行は、11 月 26 日に足された、動いた記録の設定の説明に替える）。</p>
+<p><strong>場所:</strong> <code>hozen_another/test_settings.py</code> の 13 行目（ファイルの頭の説明。Django-Q の行を、動いた記録の行に替える）。今は、次のとおりです。</p>
+<div class="code-title">hozen_another/test_settings.py（13 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - Q_CLUSTER         : Django-Q をテスト向け（同期実行）に設定</span>
 </code></pre></div></div>
 
-<p>直した後（上の行を、全部これに置き換える）:</p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">#   - LOGGING           : ログ（web_console.log）を、毎回新しい一時フォルダのファイルに書く</span>
 </code></pre></div></div>
 
-<p><strong>場所:</strong> <code>hozen_another/test_settings.py</code> の 35〜46 行目（Django-Q のテスト用設定。11 月 25 日に Django-Q を外したので、要らない）</p>
-<p>今:</p>
+<p><strong>場所:</strong> <code>hozen_another/test_settings.py</code> の 35〜46 行目（Django-Q の確かめ用の設定。11 月 25 日に Django-Q を外したので、要らない）。今は、次のとおりです。</p>
+<div class="code-title">hozen_another/test_settings.py（35〜46 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Django-Q（非同期タスクキュー）のテスト用設定（settings.py の Q_CLUSTER を丸ごと置き換える）</span>
 <span class="c1">#   name      … クラスター（タスク実行担当のまとまり）の名前</span>
 <span class="c1">#   sync: True … タスクを別プロセスに渡さず、その場で順番に実行する</span>
@@ -874,17 +1229,19 @@ media/
 <span class="p">}</span>  
 </code></pre></div></div>
 
-<p>直した後: 上の行を、全部消す（代わりに入れる物は無い）。</p>
-<p><strong>直ったかの確かめ方:</strong> ✅ 手元で、①を入れた <code>package.json</code> で記録を作り直すと（<code>npm install --package-lock-only</code>）、外した部品の分の 687 行が消え、11 行が足されて、記録のいちばん上が <code>package.json</code> と同じになりました。Pull Request の Actions で <code>npm ci</code> と画面のテストが通ること。</p>
+<p><strong>直した後:</strong> 上の行を、全部消します（代わりに入れる物はありません）。</p>
+<div class="box check">
+<p>手元で、①を入れた <code>package.json</code> で記録を作り直すと（<code>npm install --package-lock-only</code>）、外した部品の分の 687 行が消え、11 行が足されて、記録のいちばん上が <code>package.json</code> と同じになりました（手元で確かめた）。取り込みのお願いの Actions で、<code>npm ci</code> と画面側の確かめが通ることを見ます。</p>
+</div>
 <h3 id="63-d-8-サポート安全の直しが終わった部品">6.3 D-8 サポート（安全の直し）が終わった部品</h3>
-<p>🟠 早めに ／ 📖 コードから</p>
-<p><strong>どこ:</strong> <code>requirements.txt</code> 1 行目（<code>Django==4.2.7</code>）・3 行目（<code>djangorestframework==3.14.0</code>）</p>
+<p><span class="tag should">早めに</span> <span class="tag info">コードから</span></p>
+<p><strong>どこ:</strong> <code>requirements.txt</code>（裏側の部品の一覧）の 1 行目（<code>Django==4.2.7</code>）・3 行目（<code>djangorestframework==3.14.0</code>）</p>
 <table>
 <thead>
 <tr>
 <th>部品</th>
 <th>今の版</th>
-<th>状況（2026 年 11 月）</th>
+<th>様子（2026 年 11 月）</th>
 <th>上げる先</th>
 </tr>
 </thead>
@@ -892,81 +1249,138 @@ media/
 <tr>
 <td>Django</td>
 <td>4.2.7</td>
-<td>4.2 系のサポートは 2026 年 4 月で終わった。安全の直しが出ない</td>
-<td>まず 4.2 系の最後の版に上げ、次に 5.2（LTS。2028 年 4 月まで）</td>
+<td>4.2 系の安全の直しが出る期間（サポート）は、2026 年 4 月で終わった。安全の直しが出ない</td>
+<td>まず 4.2 系の最後の版に上げ、次に 5.2（長く直しが出る版〔LTS〕。2028 年 4 月まで）</td>
 </tr>
 <tr>
 <td>djangorestframework</td>
 <td>3.14.0</td>
-<td>Django 5.2 に対応していない</td>
-<td>Django 5.2 に対応した版（3.16 以降）</td>
+<td>Django 5.2 に合っていない</td>
+<td>Django 5.2 に合った版（3.16 から）</td>
 </tr>
 </tbody>
 </table>
-<p>Django を 5.1 以上にする時は、<code>settings.py</code> 307 行目の <code>STATICFILES_STORAGE</code> が使えなくなるので、次のように書き換えます。</p>
+<p>djangorestframework は、Django で窓口を作るための部品です。Django を 5.1 以上にする時は、<code>settings.py</code> 307 行目の <code>STATICFILES_STORAGE</code> が使えなくなるので、次のように書き換えます（今のファイルには無い、直した後の形です）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">STORAGES</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">&quot;default&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;django.core.files.storage.FileSystemStorage&quot;</span><span class="p">},</span>
     <span class="s2">&quot;staticfiles&quot;</span><span class="p">:</span> <span class="p">{</span><span class="s2">&quot;BACKEND&quot;</span><span class="p">:</span> <span class="s2">&quot;whitenoise.storage.CompressedManifestStaticFilesStorage&quot;</span><span class="p">},</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<p><strong>部品を上げる前に、pytz を一覧に足します。</strong> <code>kosu/tasks.py</code> 42 行目は <code>import pytz</code> をしていますが、<code>requirements.txt</code> に pytz はありません。今は djangorestframework 3.14 が連れてきているだけで、3.15 からは連れてきません。12 月 8 日に、アプリの写しで次の 3 通りを試しました（11 巻 6.7）。</p>
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>STORAGES = {…}</code></td>
+<td>ファイルのしまい方を、種類ごとに決める書き方</td>
+</tr>
+<tr>
+<td><code>"default": {…FileSystemStorage…}</code></td>
+<td>ふつうのファイル（<code>media/</code> など）は、裏側のコンピューター（サーバー）のフォルダにしまう</td>
+</tr>
+<tr>
+<td><code>"staticfiles": {…CompressedManifestStaticFilesStorage…}</code></td>
+<td>画面側のファイルは、今の <code>STATICFILES_STORAGE</code> と同じ、whitenoise のやり方で配る</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>部品を上げる前に、pytz を一覧に足します。</strong> <code>kosu/tasks.py</code> 42 行目は <code>import pytz</code>（pytz という部品を借りてくる）をしていますが、<code>requirements.txt</code> に pytz はありません。今は djangorestframework 3.14 が連れてきているだけで、3.15 からは連れてきません。12 月 8 日に、アプリの写しで次の 3 通りを試しました（11 巻『使っている部品の一覧』）。</p>
 <table>
 <thead>
 <tr>
 <th>試したこと</th>
 <th><code>manage.py check</code></th>
-<th>アプリのテスト</th>
+<th>裏側の自動の確かめ</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>今のまま（Django 4.2.7・DRF 3.14.0・pytz 有り）</td>
+<td>今のまま（Django 4.2.7・djangorestframework 3.14.0・pytz 有り）</td>
 <td>問題なし</td>
 <td>349 個 全部 OK</td>
 </tr>
 <tr>
-<td>DRF を 3.16.1 にして、pytz を消す</td>
-<td><strong>立ち上がらない</strong>（<code>tasks.py</code> 42 行目で <code>ModuleNotFoundError: No module named 'pytz'</code>）</td>
+<td>djangorestframework を 3.16.1 にして、pytz を消す</td>
+<td><strong>立ち上がらない</strong>（下）</td>
 <td>1 つも流れずに止まる</td>
 </tr>
 <tr>
-<td>DRF は 3.14.0 のまま、Django を 4.2.30 にする</td>
+<td>djangorestframework は 3.14.0 のまま、Django を 4.2.30 にする</td>
 <td>問題なし</td>
 <td>349 個 全部 OK</td>
 </tr>
 </tbody>
 </table>
-<p>直し方は、<code>requirements.txt</code> に <code>pytz</code> の行を足すか、<code>tasks.py</code> を Python に最初から入っている <code>zoneinfo</code> で書き直すかのどちらかです。また、Django 4.2.7 は、正式には Python 3.11 までが対象です（3.12 は 4.2.8 から）。今は Python 3.12 で動かしているので、まず 4.2 系の最後の版（4.2.30 で確かめた）に上げるのが安全です。</p>
-<p><strong>進め方:</strong> 一度に全部上げません。1 つずつ、テスト → 手元で動かす → Pull Request（Actions のテスト）→ 本番、の順にします。上げる前に、その部品の「リリースノート」（版ごとの変更点）の、変わった所・消えた所を読みます。</p>
+<p>2 つ目の「立ち上がらない」は、<code>tasks.py</code> 42 行目で <code>ModuleNotFoundError: No module named 'pytz'</code>（pytz という部品が見つからない）が出て止まった、ということです。</p>
+<p>直し方は、<code>requirements.txt</code> に <code>pytz</code> の行を足すか、<code>tasks.py</code> を、Python に初めから入っている <code>zoneinfo</code> で書き直すかの、どちらかです。また、Django 4.2.7 は、正式には Python 3.11 までが対象です（3.12 は 4.2.8 から）。今は Python 3.12 で動かしているので、まず 4.2 系の最後の版（4.2.30 で確かめた）に上げるのが安全です。</p>
+<div class="box point">
+<p><strong>一度に全部上げません。</strong> 1 つずつ、自動の確かめ → 手元で動かす → 取り込みのお願い（Actions の確かめ）→ 本番、の順にします。上げる前に、その部品の「リリースノート」（版ごとの変わった所の説明）の、変わった所・消えた所を読みます。</p>
+</div>
 <h3 id="64-d-15-手元の画面localhost5173から書き込むと403-になる">6.4 D-15 手元の画面（localhost:5173）から書き込むと、403 になる</h3>
-<p>🟡 余裕のある時に ／ 📖 コードから</p>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">手元で確かめた</span></p>
 <p><strong>どこ:</strong> <code>hozen_another/settings.py</code> 287〜294 行目（<code>CSRF_TRUSTED_ORIGINS</code>）、<code>frontend/vite.config.mts</code> 37〜41 行目（<code>/api</code> の中継）</p>
-<p><strong>今:</strong> 手元で <code>npm run dev</code>（または <code>npm start</code>）をして <code>http://localhost:5173</code> で開いた画面からは、ログインの後の書き込み（登録・ログアウトなど）が全部 403 になります。見るだけなら使えます。アプリの一番上の <code>README.md</code>（12 月 9 日に足された手元の手順）は、5173 を開くように書いてあるので、その手順のままだと書き込みが試せません。</p>
-<p><strong>わけ:</strong> Vite の中継（<code>'/api': 'http://localhost:8000'</code> の短い書き方）は、宛先（Host）を <code>localhost:8000</code> に書きかえます。一方、ブラウザが付ける送り元（Origin）は <code>http://localhost:5173</code> のままです。Django は、送り元が「同じ宛先」でも「信頼できる送信元の一覧（<code>CSRF_TRUSTED_ORIGINS</code>）」の中でもないので、書き込みを断ります（<code>Origin checking failed - http://localhost:5173 does not match any trusted origins.</code>）。</p>
-<p><strong>直し方:</strong> 12 月 15 日の版から、<code>CSRF_TRUSTED_ORIGINS</code> を <code>.env</code> で変えられるようになりました（<code>env.list</code>）。そのため、<strong>コードを変えずに、手元の <code>.env</code> に 1 行足すだけ</strong> で直ります。本番（Azure の構成）には足しません。</p>
+<p><strong>今:</strong> 手元で <code>npm run dev</code>（または <code>npm start</code>）をして <code>http://localhost:5173</code> で開いた画面からは、ログインの後の書き込み（登録・ログアウトなど）が、全部 403（断られた）になります。見るだけなら使えます。アプリのいちばん上の <code>README.md</code>（12 月 15 日に足された、手元で動かす手順）は、5173 を開くように書いてあるので、その手順のままだと、書き込みが試せません。</p>
+<figure class="fig"><img src="../assets/fig/15-2.svg" alt="ブラウザは送り元 5173 のまま書き込みの頼みを送り、Vite が宛先を 8000 に変えて裏側に中継する。裏側は送り元を宛先と信頼できる送信元の一覧と比べ、.env に何も無いと 403 で断り、.env に 1 行足すと通す"><figcaption><b>図 15-2</b>手元の画面から書き込むと 403 になるわけ。.env に 1 行足すと、一覧に 5173 番が入って通る</figcaption></figure>
+
+<p><strong>わけ:</strong> Vite（手元で画面側を動かす道具）の中継（<code>'/api': 'http://localhost:8000'</code> の短い書き方）は、宛先（Host）を <code>localhost:8000</code> に書きかえます。一方、ブラウザが付ける送り元（Origin）は、<code>http://localhost:5173</code> のままです。Django は、送り元が「同じ宛先」でも「信頼できる送信元の一覧（<code>CSRF_TRUSTED_ORIGINS</code>）」の中でもないので、書き込みを断ります（<code>Origin checking failed - http://localhost:5173 does not match any trusted origins.</code>）。</p>
+<p><strong>直し方:</strong> 12 月 15 日の版から、<code>CSRF_TRUSTED_ORIGINS</code> を <code>.env</code>（手元の秘密の設定のファイル）で変えられるようになりました（<code>env.list</code>）。そのため、<strong>コードを変えずに、手元の <code>.env</code> に 1 行足すだけ</strong> で直ります。本番（Azure の構成）には足しません。</p>
 <p><strong>場所:</strong> 手元の <code>.env</code>（保管庫には入っていない。いちばん後ろに足す）</p>
 <p><strong>足す行:</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8000,http://127.0.0.1:8000
 </code></pre></div></div>
 
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CSRF_TRUSTED_ORIGINS=</code></td>
+<td>信頼できる送信元の一覧を、ここで決める</td>
+</tr>
+<tr>
+<td><code>http://localhost:5173,…</code></td>
+<td>手元の画面（5173 番）と、手元の裏側（8000 番）の書き方 3 つ。カンマ（<code>,</code>）で区切って並べる</td>
+</tr>
+</tbody>
+</table>
+</div>
 <ul>
 <li><code>.env</code> に書くと、<code>settings.py</code> の初めの値（本番の住所と 8000 番の 2 つ）の <strong>代わりに</strong> この値が使われます。手元では本番の住所は要らないので、5173 番と 8000 番の 3 つを書きます。</li>
 <li><code>.env</code> の値の後ろに <code># 説明</code> を書かないでください（値の一部として読まれて、壊れます）。</li>
 <li>足した後は、裏側（<code>python manage.py runserver</code>）を立ち上げ直します。</li>
 </ul>
-<p><strong>直ったことの確かめ方:</strong> 5173 番の画面でログインし、工数を 1 件登録して「更新」を押します。403 にならず、登録できれば直っています。</p>
-<blockquote>
-<p>📌 この直し方は、コードを読んで書いた物で、まだ動かして確かめていません。直らない時は、今までどおり <code>npm run build</code> をしてから <code>http://localhost:8000</code> を開いてください（01 巻）。</p>
-</blockquote>
+<p><strong>確かめた結果（12 月 19 日）:</strong> <code>0f85f3c</code> の写しを手元で動かし、5173 番の画面から来た形の頼み（送り元が <code>http://localhost:5173</code>、宛先が <code>localhost:8000</code>）を、裏側の本物の窓口に送って確かめました。</p>
+<ul>
+<li><strong><code>.env</code> に足さない時:</strong> ログインは 200（うまくいった）でした。でも、その後のログアウトが 403 で、「CSRF Failed: Origin checking failed - http://localhost:5173 does not match any trusted origins.」が返りました。</li>
+<li><strong><code>.env</code> に上の 1 行を足した時:</strong> ログアウトが 200 で、「セッションが削除されました。」が返りました。</li>
+</ul>
+<div class="box check">
+<p>5173 番の画面でログインし、工数を 1 件登録して「更新」を押します。403 にならず、登録できれば直っています。</p>
+</div>
+<div class="box tip">
+<p><code>.env</code> を直せない時は、<code>npm run build</code> をしてから <code>http://localhost:8000</code> を開く回り道もあります（裏側が、組み立てた画面を配る。01 巻『自分のパソコンで動かす』）。</p>
+</div>
 <h3 id="65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">6.5 D-16 「信頼できる送信元」の初めの値に、伏せ字がそのまま入っている</h3>
-<p>🟡 余裕のある時に ／ 📖 コードから</p>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">コードから</span></p>
 <p><strong>どこ:</strong> <code>hozen_another/settings.py</code> 291 行目</p>
-<p><strong>今:</strong> 12 月 15 日の版で D-5（住所の書き方）を直した時に、この巻の前の版の「直した後」のコードにあった伏せ字 <code>&lt;本番のホスト名&gt;</code>（この資料では本番の住所を書かないため、代わりに書いた印）が、そのまま入りました。<code>ALLOWED_HOSTS</code> の方は、本物の名前に戻してあります。</p>
+<p><strong>今:</strong> 12 月 15 日の版で D-5（住所の書き方）を直した時に、この巻の前の版の「直した後」のコードにあった伏せ字 <code>&lt;本番のホスト名&gt;</code>（この資料では本番の住所を書かないため、代わりに書いた印）が、そのまま入りました。<code>ALLOWED_HOSTS</code>（受け付ける宛先の一覧）の方は、本物の名前に戻してあります。</p>
 <p><strong>何が困るか:</strong> 今すぐは困りません。本番の画面と窓口は同じ住所なので、Django は「同じ宛先からの頼み」として書き込みを通します。ただ、意味の無い値が残っていると、後で読む人が迷います。また、画面と窓口を別の住所に分けた時には、書き込みが全部断られます。</p>
-<p><strong>直し方:</strong> 伏せ字を使わずに済むように、すぐ上の <code>ALLOWED_HOSTS</code> の 1 つ目（本番の住所）から作ります。</p>
-<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 287〜294 行目（CSRF_TRUSTED_ORIGINS）</p>
-<p><strong>今:</strong></p>
+<p><strong>直し方:</strong> 伏せ字を使わずに済むように、同じファイルの上の方で決めている <code>ALLOWED_HOSTS</code> の 1 つ目（本番の住所）から作ります。</p>
+<p><strong>場所:</strong> <code>hozen_another/settings.py</code> の 287〜294 行目（<code>CSRF_TRUSTED_ORIGINS</code>）。今は、次のとおりです。</p>
+<div class="code-title">hozen_another/settings.py（287〜294 行目）</div>
+
 <div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># CSRF の確認で「信頼できる送信元」とみなすオリジンの一覧</span>
 <span class="c1">#   POST/PUT/DELETE のリクエストは、送信元（Origin ヘッダー）がここに含まれるか、同じホストである必要がある</span>
 <span class="c1">#   .env や Azure の構成に CSRF_TRUSTED_ORIGINS（カンマ区切り）があればそれを使う</span>
@@ -977,7 +1391,7 @@ media/
 <span class="p">])</span>
 </code></pre></div></div>
 
-<p><strong>直した後:</strong></p>
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
 <div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># CSRF の確認で「信頼できる送信元」とみなすオリジンの一覧</span>
 <span class="c1">#   POST/PUT/DELETE のリクエストは、送信元（Origin ヘッダー）がここに含まれるか、同じホストである必要がある</span>
 <span class="c1">#   .env や Azure の構成に CSRF_TRUSTED_ORIGINS（カンマ区切り）があればそれを使う</span>
@@ -989,47 +1403,161 @@ media/
 <span class="p">])</span>
 </code></pre></div></div>
 
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>env.list('CSRF_TRUSTED_ORIGINS', default=[…])</code></td>
+<td><code>.env</code> や Azure の構成に <code>CSRF_TRUSTED_ORIGINS</code> があればそれを使い、無ければ <code>default=</code> の並びを使う</td>
+</tr>
+<tr>
+<td><code>'https://' + ALLOWED_HOSTS[0],</code></td>
+<td><code>ALLOWED_HOSTS</code> の 1 つ目（本番の住所）の前に、<code>https://</code> を付けた物。<code>[0]</code> は並びの 1 つ目</td>
+</tr>
+</tbody>
+</table>
+</div>
 <ul>
 <li><code>ALLOWED_HOSTS</code> は、同じファイルの 57 行目で先に決まっているので、ここで使えます。</li>
 <li>本番（Azure の構成）で <code>ALLOWED_HOSTS</code> を決めている時は、その 1 つ目が使われます。1 つ目が本番の住所になっているかを、前任者と確かめてください。</li>
 </ul>
-<p><strong>直ったことの確かめ方:</strong> 手元で <code>python manage.py shell -c "from django.conf import settings; print(settings.CSRF_TRUSTED_ORIGINS)"</code> を打ち、1 つ目が <code>https://</code> ＋本番の住所になっていれば直っています（画面には本番の住所が出ます。人に見せる資料に貼らないでください）。</p>
-<hr>
-<h2 id="7-直す順番おすすめ">7. 直す順番（おすすめ）</h2>
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 330" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-15-1-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="10" y="14" width="166" height="302" rx="8" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-<text x="93" y="44" font-size="17" fill="#b91c1c" text-anchor="middle" font-weight="800">段 1</text>
-<rect x="69" y="56" width="48" height="24" rx="12" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-<text x="93" y="72" font-size="12" fill="#b91c1c" text-anchor="middle" font-weight="700">すぐ</text>
-<text x="93" y="112" font-size="12" fill="#0f172a" text-anchor="middle">Excel S-9 の 1〜3</text>
-<line x1="177" y1="165" x2="187" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-15-1-475569)"/>
-<rect x="188" y="14" width="166" height="302" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
-<text x="271" y="44" font-size="17" fill="#c2410c" text-anchor="middle" font-weight="800">段 2</text>
-<rect x="238" y="56" width="67" height="24" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="1.5"/>
-<text x="271" y="72" font-size="12" fill="#c2410c" text-anchor="middle" font-weight="700">1〜2 週</text>
-<text x="271" y="112" font-size="12" fill="#0f172a" text-anchor="middle">セッション S-6 の C</text>
-<text x="271" y="146" font-size="12" fill="#0f172a" text-anchor="middle">部品の記録 D-7</text>
-<text x="271" y="180" font-size="12" fill="#0f172a" text-anchor="middle">手元の画面 D-15</text>
-<line x1="355" y1="165" x2="365" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-15-1-475569)"/>
-<rect x="366" y="14" width="166" height="302" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-<text x="449" y="44" font-size="17" fill="#a16207" text-anchor="middle" font-weight="800">段 3</text>
-<rect x="420" y="56" width="59" height="24" rx="12" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
-<text x="449" y="72" font-size="12" fill="#a16207" text-anchor="middle" font-weight="700">1 か月</text>
-<text x="449" y="112" font-size="12" fill="#0f172a" text-anchor="middle">リポジトリ D-3</text>
-<text x="449" y="146" font-size="12" fill="#0f172a" text-anchor="middle">集計 B-16</text>
-<text x="449" y="180" font-size="12" fill="#0f172a" text-anchor="middle">送り元の設定 D-16</text>
-<line x1="533" y1="165" x2="543" y2="165" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-15-1-475569)"/>
-<rect x="544" y="14" width="166" height="302" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="627" y="44" font-size="17" fill="#1e40af" text-anchor="middle" font-weight="800">段 4</text>
-<rect x="591" y="56" width="72" height="24" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<text x="627" y="72" font-size="12" fill="#1e40af" text-anchor="middle" font-weight="700">余裕の時</text>
-<text x="627" y="112" font-size="12" fill="#0f172a" text-anchor="middle">部品を新しく D-8</text>
-<text x="627" y="146" font-size="12" fill="#0f172a" text-anchor="middle">ログイン方式 S-6</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図1: 直す順番のおすすめ。左ほど急ぐ。どの段も「作業用のブランチで直す → テスト → 確かめてから master へ」（master に入れた物は、テストが通ると、そのまま本番に出るため）</div>
+<div class="box check">
+<p>手元で次を打ち、1 つ目が <code>https://</code> ＋本番の住所になっていれば、直っています（画面には本番の住所が出ます。人に見せる資料に貼らないでください）。</p>
+<p><code>python manage.py shell -c "from django.conf import settings; print(settings.CSRF_TRUSTED_ORIGINS)"</code></p>
+<p>手元の <code>.env</code> に <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a> の 1 行を足している時は、<code>.env</code> の値が出ます。確かめる間だけ、その行の頭に <code>#</code> を付けて外します。</p>
 </div>
+<h3 id="66-d-17-ホーム画面に追加の説明書きmanifestが読まれていない">6.6 D-17 「ホーム画面に追加」の説明書き（manifest）が、読まれていない</h3>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">コードから</span></p>
+<p><strong>どこ:</strong> <code>frontend/index.html</code> 3〜7 行目（画面の骨組みの頭の所）</p>
+<p><strong>今:</strong> 裏側は、<code>/manifest.json</code> の住所で、アプリの名前（「業務工数システム」）・最初に開く住所・色を返します（<code>kosu/views/main_views.py</code> の <code>manifest</code>、<code>hozen_another/urls.py</code> 35 行目）。この中身を、周りの人は「マニフェスト」と呼びます。ところが、画面の骨組み（<code>frontend/index.html</code>）に、それをブラウザに読ませる 1 行（<code>&lt;link rel="manifest" …&gt;</code>）がありません。組み立てた後の <code>frontend/build/index.html</code> にもありません。</p>
+<p><strong>何が困るか:</strong> 今すぐは困りません。スマートフォンで「ホーム画面に追加」をした時に、作った人が決めた名前や色にならない、と見ています（スマートフォンでは試していません）。また、手元の画面（5173 番）では、Vite が <code>frontend/public/manifest.json</code>（中身は、前の道具が初めに作った見本の「Create React App Sample」のまま）を返すので、手元と本番で中身が違います。</p>
+<p><strong>直し方:</strong> 使うなら、骨組みに 1 行足します。使わないなら、前任者と相談して、<code>manifest</code> の窓口と <code>frontend/public/manifest.json</code> を消します（001 巻・14 巻）。ここでは、足す方を書きます。</p>
+<p><strong>場所:</strong> <code>frontend/index.html</code> の 3〜7 行目。今は、次のとおりです。</p>
+<div class="code-title">frontend/index.html（3〜7 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>  
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span> <span class="p">/&gt;</span>  
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span> <span class="p">/&gt;</span>  
+        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>保全工数管理<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>  
+    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>  
+</code></pre></div></div>
+
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
+<div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="p">&lt;</span><span class="nt">head</span><span class="p">&gt;</span>  
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">charset</span><span class="o">=</span><span class="s">&quot;UTF-8&quot;</span> <span class="p">/&gt;</span>  
+        <span class="p">&lt;</span><span class="nt">meta</span> <span class="na">name</span><span class="o">=</span><span class="s">&quot;viewport&quot;</span> <span class="na">content</span><span class="o">=</span><span class="s">&quot;width=device-width, initial-scale=1.0&quot;</span> <span class="p">/&gt;</span>  
+        <span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&quot;manifest&quot;</span> <span class="na">href</span><span class="o">=</span><span class="s">&quot;/manifest.json&quot;</span> <span class="p">/&gt;</span>
+        <span class="p">&lt;</span><span class="nt">title</span><span class="p">&gt;</span>保全工数管理<span class="p">&lt;/</span><span class="nt">title</span><span class="p">&gt;</span>  
+    <span class="p">&lt;/</span><span class="nt">head</span><span class="p">&gt;</span>  
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;link rel="manifest" href="/manifest.json" /&gt;</code></td>
+<td>「このアプリの説明書きは <code>/manifest.json</code> にある」と、ブラウザに教える 1 行</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>足すのは 1 行だけです。ほかの行は変えません（行の終わりの空白も、そのままでかまいません）。</li>
+<li>手元の画面でも同じ中身にしたい時は、<code>frontend/public/manifest.json</code> の中身を、<code>main_views.py</code> の <code>manifest</code> と同じにそろえます（または消します）。どちらにするかは、前任者と決めます。</li>
+</ul>
+<div class="box check">
+<p>組み立てて（<code>npm run build</code>）、裏側を立ち上げ、<code>http://localhost:8000</code> を開きます。ブラウザの <kbd>F12</kbd> で出る道具の「Application」（アプリケーション）→「Manifest」に「業務工数システム」と出れば、直っています（この確かめ方は、まだ試していません）。</p>
+</div>
+<h3 id="67-d-18-画面側の確かめの-1-つが時々落ちる">6.7 D-18 画面側の確かめの 1 つが、時々落ちる</h3>
+<p><span class="tag easy">余裕のある時に</span> <span class="tag info">手元で確かめた</span></p>
+<p><strong>どこ:</strong> <code>frontend/src/tests/KosuPage/KosuEdit.test.tsx</code> 291〜305 行目（確かめの名前「removes last row on 行削除 click」）</p>
+<p><strong>今:</strong> 12 月 19 日に、画面側の自動の確かめを全部流した時、3 回のうち 1 回、この 1 つだけが <code>Unable to find an element by: [data-testid="time-picker"]</code>（時刻の入力欄が 1 つも見つからない）で落ちました。流し直すと通ります（12 巻『自動の確かめ』の 9.2）。</p>
+<p><strong>何が困るか:</strong> GitHub Actions でこれが落ちると、直した物と関係が無いのに、本番に出ません。流し直せば通りますが、「自分の直しのせいで落ちた」と迷います。</p>
+<p><strong>わけ:</strong> この確かめは、見出し「工数データ編集」が出るのを待つだけで、作業時間の行が出るのを待たずに「行追加」と「行削除」を押しています。すぐ上の「行追加」の確かめは、行が出るのを待っています。パソコンが忙しい時は、行がまだ 1 つも無いうちに押してしまう、と見ています。</p>
+<p><strong>直し方:</strong> 行が出るのを待つ 4 行を、見出しを待つ行のすぐ後に足します。アプリのプログラムは変えず、確かめのファイルだけを直します。</p>
+<p><strong>場所:</strong> <code>frontend/src/tests/KosuPage/KosuEdit.test.tsx</code> の 291〜305 行目。今は、次のとおりです。</p>
+<div class="code-title">frontend/src/tests/KosuPage/KosuEdit.test.tsx（291〜305 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">&quot;removes last row on 行削除 click&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 準備: 画面を表示し、読み込み完了を待つ</span>
+<span class="w">    </span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">MemoryRouter</span><span class="p">&gt;&lt;</span><span class="nt">KosuEdit</span><span class="w"> </span><span class="p">/&gt;&lt;/</span><span class="nt">MemoryRouter</span><span class="p">&gt;);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">findByText</span><span class="p">(</span><span class="s2">&quot;工数データ編集&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 準備: 「行追加」で1行増やし、その時点の時刻入力欄の数を記録する</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">addBtn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;行追加&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">fireEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">addBtn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">timePickersAfterAdd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getAllByTestId</span><span class="p">(</span><span class="s2">&quot;time-picker&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 操作: 「行削除」ボタンをクリックし、時刻入力欄の数を数え直す</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">removeBtn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;行削除&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">fireEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">removeBtn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">timePickersAfterRemove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getAllByTestId</span><span class="p">(</span><span class="s2">&quot;time-picker&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 検証: 行削除後のほうが少ない</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">timePickersAfterRemove</span><span class="p">).</span><span class="nx">toBeLessThan</span><span class="p">(</span><span class="nx">timePickersAfterAdd</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+</code></pre></div></div>
+
+<p><strong>直した後</strong>（上の行を、全部これに置き換える）:</p>
+<div class="codehilite"><div class="code-wrap" id="code-31"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="nx">it</span><span class="p">(</span><span class="s2">&quot;removes last row on 行削除 click&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="c1">// 準備: 画面を表示し、読み込み完了を待つ</span>
+<span class="w">    </span><span class="nx">render</span><span class="p">(&lt;</span><span class="nt">MemoryRouter</span><span class="p">&gt;&lt;</span><span class="nt">KosuEdit</span><span class="w"> </span><span class="p">/&gt;&lt;/</span><span class="nt">MemoryRouter</span><span class="p">&gt;);</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">findByText</span><span class="p">(</span><span class="s2">&quot;工数データ編集&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 準備: 作業時間の行が表示されるまで待つ（待たずに押すと、時々行が 0 のまま押してしまう）</span>
+<span class="w">    </span><span class="k">await</span><span class="w"> </span><span class="nx">waitFor</span><span class="p">(()</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">      </span><span class="nx">expect</span><span class="p">(</span><span class="nx">screen</span><span class="p">.</span><span class="nx">getAllByTestId</span><span class="p">(</span><span class="s2">&quot;time-picker&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">).</span><span class="nx">toBeGreaterThan</span><span class="p">(</span><span class="mf">0</span><span class="p">);</span>
+<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="c1">// 準備: 「行追加」で1行増やし、その時点の時刻入力欄の数を記録する</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">addBtn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;行追加&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">fireEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">addBtn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">timePickersAfterAdd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getAllByTestId</span><span class="p">(</span><span class="s2">&quot;time-picker&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 操作: 「行削除」ボタンをクリックし、時刻入力欄の数を数え直す</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">removeBtn</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getByRole</span><span class="p">(</span><span class="s2">&quot;button&quot;</span><span class="p">,</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">name</span><span class="o">:</span><span class="w"> </span><span class="s2">&quot;行削除&quot;</span><span class="w"> </span><span class="p">});</span>
+<span class="w">    </span><span class="nx">fireEvent</span><span class="p">.</span><span class="nx">click</span><span class="p">(</span><span class="nx">removeBtn</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">const</span><span class="w"> </span><span class="nx">timePickersAfterRemove</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">screen</span><span class="p">.</span><span class="nx">getAllByTestId</span><span class="p">(</span><span class="s2">&quot;time-picker&quot;</span><span class="p">).</span><span class="nx">length</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 検証: 行削除後のほうが少ない</span>
+<span class="w">    </span><span class="nx">expect</span><span class="p">(</span><span class="nx">timePickersAfterRemove</span><span class="p">).</span><span class="nx">toBeLessThan</span><span class="p">(</span><span class="nx">timePickersAfterAdd</span><span class="p">);</span>
+<span class="w">  </span><span class="p">});</span>
+</code></pre></div></div>
+
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>await waitFor(() =&gt; { … });</code></td>
+<td>中の確かめが通るまで、少しずつ間をあけて、何度か確かめ直す。通ったら次へ進む</td>
+</tr>
+<tr>
+<td><code>screen.getAllByTestId("time-picker").length</code></td>
+<td>画面の中の、時刻の入力欄（<code>data-testid="time-picker"</code> の印が付いた物）の数</td>
+</tr>
+<tr>
+<td><code>.toBeGreaterThan(0)</code></td>
+<td>0 より多いこと。つまり、行が 1 つ以上出たこと</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="box check">
+<p>12 月 19 日に、作業用の写しでこの 4 行を足し、このファイルだけを 3 回流して、3 回とも <code>Tests  39 passed (39)</code> になりました（写しは元に戻しました）。時々落ちるのが無くなったかは、画面側の確かめを全部、何度か流して見てください（落ちたのは、全部を流した時だけでした）。</p>
+</div>
+<h2 id="7-直す順番おすすめ">7. 直す順番（おすすめ）</h2>
+<figure class="fig"><img src="../assets/fig/15-3.svg" alt="直す順番のおすすめ。段 1 すぐ: S-9 の 1〜3。段 2 1〜2 週: S-6 の C・D-7・D-15。段 3 1 か月: D-3・B-16・D-16・D-18。段 4 余裕の時: D-8・S-6 の A か B・D-17"><figcaption><b>図 15-3</b>直す順番のおすすめ。左ほど急ぐ。どの段も、作業用の枝で直して確かめてから master に入れる</figcaption></figure>
 
 <table>
 <thead>
@@ -1042,40 +1570,42 @@ media/
 <tbody>
 <tr>
 <td>1（すぐ）</td>
-<td><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a> の 1〜3（リポジトリの公開範囲・会社への連絡・<code>media/</code> に入れた Excel の確認。コードを直すより先に）</td>
+<td><a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a> の 1〜3（保管庫を見られる人の範囲・会社への連絡・<code>media/</code> に入れた Excel を確かめる。コードを直すより先に）</td>
 <td>数日</td>
 </tr>
 <tr>
 <td>2（1〜2 週）</td>
-<td><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の C（セッションを短く）、<a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a>、<a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>（手元の <code>.env</code> に 1 行）</td>
+<td><a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の C（ログインの覚え書きを短く）、<a href="#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている">D-7</a>、<a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>（手元の <code>.env</code> に 1 行）</td>
 <td>1〜2 週</td>
 </tr>
 <tr>
 <td>3（1 か月）</td>
-<td><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a>（リポジトリの整理）、<a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>、<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a></td>
+<td><a href="#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある">D-3</a>（保管庫の整理）、<a href="#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">B-16</a>、<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a>、<a href="#67-d-18-画面側の確かめの-1-つが時々落ちる">D-18</a>（確かめのファイルに 4 行）</td>
 <td>1 か月</td>
 </tr>
 <tr>
 <td>4（余裕の時）</td>
-<td><a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a>（部品を新しく）、<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の A か B（ログインの方式）</td>
+<td><a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a>（部品を新しく）、<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a> の A か B（ログインの方式）、<a href="#66-d-17-ホーム画面に追加の説明書きmanifestが読まれていない">D-17</a>（使うか決めてから）</td>
 <td>数か月</td>
 </tr>
 </tbody>
 </table>
 <ul>
-<li>どの段も、§3 の手順（作業用のブランチ → テスト → 手元で確かめる → Pull Request → <code>master</code>）で出します。<code>master</code> に入ると、テストが通れば数分で本番に出ます。</li>
-<li>出した後は、本番で、ログイン・工数の入力・ログアウト・人員の一覧・データ管理のバックアップとダウンロードを、一通り確かめます（09 巻 §14.4）。</li>
+<li>どの段も、<a href="#3-直す前の準備">3.</a> の手順（作業用の枝 → 自動の確かめ → 手元で確かめる → 取り込みのお願い → <code>master</code>）で出します。<code>master</code> に入ると、自動の確かめが通れば、数分で本番に出ます。</li>
+<li>出した後は、本番で、ログイン・工数の入力・ログアウト・人員の一覧・データ管理のバックアップとダウンロードを、一通り確かめます（09 巻『毎日の運用・本番に出す・困った時』）。</li>
 </ul>
-<hr>
 <h2 id="8-この巻で確かめたこと">8. この巻で確かめたこと</h2>
 <h3 id="81-確かめ方">8.1 確かめ方</h3>
 <ul>
-<li>GitHub の <code>master</code>（コミット <code>0f85f3c</code>。手元の作業フォルダと同じ）を、<code>git archive</code> で手元の別のフォルダに書き出しました（作業フォルダ・本番・GitHub には、何も書き込んでいない）。前の版の時（12 月 9 日の <code>3e05202</code>）からの違い（<code>git diff</code>）は、1 ファイルずつ読みました。</li>
+<li>GitHub の <code>master</code>（記録 <code>0f85f3c</code>。手元の作業フォルダと同じ）を、<code>git archive</code> で手元の別のフォルダに書き出しました（作業フォルダ・本番・GitHub には、何も書き込んでいない）。前の版の時（12 月 9 日の <code>3e05202</code>）からの違い（<code>git diff</code>）は、1 ファイルずつ読みました。</li>
 <li>B-22・B-23・D-5・D-12 は、この巻の前の版の直し方のとおりに入っていたので、外しました。D-5 の直しで、伏せ字が 1 か所そのまま入ったのを見つけて、<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> にしました。</li>
 <li>残した項目（S-6・S-9・B-16・D-3・D-7・D-8）の「今」のコードと行番号は、<code>0f85f3c</code> の写しと一字一句同じことを、道具で照らし合わせて確かめました。D-3 のファイルの数は、<code>0f85f3c</code> で数え直しました。</li>
-<li>直した後のコードを入れてテストを流すのは、前の版の時（11 月 28 日、<code>6338cfa</code>）にしました（下の表）。今回は流し直していません。</li>
-<li><a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>・<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> は、コードを読んで書きました。動かしては確かめていません。</li>
-<li><strong>本番のサーバー・データベースには、一切触っていません。</strong></li>
+<li>今の版（<code>0f85f3c</code>）のままの裏側の自動の確かめを、12 月 19 日に流しました。</li>
+<li>直した後のコードを入れて自動の確かめを流すのは、前の版の時（11 月 28 日、<code>6338cfa</code>）にしました（下の表）。今回は流し直していません。</li>
+<li><a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a> は、12 月 19 日に、手元で動かして確かめました。<a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a> は、コードを読んで書きました（動かしては確かめていない）。</li>
+<li><a href="#66-d-17-ホーム画面に追加の説明書きmanifestが読まれていない">D-17</a> は、14 巻の書き手がコードを読んで見つけ、まとめ役が写しで確かめました（骨組みにも、組み立てた後の骨組みにも、読ませる行が無い）。スマートフォンでは試していません。</li>
+<li><a href="#67-d-18-画面側の確かめの-1-つが時々落ちる">D-18</a> は、12 巻の書き手が画面側の確かめを全部流した時に見つけました。直した後の確かめが通ることは、作業用の写しで 3 回流して確かめました。</li>
+<li><strong>本番の裏側のコンピューター・データの置き場には、一切触っていません。</strong></li>
 </ul>
 <h3 id="82-結果">8.2 結果</h3>
 <table>
@@ -1092,10 +1622,10 @@ media/
 </tr>
 <tr>
 <td>D-3 のファイルの数（<code>0f85f3c</code>）</td>
-<td>1,527 ファイルのうち 1,257（175 MB）が入れなくてよい物</td>
+<td>1,527 ファイルのうち 1,257（175 MB）が、入れなくてよい物</td>
 </tr>
 <tr>
-<td>モデルとマイグレーションの食い違い（<code>makemigrations --check</code>。12 月 8 日）</td>
+<td>表の形の決まりと、表の形を変える手順書の食い違い（<code>makemigrations --check</code>。12 月 8 日）</td>
 <td>無い</td>
 </tr>
 <tr>
@@ -1103,27 +1633,46 @@ media/
 <td>9 個食い違う</td>
 </tr>
 <tr>
-<td>アプリのテスト（<code>6338cfa</code> に、この巻の直しを全部入れた写し。11 月 28 日）</td>
+<td>今の版の裏側の自動の確かめ（<code>0f85f3c</code>。12 月 19 日）</td>
+<td>350 個 全部 OK（<code>Ran 350 tests</code>・<code>OK</code>）</td>
+</tr>
+<tr>
+<td>手元の画面から書き込むと 403（<a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>。<code>0f85f3c</code>。12 月 19 日）</td>
+<td><code>.env</code> に足さないと、ログアウトが 403。足すと 200</td>
+</tr>
+<tr>
+<td>裏側の自動の確かめ（<code>6338cfa</code> に、この巻の直しを全部入れた写し。11 月 28 日）</td>
 <td>353 個 全部 OK</td>
 </tr>
 <tr>
-<td>画面のテストとビルド（同じ写し）</td>
-<td>534 個 全部 OK・ビルドも通った</td>
+<td>画面側の自動の確かめと組み立て（同じ写し）</td>
+<td>534 個 全部 OK・組み立ても通った</td>
+</tr>
+<tr>
+<td>時々落ちる確かめ（<a href="#67-d-18-画面側の確かめの-1-つが時々落ちる">D-18</a>。12 月 19 日）</td>
+<td>全部を 3 回流して 1 回落ちた。直した後のファイルだけを 3 回流して 3 回とも 39 個 OK</td>
 </tr>
 <tr>
 <td>pytz と部品の版（<a href="#63-d-8-サポート安全の直しが終わった部品">D-8</a>。12 月 8 日）</td>
-<td>DRF を 3.16.1 にして pytz を消すと、裏側が立ち上がらない</td>
+<td>djangorestframework を 3.16.1 にして pytz を消すと、裏側が立ち上がらない</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<h2 id="9-この巻のまとめ">9. この巻のまとめ</h2>
+<div class="summary">
+<p>この巻のまとめ</p>
 <ul>
-<li>今の <code>master</code>（<code>0f85f3c</code>）は、<code>master</code> に入れた物がテストが通ると本番に出ます。<strong>直す時は、必ず作業用のブランチと Pull Request を通してください。</strong></li>
-<li>いちばん急ぐのは、リポジトリの履歴の Excel（<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>）と、ログインの方式（<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a>）です。ログインの方式は、会社の IT 担当と相談して決めます。セッションを短くするのは、すぐできます。</li>
-<li>12 月 15 日の版で、B-22・B-23・D-5・D-12 が直りました。新しく <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>（手元の画面の 403）と <a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a>（伏せ字が残った）を足しました。</li>
-<li>直したら、この巻の該当する節に「済み（日付・コミット）」と書き足しておくと、次の人が助かります。</li>
+<li>今の <code>master</code>（<code>0f85f3c</code>）は、入れた物が自動の確かめを通ると、そのまま本番に出る。直す時は、必ず作業用の枝と取り込みのお願いを通す</li>
+<li>いちばん急ぐのは、保管庫の履歴の Excel（<a href="#42-s-9-リポジトリの履歴に残っている-excel">S-9</a>）と、ログインの方式（<a href="#41-s-6-ログインにパスワードが無い従業員番号だけ">S-6</a>）。ログインの方式は会社の IT 担当と相談して決める。ログインの覚え書きを短くするのは、すぐできる</li>
+<li>直す前に、本番のデータのバックアップを取り、今の自動の確かめが全部通るのを見ておく</li>
+<li>1 つの番号を直したら、すぐ確かめて、説明に番号を書いて記録する。いくつもの番号を混ぜない</li>
+<li>12 月 15 日の版で、B-22・B-23・D-5・D-12 が直った。新しく <a href="#64-d-15-手元の画面localhost5173から書き込むと403-になる">D-15</a>（手元の画面の 403。<code>.env</code> に 1 行足すと直ることを、12 月 19 日に確かめた）と <a href="#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">D-16</a>（伏せ字が残った）を足した。12 月 19 日に <a href="#66-d-17-ホーム画面に追加の説明書きmanifestが読まれていない">D-17</a>（manifest が読まれていない）と <a href="#67-d-18-画面側の確かめの-1-つが時々落ちる">D-18</a>（時々落ちる確かめ）を足した</li>
+<li>直したら、この巻のその節に「済み（日付・記録の番号）」と書き足しておくと、次の人が助かる</li>
 </ul>
+</div>
+<div class="nextnav">
+<p><a href="14_付録_逆引き_やりたいことからコードを探す.html">← 14 巻 やりたいことから探す</a></p>
+<p><a href="README.html">README 資料の入口 →</a></p>
+</div>
 
 <script>
 (function () {
