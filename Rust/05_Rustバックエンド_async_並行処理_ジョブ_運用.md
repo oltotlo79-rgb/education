@@ -218,14 +218,14 @@ cargo test
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0・tokio 1.53.3 で取り、2026-10-31 に rustc 1.99.1・tokio 1.54.1 で全部の例を動かし直して比べた（違いが出た表示は取り直した。時間・スレッドの順番など毎回変わる物は、そのまま） |
+| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0・tokio 1.53.3 で取り、2026-10-31 に rustc 1.99.1・tokio 1.54.1 で、2026-12-19 に rustc 1.100.1・tokio 1.54.2 で全部の例を動かし直して比べた（違いが出た表示は取り直した。時間・スレッドの順番など毎回変わる物は、そのまま） |
 | edition | 2024（`cargo new` の既定値） |
-| tokio | 1.54.1（`full` の機能つき。この巻の全単元で使う） |
+| tokio | 1.54.2（`full` の機能つき。この巻の全単元で使う） |
 | tokio-util | 0.7.20（UNIT 06。取り消しの合図と、タスクの見張り） |
 | argon2 | 0.6.0（UNIT 07。パスワードのハッシュ） |
 | reqwest | 0.13.5（UNIT 08。HTTP クライアント。ARM64 版の Windows では、ビルドに clang が必要） |
-| serde / serde_json | 1.0.229 / 1.0.154（UNIT 08・09。JSON との変換） |
-| tracing / tracing-subscriber | 0.1.44 / 0.3.23（UNIT 09。ログ） |
+| serde / serde_json | 1.0.230 / 1.0.157（UNIT 08・09。JSON との変換） |
+| tracing / tracing-subscriber | 0.1.45 / 0.3.24（UNIT 09。ログ） |
 | libsql | 0.10.0（UNIT 10。仕事を DB に保存する。第7巻・RustNote と同じ） |
 
 UNIT 01〜05 で使うクレートは tokio だけで、UNIT 06 で tokio-util を、UNIT 07 で argon2 を、UNIT 08 で reqwest と serde を、UNIT 09 で tracing と tracing-subscriber を、UNIT 10 で libsql を足します。ほかのクレートは、使う単元で `cargo add` します。
@@ -238,7 +238,7 @@ UNIT 01〜05 で使うクレートは tokio だけで、UNIT 06 で tokio-util �
 cargo new async_lab
 cd async_lab
 mkdir src/bin
-cargo add tokio@=1.54.1 --features full
+cargo add tokio@=1.54.2 --features full
 ```
 
 `cargo new` と `cargo add` の実際の出力は次のとおりです。
@@ -247,7 +247,7 @@ cargo add tokio@=1.54.1 --features full
     Creating binary (application) `async_lab` package
 note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
     Updating crates.io index
-      Adding tokio =1.54.1 to dependencies
+      Adding tokio =1.54.2 to dependencies
              Features:
              + bytes
              + fs
@@ -275,10 +275,10 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
              - tracing
              - windows-sys
     Updating crates.io index
-     Locking 24 packages to highest Rust 1.99.1 compatible versions
+     Locking 24 packages to highest Rust 1.100.1 compatible versions
 ```
 
-- `tokio@=1.54.1` の `=` は「ちょうど 1.54.1」という意味です（第4巻 UNIT 07）。`=` を付けずに `tokio@1.54.1` と書くと、Cargo は 1.x の中でいちばん新しい版を選ぶので、新しい版が出ると、それが入ります。この巻の出力と同じ結果になるように、版を固定しておきます（2026-10-31 の時点で、1.54.1 がいちばん新しい版でした）。
+- `tokio@=1.54.2` の `=` は「ちょうど 1.54.2」という意味です（第4巻 UNIT 07）。`=` を付けずに `tokio@1.54.2` と書くと、Cargo は 1.x の中でいちばん新しい版を選ぶので、新しい版が出ると、それが入ります。この巻の出力と同じ結果になるように、版を固定しておきます（2026-12-19 の時点で、1.54.2 がいちばん新しい版でした）。
 - `--features full` は、Tokio の機能を**全部** ON にする指定です。`+` が付いた機能が ON になりました。`time`（待つ・時間の上限）、`sync`（channel や Mutex）、`macros`（`#[tokio::main]`）、`rt-multi-thread`（何本ものスレッドで動かす）、`signal`（Ctrl+C を受け取る）など、この巻で使う機能が全部入っています。
 - 本番のアプリでは、使う機能だけを選ぶのがふつうです。RustNote の `Cargo.toml` は `features = ["rt-multi-thread", "macros"]` の2つだけです。機能を絞ると、ビルドが速くなり、使わない部品が入りません。
 
@@ -292,16 +292,48 @@ edition = "2024"
 rust-version = "1.99"
 
 [dependencies]
-tokio = { version = "=1.54.1", features = ["full"] }
+tokio = { version = "=1.54.2", features = ["full"] }
 ```
 
-一度 `cargo build` しておきましょう。最初のビルドでは Tokio とその部品をコンパイルするので、少し時間がかかります（この PC では約9秒でした）。
+一度 `cargo build` しておきましょう。最初のビルドでは Tokio とその部品をコンパイルするので、少し時間がかかります（この PC では約36秒でした）。
 
 ```text
-   Compiling tokio v1.54.1
+   Compiling windows-link v0.2.1
+   Compiling proc-macro2 v1.0.107
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling parking_lot_core v0.9.12
+   Compiling cfg-if v1.0.5
+   Compiling smallvec v1.16.6
+   Compiling scopeguard v1.2.0
+   Compiling bytes v1.12.2
+   Compiling pin-project-lite v0.2.19
+   Compiling windows-sys v0.61.2
+   Compiling lock_api v0.4.14
+   Compiling mio v1.2.6
+   Compiling socket2 v0.6.7
+   Compiling parking_lot v0.12.5
+   Compiling syn v3.0.10
+   Compiling tokio-macros v2.7.2
+   Compiling tokio v1.54.2
    Compiling async_lab v0.1.0 (...\async_lab)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.15s
+warning: unused dependency `tokio`
+ --> Cargo.toml:8:1
+  |
+8 | tokio = { version = "=1.54.2", features = ["full"] }
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `cargo::unused_dependencies` is set to `warn` by default
+help: consider removing the dependency on `tokio`
+warning: `async_lab` (manifest) generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 36.23s
 ```
+
+- `Compiling …` の行は、Tokio と、Tokio が使う部品（`mio`・`socket2` など）を、1つずつコンパイルしている様子です。2回目からは、コンパイル済みの物を使うので速くなります。
+- `warning: unused dependency `tokio``（使われていない依存）は、「`Cargo.toml` に tokio を書いたのに、どのプログラムも tokio を使っていません」という**警告**です。`src/main.rs` は、まだ `cargo new` が作った Hello, world! のままで、tokio を使っていないからです。
+- `= note: `cargo::unused_dependencies` is set to `warn` by default` は、「この確かめ（`cargo::unused_dependencies`）は、何も設定しなくても警告を出す決まりです」という意味です。Rust 1.100 の Cargo から、この確かめが行われるようになりました。`help: consider removing the dependency on `tokio`` は「tokio を依存から外すことを考えてください」という提案ですが、これから使うので、外す必要はありません。
+- 警告なので、ビルドは成功しています（最後の `Finished`）。この後 `src/bin/` に tokio を使うプログラムを足すと、この警告は出なくなります。
+
 
 #### src/bin/ に置いたファイルは、それぞれが1つのプログラム
 
@@ -1973,10 +2005,9 @@ note: future is not `Send` as this value is used across an await
  10 |         tokio::time::sleep(Duration::from_millis(10)).await;
     |                                                       ^^^^^ await occurs here, with `title` maybe used later
 note: required by a bound in `tokio::spawn`
-   --> ...\tokio-1.54.1\src\task\spawn.rs:176:21
+   --> ...\tokio-1.54.2\src\task\spawn.rs:176:21
     |
 174 |     pub fn spawn<F>(future: F) -> JoinHandle<F::Output>
-    |            ----- required by a bound in this function
 175 |     where
 176 |         F: Future + Send + 'static,
     |                     ^^^^ required by this bound in `spawn`
@@ -2047,12 +2078,13 @@ async fn main() {
 
 ```text
    Compiling async_lab v0.1.0 (...\async_lab)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.72s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.08s
      Running `target\debug\e02_block_on.exe`
 
-thread 'main' (47444) panicked at ...\tokio-1.54.1\src\runtime\scheduler\multi_thread\mod.rs:89:9:
+thread 'main' (6292) panicked at ...\tokio-1.54.2\src\runtime\scheduler\multi_thread\mod.rs:89:9:
 Cannot start a runtime from within a runtime. This happens because a function (like `block_on`) attempted to block the current thread while the thread is being used to drive asynchronous tasks. If you are in an async function, use `.await` on the future instead of blocking on it.
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
 error: process didn't exit successfully: `target\debug\e02_block_on.exe` (exit code: 101)
 ```
 
@@ -2084,7 +2116,7 @@ async fn main() {
 
 ### RustNote ではここで使う
 
-RustNote が使う Web フレームワーク Topcoat は、`topcoat::start(router).await` の中で、ブラウザからの**接続を1つ受け付けるたびに、タスクを1つ作って**います。Topcoat 0.11.0 のソース（`topcoat-router-0.11.0/src/service.rs` の `internal_serve`）から、その部分を抜き出すと次のとおりです（コメントは日本語に置き換え、関係の無い部分は省略しています）。
+RustNote が使う Web フレームワーク Topcoat は、`topcoat::start(router).await` の中で、ブラウザからの**接続を1つ受け付けるたびに、タスクを1つ作って**います。Topcoat 0.12.1 のソース（`topcoat-router-0.12.1/src/service.rs` の `internal_serve`）から、その部分を抜き出すと次のとおりです（コメントは日本語に置き換え、関係の無い部分は省略しています）。
 
 ```rust
 loop {
@@ -2546,7 +2578,7 @@ cargo run -q --bin u03_joinset
 - `JoinSet<String>` のように、袋には「何の型を返すタスクの袋か」が決まっています。ここでは `make_thumbnail` が `String` を返すので、`JoinSet<String>` になりました（型は Rust が推論しています）。
 - 違う型を返すタスクを入れるとコンパイルエラーになります（「よくあるエラー1」）。
 
-> **ヒント:** 全部の結果を一度にまとめて受け取ればよいときは、`set.join_all().await` も使えます。全部が終わるのを待ち、結果を `Vec` で返します（例3-4で使います）。ただし、`join_all` は子のどれかが panic すると、自分も panic します（tokio 1.54.1 のソースで、panic をそのまま投げ直す作りになっていることを確かめました）。1つずつ確かめたいときは `join_next` を使います。
+> **ヒント:** 全部の結果を一度にまとめて受け取ればよいときは、`set.join_all().await` も使えます。全部が終わるのを待ち、結果を `Vec` で返します（例3-4で使います）。ただし、`join_all` は子のどれかが panic すると、自分も panic します（tokio 1.54.2 のソースで、panic をそのまま投げ直す作りになっていることを確かめました）。1つずつ確かめたいときは `join_next` を使います。
 
 #### 例3-2: select! で、先に終わったほうを使う
 
@@ -2724,7 +2756,7 @@ main が終わります（0.3 秒）
 ##### 解説2: 親が抜けると、袋の中の子は取り消される
 
 - 0.2 秒で B の `Err` を受け取ると、2つ目の `?` で `fetch_all` から抜けます。そのとき、関数の中の変数 `set` が片付けられ、JoinSet は**中に残っていた子（C）を全部取り消します**。
-- 実行結果の `片付け: C` は、`main が終わります（0.3 秒）` より前に表示されています。C は 1.0 秒かかるはずだったのに、0.3 秒より前に片付けられました。プログラムが終わったからではなく、JoinSet が捨てられたことで取り消されたのです。tokio 1.54.1 のソースでも、JoinSet が片付けられるときに、中のタスクを1つずつ `abort` する作りになっていることを確かめました。
+- 実行結果の `片付け: C` は、`main が終わります（0.3 秒）` より前に表示されています。C は 1.0 秒かかるはずだったのに、0.3 秒より前に片付けられました。プログラムが終わったからではなく、JoinSet が捨てられたことで取り消されたのです。tokio 1.54.2 のソースでも、JoinSet が片付けられるときに、中のタスクを1つずつ `abort` する作りになっていることを確かめました。
 - `片付け: C` が結果の行より後に表示されるのは、取り消しの合図を受けた C が、ランタイムの上で少し遅れて片付けられるからです。`main` の最後で 0.05 秒待っているのは、その表示を見るためだけです。
 
 ##### 解説3: 「全部そろわないと意味がない」ときの形
@@ -2950,10 +2982,11 @@ error[E0271]: expected `{async block@e03_joinset_types.rs:8:15}` to be a future 
     |         required by a bound introduced by this call
     |
 note: required by a bound in `JoinSet::<T>::spawn`
-   --> ...\tokio-1.54.1\src\task\join_set.rs:144:19
+   --> ...\tokio-1.54.2\src\task\join_set.rs:144:19
     |
+ 99 | impl<T: 'static> JoinSet<T> {
+...
 142 |     pub fn spawn<F>(&mut self, task: F) -> AbortHandle
-    |            ----- required by a bound in this associated function
 143 |     where
 144 |         F: Future<Output = T>,
     |                   ^^^^^^^^^^ required by this bound in `JoinSet::<T>::spawn`
@@ -3177,7 +3210,7 @@ async fn main() {
 
 ### RustNote ではここで使う
 
-RustNote のコードそのものには、`JoinSet` も `select!` も出てきません。1つのリクエストの処理は、DB に順番に問い合わせるだけで済んでいるからです。一方で、RustNote を動かしている Topcoat の中では、この単元の形がそのまま使われています。UNIT 02 で読んだ Topcoat 0.11.0 の `internal_serve`（`topcoat-router-0.11.0/src/service.rs`）を、もう少し詳しく見てみましょう（コメントは日本語に置き換え、関係の無い部分は省略しています）。
+RustNote のコードそのものには、`JoinSet` も `select!` も出てきません。1つのリクエストの処理は、DB に順番に問い合わせるだけで済んでいるからです。一方で、RustNote を動かしている Topcoat の中では、この単元の形がそのまま使われています。UNIT 02 で読んだ Topcoat 0.12.1 の `internal_serve`（`topcoat-router-0.12.1/src/service.rs`）を、もう少し詳しく見てみましょう（コメントは日本語に置き換え、関係の無い部分は省略しています）。
 
 ```rust
 // 止める合図の Future を、ループの外で1回だけ留める
@@ -3196,7 +3229,7 @@ loop {
 ```
 
 - 止める合図 `shutdown` は、ループの外で `pin!` で留め、ループの中では `&mut shutdown` で借りています。例3-5の締め切りと、まったく同じ形です。もし枝の中で毎回作り直していたら、エラー3のように、合図を見逃し続けるかもしれません。
-- 接続を受け付ける `listener.accept()` は、ループのたびに新しく作っています。これが許されるのは、tokio の `TcpListener::accept` がキャンセル安全だからです。tokio 1.54.1 のソースには「このメソッドはキャンセル安全です。select! の枝で使い、ほかの枝が先に終わったときは、新しい接続を受け付けていないことが保証されます」と書かれています。途中で捨てても、接続を取りこぼしません。
+- 接続を受け付ける `listener.accept()` は、ループのたびに新しく作っています。これが許されるのは、tokio の `TcpListener::accept` がキャンセル安全だからです。tokio 1.54.2 のソースには「このメソッドはキャンセル安全です。select! の枝で使い、ほかの枝が先に終わったときは、新しい接続を受け付けていないことが保証されます」と書かれています。途中で捨てても、接続を取りこぼしません。
 - 止める合図を受けたら、処理中の接続をしばらく待ってから終わります。その部分は、UNIT 04 の channel と UNIT 06 の graceful shutdown で読みます。
 
 > **ヒント:** 自分のアプリで「1つの画面のために、関係の無い3つの問い合わせをする」ようになったら、UNIT 01 の `try_join!` か、この単元の JoinSet を思い出しましょう。問い合わせの数が決まっているなら `try_join!`、数が実行するまで分からないなら JoinSet が向いています。
@@ -3775,7 +3808,7 @@ cargo run -q --bin u04_try_send
 - Web サーバーでは、混雑したときに利用者を何十秒も待たせるより、すぐに「503 Service Unavailable（今は混んでいます）」を返して、少し後でやり直してもらうほうが親切なことがあります。`try_send` の `Full` は、その判断のきっかけになります。
 - 一方、裏で動く集計のように、少しくらい遅れてもかまわない仕事なら、`send(...).await` で待たせて、確実に受け付けるほうが向いています。
 
-> **注意:** `select!` の枝で `tx.send(値)` を使い、ほかの枝が先に終わると、送るはずだった値は**捨てられて失われます**（tokio 1.54.1 のソースに「the message is dropped and will be lost」と書かれています）。UNIT 03 のキャンセル安全の話です。一方、`rx.recv()` はキャンセル安全で、負けても箱の中の値は失われません。
+> **注意:** `select!` の枝で `tx.send(値)` を使い、ほかの枝が先に終わると、送るはずだった値は**捨てられて失われます**（tokio 1.54.2 のソースに「the message is dropped and will be lost」と書かれています）。UNIT 03 のキャンセル安全の話です。一方、`rx.recv()` はキャンセル安全で、負けても箱の中の値は失われません。
 
 #### 例4-4: 返事は oneshot で受け取る（アクターの形）
 
@@ -4197,7 +4230,7 @@ async fn main() {
 
 RustNote のコードそのものには、channel は出てきません。1つのリクエストの中で、ほかのタスクへ仕事を渡す場面がまだ無いからです（UNIT 10 のバックグラウンドジョブで、仕事を渡すときに使います）。
 
-一方、RustNote を動かしている Topcoat の `internal_serve`（`topcoat-router-0.11.0/src/service.rs`）では、watch の channel が「止める合図」として使われています。Topcoat 0.11.0 のソースから、channel を作る部分と、合図を出す部分を抜き出します（コメントは日本語に置き換え、関係の無い部分は省略しています）。
+一方、RustNote を動かしている Topcoat の `internal_serve`（`topcoat-router-0.12.1/src/service.rs`）では、watch の channel が「止める合図」として使われています。Topcoat 0.12.1 のソースから、channel を作る部分と、合図を出す部分を抜き出します（コメントは日本語に置き換え、関係の無い部分は省略しています）。
 
 ```rust
 // どの channel も「値を送る」のではなく「閉じる」ことで合図する。
@@ -4618,7 +4651,7 @@ cargo run -q --bin u05_std_mutex
 
 ##### 解説3: async の中でも、標準の Mutex を使ってよい
 
-- 「async の中では tokio の Mutex を使わなければならない」と思われがちですが、そうではありません。tokio のドキュメントにも「よく誤解されているが、async のコードの中で標準ライブラリの Mutex を使うのは問題なく、むしろ好ましいことが多い」と書かれています（tokio 1.54.1 の `sync/mutex.rs`）。
+- 「async の中では tokio の Mutex を使わなければならない」と思われがちですが、そうではありません。tokio のドキュメントにも「よく誤解されているが、async のコードの中で標準ライブラリの Mutex を使うのは問題なく、むしろ好ましいことが多い」と書かれています（tokio 1.54.2 の `sync/mutex.rs`）。
 - 標準の Mutex のほうが軽くて速いからです。条件は1つ、**鍵を持ったまま `.await` しないこと**。数を足す・表を書き換えるのように、鍵の中の仕事が短く、`.await` を含まないなら、標準の Mutex で十分です。
 
 > **注意:** この例のように、アクセス数をメモリの中の表で数えると、サーバーを再起動したときに0に戻ります。Fly.io などで同じアプリを2台以上動かすと、台ごとに別々の表になり、合計も合いません。消えてはいけないデータや、台をまたいで共有したいデータは、DB に置きます（第7巻）。
@@ -4870,7 +4903,7 @@ cargo run -q --bin u05_rwlock
 
 ##### 解説2: 書く人が待っている間は、新しく来た読む人も待たされる
 
-- tokio の RwLock は「書く人を優先する」作りです（tokio 1.54.1 のドキュメントに「公平（書き込み優先）」とあります）。書く人が待ち始めた後に来た読む人は、書く人が終わるまで待たされます。
+- tokio の RwLock は「書く人を優先する」作りです（tokio 1.54.2 のドキュメントに「公平（書き込み優先）」とあります）。書く人が待ち始めた後に来た読む人は、書く人が終わるまで待たされます。
 - そうしないと、読む人が次々に来る間、書く人が永遠に入れない（飢える）ことがあるからです。
 
 ##### 解説3: Mutex とどちらを使うか
@@ -4952,7 +4985,7 @@ cargo run -q --bin u05_semaphore
 ##### 解説2: 同時に動いているのは、いつも2つまで
 
 - 実行結果を時刻ごとに見ると、0 秒に1・2番、0.3 秒に3・5番、0.6 秒に4番が始まっています。どの時点でも、「開始した」のに「終了していない」ものは2つまでです。5つ全部が終わるまで、約 0.9 秒でした。
-- 5番が4番より先に始まっているのは、5番のタスクのほうが先に `acquire_owned` を呼んで、列に並んだからです。tokio の Semaphore は公平で、**許可証を求めた順番**に配ります（tokio 1.54.1 のドキュメントより）。どのタスクが先に列に並ぶかは、実行するたびに変わります。
+- 5番が4番より先に始まっているのは、5番のタスクのほうが先に `acquire_owned` を呼んで、列に並んだからです。tokio の Semaphore は公平で、**許可証を求めた順番**に配ります（tokio 1.54.2 のドキュメントより）。どのタスクが先に列に並ぶかは、実行するたびに変わります。
 
 ##### 解説3: UNIT 03 の JoinSet の上限との違い
 
@@ -5047,10 +5080,9 @@ note: future is not `Send` as this value is used across an await
  11 |     tokio::time::sleep(Duration::from_millis(10)).await;
     |                                                   ^^^^^ await occurs here, with `mut map` maybe used later
 note: required by a bound in `tokio::spawn`
-   --> ...\tokio-1.54.1\src\task\spawn.rs:176:21
+   --> ...\tokio-1.54.2\src\task\spawn.rs:176:21
     |
 174 |     pub fn spawn<F>(future: F) -> JoinHandle<F::Output>
-    |            ----- required by a bound in this function
 175 |     where
 176 |         F: Future + Send + 'static,
     |                     ^^^^ required by this bound in `spawn`
@@ -5105,10 +5137,9 @@ note: future is not `Send` as this value is used across an await
  10 |     tokio::time::sleep(Duration::from_millis(10)).await;
     |                                                   ^^^^^ await occurs here, with `mut count` maybe used later
 note: required by a bound in `tokio::spawn`
-   --> ...\tokio-1.54.1\src\task\spawn.rs:176:21
+   --> ...\tokio-1.54.2\src\task\spawn.rs:176:21
     |
 174 |     pub fn spawn<F>(future: F) -> JoinHandle<F::Output>
-    |            ----- required by a bound in this function
 175 |     where
 176 |         F: Future + Send + 'static,
     |                     ^^^^ required by this bound in `spawn`
@@ -5116,7 +5147,7 @@ note: required by a bound in `tokio::spawn`
 error: could not compile `async_lab` (bin "e05_drop_guard") due to 1 previous error
 ```
 
-- **何が起きたか:** 9行目で `drop(count)` しているのに、「`count` が `.await` の後で使われるかもしれない（`maybe used later`）」と言われています。Rust 1.99.0 でも、このとおりのエラーになりました。
+- **何が起きたか:** 9行目で `drop(count)` しているのに、「`count` が `.await` の後で使われるかもしれない（`maybe used later`）」と言われています。Rust 1.100.1 でも、このとおりのエラーになりました。
 - コンパイラは、Future の中にしまう変数を決めるとき、`drop` を呼んだかどうかまでは見ずに、**変数の有効範囲（`{ }` のどこで作られ、どこで終わるか）**で判断しています。`count` は関数の最後まで有効な変数なので、`.await` をまたいでいる、と扱われるのです。
 - **直し方:** `drop` ではなく、変数の有効範囲そのものを `.await` の前で終わらせます。`{ }` のブロックで囲むか（例5-1）、async でない関数に分けます（例5-2）。実際に直すのは、練習問題1で自分の手でやってみましょう。
 
@@ -5564,7 +5595,7 @@ async fn main() {
 <text x="500" y="156" font-size="10" fill="#0f172a" text-anchor="middle">timeout(5秒, tracker.wait())</text>
 <text x="644" y="156" font-size="10" fill="#0f172a" text-anchor="middle">Ok / Err(Elapsed)</text>
 <line x1="10" y1="172" x2="710" y2="172" stroke="#cbd5e1"/>
-<text x="10" y="200" font-size="12" font-weight="700" fill="#0f172a">Topcoat 0.11 の中（RustNote）</text>
+<text x="10" y="200" font-size="12" font-weight="700" fill="#0f172a">Topcoat 0.12 の中（RustNote）</text>
 <text x="74" y="224" font-size="10" fill="#0f172a" text-anchor="middle">Ctrl+C / SIGTERM</text>
 <text x="216" y="224" font-size="10" fill="#0f172a" text-anchor="middle">drop(listener)</text>
 <text x="358" y="224" font-size="10" fill="#0f172a" text-anchor="middle">drop(drain_tx)</text>
@@ -6135,9 +6166,9 @@ async fn main() {
 
 ### RustNote ではここで使う
 
-RustNote の `main.rs` には、Ctrl+C を待つコードも、停止の合図を配るコードもありません。`topcoat::start(router).await` の中で、Topcoat が graceful shutdown をしてくれるからです。Topcoat 0.11.0 のソースで、そのことを確かめます（0.10.0 から 0.11.0 で、ここに抜き出した部分のコードは変わっていないことを、2つの版のソースを比べて確かめました）。
+RustNote の `main.rs` には、Ctrl+C を待つコードも、停止の合図を配るコードもありません。`topcoat::start(router).await` の中で、Topcoat が graceful shutdown をしてくれるからです。Topcoat 0.12.1 のソースで、そのことを確かめます（ここに抜き出した部分のコードは、0.10.0・0.11.0 から変わっていません）。
 
-まず `topcoat-0.11.0/src/serve.rs` です。`topcoat::start` が使う `serve` 関数の説明には、「Ctrl+C か、Unix では SIGTERM を受け取ると graceful shutdown を始める。処理中のリクエストは、`RouterService::shutdown_timeout` の時間が過ぎるまでに終わればよい」と書かれています。止める合図を待つ関数は次のとおりです（コメントは日本語に置き換えています）。
+まず `topcoat-0.12.1/src/serve.rs` です。`topcoat::start` が使う `serve` 関数の説明には、「Ctrl+C か、Unix では SIGTERM を受け取ると graceful shutdown を始める。処理中のリクエストは、`RouterService::shutdown_timeout` の時間が過ぎるまでに終わればよい」と書かれています。止める合図を待つ関数は次のとおりです（コメントは日本語に置き換えています）。
 
 ```rust
 // プロセスが止める合図（Ctrl+C か、Unix では SIGTERM）を受け取ったら終わる
@@ -6180,7 +6211,7 @@ async fn shutdown_signal() {
 - 例6-4と同じ `tokio::signal::ctrl_c()` を使っています。Linux などの Unix では、それに加えて **SIGTERM**（「止まってください」という OS の合図）も待ち、`select!` でどちらか先に来たほうを受け取ります。Windows には SIGTERM が無いので、`std::future::pending()`（永遠に終わらない Future）を代わりに置いています。
 - RustNote を Fly.io で動かすとき、アプリを止めたり入れ替えたりする際に、Fly.io から合図が送られてきます。合図の種類と待ち時間の設定は、第12巻で扱います。
 
-次に、合図を受けた後の流れです（`topcoat-router-0.11.0/src/service.rs` の `internal_serve` の後半。UNIT 04 でも一部を読みました）。
+次に、合図を受けた後の流れです（`topcoat-router-0.12.1/src/service.rs` の `internal_serve` の後半。UNIT 04 でも一部を読みました）。
 
 ```rust
 // 受け付けをやめる。待ち受けのポートを空けて、入れ替わりのプロセスが使えるようにする
@@ -6490,17 +6521,17 @@ cargo add argon2@=0.6.0
       Adding argon2 v0.6.0
       Adding base64ct v1.8.3
       Adding blake2 v0.11.0
-      Adding block-buffer v0.12.1
+      Adding block-buffer v0.12.3
       Adding cmov v0.5.4
-      Adding cpufeatures v0.3.1
+      Adding cpufeatures v0.3.2
       Adding crypto-common v0.2.2
-      Adding ctutils v0.4.7
+      Adding ctutils v0.4.9
       Adding digest v0.11.3
-      Adding getrandom v0.4.3
-      Adding hybrid-array v0.4.15
+      Adding getrandom v0.4.4
+      Adding hybrid-array v0.4.16
       Adding password-hash v0.6.1
       Adding phc v0.6.1
-      Adding r-efi v6.0.0
+      Adding r-efi v7.2.0
       Adding typenum v1.20.1
 ```
 
@@ -6919,7 +6950,7 @@ cargo run -q --bin u07_limit
 
 ##### 解説2: なぜ blocking スレッドの数だけに任せないのか
 
-- `spawn_blocking` には、もともと上限（既定で 512 本）があります。tokio 1.54.1 のソース（`runtime/builder.rs`）でも、`max_blocking_threads` の既定は 512 です。しかし 512 は、「同時に 512 個の Argon2 を計算してよい」という意味ではありません。
+- `spawn_blocking` には、もともと上限（既定で 512 本）があります。tokio 1.54.2 のソース（`runtime/builder.rs`）でも、`max_blocking_threads` の既定は 512 です。しかし 512 は、「同時に 512 個の Argon2 を計算してよい」という意味ではありません。
 - 例7-1で見たとおり、Argon2 は1回に約 19 MiB のメモリを使います。512 個を同時に計算すると、約 9.5 GiB です。CPU のコアも足りないので、1つ1つの計算も遅くなり、全員のログインが遅くなります。
 - 上限を「CPU のコア数くらい」にしておけば、使うメモリと CPU が上限で決まり、混雑しても1人1人の待ち時間が読めるようになります。
 
@@ -6956,29 +6987,40 @@ async fn main() {
 ```text
    Compiling async_lab v0.1.0 (...\async_lab)
 error[E0521]: borrowed data escapes outside of function
-  --> src\bin\e07_borrow_escape.rs:5:5
-   |
- 3 |   async fn hash_password(password: &str) -> String {
-   |                          --------  - let's call the lifetime of this reference `'1`
-   |                          |
-   |                          `password` is a reference that is only valid in the function body
- 4 |       // 借り物の password を、そのまま別スレッドへ持ち込もうとする
- 5 | /     tokio::task::spawn_blocking(move || {
- 6 | |         Argon2::default()
- 7 | |             .hash_password(password.as_bytes())
- 8 | |             .unwrap()
- 9 | |             .to_string()
-10 | |     })
-   | |      ^
-   | |      |
-   | |______`password` escapes the function body here
-   |        argument requires that `'1` must outlive `'static`
+   --> src\bin\e07_borrow_escape.rs:5:5
+    |
+  3 |   async fn hash_password(password: &str) -> String {
+    |                          --------  - let's call the lifetime of this reference `'1`
+    |                          |
+    |                          `password` is only valid in the function body
+  4 |       // 借り物の password を、そのまま別スレッドへ持ち込もうとする
+  5 | /     tokio::task::spawn_blocking(move || {
+  6 | |         Argon2::default()
+  7 | |             .hash_password(password.as_bytes())
+  8 | |             .unwrap()
+  9 | |             .to_string()
+ 10 | |     })
+    | |      ^
+    | |      |
+    | |______`password` escapes the function body here
+    |        argument requires that `'1` must outlive `'static`
+    |
+note: `'static` lifetime requirement from `spawn_blocking` introduced here
+   --> ...\tokio-1.54.2\src\task\blocking.rs:222:35
+    |
+220 |     pub fn spawn_blocking<F, R>(f: F) -> JoinHandle<R>
+221 |     where
+222 |         F: FnOnce() -> R + Send + 'static,
+    |                                   ^^^^^^^ lifetime requirement introduced here
+223 |         R: Send + 'static,
+    |                   ^^^^^^^ lifetime requirement introduced here
 
 For more information about this error, try `rustc --explain E0521`.
 error: could not compile `async_lab` (bin "e07_borrow_escape") due to 1 previous error
 ```
 
 - **何が起きたか:** 「借りたデータが、関数の外へ逃げ出しています」というエラーです。`password` は関数の中でだけ使える借り物（ライフタイム `'1`）なのに、`move` で別のスレッドへ持っていこうとしています。別のスレッドの仕事は関数より長生きするかもしれないので、`'1` が `'static` より長生きしなければならない（`'1 must outlive 'static`）という、無理な条件になりました。
+- `note: 'static lifetime requirement from spawn_blocking introduced here` は、「`'static`（プログラムの終わりまで生きる）という条件は、`spawn_blocking` の決まりから来ています」という案内です。下に、tokio のソースの `F: FnOnce() -> R + Send + 'static`（渡す仕事は `'static` でなければならない）の行が示されています。Rust 1.100 から、この案内も出るようになりました。
 - UNIT 02 の E0373（`tokio::spawn` で借り物を使う）と同じ理由のエラーです。今回は `move` を付けているので、「借り物そのものを移した」形でエラーになっています。
 - **直し方:** 例7-3のとおり、`let password = password.to_string();` で持ち主のいる `String` を作ってから、`move` で渡します。
 
@@ -7167,7 +7209,7 @@ Err("読めません: 指定されたファイルが見つかりません。 (os
 
 - 引数を `String` で受け取り、`move` でクロージャへ渡しています（「よくあるエラー1」を避ける形）。
 - 結果は `Result<io::Result<usize>, JoinError>` です。1つ目の `map_err(...)?` で外側（panic）を、2つ目の `map_err` で内側（読めなかった）を、どちらも `String` のエラーにそろえています。無いファイルのときは、Windows の日本語のメッセージ「指定されたファイルが見つかりません。 (os error 2)」が、そのまま入っています。
-- 実は、tokio にはファイル用の `tokio::fs`（`tokio::fs::read_to_string` など）があり、中では `spawn_blocking` を使っています（tokio 1.54.1 の `fs/mod.rs` の説明より）。ファイルを読むだけなら `tokio::fs::read_to_string(path).await` で十分です。読んだ後の重い処理（行を数える・解析する）までまとめて別スレッドで行いたいときは、この解答のように自分で `spawn_blocking` します。
+- 実は、tokio にはファイル用の `tokio::fs`（`tokio::fs::read_to_string` など）があり、中では `spawn_blocking` を使っています（tokio 1.54.2 の `fs/mod.rs` の説明より）。ファイルを読むだけなら `tokio::fs::read_to_string(path).await` で十分です。読んだ後の重い処理（行を数える・解析する）までまとめて別スレッドで行いたいときは、この解答のように自分で `spawn_blocking` します。
 
 **問3の解答:**
 
@@ -7334,10 +7376,10 @@ Err("読めません: 指定されたファイルが見つかりません。 (os
 
 ```powershell
 cargo add reqwest@=0.13.5 --features json
-cargo add serde@=1.0.229 --features derive
+cargo add serde@=1.0.230 --features derive
 ```
 
-`cargo add reqwest` の実際の出力の始めの部分です（`Locking 148 packages` の後ろに、`Adding …` の行が 148 行続きますが、省いています）。
+`cargo add reqwest` の実際の出力の始めの部分です（`Locking 145 packages` の後ろに、`Adding …` の行が 145 行続きますが、省いています）。
 
 ```text
     Updating crates.io index
@@ -7373,12 +7415,12 @@ cargo add serde@=1.0.229 --features derive
              - stream
              - zstd
     Updating crates.io index
-     Locking 148 packages to highest Rust 1.99 compatible versions
+     Locking 145 packages to highest Rust 1.99 compatible versions
 ```
 
 ```text
     Updating crates.io index
-      Adding serde =1.0.229 to dependencies
+      Adding serde =1.0.230 to dependencies
              Features:
              + derive
              + serde_derive
@@ -7389,7 +7431,7 @@ cargo add serde@=1.0.229 --features derive
 ```
 
 - reqwest は、HTTP クライアントとしていちばんよく使われているクレートです。`json` の機能を足すと、答えの本文を JSON として読めるようになります。
-- `+ rustls` と `+ __rustls-aws-lc-rs` は、https の暗号化に使う部品です。148 個ものクレートが入るのは、この暗号の部品と、HTTP/2 などの部品のためです。最初のビルドには時間がかかります（この PC では約 33 秒でした）。
+- `+ rustls` と `+ __rustls-aws-lc-rs` は、https の暗号化に使う部品です。145 個ものクレートが入るのは、この暗号の部品と、HTTP/2 などの部品のためです。最初のビルドには時間がかかります（この PC では約 33 秒でした）。
 - 暗号の部品（aws-lc-sys）には C 言語で書かれた部分があり、ビルドに C のコンパイラを使います。この PC（ARM64 版の Windows）では、第7巻の巻頭で入れた LLVM（clang）が入っているので、そのままビルドできました。
 
 > **注意:** ARM64 版の Windows で、clang が入っていないと、この暗号の部品のビルドで止まります。そのときは第7巻の巻頭「ARM64 版の Windows では clang が必要」の手順で LLVM を入れてから、ビルドし直してください。x64 版の Windows・macOS・Linux では、ふつうは追加の準備はいりません。
@@ -7400,8 +7442,8 @@ cargo add serde@=1.0.229 --features derive
 [dependencies]
 argon2 = "=0.6.0"
 reqwest = { version = "=0.13.5", features = ["json"] }
-serde = { version = "=1.0.229", features = ["derive"] }
-tokio = { version = "=1.54.1", features = ["full"] }
+serde = { version = "=1.0.230", features = ["derive"] }
+tokio = { version = "=1.54.2", features = ["full"] }
 tokio-util = { version = "=0.7.20", features = ["rt"] }
 ```
 
@@ -8368,7 +8410,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
                 .map_err(AppError::from)?;
             flash::set(cx, Flash::NoteCreated);
             // PRG: 作成できたら 303 で詳細ページ（GET）へ
-            return Err(see_other(href!(id::show, id::Id(note.id)).resolve(cx)).into());
+            return Err(see_other(href!(id::show, id: note.id).resolve(cx)).into());
         }
         Err(errors) => errors,
     };
@@ -8381,7 +8423,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`href!`**（Topcoat）: Topcoat のマクロ。ページの関数から、その URL を作ります。`href!(id::show, id::Id(note.id))` は「このノートの詳細ページの URL」。URL を文字で書かないので、打ちまちがいがコンパイルの時に見つかります（第6巻 UNIT 04）。
+> - **`href!`**（Topcoat）: Topcoat のマクロ。ページの関数から、その URL を作ります。`href!(id::show, id: note.id)` は「このノートの詳細ページの URL」。URL の中の番号の部分（`id`）は、`id: 値` の形で渡します。URL を文字で書かないので、打ちまちがいがコンパイルの時に見つかります（第6巻 UNIT 04）。
 > - **`.resolve()`**（Topcoat）: `href!` で作った URL の部品を、今のリクエスト（`cx`）に合わせて、本物の URL の文字列にするメソッド。
 > - **`flash::set()`**（RustNote で作る物）: RustNote で、次の画面に 1 回だけ出すお知らせ（フラッシュ。「ノートを作りました」など）を決める関数。第10巻で作ります。
 > - **`POST`**（Topcoat）: `#[page(POST)]` の `POST` は、「フォームの送信（POST）に答えるページ」にする指定。何も書かなければ、ふつうの表示（GET）に答えます（第6巻 UNIT 06）。
@@ -8390,7 +8432,6 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
 > - **`NoteForm`**（RustNote で作る物）: ノートの作成・編集のフォームから送られてくる値（題名と本文）を受け取る struct。`Form(input): Form<NoteForm>` で受け取ります。第10巻で作ります。
 > - **`Flash`**（RustNote で作る物）: RustNote の、画面に 1 回だけ出すお知らせの種類を表す enum。`Flash::NoteCreated`（作りました）・`Flash::LoggedOut`（ログアウトしました）などがあります。全体のコードは第13巻に載っています。
 > - **`NoteCreated`**（RustNote で作る物）: `Flash` の値の 1 つで、「ノートを作りました」のお知らせ。
-> - **`Id`**（Topcoat）: URL の一部（`/notes/3` の `3` など）を、型として受け取るための入れ物。この本の RustNote では、`id::Id(番号)` の形で、URL の中のノートの番号を表します。
 
 <!-- /first-use -->
 
@@ -8599,13 +8640,13 @@ fn main() {
 この単元では、tracing と tracing-subscriber を使います。`async_lab` フォルダで次を実行します。
 
 ```powershell
-cargo add tracing@=0.1.44
-cargo add tracing-subscriber@=0.3.23 --features env-filter,json
+cargo add tracing@=0.1.45
+cargo add tracing-subscriber@=0.3.24 --features env-filter,json
 ```
 
 ```text
     Updating crates.io index
-      Adding tracing =0.1.44 to dependencies
+      Adding tracing =0.1.45 to dependencies
              Features:
              + attributes
              + std
@@ -8627,12 +8668,12 @@ cargo add tracing-subscriber@=0.3.23 --features env-filter,json
              - release_max_level_warn
              - valuable
      Locking 1 package to highest Rust 1.99 compatible version
-      Adding tracing-attributes v0.1.31
+      Adding tracing-attributes v0.1.32
 ```
 
 ```text
     Updating crates.io index
-      Adding tracing-subscriber =0.3.23 to dependencies
+      Adding tracing-subscriber =0.3.24 to dependencies
              Features:
              + alloc
              + ansi
@@ -8666,20 +8707,20 @@ cargo add tracing-subscriber@=0.3.23 --features env-filter,json
       Adding lazy_static v1.5.1
       Adding matchers v0.2.0
       Adding nu-ansi-term v0.50.3
-      Adding regex-automata v0.4.18
-      Adding regex-syntax v0.8.11
+      Adding regex-automata v0.4.19
+      Adding regex-syntax v0.8.12
       Adding sharded-slab v0.1.7
       Adding thread_local v1.1.10
       Adding tracing-log v0.2.0
-      Adding tracing-serde v0.2.0
-      Adding tracing-subscriber v0.3.23
+      Adding tracing-serde v0.2.1
+      Adding tracing-subscriber v0.3.24
       Adding valuable v0.1.1
 ```
 
 - **tracing** は、ログを**出す側**（`info!` や `#[instrument]`）の道具です。tokio の作者たちが作っている、Rust のサーバーでよく使われるログのクレートです。
 - **tracing-subscriber** は、ログを**受け取って書き出す側**（subscriber）の道具です。`env-filter` の機能で `RUST_LOG` による絞り込みが、`json` の機能で JSON の出力が使えるようになります。
 
-> **ヒント:** この単元の実行結果は、色の記号を除くために、環境変数 `NO_COLOR` を設定して取りました。ふつうに実行すると、ターミナルでは INFO が緑、WARN が黄色のように色が付きます（tracing-subscriber 0.3.23 は、`NO_COLOR` が設定されていると色を付けません）。
+> **ヒント:** この単元の実行結果は、色の記号を除くために、環境変数 `NO_COLOR` を設定して取りました。ふつうに実行すると、ターミナルでは INFO が緑、WARN が黄色のように色が付きます（tracing-subscriber 0.3.24 は、`NO_COLOR` が設定されていると色を付けません）。
 
 #### 例9-1: レベルとフィールド付きのログを出す
 
@@ -9252,13 +9293,14 @@ fn main() {
 
 ```text
    Compiling async_lab v0.1.0 (...\async_lab)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.62s
      Running `target\debug\e09_init_twice.exe`
-2026-10-24T04:44:31.190025Z  INFO e09_init_twice: 1回目の登録
+2026-12-18T22:12:05.237647Z  INFO e09_init_twice: 1回目の登録
 
-thread 'main' (59120) panicked at ...\tracing-subscriber-0.3.23\src\fmt\mod.rs:520:14:
+thread 'main' (23108) panicked at ...\tracing-subscriber-0.3.24\src\fmt\mod.rs:520:14:
 Unable to install global subscriber: SetGlobalDefaultError("a global default trace dispatcher has already been set")
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
 error: process didn't exit successfully: `target\debug\e09_init_twice.exe` (exit code: 101)
 ```
 
@@ -9300,7 +9342,6 @@ note: required by a bound in `debug`
    --> ...\tracing-core-0.1.36\src\field.rs:379:8
     |
 377 | pub fn debug<T>(t: T) -> DebugValue<T>
-    |        ----- required by a bound in this function
 378 | where
 379 |     T: fmt::Debug,
     |        ^^^^^^^^^^ required by this bound in `debug`
@@ -9509,7 +9550,7 @@ fn main() {
 ```
 
 - 例9-3と同じ `.with_env_filter(…)` を足して、`RUST_LOG` を読むようにしました。最後の行に DEBUG が出ています。
-- `tracing_subscriber::fmt()` から組み立てる書き方（builder）は、細かさの指定を自分で書く作りです。tracing-subscriber 0.3.23 のソースを読むと、`tracing_subscriber::fmt::init()`（関数のほう）は `env-filter` の機能があれば `RUST_LOG` を読むと書かれています。この PC で、`fmt().init()` の例9-1を `RUST_LOG=debug` で実行しても DEBUG が出なかったことも確かめました。どちらを使っているかで動きが違うので、`RUST_LOG` が効かないと思ったら、登録の書き方を確かめましょう。
+- `tracing_subscriber::fmt()` から組み立てる書き方（builder）は、細かさの指定を自分で書く作りです。tracing-subscriber 0.3.24 のソースを読むと、`tracing_subscriber::fmt::init()`（関数のほう）は `env-filter` の機能があれば `RUST_LOG` を読むと書かれています。この PC で、`fmt().init()` の例9-1を `RUST_LOG=debug` で実行しても DEBUG が出なかったことも確かめました。どちらを使っているかで動きが違うので、`RUST_LOG` が効かないと思ったら、登録の書き方を確かめましょう。
 
 **問2の解答:**
 
@@ -9754,7 +9795,7 @@ cargo run -q --bin u10_memory_queue
 cargo add libsql@=0.10.0
 ```
 
-実際の出力の始めの部分です（`Locking 114 packages` の後ろの `Adding …` の行は省いています）。
+実際の出力の始めの部分です（`Locking 116 packages` の後ろの `Adding …` の行は省いています）。
 
 ```text
     Updating crates.io index
@@ -9774,7 +9815,7 @@ cargo add libsql@=0.10.0
              - encryption
              - wasm
     Updating crates.io index
-     Locking 114 packages to highest Rust 1.99 compatible versions
+     Locking 116 packages to highest Rust 1.99 compatible versions
 ```
 
 この PC では、libsql を足した後の最初のビルドに約1分かかりました。ARM64 版の Windows では、第7巻の巻頭と同じく clang が必要です。
