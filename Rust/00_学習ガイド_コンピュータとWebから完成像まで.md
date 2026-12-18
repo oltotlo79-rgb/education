@@ -166,7 +166,7 @@ RustNote は、次の3つの登場人物でできています。
 <text x="361" y="54" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">Fly.io（クラウド上の PC）</text>
 <rect x="254" y="68" width="214" height="222" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
 <text x="361" y="94" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">RustNote サーバー</text>
-<text x="361" y="114" font-size="12" fill="#475569" text-anchor="middle">Rust + Topcoat 0.11</text>
+<text x="361" y="114" font-size="12" fill="#475569" text-anchor="middle">Rust + Topcoat 0.12</text>
 <text x="361" y="132" font-size="12" fill="#475569" text-anchor="middle">0.0.0.0:8080 で待ち受け</text>
 <rect x="270" y="144" width="182" height="30" rx="6" fill="#fff7ed" stroke="#fdba74"/>
 <text x="361" y="164" font-size="12" fill="#9a3412" text-anchor="middle">ルーティング（URL→処理）</text>
@@ -263,7 +263,7 @@ RustNote は、次の3つの登場人物でできています。
 <rect x="120" y="244" width="108" height="72" rx="8" fill="#ffffff" stroke="#f97316"/>
 <text x="174" y="268" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">第6巻</text>
 <text x="174" y="288" font-size="12" fill="#0f172a" text-anchor="middle">HTTP と</text>
-<text x="174" y="306" font-size="12" fill="#0f172a" text-anchor="middle">Topcoat 0.11</text>
+<text x="174" y="306" font-size="12" fill="#0f172a" text-anchor="middle">Topcoat 0.12</text>
 <rect x="240" y="244" width="108" height="72" rx="8" fill="#ffffff" stroke="#f97316"/>
 <text x="294" y="268" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">第7巻</text>
 <text x="294" y="288" font-size="12" fill="#0f172a" text-anchor="middle">Turso・SQL</text>
@@ -310,7 +310,7 @@ RustNote は、次の3つの登場人物でできています。
 | 第3巻 | 所有権・借用・ライフタイム | Rust 独特の「値の持ち主」のルールを理解し、コンパイラと仲良くなれる |
 | 第4巻 | 型・trait・エラー・テスト | 大きめのプログラムを、型とエラー処理とテストで安全に組み立てられる |
 | 第5巻 | async・並行処理 | たくさんのリクエストを同時にさばくための非同期処理が分かる |
-| 第6巻 | HTTP と Topcoat 0.11 | Topcoat で Web ページを返し、フォームを受け取れる |
+| 第6巻 | HTTP と Topcoat 0.12 | Topcoat で Web ページを返し、フォームを受け取れる |
 | 第7巻 | Turso・SQL | テーブルを設計し、SQL でデータを保存・検索できる |
 | 第8巻 | 認証・認可 | 安全な登録・ログイン・ログアウトと、「自分のデータだけ触れる」仕組みを作れる |
 | 第9巻 | RustNote 設計・準備 | 要件と画面を決め、プロジェクトの骨組みを作れる |
@@ -438,12 +438,12 @@ RustNote は、次の3つの登場人物でできています。
 |---|---|---|
 | Windows 11 | ARM64 版（x64 版でも同じ手順） | すべての作業 |
 | PowerShell | 5.1（Windows に最初から入っているもの） | コマンドを打つ（UNIT 03 以降） |
-| Rust（rustc・cargo） | 1.99.1、edition 2024（1.99 以上なら同じ手順） | すべての Rust コード |
+| Rust（rustc・cargo） | 1.100.1、edition 2024（1.99 以上なら同じ手順） | すべての Rust コード |
 | curl.exe | 8.x（Windows に最初から入っているもの） | HTTP のやりとりを見る（UNIT 05・06） |
 | ブラウザ | Chrome または Edge | 作ったサーバーにアクセスする（UNIT 06） |
 | SQLite のコマンドラインツール | 3.50（参考） | SQL の例の確認だけに使用（UNIT 07。読者は見るだけでよい） |
 
-> **注意:** この巻ではまだ Topcoat・Turso・Fly.io は使いません。Rust に最初から付いてくる機能（**標準ライブラリ**）だけで、Web の仕組みを体験します。このシリーズで使う Topcoat 0.11 は **Rust 1.99 以上**が必要なので、シリーズ全体で「Rust 1.99 以上、動作確認は 1.99.1」を基準にしています。インストールは、次の「はじめに: 手を動かす準備」で行います（くわしい説明は第1巻）。
+> **注意:** この巻ではまだ Topcoat・Turso・Fly.io は使いません。Rust に最初から付いてくる機能（**標準ライブラリ**）だけで、Web の仕組みを体験します。このシリーズで使う Topcoat 0.12 は **Rust 1.99 以上**が必要なので、シリーズ全体で「Rust 1.99 以上、動作確認は 1.100.1」を基準にしています。インストールは、次の「はじめに: 手を動かす準備」で行います（くわしい説明は第1巻）。
 >
 > WSL（Windows の中で Linux を動かす仕組み）や macOS・Linux を使う人は、コマンドの違いを各単元の「補足」で示します。
 
@@ -487,7 +487,7 @@ Windows で Rust のプログラムを `.exe` にするには、Microsoft の **
 ### P-3: Rust を入れる
 
 1. ブラウザで `https://rustup.rs/` を開きます。
-2. パソコンの CPU に合った `rustup-init.exe` を入手します（2026-10-31 に確かめたもの）。CPU の種類が分からなければ、多くの PC は「x64」です（Snapdragon などの PC は「ARM64」）。
+2. パソコンの CPU に合った `rustup-init.exe` を入手します（2026-12-19 に確かめたもの）。CPU の種類が分からなければ、多くの PC は「x64」です（Snapdragon などの PC は「ARM64」）。
 
 | PC の CPU | 選ぶもの | 入手先 |
 |---|---|---|
@@ -507,7 +507,7 @@ Windows で Rust のプログラムを `.exe` にするには、Microsoft の **
 5. しばらく待つと、次のように出ます。これで Rust が入りました（第1巻 UNIT 04 で実際に入れたときの画面の終わりの所です）。
 
 ```text
-  stable-aarch64-pc-windows-msvc installed - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+  stable-aarch64-pc-windows-msvc installed - rustc 1.100.1 (20ddd0171 2026-11-25)
 
 
 Rust is installed now. Great!
@@ -529,8 +529,8 @@ cargo --version
 **▼ 実行結果**
 
 ```text
-rustc 1.99.1 (58cf8f9c3 2026-10-13)
-cargo 1.99.1 (5f94df478 2026-08-27)
+rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 ```
 
 <!-- first-use -->
@@ -538,7 +538,7 @@ cargo 1.99.1 (5f94df478 2026-08-27)
 > **▶ ここで初めて出てくるコード**
 >
 > - **`rustc`**（Rust の道具）: Rust のコンパイラー（翻訳する係）。人が書いた `.rs` のファイルを、パソコンが直接動かせる実行ファイル（`.exe`）に翻訳します。ふだんは直接打たず、`cargo` が中で呼んでくれます。`rustc --version` で版を確かめられます。
-> - **`rustc --version`**（Rust の道具）: `rustc --version` は、入っている Rust のコンパイラーの版（`rustc 1.99.1 …`）を表示します。入れた直後に、ちゃんと入ったかを確かめる時に使います。
+> - **`rustc --version`**（Rust の道具）: `rustc --version` は、入っている Rust のコンパイラーの版（`rustc 1.100.1 …`）を表示します。入れた直後に、ちゃんと入ったかを確かめる時に使います。
 > - **`cargo`**（Rust の道具）: Rust のプロジェクトをまとめて世話する道具。`cargo new`（作る）・`cargo run`（翻訳して動かす）・`cargo build`（翻訳だけ）・`cargo test`（テスト）・`cargo add`（部品を足す）のように、後ろに「何をするか」を付けて使います。`cargo --version` で版を確かめられます。
 > - **`cargo --version`**（cargo のコマンド）: `cargo --version` は、Cargo の版を表示します。
 
@@ -1882,7 +1882,7 @@ memo\tomorrow.txt
 <text x="26" y="168" fill="#e2e8f0">----            -------------   ------ ----</text>
 <text x="26" y="188" fill="#e2e8f0">-a----   2026/10/17     11:30      689 main.rs</text>
 <text x="26" y="218" fill="#e2e8f0"><tspan fill="#facc15">PS C:\Users\you\rust-study\practice&gt;</tspan> cargo --version</text>
-<text x="26" y="240" fill="#e2e8f0">cargo 1.99.1 (5f94df478 2026-08-27)</text>
+<text x="26" y="240" fill="#e2e8f0">cargo 1.100.1 (3acc79c0c 2026-11-05)</text>
 <text x="26" y="266" fill="#e2e8f0"><tspan fill="#facc15">PS C:\Users\you\rust-study\practice&gt;</tspan> cargo run -q -- Hanako</text>
 <text x="26" y="288" fill="#e2e8f0">こんにちは、Hanako さん</text>
 <text x="26" y="310" fill="#e2e8f0"><tspan fill="#facc15">PS C:\Users\you\rust-study\practice&gt;</tspan> <tspan fill="#e2e8f0">_</tspan></text>
@@ -1977,7 +1977,7 @@ PS C:\Users\you> mkdir shell-practice
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
-d-----        2026/10/17     11:30                shell-practice
+d-----        2026/12/19      5:00                shell-practice
 
 
 PS C:\Users\you> cd shell-practice
@@ -1990,7 +1990,7 @@ PS C:\Users\you\shell-practice> ls
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
--a----        2026/10/17     11:30             31 memo.txt
+-a----        2026/12/19      5:00             31 memo.txt
 
 
 PS C:\Users\you\shell-practice> cat memo.txt
@@ -2004,16 +2004,16 @@ PS C:\Users\you\shell-practice> ls
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
--a----        2026/10/17     11:30             31 memo-backup.txt
--a----        2026/10/17     11:30             31 memo.txt
+-a----        2026/12/19      5:00             31 memo-backup.txt
+-a----        2026/12/19      5:00             31 memo.txt
 
 
 PS C:\Users\you\shell-practice> Remove-Item memo-backup.txt
 PS C:\Users\you\shell-practice> cd ..
 PS C:\Users\you> cargo --version
-cargo 1.99.1 (5f94df478 2026-08-27)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 PS C:\Users\you> rustc --version
-rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc 1.100.1 (20ddd0171 2026-11-25)
 ```
 
 <!-- first-use -->
@@ -2255,7 +2255,7 @@ PS C:\Users\you> Get-Command curl.exe
 
 CommandType     Name                                               Version    Source
 -----------     ----                                               -------    ------
-Application     curl.exe                                           8.21.0.0   C:\Windows\system32\curl.exe
+Application     curl.exe                                           8.23.0.0   C:\Windows\system32\curl.exe
 ```
 
 **何が起きたか:** PowerShell 5.1 では、`curl` は **`Invoke-WebRequest` という別のコマンドの別名**になっています。そのため、インターネットの記事どおりに `curl -I ...` などと打っても、オプションの意味が違って、エラーになったり入力待ちで止まったりします。
@@ -3073,28 +3073,28 @@ curl.exe -4 -sv http://example.com/ -o NUL
 ```text
 * Host example.com:80 was resolved.
 * IPv6: (none)
-* IPv4: 172.66.147.243, 104.20.23.154
-*   Trying 172.66.147.243:80...
-* Established connection to example.com (172.66.147.243 port 80) from 192.168.x.x port 56035
+* IPv4: 104.20.23.154, 172.66.147.243
+*   Trying 104.20.23.154:80...
+* Established connection to example.com (104.20.23.154 port 80) from 192.168.x.x port 50328
 * using HTTP/1.x
 > GET / HTTP/1.1
 > Host: example.com
-> User-Agent: curl/8.21.0
+> User-Agent: curl/8.23.0
 > Accept: */*
 >
 * Request completely sent off
 < HTTP/1.1 200 OK
-< Date: Thu, 15 Oct 2026 11:38:59 GMT
+< Date: Fri, 18 Dec 2026 20:00:39 GMT
 < Content-Type: text/html; charset=utf-8
 < Transfer-Encoding: chunked
 < Connection: keep-alive
-< Age: 9
 < Server: cloudflare
-< Last-Modified: Tue, 13 Oct 2026 22:05:48 GMT
+< Last-Modified: Fri, 18 Dec 2026 04:20:30 GMT
 < Allow: GET, HEAD
 < Accept-Ranges: bytes
+< Age: 14110
 < cf-cache-status: HIT
-< CF-RAY: a4ae8a66ff859649-KIX
+< CF-RAY: a6c0c1498c50fc9a-KIX
 < alt-svc: h3=":443"; ma=86400
 <
 { [589 bytes data]
@@ -3127,8 +3127,8 @@ curl.exe -4 -sv http://example.com/ -o NUL
 
 ```text
 * Host example.com:80 was resolved.
-* IPv4: 172.66.147.243, 104.20.23.154
-* Established connection to example.com (172.66.147.243 port 80) from 192.168.x.x port 56035
+* IPv4: 104.20.23.154, 172.66.147.243
+* Established connection to example.com (104.20.23.154 port 80) from 192.168.x.x port 50328
 ```
 
 - `*` の行は curl 自身の報告です。
@@ -3140,7 +3140,7 @@ curl.exe -4 -sv http://example.com/ -o NUL
 ```text
 > GET / HTTP/1.1
 > Host: example.com
-> User-Agent: curl/8.21.0
+> User-Agent: curl/8.23.0
 > Accept: */*
 >
 ```
@@ -5450,7 +5450,7 @@ error[E0425]: cannot find value `mesage` in this scope
  --> src\main.rs:3:20
   |
 3 |     println!("{}", mesage);
-  |                    ^^^^^^
+  |                    ^^^^^^ not found in this scope
   |
 help: a local variable with a similar name exists
   |
@@ -5698,7 +5698,7 @@ warning: manual implementation of an assign operation
 3 |     count = count + 1;
   |     ^^^^^^^^^^^^^^^^^ help: replace it with: `count += 1`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#assign_op_pattern
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#assign_op_pattern
   = note: `#[warn(clippy::assign_op_pattern)]` on by default
 ```
 
@@ -6115,29 +6115,29 @@ cargo test
 
 ```text
    Compiling practice v0.1.0 (C:\Users\you\rust-study\practice)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
-     Running unittests src\main.rs (target\debug\deps\practice-7d4a8a329333a0ec.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running unittests src\main.rs (target\debug\build\practice/d2acaba2c22865a7\out\practice-d2acaba2c22865a7.exe)
 
 running 4 tests
+test tests::counts_japanese_characters ... FAILED
+test tests::eighty_characters_is_valid ... FAILED
 test tests::eighty_one_characters_is_invalid ... ok
 test tests::empty_title_is_invalid ... ok
-test tests::eighty_characters_is_valid ... FAILED
-test tests::counts_japanese_characters ... FAILED
 
 failures:
 
----- tests::eighty_characters_is_valid stdout ----
-
-thread 'tests::eighty_characters_is_valid' (54260) panicked at src\main.rs:39:9:
-assertion failed: is_valid_title(&title)
-
 ---- tests::counts_japanese_characters stdout ----
 
-thread 'tests::counts_japanese_characters' (3680) panicked at src\main.rs:27:9:
+thread 'tests::counts_japanese_characters' (15680) panicked at src\main.rs:27:9:
 assertion `left == right` failed
   left: 15
  right: 5
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::eighty_characters_is_valid stdout ----
+
+thread 'tests::eighty_characters_is_valid' (21156) panicked at src\main.rs:39:9:
+assertion failed: is_valid_title(&title)
 
 
 failures:
@@ -6194,15 +6194,16 @@ mod tests {
 ##### 解説3: テストの結果の読み方
 
 ```text
-test tests::eighty_characters_is_valid ... FAILED
 test tests::counts_japanese_characters ... FAILED
+test tests::eighty_characters_is_valid ... FAILED
 ```
 
+- 最初の `Running unittests src\main.rs (…\practice-….exe)` は、「テスト用に作った実行ファイルを動かします」という行です。置き場所の書き方は Rust の版で変わります（Rust 1.100 からは `target\debug\build\…\out\` の下になりました。それより前は `target\debug\deps\` の下でした）。
 - テストごとに `ok`（成功）か `FAILED`（失敗）が並びます。実行の順番は毎回変わることがあります（いくつかのテストを同時に動かしているため）。
 - 最後の `test result: FAILED. 2 passed; 2 failed;` が集計です。
 
 ```text
-thread 'tests::counts_japanese_characters' (3680) panicked at src\main.rs:27:9:
+thread 'tests::counts_japanese_characters' (15680) panicked at src\main.rs:27:9:
 assertion `left == right` failed
   left: 15
  right: 5
@@ -6247,14 +6248,14 @@ cargo test
 
 ```text
    Compiling practice v0.1.0 (C:\Users\you\rust-study\practice)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
-     Running unittests src\main.rs (target\debug\deps\practice-7d4a8a329333a0ec.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running unittests src\main.rs (target\debug\build\practice/d2acaba2c22865a7\out\practice-d2acaba2c22865a7.exe)
 
 running 4 tests
 test tests::counts_japanese_characters ... ok
-test tests::empty_title_is_invalid ... ok
-test tests::eighty_one_characters_is_invalid ... ok
 test tests::eighty_characters_is_valid ... ok
+test tests::eighty_one_characters_is_invalid ... ok
+test tests::empty_title_is_invalid ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```

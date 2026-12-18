@@ -404,7 +404,7 @@ li, tr { page-break-inside: avoid; }
 <text x="361" y="54" font-size="14" font-weight="700" fill="#c2410c" text-anchor="middle">Fly.io（クラウド上の PC）</text>
 <rect x="254" y="68" width="214" height="222" rx="10" fill="#ffffff" stroke="#c2410c" stroke-width="2"/>
 <text x="361" y="94" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">RustNote サーバー</text>
-<text x="361" y="114" font-size="12" fill="#475569" text-anchor="middle">Rust + Topcoat 0.11</text>
+<text x="361" y="114" font-size="12" fill="#475569" text-anchor="middle">Rust + Topcoat 0.12</text>
 <text x="361" y="132" font-size="12" fill="#475569" text-anchor="middle">0.0.0.0:8080 で待ち受け</text>
 <rect x="270" y="144" width="182" height="30" rx="6" fill="#fff7ed" stroke="#fdba74"/>
 <text x="361" y="164" font-size="12" fill="#9a3412" text-anchor="middle">ルーティング（URL→処理）</text>
@@ -529,7 +529,7 @@ li, tr { page-break-inside: avoid; }
 <rect x="120" y="244" width="108" height="72" rx="8" fill="#ffffff" stroke="#f97316"/>
 <text x="174" y="268" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">第6巻</text>
 <text x="174" y="288" font-size="12" fill="#0f172a" text-anchor="middle">HTTP と</text>
-<text x="174" y="306" font-size="12" fill="#0f172a" text-anchor="middle">Topcoat 0.11</text>
+<text x="174" y="306" font-size="12" fill="#0f172a" text-anchor="middle">Topcoat 0.12</text>
 <rect x="240" y="244" width="108" height="72" rx="8" fill="#ffffff" stroke="#f97316"/>
 <text x="294" y="268" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">第7巻</text>
 <text x="294" y="288" font-size="12" fill="#0f172a" text-anchor="middle">Turso・SQL</text>
@@ -609,7 +609,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>第6巻</td>
-<td>HTTP と Topcoat 0.11</td>
+<td>HTTP と Topcoat 0.12</td>
 <td>Topcoat で Web ページを返し、フォームを受け取れる</td>
 </tr>
 <tr>
@@ -839,7 +839,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust（rustc・cargo）</td>
-<td>1.99.1、edition 2024（1.99 以上なら同じ手順）</td>
+<td>1.100.1、edition 2024（1.99 以上なら同じ手順）</td>
 <td>すべての Rust コード</td>
 </tr>
 <tr>
@@ -860,7 +860,7 @@ li, tr { page-break-inside: avoid; }
 </tbody>
 </table>
 <blockquote>
-<p><strong>注意:</strong> この巻ではまだ Topcoat・Turso・Fly.io は使いません。Rust に最初から付いてくる機能（<strong>標準ライブラリ</strong>）だけで、Web の仕組みを体験します。このシリーズで使う Topcoat 0.11 は <strong>Rust 1.99 以上</strong>が必要なので、シリーズ全体で「Rust 1.99 以上、動作確認は 1.99.1」を基準にしています。インストールは、次の「はじめに: 手を動かす準備」で行います（くわしい説明は第1巻）。</p>
+<p><strong>注意:</strong> この巻ではまだ Topcoat・Turso・Fly.io は使いません。Rust に最初から付いてくる機能（<strong>標準ライブラリ</strong>）だけで、Web の仕組みを体験します。このシリーズで使う Topcoat 0.12 は <strong>Rust 1.99 以上</strong>が必要なので、シリーズ全体で「Rust 1.99 以上、動作確認は 1.100.1」を基準にしています。インストールは、次の「はじめに: 手を動かす準備」で行います（くわしい説明は第1巻）。</p>
 <p>WSL（Windows の中で Linux を動かす仕組み）や macOS・Linux を使う人は、コマンドの違いを各単元の「補足」で示します。</p>
 </blockquote>
 <h2 id="rust">はじめに: 手を動かす準備（Rust を入れて、最初のプログラムを動かす）</h2>
@@ -935,7 +935,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="p-3-rust">P-3: Rust を入れる</h3>
 <ol>
 <li>ブラウザで <code>https://rustup.rs/</code> を開きます。</li>
-<li>パソコンの CPU に合った <code>rustup-init.exe</code> を入手します（2026-10-31 に確かめたもの）。CPU の種類が分からなければ、多くの PC は「x64」です（Snapdragon などの PC は「ARM64」）。</li>
+<li>パソコンの CPU に合った <code>rustup-init.exe</code> を入手します（2026-12-19 に確かめたもの）。CPU の種類が分からなければ、多くの PC は「x64」です（Snapdragon などの PC は「ARM64」）。</li>
 </ol>
 <table>
 <thead>
@@ -971,7 +971,7 @@ li, tr { page-break-inside: avoid; }
 <ol start="5">
 <li>しばらく待つと、次のように出ます。これで Rust が入りました（第1巻 UNIT 04 で実際に入れたときの画面の終わりの所です）。</li>
 </ol>
-<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  stable-aarch64-pc-windows-msvc installed - rustc 1.99.1 (58cf8f9c3 2026-10-13)
+<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  stable-aarch64-pc-windows-msvc installed - rustc 1.100.1 (20ddd0171 2026-11-25)
 
 
 Rust is installed now. Great!
@@ -988,8 +988,8 @@ Rust is installed now. Great!
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustc 1.99.1 (58cf8f9c3 2026-10-13)
-cargo 1.99.1 (5f94df478 2026-08-27)
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustc 1.100.1 (20ddd0171 2026-11-25)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -998,7 +998,7 @@ cargo 1.99.1 (5f94df478 2026-08-27)
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
 <li><strong><code>rustc</code></strong>（Rust の道具）: Rust のコンパイラー（翻訳する係）。人が書いた <code>.rs</code> のファイルを、パソコンが直接動かせる実行ファイル（<code>.exe</code>）に翻訳します。ふだんは直接打たず、<code>cargo</code> が中で呼んでくれます。<code>rustc --version</code> で版を確かめられます。</li>
-<li><strong><code>rustc --version</code></strong>（Rust の道具）: <code>rustc --version</code> は、入っている Rust のコンパイラーの版（<code>rustc 1.99.1 …</code>）を表示します。入れた直後に、ちゃんと入ったかを確かめる時に使います。</li>
+<li><strong><code>rustc --version</code></strong>（Rust の道具）: <code>rustc --version</code> は、入っている Rust のコンパイラーの版（<code>rustc 1.100.1 …</code>）を表示します。入れた直後に、ちゃんと入ったかを確かめる時に使います。</li>
 <li><strong><code>cargo</code></strong>（Rust の道具）: Rust のプロジェクトをまとめて世話する道具。<code>cargo new</code>（作る）・<code>cargo run</code>（翻訳して動かす）・<code>cargo build</code>（翻訳だけ）・<code>cargo test</code>（テスト）・<code>cargo add</code>（部品を足す）のように、後ろに「何をするか」を付けて使います。<code>cargo --version</code> で版を確かめられます。</li>
 <li><strong><code>cargo --version</code></strong>（cargo のコマンド）: <code>cargo --version</code> は、Cargo の版を表示します。</li>
 </ul>
@@ -2265,7 +2265,7 @@ memo\tomorrow.txt
 <text x="26" y="168" fill="#e2e8f0">----            -------------   ------ ----</text>
 <text x="26" y="188" fill="#e2e8f0">-a----   2026/10/17     11:30      689 main.rs</text>
 <text x="26" y="218" fill="#e2e8f0"><tspan fill="#facc15">PS C:\Users\you\rust-study\practice&gt;</tspan> cargo --version</text>
-<text x="26" y="240" fill="#e2e8f0">cargo 1.99.1 (5f94df478 2026-08-27)</text>
+<text x="26" y="240" fill="#e2e8f0">cargo 1.100.1 (3acc79c0c 2026-11-05)</text>
 <text x="26" y="266" fill="#e2e8f0"><tspan fill="#facc15">PS C:\Users\you\rust-study\practice&gt;</tspan> cargo run -q -- Hanako</text>
 <text x="26" y="288" fill="#e2e8f0">こんにちは、Hanako さん</text>
 <text x="26" y="310" fill="#e2e8f0"><tspan fill="#facc15">PS C:\Users\you\rust-study\practice&gt;</tspan> <tspan fill="#e2e8f0">_</tspan></text>
@@ -2354,7 +2354,7 @@ PS C:\Users\you&gt; mkdir shell-practice
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
-d-----        2026/10/17     11:30                shell-practice
+d-----        2026/12/19      5:00                shell-practice
 
 
 PS C:\Users\you&gt; cd shell-practice
@@ -2367,7 +2367,7 @@ PS C:\Users\you\shell-practice&gt; ls
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
--a----        2026/10/17     11:30             31 memo.txt
+-a----        2026/12/19      5:00             31 memo.txt
 
 
 PS C:\Users\you\shell-practice&gt; cat memo.txt
@@ -2381,16 +2381,16 @@ PS C:\Users\you\shell-practice&gt; ls
 
 Mode                 LastWriteTime         Length Name
 ----                 -------------         ------ ----
--a----        2026/10/17     11:30             31 memo-backup.txt
--a----        2026/10/17     11:30             31 memo.txt
+-a----        2026/12/19      5:00             31 memo-backup.txt
+-a----        2026/12/19      5:00             31 memo.txt
 
 
 PS C:\Users\you\shell-practice&gt; Remove-Item memo-backup.txt
 PS C:\Users\you\shell-practice&gt; cd ..
 PS C:\Users\you&gt; cargo --version
-cargo 1.99.1 (5f94df478 2026-08-27)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
 PS C:\Users\you&gt; rustc --version
-rustc 1.99.1 (58cf8f9c3 2026-10-13)
+rustc 1.100.1 (20ddd0171 2026-11-25)
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -2666,7 +2666,7 @@ PS C:\Users\you&gt; Get-Command curl.exe
 
 CommandType     Name                                               Version    Source
 -----------     ----                                               -------    ------
-Application     curl.exe                                           8.21.0.0   C:\Windows\system32\curl.exe
+Application     curl.exe                                           8.23.0.0   C:\Windows\system32\curl.exe
 </code></pre></div></div>
 
 <p><strong>何が起きたか:</strong> PowerShell 5.1 では、<code>curl</code> は <strong><code>Invoke-WebRequest</code> という別のコマンドの別名</strong>になっています。そのため、インターネットの記事どおりに <code>curl -I ...</code> などと打っても、オプションの意味が違って、エラーになったり入力待ちで止まったりします。</p>
@@ -3521,28 +3521,28 @@ error: process didn&#39;t exit successfully: `target\debug\practice.exe` (exit c
 <p><strong>▼ 実行結果</strong>（あなたの PC のアドレスの部分は伏せています）</p>
 <div class="codehilite"><div class="code-wrap" id="code-101"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>* Host example.com:80 was resolved.
 * IPv6: (none)
-* IPv4: 172.66.147.243, 104.20.23.154
-*   Trying 172.66.147.243:80...
-* Established connection to example.com (172.66.147.243 port 80) from 192.168.x.x port 56035
+* IPv4: 104.20.23.154, 172.66.147.243
+*   Trying 104.20.23.154:80...
+* Established connection to example.com (104.20.23.154 port 80) from 192.168.x.x port 50328
 * using HTTP/1.x
 &gt; GET / HTTP/1.1
 &gt; Host: example.com
-&gt; User-Agent: curl/8.21.0
+&gt; User-Agent: curl/8.23.0
 &gt; Accept: */*
 &gt;
 * Request completely sent off
 &lt; HTTP/1.1 200 OK
-&lt; Date: Thu, 15 Oct 2026 11:38:59 GMT
+&lt; Date: Fri, 18 Dec 2026 20:00:39 GMT
 &lt; Content-Type: text/html; charset=utf-8
 &lt; Transfer-Encoding: chunked
 &lt; Connection: keep-alive
-&lt; Age: 9
 &lt; Server: cloudflare
-&lt; Last-Modified: Tue, 13 Oct 2026 22:05:48 GMT
+&lt; Last-Modified: Fri, 18 Dec 2026 04:20:30 GMT
 &lt; Allow: GET, HEAD
 &lt; Accept-Ranges: bytes
+&lt; Age: 14110
 &lt; cf-cache-status: HIT
-&lt; CF-RAY: a4ae8a66ff859649-KIX
+&lt; CF-RAY: a6c0c1498c50fc9a-KIX
 &lt; alt-svc: h3=&quot;:443&quot;; ma=86400
 &lt;
 { [589 bytes data]
@@ -3573,8 +3573,8 @@ error: process didn&#39;t exit successfully: `target\debug\practice.exe` (exit c
 </ul>
 <h5 id="2-5-2-12">解説2: <code>*</code> の行 — 名前を引いて接続する（図5-2 の①②）</h5>
 <div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>* Host example.com:80 was resolved.
-* IPv4: 172.66.147.243, 104.20.23.154
-* Established connection to example.com (172.66.147.243 port 80) from 192.168.x.x port 56035
+* IPv4: 104.20.23.154, 172.66.147.243
+* Established connection to example.com (104.20.23.154 port 80) from 192.168.x.x port 50328
 </code></pre></div></div>
 
 <ul>
@@ -3585,7 +3585,7 @@ error: process didn&#39;t exit successfully: `target\debug\practice.exe` (exit c
 <h5 id="3-5-2-3">解説3: <code>&gt;</code> の行 — 送った注文書（図5-2 の③）</h5>
 <div class="codehilite"><div class="code-wrap" id="code-104"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>&gt; GET / HTTP/1.1
 &gt; Host: example.com
-&gt; User-Agent: curl/8.21.0
+&gt; User-Agent: curl/8.23.0
 &gt; Accept: */*
 &gt;
 </code></pre></div></div>
@@ -5766,7 +5766,7 @@ error: could not compile `practice` (bin &quot;practice&quot;) due to 1 previous
  --&gt; src\main.rs:3:20
   |
 3 |     println!(&quot;{}&quot;, mesage);
-  |                    ^^^^^^
+  |                    ^^^^^^ not found in this scope
   |
 help: a local variable with a similar name exists
   |
@@ -5993,7 +5993,7 @@ fn main() {
 3 |     count = count + 1;
   |     ^^^^^^^^^^^^^^^^^ help: replace it with: `count += 1`
   |
-  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.99.0/index.html#assign_op_pattern
+  = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.100.0/index.html#assign_op_pattern
   = note: `#[warn(clippy::assign_op_pattern)]` on by default
 </code></pre></div></div>
 
@@ -6371,29 +6371,29 @@ Erroneous code examples:
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling practice v0.1.0 (C:\Users\you\rust-study\practice)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
-     Running unittests src\main.rs (target\debug\deps\practice-7d4a8a329333a0ec.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.92s
+     Running unittests src\main.rs (target\debug\build\practice/d2acaba2c22865a7\out\practice-d2acaba2c22865a7.exe)
 
 running 4 tests
+test tests::counts_japanese_characters ... FAILED
+test tests::eighty_characters_is_valid ... FAILED
 test tests::eighty_one_characters_is_invalid ... ok
 test tests::empty_title_is_invalid ... ok
-test tests::eighty_characters_is_valid ... FAILED
-test tests::counts_japanese_characters ... FAILED
 
 failures:
 
----- tests::eighty_characters_is_valid stdout ----
-
-thread &#39;tests::eighty_characters_is_valid&#39; (54260) panicked at src\main.rs:39:9:
-assertion failed: is_valid_title(&amp;title)
-
 ---- tests::counts_japanese_characters stdout ----
 
-thread &#39;tests::counts_japanese_characters&#39; (3680) panicked at src\main.rs:27:9:
+thread &#39;tests::counts_japanese_characters&#39; (15680) panicked at src\main.rs:27:9:
 assertion `left == right` failed
   left: 15
  right: 5
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- tests::eighty_characters_is_valid stdout ----
+
+thread &#39;tests::eighty_characters_is_valid&#39; (21156) panicked at src\main.rs:39:9:
+assertion failed: is_valid_title(&amp;title)
 
 
 failures:
@@ -6447,15 +6447,16 @@ error: test failed, to rerun pass `--bin practice`
 <li><code>assert_eq!(実際の値, 期待する値)</code> は「2つが等しいはず。違ったらテスト失敗」、<code>assert!(条件)</code> は「条件が true のはず」という確認です。<code>!</code> は「〜でない」です。</li>
 </ul>
 <h5 id="3_8">解説3: テストの結果の読み方</h5>
-<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test tests::eighty_characters_is_valid ... FAILED
-test tests::counts_japanese_characters ... FAILED
+<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test tests::counts_japanese_characters ... FAILED
+test tests::eighty_characters_is_valid ... FAILED
 </code></pre></div></div>
 
 <ul>
+<li>最初の <code>Running unittests src\main.rs (…\practice-….exe)</code> は、「テスト用に作った実行ファイルを動かします」という行です。置き場所の書き方は Rust の版で変わります（Rust 1.100 からは <code>target\debug\build\…\out\</code> の下になりました。それより前は <code>target\debug\deps\</code> の下でした）。</li>
 <li>テストごとに <code>ok</code>（成功）か <code>FAILED</code>（失敗）が並びます。実行の順番は毎回変わることがあります（いくつかのテストを同時に動かしているため）。</li>
 <li>最後の <code>test result: FAILED. 2 passed; 2 failed;</code> が集計です。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;tests::counts_japanese_characters&#39; (3680) panicked at src\main.rs:27:9:
+<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;tests::counts_japanese_characters&#39; (15680) panicked at src\main.rs:27:9:
 assertion `left == right` failed
   left: 15
  right: 5
@@ -6492,14 +6493,14 @@ assertion `left == right` failed
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling practice v0.1.0 (C:\Users\you\rust-study\practice)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.28s
-     Running unittests src\main.rs (target\debug\deps\practice-7d4a8a329333a0ec.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running unittests src\main.rs (target\debug\build\practice/d2acaba2c22865a7\out\practice-d2acaba2c22865a7.exe)
 
 running 4 tests
 test tests::counts_japanese_characters ... ok
-test tests::empty_title_is_invalid ... ok
-test tests::eighty_one_characters_is_invalid ... ok
 test tests::eighty_characters_is_valid ... ok
+test tests::eighty_one_characters_is_invalid ... ok
+test tests::empty_title_is_invalid ... ok
 
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
