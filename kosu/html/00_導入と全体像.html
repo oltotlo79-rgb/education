@@ -215,7 +215,7 @@ li, tr { page-break-inside: avoid; }
 <p class="vol">00 巻</p>
 <h1 id="このアプリの全体像">このアプリの全体像</h1>
 <p class="lead">業務工数システムが何をするアプリで、だれが使い、どんな部分が組み合わさって動いているのかを、1 冊で見わたします。細かい所は後の巻にまかせて、まず地図を手に入れる巻です。</p>
-<p class="meta">読む時間の目安: 80 分 ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 80 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 </div>
 <div class="goals">
 <p>この巻で分かること</p>
@@ -1611,7 +1611,7 @@ li, tr { page-break-inside: avoid; }
 </table>
 </div>
 <div class="box warn">
-<p><strong>今のコードのままだと、<code>http://localhost:5173</code> で開いた画面からは、ログインした後の書き込み（「更新」・登録・ログアウトなど）が、全部 403（断られた）になります。</strong> 裏側の決まり（<code>settings.py</code> の信じてよい送り元の一覧）に 5173 が入っていないためです。今のままで手元で試す時は、画面側を組み立ててから（<code>npm run build</code>）、<code>http://localhost:8000</code> を開きます。直し方は <a href="15_直すべき所と直し方.html">15 巻「直すべき所と直し方」</a> の D-15 にあります。</p>
+<p><strong>手元の <code>.env</code> に 1 行足しておかないと、<code>http://localhost:5173</code> で開いた画面からは、ログインした後の書き込み（「更新」・登録・ログアウトなど）が、全部 403（断られた）になります。</strong> 裏側の決まり（<code>settings.py</code> の信じてよい送り元の一覧）の初めの値に、5173 が入っていないためです。12 月 15 日の版から、この一覧を <code>.env</code> で決められるようになったので、01 巻の <code>.env</code> の見本のとおりに <code>CSRF_TRUSTED_ORIGINS</code> の 1 行を足せば直ります。くわしくは <a href="15_直すべき所と直し方.html#64-d-15-手元の画面localhost5173から書き込むと403-になる">15 巻「直すべき所と直し方」の D-15</a> にあります。</p>
 </div>
 <h3 id="72-本番に出る流れ">7.2 本番に出る流れ</h3>
 <p>直したプログラムを本番に置いて、皆が使えるようにすることを、<strong>本番に出す</strong>（周りの人は「デプロイ」と呼びます）と言います。このアプリでは、GitHub の <code>master</code> に送ると、<strong>自動の確かめと本番出し</strong>（周りの人は「GitHub Actions」「CI/CD」と呼びます）が動きます。</p>
@@ -1696,7 +1696,7 @@ li, tr { page-break-inside: avoid; }
 </tbody>
 </table>
 </div>
-<p>確かめの仕事では、裏側の自動の確かめ 349 個（<code>kosu/tests/test_backend.py</code> 334・<code>test_security.py</code> 15）と、画面側の自動の確かめ 534 個を流し、画面側の組み立てもします。2026 年 12 月 9 日に、この版（3e05202）で全部通っています。</p>
+<p>確かめの仕事では、裏側の自動の確かめ 350 個（<code>kosu/tests/test_backend.py</code> 334・<code>test_security.py</code> 16）と、画面側の自動の確かめ 534 個を流し、画面側の組み立てもします。2026 年 12 月 9 日に、この版（3e05202）で全部通っています。</p>
 <p>くわしい手順・気を付けること・本番で困った時は、000 巻「引き継ぎ書」と 09 巻「毎日の運用・本番に出す・困った時」で見ます。自動の確かめの書き方と流し方は、12 巻「自動の確かめ（テスト）」で見ます。</p>
 <div class="box danger">
 <p><code>master</code> に送ると、確かめが通れば <strong>数分で本番が入れかわります。</strong> 送る前に、必ず手元で動かして確かめます。表の形を変えた時は、本番に手順書を当てる（<code>migrate</code>）のを忘れないようにします（自動ではしません）。</p>
@@ -1929,7 +1929,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td><code>tests/</code></td>
-<td>裏側の自動の確かめ（349 個）</td>
+<td>裏側の自動の確かめ（350 個）</td>
 </tr>
 </tbody>
 </table>
@@ -2122,8 +2122,8 @@ li, tr { page-break-inside: avoid; }
 <li>画面は 49。ログインなど 3・工数 9・工数区分定義 11・人員 5・班員 7・問い合わせ 5・管理者 9 の 7 つのまとまり</li>
 <li>画面側（<code>frontend/</code>・React）が頼み、裏側（<code>kosu/</code>・<code>hozen_another/</code>・Django）が確かめて、データの置き場（PostgreSQL）に読み書きする。プログラムは保管庫（GitHub）にあり、本番は Azure の App Service</li>
 <li>「更新」を押すと、<code>KosuNew.tsx</code> → <code>/api/kosu_new/</code> → <code>kosu/urls.py</code> → 関所と本人の確かめ → <code>kosu_views.py</code> の <code>KosuNew</code> → 工数の表に保存（操作履歴も 1 行）→ 返事 → 画面に知らせと読み直し</li>
-<li><code>master</code> に送ると、自動の確かめ（裏側 349 個・画面側 534 個・組み立て）が全部通った時だけ本番に出る。<code>migrate</code> は自動ではしない</li>
-<li>手元の 5173 の画面からは、ログイン後の書き込みが 403 になる（15 巻 D-15）。今は組み立ててから 8000 で試す</li>
+<li><code>master</code> に送ると、自動の確かめ（裏側 350 個・画面側 534 個・組み立て）が全部通った時だけ本番に出る。<code>migrate</code> は自動ではしない</li>
+<li>手元の 5173 の画面から書き込むには、<code>.env</code> に <code>CSRF_TRUSTED_ORIGINS</code> の 1 行が要る。無いと 403 になる（01 巻・15 巻 D-15）</li>
 <li>本番のデータの置き場の場所・本番の立ち上げ方・本番の <code>DEBUG</code> の値は、前任者に確かめる</li>
 </ul>
 </div>

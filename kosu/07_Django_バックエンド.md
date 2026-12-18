@@ -838,7 +838,7 @@ Django REST Framework の窓口は、5 番の関所（`CsrfViewMiddleware`）を
 
 <div class="box warn" markdown="1">
 
-手元で、Vite の開発用の画面（`http://localhost:5173`）から使うと、ログインした後の書き込みが全部 403「CSRF Failed: Origin checking failed …」になります。回り道は、この巻の 10.5 にあります。
+手元で、Vite の開発用の画面（`http://localhost:5173`）から使う時は、`.env` に 1 行足しておかないと、ログインした後の書き込みが全部 403「CSRF Failed: Origin checking failed …」になります。足す 1 行は、この巻の 10.5 にあります。
 
 </div>
 
@@ -1815,8 +1815,8 @@ def handle_task(task_id, task_function, *args, **kwargs):
 
 </div>
 
-この下（682〜698 行目）で、失敗なら記録を「失敗（`error`）」にして失敗の文を、成功なら「成功（`success`）」にして結果（バックアップなら Excel の場所）をしまい、`task.save()` で書き込みます。画面は、これを聞きに来ます。
-さらに下（699〜713 行目）には、仕事の途中で思いがけない失敗が起きた時に、記録を「失敗」にする手順があります。
+この下（485〜501 行目）で、失敗なら記録を「失敗（`error`）」にして失敗の文を、成功なら「成功（`success`）」にして結果（バックアップなら Excel の場所）をしまい、`task.save()` で書き込みます。画面は、これを聞きに来ます。
+さらに下（502〜515 行目）には、仕事の途中で思いがけない失敗が起きた時に、記録を「失敗」にする手順があります。
 
 ### 8.5 画面は何度も聞きに来る ― check_task_status
 
@@ -1904,7 +1904,7 @@ def download_file(request):
 
 </div>
 
-このすぐ下（625〜644 行目）で、ファイルを「保存するファイル」として送り、**送り終えたら、裏側の Excel を消します**。同じバックアップを 2 回受け取ることはできません。もう一度要る時は、もう一度バックアップを押します。
+このすぐ下（428〜447 行目）で、ファイルを「保存するファイル」として送り、**送り終えたら、裏側の Excel を消します**。同じバックアップを 2 回受け取ることはできません。もう一度要る時は、もう一度バックアップを押します。
 
 ### 8.7 tasks.py の 19 の仕事
 
@@ -1960,7 +1960,7 @@ def download_file(request):
 
 <div class="box warn" markdown="1">
 
-保管庫の `CLAUDE.md` には「`tasks.py` - Django-Q async tasks for backup/restore」とあり、`hozen_another/test_settings.py` には `Q_CLUSTER`（Django-Q という道具の設定）が残っています。`asynchronous_views.py` の 566 行目の説明書きにも「settings.py の Q_CLUSTER」とあります。
+保管庫の `CLAUDE.md` には「`tasks.py` - Django-Q async tasks for backup/restore」とあり、`hozen_another/test_settings.py` には `Q_CLUSTER`（Django-Q という道具の設定）が残っています。`asynchronous_views.py` の 369 行目の説明書きにも「settings.py の Q_CLUSTER」とあります。
 でも、**今のアプリは Django-Q を使っていません。** `requirements.txt` に Django-Q は無く、`settings.py` に `Q_CLUSTER` もありません。裏で動く仕事は、Python に最初から付いている `threading` で、別の流れとして動いています。
 古い説明を信じて Django-Q の命令（`qcluster` など）を探しても、ありません。この名残の片付けは [15 巻の D-7](./15_直すべき所と直し方.md#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている) にあります。
 
@@ -2165,14 +2165,20 @@ SESSION_COOKIE_SECURE = True
 
 114〜123 行目の `CORS_ALLOWED_ORIGINS` は、「よその住所（送り元）の画面から、裏側を呼んでよいか」の並びです（周りの人は「CORS」と呼びます）。`http://localhost:3000`・`http://localhost:8000`・`http://127.0.0.1:8000` が入っていて、`CORS_ALLOW_CREDENTIALS = True` で、ブラウザの覚え書きも一緒に送れるようにしています。
 
-`CSRF_TRUSTED_ORIGINS`（289〜293 行目）は、合言葉の確かめで「信用してよい送り元」の並びです。本番の住所と、`http://localhost:8000`・`http://127.0.0.1:8000` が入っています。
+`CSRF_TRUSTED_ORIGINS`（287〜294 行目）は、合言葉の確かめで「信用してよい送り元」の並びです。`.env` や本番の設定に同じ名前の値があれば、そちらが使われます。無ければ、ここに書いてある初めの値（本番の住所の代わりの伏せ字〔15 巻の D-16〕と、`http://localhost:8000`・`http://127.0.0.1:8000`）が使われます。
 
 <div class="box warn" markdown="1">
 
-どちらの並びにも、Vite の開発用の画面の `http://localhost:5173` は入っていません。そのため、5173 で開いた画面からは、ログインした後の書き込み（登録・ログアウトなど）が、全部 403 になります（この巻の 4.3）。
-今のままの回り道は、`npm run build` で画面を組み立ててから、`http://localhost:8000` を開くことです。12 月 15 日の版からは、手元の `.env` に 1 行足すだけで直るはずです（[15 巻の D-15](./15_直すべき所と直し方.md#64-d-15-手元の画面localhost5173から書き込むと403-になる)）。
+どちらの並びの初めの値にも、Vite の開発用の画面の `http://localhost:5173` は入っていません。そのため、`.env` で決めないままだと、5173 で開いた画面からは、ログインした後の書き込み（登録・ログアウトなど）が、全部 403 になります（この巻の 4.3）。
+手元の `.env` に、下の 1 行を足せば直ります（12 月 19 日に確かめました。[15 巻の D-15](./15_直すべき所と直し方.md#64-d-15-手元の画面localhost5173から書き込むと403-になる)）。
 
 </div>
+
+```text
+CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8000,http://127.0.0.1:8000
+```
+
+`.env` に書くと初めの値は使われなくなるので、8000 番の 2 つも一緒に書きます。
 
 <div class="code-title">hozen_another/settings.py（299〜301 行目）</div>
 
@@ -2251,7 +2257,7 @@ TEMPLATES[0]['DIRS'] = [os.path.join(BASE_DIR, 'frontend/build')]
 
 <div class="box memo" markdown="1">
 
-`settings.py` の 318 行目の説明書きには「`print()` の出力を `views_logger` に送るようにしており」とありますが、これは古い説明です。今は、`main_views.py` の 81〜83 行目にあるとおり、`print` は `web_console.log` に入りません。
+`settings.py` の 319 行目の説明書きには「`print()` の出力を `views_logger` に送るようにしており」とありますが、これは古い説明です。今は、`main_views.py` の 81〜83 行目にあるとおり、`print` は `web_console.log` に入りません。
 
 </div>
 

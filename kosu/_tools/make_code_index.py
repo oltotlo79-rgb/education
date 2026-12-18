@@ -20,7 +20,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 from mdlib import FENCE_RE, KOSU, STYLE_LINE, github_slug, heading_text  # noqa: E402
 
 OUT = KOSU / "13_付録_出てくるコードとコマンドの一覧.md"
-APP = "対象のアプリ: 2026 年 12 月 9 日の版（3e05202）"
+APP = "対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）"
 
 # 読む順番（初めて出てくる所は、この順で決める）。10・13・14 は表を持たないので入れない。
 ORDER = [

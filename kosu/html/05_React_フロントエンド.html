@@ -2049,10 +2049,10 @@ TypeScript と JavaScript の書き方は、04 巻「画面を動かす言葉」
 </table>
 </div>
 <div class="box warn">
-<p><strong>今のままでは、5173 番で開いた画面から、ログインの後の書き込みができません。</strong>
+<p><strong>手元の <code>.env</code> に 1 行足しておかないと、5173 番で開いた画面から、ログインの後の書き込みができません。</strong>
 登録・更新・削除・ログアウトなどを押すと、裏側が合言葉の確かめで断り、返事の番号 403 が返ります。
-裏側の「信じてよい送り元」の一覧（<code>settings.py</code> の <code>CSRF_TRUSTED_ORIGINS</code>）に 5173 番が無いためです。
-今の回り道と、くわしいことは 10.2 に、直し方は 15 巻「直すべき所と直し方」の D-15 にあります。</p>
+裏側の「信じてよい送り元」の一覧（<code>settings.py</code> の <code>CSRF_TRUSTED_ORIGINS</code>）の初めの値に、5173 番が無いためです。
+足す 1 行は 10.2 に、くわしいことは 15 巻「直すべき所と直し方」の D-15 にあります。</p>
 </div>
 <h3 id="53-4-つの頼み方">5.3 4 つの頼み方</h3>
 <p><code>api</code> には、頼みの種類ごとに 4 つの手順があります。<code>src/</code> の中（自動の確かめを除く）を数えると、次のとおりです。</p>
@@ -3614,26 +3614,40 @@ Python の準備（仮想の置き場など）は、01 巻「自分のパソコ�
 </ul>
 </div>
 <div class="box warn">
-<p><strong>5173 番の画面では、ログインの後の書き込みが、全部 403 になります。</strong>
+<p><strong><code>.env</code> に 1 行足しておかないと、5173 番の画面では、ログインの後の書き込みが、全部 403 になります。</strong>
 ログイン・一覧を見る・検索は動きますが、登録・更新・削除・ログアウトなどを押すと、裏側が「CSRF Failed: Origin checking failed - http://localhost:5173 does not match any trusted origins.」と断ります。
-裏側の「信じてよい送り元」（<code>settings.py</code> の <code>CSRF_TRUSTED_ORIGINS</code>）に 5173 番が無く、Vite の中継が宛先を 8000 番に書きかえるためです。
-多くの画面は 403 を受けるとメインメニューへ黙って戻るので、「押すとメインメニューに戻る」ように見えます。工数入力の「更新」だけは、この文がそのまま赤い枠に出ます（5.4）。
-直し方は、15 巻「直すべき所と直し方」の D-15 にあります。</p>
+裏側の「信じてよい送り元」（<code>settings.py</code> の <code>CSRF_TRUSTED_ORIGINS</code>）の初めの値に 5173 番が無く、Vite の中継が宛先を 8000 番に書きかえるためです。
+多くの画面は 403 を受けるとメインメニューへ黙って戻るので、「押すとメインメニューに戻る」ように見えます。工数入力の「更新」だけは、この文がそのまま赤い枠に出ます（5.4）。</p>
 </div>
-<p>今のままで書き込みも試したい時は、回り道として、組み立ててから Django の 8000 番で開きます。</p>
-<div class="steps">
-<div class="step">
-<p><strong>画面側を組み立てます。</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">frontend</span>
-<span class="n">npm</span> <span class="n">run</span> <span class="n">build</span>
+<p>12 月 15 日の版から、この一覧を秘密の設定のファイル（<code>.env</code>。01 巻）で決められるようになりました。保管庫の一番上の <code>.env</code> に、次の 1 行を足して、裏側を立ち上げ直します。</p>
+<div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8000,http://127.0.0.1:8000
 </code></pre></div></div>
 
+<div class="explain">
+<table>
+<thead>
+<tr>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>CSRF_TRUSTED_ORIGINS=</code></td>
+<td>信じてよい送り元の一覧を、<code>.env</code> で決める。カンマで区切って並べる</td>
+</tr>
+<tr>
+<td><code>http://localhost:5173</code></td>
+<td>Vite の手元の画面。これを足すのが目当て</td>
+</tr>
+<tr>
+<td><code>http://localhost:8000,http://127.0.0.1:8000</code></td>
+<td>初めの値にあった 2 つ。<code>.env</code> に書くと初めの値は使われなくなるので、一緒に書く</td>
+</tr>
+</tbody>
+</table>
 </div>
-<div class="step">
-<p><strong>裏側を立ち上げ、<code>http://localhost:8000/</code> を開きます。</strong> Django が、組み立てた画面（<code>frontend/build/</code>）を配ります。画面と窓口が同じ住所になるので、書き込みも通ります。</p>
-</div>
-</div>
-<p>この回り道では、<code>.tsx</code> を直すたびに <code>npm run build</code> を打ち直します。保存してもすぐには変わりません。</p>
+<p>2026 年 12 月 19 日に、作業用の写しで、5173 から来た形の頼みを本物の窓口に送って確かめました。この 1 行が無いとログアウトが 403、あると 200（うまくいった）になりました。くわしくは <a href="15_直すべき所と直し方.html#64-d-15-手元の画面localhost5173から書き込むと403-になる">15 巻「直すべき所と直し方」の D-15</a> にあります。</p>
 <h3 id="103-組み立てnpm-run-build">10.3 組み立て（npm run build）</h3>
 <p><code>npm run build</code> は、<code>tsc --noEmit &amp;&amp; vite build</code> の 2 つを順に動かします。<code>&amp;&amp;</code> は「前がうまくいった時だけ、後ろを動かす」です。</p>
 <div class="steps">
@@ -3754,7 +3768,7 @@ Python の準備（仮想の置き場など）は、01 巻「自分のパソコ�
 <li>窓口へは必ず <code>api</code>（<code>api/axios.ts</code>）で頼みます。401 はログインの画面へ、403 はメインメニューへ。500 や返事が無い時は、何も出ないことがあります</li>
 <li>工数入力の画面は、作業時間をブラウザのメモ帳に残し、4 つの窓口に頼みます。グラフは Chart.js、時刻の欄は MUI です</li>
 <li>直したら、手元で <code>npm run test:run</code> と <code>npm run build</code> を通します。画面の文字は、自動の確かめも見ています</li>
-<li>手元では <code>npm start</code> の 5173 番で画面を見ますが、ログインの後の書き込みは 403 になります（15 巻の D-15）。書き込みを試す時は、組み立ててから 8000 番で開きます</li>
+<li>手元では <code>npm start</code> の 5173 番で画面を見ます。ログインの後の書き込みもするには、<code>.env</code> に <code>CSRF_TRUSTED_ORIGINS</code> の 1 行を足しておきます（10.2・15 巻の D-15）</li>
 </ul>
 </div>
 <div class="nextnav">

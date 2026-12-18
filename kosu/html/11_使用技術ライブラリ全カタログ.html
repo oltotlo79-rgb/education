@@ -215,7 +215,7 @@ li, tr { page-break-inside: avoid; }
 <p class="vol">11 巻</p>
 <h1 id="使っている部品の一覧">使っている部品の一覧</h1>
 <p class="lead">このアプリが借りて使っている部品（ほかの人が作って公開している道具）を、裏側・画面側に分けて 1 つずつ見ていきます。何の部品で、どのファイルで使っているか、版をどう上げるかが分かります。</p>
-<p class="meta">読む時間の目安: 60 分 ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 60 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 </div>
 <div class="goals">
 <p>この巻で分かること</p>
@@ -884,7 +884,7 @@ jsonfield==3.2.0
 </div>
 <p>本番は、画面も窓口も同じ Django が出すので、同じ所です。手元でも、Vite が <code>/api</code> で始まる頼みを裏側（8000）へ中継するので、ブラウザからは同じ所に見えます。</p>
 <div class="box memo">
-<p>これは「よその所から返事を受け取れるか」の話です。手元の 5173 で開いた画面から書き込むと 403 になる件は、別の決まり（合言葉の確かめ。<code>CSRF_TRUSTED_ORIGINS</code>）のせいで、この部品とは関係ありません（15 巻の D-15）。</p>
+<p>これは「よその所から返事を受け取れるか」の話です。手元の 5173 で開いた画面から書き込むと 403 になる件は、別の決まり（合言葉の確かめ。<code>CSRF_TRUSTED_ORIGINS</code>）のせいで、この部品とは関係ありません（<code>.env</code> に 1 行足せば直ります。15 巻の D-15）。</p>
 </div>
 <h3 id="36-psycopg2-binary--postgresql-とつなぐ">3.6 psycopg2-binary ― PostgreSQL とつなぐ</h3>
 <table>
@@ -993,11 +993,11 @@ jsonfield==3.2.0
 </tr>
 <tr>
 <td>使っている所</td>
-<td><code>hozen_another/settings.py</code>（99〜100 行目の関所・302〜305 行目のしまい方）</td>
+<td><code>hozen_another/settings.py</code>（99〜100 行目の関所・303〜306 行目のしまい方）</td>
 </tr>
 <tr>
 <td>気を付けること</td>
-<td>Django を 5.1 以上に上げる時、305 行目の書き方が使えなくなる（<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）</td>
+<td>Django を 5.1 以上に上げる時、306 行目の書き方が使えなくなる（<a href="15_直すべき所と直し方.html#63-d-8-サポート安全の直しが終わった部品">15 巻の D-8</a>）</td>
 </tr>
 </tbody>
 </table>
@@ -1144,7 +1144,7 @@ jsonfield==3.2.0
 </tbody>
 </table>
 </div>
-<p>それでも動いているのは、一覧の 3 行目の <strong>djangorestframework 3.14.0 が、pytz を連れてくる</strong> からです（部品の公開の置き場の、3.14.0 の説明に「pytz が要る」と書いてあります）。tasks.py は、裏で動いた仕事と操作履歴のバックアップで、日時を日本時間に直す時に pytz を使います（1335・1455 行目）。</p>
+<p>それでも動いているのは、一覧の 3 行目の <strong>djangorestframework 3.14.0 が、pytz を連れてくる</strong> からです（部品の公開の置き場の、3.14.0 の説明に「pytz が要る」と書いてあります）。tasks.py は、裏で動いた仕事と操作履歴のバックアップで、日時を日本時間に直す時に pytz を使います（1337・1457 行目）。</p>
 <div class="box danger">
 <p>djangorestframework は、<strong>3.15.0 から pytz を連れてこなくなりました</strong>。一覧の djangorestframework だけを 3.15 以上に上げると、pytz が入らなくなり、<strong>裏側全体が立ち上がりません</strong>。tasks.py は、データ管理の窓口（<code>asynchronous_views.py</code>）を通して、行き先の表（<code>kosu/urls.py</code>）から読まれるからです。実際に動かして確かめた結果は <a href="#67-上げてみた結果pytz-の件">6.7</a> にあります。上げる時は、一緒に <code>requirements.txt</code> に <code>pytz</code> の行を足します。</p>
 </div>
@@ -1784,7 +1784,7 @@ jsonfield==3.2.0
 </tbody>
 </table>
 </div>
-<p>組み立ての結果は <code>frontend/build/</code> に出て、Django がそれを配ります（07 巻「裏側のしくみ」）。手元で Vite の画面（5173）から書き込むと 403 になる件は、15 巻の D-15 を見ます。</p>
+<p>組み立ての結果は <code>frontend/build/</code> に出て、Django がそれを配ります（07 巻「裏側のしくみ」）。手元で Vite の画面（5173）から書き込むと 403 になる件は、<code>.env</code> に 1 行足せば直ります（01 巻・15 巻の D-15）。</p>
 <h3 id="49-自動の確かめの部品">4.9 自動の確かめの部品</h3>
 <p>画面側の自動の確かめ（周りの人は「テスト」と呼びます。534 個）に使う部品です。くわしい使い方は 12 巻「自動の確かめ」で見ます。</p>
 <table>
@@ -2053,7 +2053,7 @@ frontend/node_modules/
 </div>
 <ul>
 <li><strong>作業用の枝</strong>（周りの人は「ブランチ」と呼びます）で作業します。今は <code>master</code> に送るとそのまま本番に出るからです。</li>
-<li><strong>自動の確かめ</strong>（裏側 349 個・画面側 534 個）が全部通るまで、取り込みのお願い（周りの人は「プルリクエスト」と呼びます）は出しません。</li>
+<li><strong>自動の確かめ</strong>（裏側 350 個・画面側 534 個）が全部通るまで、取り込みのお願い（周りの人は「プルリクエスト」と呼びます）は出しません。</li>
 <li>1 つ目の数が上がる時は、変わった所の説明を先に読みます。</li>
 </ul>
 <figure class="fig"><img src="../assets/fig/11-3.svg" alt="部品の版を上げる流れ"><figcaption><b>図 11-3</b>部品の版を上げる流れ。落ちたら、2 の書き換えを戻す</figcaption></figure>
@@ -2137,7 +2137,7 @@ frontend/node_modules/
 </div>
 </div>
 <div class="box check">
-<p><code>python manage.py check</code> が <code>System check identified no issues (0 silenced).</code> で終わり、自動の確かめの最後に <code>Ran 349 tests</code> と <code>OK</code> が出れば、うまくいっています。手元で確かめた時の本当の結果は <a href="#67-上げてみた結果pytz-の件">6.7</a> にあります。</p>
+<p><code>python manage.py check</code> が <code>System check identified no issues (0 silenced).</code> で終わり、自動の確かめの最後に <code>Ran 350 tests</code> と <code>OK</code> が出れば、うまくいっています。手元で確かめた時の本当の結果は <a href="#67-上げてみた結果pytz-の件">6.7</a> にあります。</p>
 </div>
 <h3 id="66-画面側の部品を-1-つ上げる手順">6.6 画面側の部品を 1 つ上げる手順</h3>
 <p>axios を上げる場合を例にします。命令は <code>frontend</code> フォルダで打ちます。</p>
@@ -2174,7 +2174,7 @@ frontend/node_modules/
 <p><code>npm install axios@latest</code> の <code>@latest</code> は、「公開の置き場のいちばん新しい版」です。1 つ目の数が上がることもあります。1 つ目の数を変えたくない時は、<code>npm install axios@1</code> のように、1 つ目の数だけを書きます。</p>
 </div>
 <h3 id="67-上げてみた結果pytz-の件">6.7 上げてみた結果（pytz の件）</h3>
-<p><a href="#312-一覧に無いのに使っている-pytz">3.12</a> の pytz の件を、本当に動かして確かめました（2026 年 12 月 9 日）。</p>
+<p><a href="#312-一覧に無いのに使っている-pytz">3.12</a> の pytz の件を、本当に動かして確かめました（2026 年 12 月 9 日。その時のアプリ <code>3e05202</code> の確かめは 349 個でした。12 月 15 日の版で 1 個増えて 350 個です）。</p>
 <ul>
 <li>確かめた所: アプリのフォルダではなく、自分用に作った別のフォルダ。写しの <code>kosu/</code>・<code>hozen_another/</code>・<code>manage.py</code>・<code>requirements.txt</code>・<code>frontend/build/</code> を複写した。</li>
 <li>Python の部屋: Windows の Python 3.12 で新しく作り、<code>pip install -r requirements.txt</code> で入れた。</li>

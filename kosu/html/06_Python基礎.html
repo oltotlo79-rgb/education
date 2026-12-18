@@ -215,7 +215,7 @@ li, tr { page-break-inside: avoid; }
 <p class="vol">06 巻</p>
 <h1 id="裏側を書く言葉python">裏側を書く言葉（Python）</h1>
 <p class="lead">裏側のコード（kosu/）を読んで、小さく直せるようになるための、Python の最小限の読み方を、このアプリの本物のコードで学びます。</p>
-<p class="meta">読む時間の目安: 90 分 ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 90 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 </div>
 <div class="goals">
 <p>この巻で分かること</p>
@@ -370,7 +370,7 @@ li, tr { page-break-inside: avoid; }
 <p>この巻のゴールは、Python の先生になることではありません。<strong>裏側のファイルを開いた時に「ここで何をしているか」を読めて、文字を 1 つ直す・条件を 1 つ足す、くらいの直しを安全にできること</strong> です。そのために、このアプリで本当によく出てくる書き方だけを選んでいます。</p>
 </div>
 <h3 id="12-裏側の-python-のファイル">1.2 裏側の Python のファイル</h3>
-<p>Python のファイルは、名前の終わりが <code>.py</code> です。裏側の Python のファイルは、次の所にあります（2026 年 12 月 9 日の版で数えた数）。</p>
+<p>Python のファイルは、名前の終わりが <code>.py</code> です。裏側の Python のファイルは、次の所にあります（2026 年 12 月 15 日の版で数えた数）。</p>
 <div class="folder">
 <p>裏側の Python のファイル</p>
 <p>アプリの保管庫（周りの人は「リポジトリ」と呼びます）の一番上から見た置き場所です。</p>
@@ -930,7 +930,7 @@ None False
 <tr>
 <td><code>'#'*288</code></td>
 <td>同じ文字を 288 個並べる</td>
-<td>作業内容が空の日（<code>kosu_views.py</code> 1736 行目など）</td>
+<td>作業内容が空の日（<code>kosu_views.py</code> 1708 行目など）</td>
 </tr>
 <tr>
 <td><code>文字.count('#')</code></td>
@@ -1625,7 +1625,7 @@ KeyError: &#39;9&#39;
 <tr>
 <td><code>range(2, ws.max_row + 1)</code></td>
 <td>2〜最後の行</td>
-<td>Excel の 2 行目から最後まで（<code>tasks.py</code> 228 行目など）</td>
+<td>Excel の 2 行目から最後まで（<code>tasks.py</code> 229 行目など）</td>
 </tr>
 </tbody>
 </table>
@@ -2582,7 +2582,7 @@ TypeError: &#39;NoneType&#39; object is not subscriptable
 <tr>
 <td><code>日付.strftime('%Y%m%d')</code></td>
 <td>決めた形の文字にする</td>
-<td>ファイル名の <code>'20261110'</code>（<code>tasks.py</code> 315 行目）</td>
+<td>ファイル名の <code>'20261110'</code>（<code>tasks.py</code> 316 行目）</td>
 </tr>
 <tr>
 <td><code>datetime.datetime.strptime(文字, '%Y-%m-%d')</code></td>
@@ -2961,7 +2961,7 @@ True
 </tbody>
 </table>
 </div>
-<p>その間の 121〜132 行目で、工数データを 1 件ずつ <code>ws.append(row)</code> しています（8.2）。</p>
+<p>その間の 121〜133 行目で、工数データを 1 件ずつ <code>ws.append(row)</code> しています（8.2）。</p>
 <p>工数入力状況の Excel では、<code>ws.append</code> ではなく、<code>cell()</code> で行と列を指定して書いています。</p>
 <div class="code-title">kosu/utils/team_utils.py（77〜80 行目）</div>
 

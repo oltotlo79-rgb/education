@@ -884,7 +884,7 @@ li, tr { page-break-inside: avoid; }
 <ul>
 <li>本番の住所が変わった時は、Azure の「環境変数」に新しい住所を書くか、この 2 か所を直して本番に出します。どちらで決めているかは、前任者に確かめます。</li>
 <li><code>CSRF_TRUSTED_ORIGINS</code> の初めの値には、本番の住所の代わりの伏せ字が残っています（<a href="15_直すべき所と直し方.html#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">15 巻の D-16</a>）。</li>
-<li>手元の画面（<code>http://localhost:5173</code>）から書き込むと 403 になるのも、<code>CSRF_TRUSTED_ORIGINS</code> に手元の住所が無いためです（15 巻の D-15）。</li>
+<li>手元の画面（<code>http://localhost:5173</code>）から書き込むと 403 になるのも、<code>CSRF_TRUSTED_ORIGINS</code> の初めの値に手元の住所が無いためです。手元の <code>.env</code> に 1 行足せば直ります（01 巻・15 巻の D-15）。</li>
 </ul>
 <h2 id="4-本番に出す流れgithub-actions">4. 本番に出す流れ（GitHub Actions）</h2>
 <h3 id="41-手順書のある所と動くきっかけ">4.1 手順書のある所と、動くきっかけ</h3>

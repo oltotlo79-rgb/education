@@ -20,7 +20,7 @@
 <text x="125.0" y="295.8" font-size="12.5" fill="#4b5563" text-anchor="middle">合流させる</text>
 <rect x="280" y="225" width="200" height="85" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
 <text x="380.0" y="254.2" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">⑤ 自動の確かめ</text>
-<text x="380.0" y="277.6" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側 349 個・画面 534 個の</text>
+<text x="380.0" y="277.6" font-size="12.5" fill="#4b5563" text-anchor="middle">裏側 350 個・画面 534 個の</text>
 <text x="380.0" y="295.8" font-size="12.5" fill="#4b5563" text-anchor="middle">確かめと、画面の組み立て</text>
 <rect x="535" y="225" width="200" height="85" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
 <text x="635.0" y="254.2" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">⑥ 本番（Azure）に出す</text>
