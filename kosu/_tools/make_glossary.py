@@ -19,7 +19,7 @@ from mdlib import KOSU, STYLE_LINE, github_slug  # noqa: E402
 from words import WORDS  # noqa: E402
 
 OUT = KOSU / "10_用語集.md"
-APP = "対象のアプリ: 2026 年 12 月 9 日の版（3e05202）"
+APP = "対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）"
 
 # このアプリの仕事の言葉（画面に出る言葉）。(言葉, 意味, 主に出てくる所)
 APP_WORDS = [

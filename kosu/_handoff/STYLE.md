@@ -11,10 +11,9 @@
 
 - **アプリ本体（読むだけ。絶対に書き換えない）:** `C:\Users\oltot\Documents\git-projects\kosu_react\hozen-kosu-React`
   - 読む時は、下の **写し** を使う（本体のフォルダでは git の命令も打たない）。
-- **アプリの写し（2026 年 12 月 9 日の `master`＝コミット `3e05202`。本番も同じ）:**
-  - `6338cfa`（11 月 27 日）からの違いは 2 つだけ: `.gitignore` に `docs` と `/CLAUDE.md` の 2 行が足された・古い `docs/README.md` が消えた。**プログラムは同じなので、行番号も同じ。** `CLAUDE.md` は `.gitignore` に足されたが、もう記録されているので保管庫に残っている。
-  `C:\Users\oltot\AppData\Local\Temp\claude\s\006613645567\scratchpad\app`
-  - 全ファイルの頭の説明書きを集めた物: `C:\Users\oltot\AppData\Local\Temp\claude\s\006613645567\scratchpad\headers.md`
+- **アプリの写し（2026 年 12 月 15 日の `master`＝コミット `0f85f3c`）:** `C:\Users\oltot\AppData\Local\Temp\claude\s\006613645567\scratchpad\app`（読むだけ。ここも書き換えない）
+  - 動かして試す時は、別の写し `scratchpad\run\hozen-kosu-React` と、部品を入れた Python `scratchpad\run\venv312\Scripts\python.exe` を使う（試した後は元に戻す）。
+  - `3e05202`（12 月 9 日）からの違い: 一番上に `README.md`（手元で動かす手順）と `docs/工数データ保存方式と本番移行手順.pdf` が足された。`settings.py`（`ALLOWED_HOSTS`・`CSRF_TRUSTED_ORIGINS` が `.env` で変えられる）・`tasks.py`・`asynchronous_views.py`（バックアップの入口が 3 つの表 `PERIOD_TASKS`・`BACKUP_TASKS`・`LOAD_TASKS` に）・`kosu_views.py`・`main_views.py`（メニューの窓口が `LoginMemberMenu` を元にした形に）・`test_security.py`（1 個増えて 16 個）が変わった。**行番号はこの写しで数え直す。**
 - **資料:** `C:\Users\oltot\Documents\git-projects\def\kosu\`（ここだけを書き換える。ほかのフォルダ・`def/_build_pdfs.py` は触らない）
 - **古い版の資料:** 書き直す前の各巻は `git -C C:/Users/oltot/Documents/git-projects/def show HEAD:kosu/<ファイル名>` で読める。
   古い版は 2026 年 11 月 7 日ごろのアプリ（`30d45e7`）に合わせて書かれており、**今のアプリと違う所が多い**（例: 画面側は react-scripts ではなく Vite、裏で動く仕事は Django-Q ではなく threading、GitHub Actions は Node 22 でテストを流してから本番に出す、など）。古い版は「どんな話題を扱っていたか」の参考にだけ使い、**事実は必ずアプリの写しで確かめる**。
@@ -69,7 +68,7 @@
 ### 1.3 してはいけないこと
 
 - 事実でないことを書かない。分からない事は「前任者に確かめる」と書く（000 巻の「前任者に確かめること」に集める）。
-- 本番のホスト名（`…azurewebsites.net`）・発行プロファイル（publish-profile）の名前・秘密の値・実在の人の名前やメールアドレスを書かない。本番の住所は「本番の住所」と書く。例の人の名前は「山田 太郎」など。
+- 本番のホスト名（Azure の本番の住所の名前）・発行プロファイル（publish-profile）の名前・秘密の値・実在の人の名前やメールアドレスを書かない。本番の住所は「本番の住所」と書く。例の人の名前は「山田 太郎」など。
 - 攻撃のしかたの手順を書かない。
 - アプリのファイルを書き換えない。アプリのフォルダで命令を打たない（読むのは写しで）。
 
@@ -92,7 +91,7 @@
 
 <p class="lead">一言で、この巻が何の巻か（2 行まで）。</p>
 
-<p class="meta">読む時間の目安: 60 分 ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 60 分 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 
 </div>
 
@@ -187,10 +186,14 @@
 
 ## 3. 事実の決まり
 
-- 書くことは全部、アプリの写し（`3e05202`）で確かめる。古い資料・CLAUDE.md・コメントの言うことより、**コードそのもの** を信じる（CLAUDE.md には古い所がある。例:「tasks.py - Django-Q」とあるが、今は threading で動いていて、Django-Q は requirements.txt に無い）。
+- 書くことは全部、アプリの写し（`0f85f3c`）で確かめる。古い資料・CLAUDE.md・コメントの言うことより、**コードそのもの** を信じる（CLAUDE.md には古い所がある。例:「tasks.py - Django-Q」とあるが、今は threading で動いていて、Django-Q は requirements.txt に無い）。
 - 数（画面の数、窓口の数、テストの数、行番号）は、数えて確かめてから書く。
-- 「直すべき所」（不具合・安全の問題）は 15 巻にまとまっている。各巻では、関係する所で「15 巻の B-23 を見る」のように指すだけにして、直し方を書き写さない。15 巻の番号: S-6・S-9・B-16・B-22・B-23・D-3・D-5・D-7・D-8・D-12、それに新しく **D-15（手元の画面 localhost:5173 から書き込むと 403 になる）** を足す（`def/kosu/15_直すべき所と直し方.md`）。
-- テストの数: アプリの裏側 349 個（`test_backend.py` 334・`test_security.py` 15）・画面側 534 個、全部 OK（2026 年 12 月 9 日に GitHub Actions が `3e05202` で流して成功。手元で Node 25 を使うと、画面側の 51 個が `localStorage` のせいで落ちる。対処は 12 巻）。
+- 「直すべき所」（不具合・安全の問題）は 15 巻にまとまっている。各巻では、関係する所で「15 巻の B-23 を見る」のように指すだけにして、直し方を書き写さない。15 巻に残っている番号と見出しへのリンク（`def/kosu/15_直すべき所と直し方.md`）:
+  - S-6 `#41-s-6-ログインにパスワードが無い従業員番号だけ`／S-9 `#42-s-9-リポジトリの履歴に残っている-excel`
+  - B-16 `#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える`
+  - D-3 `#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある`／D-7 `#62-d-7-画面の部品の記録lockが部品の一覧と食い違っている`／D-8 `#63-d-8-サポート安全の直しが終わった部品`／D-15 `#64-d-15-手元の画面localhost5173から書き込むと403-になる`／D-16 `#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている`
+  - **B-22・B-23・D-5・D-12 は 12 月 15 日の版で直ったので、15 巻から外した。** 書く時は「前は…だった（12 月 15 日の版で直った）」とだけ書く。
+- テストの数: アプリの裏側 **350 個**（`test_backend.py` 334・`test_security.py` 16）・画面側 534 個（65 ファイル）。手元で Node 25 を使うと、画面側の 51 個が `localStorage` のせいで落ちる（対処は 12 巻）。
 - 本番に出る流れ: GitHub の `master` に送る → GitHub Actions が「テスト（裏側・画面側・組み立て）」を流す → 全部通った時だけ Azure の App Service に出す。取り込みのお願い（Pull Request）の時は、テストだけ流して本番には出さない。手で動かすこともできる（workflow_dispatch）。`migrate` は自動ではしない。
 - 本番のデータの置き場への `migrate` は、11 月 26 日の時点で済んでいる。
 
@@ -241,3 +244,14 @@ $py = "C:\Users\oltot\AppData\Local\Programs\Python\Python312\python"
 - 報告には: 巻の名前・字数・図の数・check.py の結果・PDF のページ数と目で見た結果・まとめ役に確かめてほしい事。
 - 巻の中で、ほかの巻を指す時は「07 巻『裏側のしくみ』」のように、巻の番号と題で指す（ほかの巻の見出しへのリンクは張らない。15 巻だけは見出しへのリンクを張ってよい）。
 - 巻の題（新しい形）: 000 引き継ぎ書／001 フォルダとファイルの役割／00a はじめての方へ ― パソコンの基本／00 このアプリの全体像／01 自分のパソコンで動かす／02 変更の記録と共有（Git と GitHub）／03 画面の骨組みと見た目（HTML と CSS）／04 画面を動かす言葉（JavaScript と TypeScript）／05 画面側のしくみ（React）／06 裏側を書く言葉（Python）／07 裏側のしくみ（Django）／08 データのしまい方（表と列）／09 毎日の運用・本番に出す・困った時／10 言葉の言いかえ表／11 使っている部品の一覧／12 自動の確かめ（テスト）／13 出てくるコードと命令の一覧／14 やりたいことから探す／15 直すべき所と直し方。
+
+## 7. 12 月 15 日の版（0f85f3c）で変わった、全巻で共通の事実（12 月 19 日）
+
+上の 5. と食い違う所は、こちらが正しい。
+
+- **アプリの一番上の `README.md`**（前任者が 12 月 15 日に足した、手元で動かす手順）: PowerShell で、Python 3.12・Node.js 22.12 以上の 22 系・PostgreSQL（5432）を用意する。Python の部品の置き場（仮想環境）は保管庫の 1 つ上の `..\.venv-hozen-kosu`（`python -m venv ..\.venv-hozen-kosu`、`& '..\.venv-hozen-kosu\Scripts\python.exe' -m pip install -r requirements.txt`）。画面側は `cd frontend` → `npm.cmd ci` → `npm.cmd run dev`（`npm.cmd` と書くと、PowerShell の「スクリプトの実行が無効」に当たらない）→ `http://localhost:5173`。`package.json` には `dev` と `start` の両方があり、どちらも `vite`。裏側の自動の確かめは、`$env:SECRET_KEY = 'test-only-not-a-secret'`・`$env:DEBUG = 'False'`・`$env:HELP_PATH = 'test-only'` を決めてから `manage.py test kosu --settings=hozen_another.test_settings`。**資料はこの README の手順に合わせる。ただし Python の部品の箱の名前だけは `..\venv`（保管庫の 1 つ上の `kosu_react\venv`）にする**（12 月 19 日に決めた）。`.vscode/settings.json` が `${workspaceFolder}/../venv` を前提にしていて、VS Code が自動でこの箱を使うため。前任者のパソコンも、001・08・11・00a 巻もこの名前。README の `..\.venv-hozen-kosu` は「名前が違うだけで中身は同じ」と添える。
+- **手元の画面の 403（15 巻 D-15）:** 12 月 15 日の版から、`CSRF_TRUSTED_ORIGINS` を `.env` で決められる。手元の `.env` に `CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8000,http://127.0.0.1:8000` を足すと直る（足さないと、5173 で開いた画面から、ログインの後の書き込みが 403 になる）。`.env` に書くと初めの値の並びは丸ごと使われなくなるので、3 つとも書く。（12 月 19 日に、作業用の写しで本物の窓口に、5173 から来た形の頼みを送って確かめた: 足さないとログアウトが 403「CSRF Failed: Origin checking failed - http://localhost:5173 does not match any trusted origins.」、足すと 200）
+- `.env` に書ける名前は、前の 7 つに、`ALLOWED_HOSTS`・`CSRF_TRUSTED_ORIGINS`（どちらも省いてよい。カンマで区切って並べる）が足された。
+- `.gitignore` は 11 行（`docs`・`/CLAUDE.md` が足された）。`docs/` の中の PDF 1 つは、`.gitignore` にあるのに記録されている。
+- 画面側は変わっていない（`frontend/` の中は 3e05202 と同じ）。
+- 15 巻の S-6 の `Login` は `main_views.py` 146〜205 行目あたり（写しで確かめる）。

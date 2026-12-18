@@ -215,7 +215,7 @@ li, tr { page-break-inside: avoid; }
 <p class="vol">001 巻</p>
 <h1 id="フォルダとファイルの役割">フォルダとファイルの役割</h1>
 <p class="lead">アプリの保管庫（hozen-kosu-React）の中にある、すべてのフォルダとファイルが「何のためにあるのか」を、ふつうの言葉で 1 つずつ説明します。直したい物があった時に、どのファイルを開けばよいかを探す地図として使ってください。</p>
-<p class="meta">読む時間の目安: 40 分（全部を覚える必要はありません。引く時に使います） ／ 対象のアプリ: 2026 年 12 月 9 日の版（3e05202）</p>
+<p class="meta">読む時間の目安: 40 分（全部を覚える必要はありません。引く時に使います） ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 </div>
 <div class="goals">
 <p>この巻で分かること</p>
@@ -348,7 +348,7 @@ li, tr { page-break-inside: avoid; }
 <tr>
 <td>④ 一番上のファイル</td>
 <td><code>manage.py</code> など</td>
-<td>裏側の命令の入口・借りてきた部品の一覧・本番に出す手順など</td>
+<td>説明書き・裏側の命令の入口・借りてきた部品の一覧・本番に出す手順など</td>
 <td><a href="#21-一番上のファイル">2.1</a></td>
 </tr>
 <tr>
@@ -376,6 +376,16 @@ li, tr { page-break-inside: avoid; }
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><code>README.md</code></td>
+<td><span class="tag easy">よく開く</span></td>
+<td><strong>アプリの説明書き</strong>（日本語）。前任者が 2026 年 12 月 15 日に書いた。手元で動かす手順（PowerShell で打つ形）・自動の確かめと組み立ての流し方・主なフォルダの役目。01 巻「自分のパソコンで動かす」は、この手順に合わせている（Python の部品の箱の名前だけ、VS Code の決まりに合わせて <code>venv</code> にしている）</td>
+</tr>
+<tr>
+<td><code>docs/工数データ保存方式と本番移行手順.pdf</code></td>
+<td><span class="tag info">たまに</span></td>
+<td>前任者が 12 月 15 日に足した調べ物（18 ページ）。工数の 288 コマの文字の並び（08 巻）を、別の形でしまい直すかを調べた物で、「今は文字のまま変えない」をすすめている。本番のデータの置き場にはつながずに調べた、と書いてある。<code>.gitignore</code> に <code>docs</code> があるのに記録されている。しまい方を変える話が出た時に読む</td>
+</tr>
 <tr>
 <td><code>manage.py</code></td>
 <td><span class="tag info">たまに</span></td>
@@ -719,7 +729,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="46-kosutests--裏側の自動の確かめ">4.6 kosu/tests/ ― 裏側の自動の確かめ</h3>
 <div class="folder">
 <p><code>kosu/tests/</code> ― 裏側の自動の確かめ（3 ファイル）</p>
-<p><code>python manage.py test kosu --settings=hozen_another.test_settings</code> で全部流れます。2026 年 12 月 9 日の版で 349 個あり、全部 OK です（12 巻）。</p>
+<p><code>python manage.py test kosu --settings=hozen_another.test_settings</code> で全部流れます。2026 年 12 月 15 日の版で 350 個あり、全部 OK です（12 巻）。</p>
 <table>
 <thead>
 <tr>

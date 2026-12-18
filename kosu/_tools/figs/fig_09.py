@@ -39,7 +39,7 @@ t1 = f.box(20, 40, 200, 74, "master に送る", "合流させた時も同じ", "
 t2 = f.box(20, 134, 200, 74, "取り込みのお願い", "確かめだけ流す", "purple")
 t3 = f.box(20, 228, 200, 74, "手で動かす", "Actions の画面の\n「Run workflow」", "purple")
 test = f.box(262, 30, 200, 282, "1. test（確かめ）", "", "teal",
-             sub_lines=["写しを取ってくる", "Python 3.12 と", "Node.js 22 を用意", "裏側の確かめ 349 個",
+             sub_lines=["写しを取ってくる", "Python 3.12 と", "Node.js 22 を用意", "裏側の確かめ 350 個",
                         "画面側の確かめ 534 個", "画面の組み立て"])
 dep = f.box(530, 30, 210, 282, "2. build-and-deploy", "", "green",
             sub_lines=["写しを取ってくる", "画面の組み立て", "裏側の部品を入れる", "collectstatic",
