@@ -1,11 +1,11 @@
 <div style="page-break-after: always; text-align: center; margin: 0; padding: 0;">
 <img src="assets/cover.jpg" alt="表紙" style="width: 100%; max-height: 175mm; object-fit: cover; border-radius: 10px;">
 <div style="margin-top: 14px; font-size: 11px; letter-spacing: 0.18em; color: #c2410c; font-weight: 700;">VOLUME 06 / RUST BACKEND MASTERY</div>
-<div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">Web 基礎と Topcoat 0.11 完全ガイド</div>
+<div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">Web 基礎と Topcoat 0.12 完全ガイド</div>
 <div style="font-size: 13px; color: #475569; margin-top: 8px;">HTTP の要求と応答から、Topcoat のページ・ルーター・view!・フォーム・アセット・セッションまでを、動かして確かめる</div>
 </div>
 
-# 第6巻: Web 基礎と Topcoat 0.11 完全ガイド
+# 第6巻: Web 基礎と Topcoat 0.12 完全ガイド
 
 ## この巻で身に付けること
 
@@ -18,7 +18,7 @@ Web のサーバーは、いきなり道具（フレームワーク）から始�
 - フォームを送ったあとに再読み込みしたら、同じデータがもう1件できてしまった
 - 日本語の文字が、途中で切れて表示される
 
-そこで、この巻の最初の単元では、道具を使わずに、**標準ライブラリだけ**で小さなサーバーを書き、HTTP の要求と応答が「ただの文字のやり取り」であることを、自分の目で確かめます。そのうえで、UNIT 02 から、RustNote でも使っている Web フレームワーク **Topcoat 0.11** の使い方を、1つずつ学びます。
+そこで、この巻の最初の単元では、道具を使わずに、**標準ライブラリだけ**で小さなサーバーを書き、HTTP の要求と応答が「ただの文字のやり取り」であることを、自分の目で確かめます。そのうえで、UNIT 02 から、RustNote でも使っている Web フレームワーク **Topcoat 0.12** の使い方を、1つずつ学びます。
 
 ### 到達目標
 
@@ -26,9 +26,9 @@ Web のサーバーは、いきなり道具（フレームワーク）から始�
 
 - HTTP の要求（メソッド・パス・ヘッダー・本文）と応答（状態コード・ヘッダー・本文）の形を説明し、`curl.exe -i` や `-v` の表示を読める
 - 状態コード（200・303・403・404・405 など）と、GET・POST の使い分けを説明できる
-- Topcoat 0.11 で、ページ（`#[page]`）・ルーター・レイアウト・URL の部品の読み取り・`view!` とコンポーネントを使った画面を作れる
+- Topcoat 0.12 で、ページ（`#[page]`）・ルーター・レイアウト・URL の部品の読み取り・`view!` とコンポーネントを使った画面を作れる
 - フォームを受け取り、成功したら 303 で GET の画面へ移す（PRG）形を作れる
-- 共有の状態（`app_context`）・アセット（CSS の束）・エラー・クッキー・セッション・ほかのサイトからの送信の守りを、Topcoat の仕組みで扱える
+- 共有の状態（`.with(…)` と `context`）・アセット（CSS の束）・エラー・クッキー・セッション・ほかのサイトからの送信の守りを、Topcoat の仕組みで扱える
 
 ### 学習地図
 
@@ -54,7 +54,7 @@ Web のサーバーは、いきなり道具（フレームワーク）から始�
 <rect x="282" y="40" width="130" height="70" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
 <text x="347" y="60" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 02</text>
 <text x="347" y="80" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">最小のアプリ</text>
-<text x="347" y="99" font-size="12" fill="#475569" text-anchor="middle">Topcoat 0.11</text>
+<text x="347" y="99" font-size="12" fill="#475569" text-anchor="middle">Topcoat 0.12</text>
 <rect x="429" y="40" width="130" height="70" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
 <text x="494" y="60" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 03</text>
 <text x="494" y="80" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">ルーター</text>
@@ -78,7 +78,7 @@ Web のサーバーは、いきなり道具（フレームワーク）から始�
 <rect x="429" y="150" width="130" height="70" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="2"/>
 <text x="494" y="170" font-size="12" font-weight="700" fill="#f97316" text-anchor="middle">UNIT 07</text>
 <text x="494" y="190" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">共有の状態</text>
-<text x="494" y="209" font-size="12" fill="#475569" text-anchor="middle">app_context</text>
+<text x="494" y="209" font-size="12" fill="#475569" text-anchor="middle">with・context</text>
 <rect x="576" y="150" width="130" height="70" rx="8" fill="#ffffff" stroke="#f97316" stroke-width="2"/>
 <text x="641" y="170" font-size="12" font-weight="700" fill="#f97316" text-anchor="middle">UNIT 08</text>
 <text x="641" y="190" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">アセット</text>
@@ -107,12 +107,12 @@ Web のサーバーは、いきなり道具（フレームワーク）から始�
 | 単元 | テーマ | ひとことで言うと |
 |---|---|---|
 | UNIT 01 | HTTP の要求・応答・状態コード | 標準ライブラリだけのサーバーで、HTTP がただの文字だと確かめる |
-| UNIT 02 | Topcoat 0.11 の最小のアプリ | ページを1つ作って起動する |
+| UNIT 02 | Topcoat 0.12 の最小のアプリ | ページを1つ作って起動する |
 | UNIT 03 | ルーター・page・route・layout | URL ごとに処理を分け、共通の外枠で包む |
 | UNIT 04 | URL の部品（path・query）と Cx | `/notes/{id}` や `?page=2` を型にして読む |
 | UNIT 05 | view!・コンポーネント・HTML のエスケープ | 画面を部品に分け、入力を安全に表示する |
 | UNIT 06 | フォーム・JSON・PRG | 送られてきた値を型にし、303 で移る |
-| UNIT 07 | app_context・memoize | DB などを全部の処理で共有し、同じ問い合わせを1回にする |
+| UNIT 07 | 共有の値（with・context）・memoize | DB などを全部の処理で共有し、同じ問い合わせを1回にする |
 | UNIT 08 | アセット・CSS・束 | `asset!` と `topcoat asset bundle` |
 | UNIT 09 | runtime・signal・procedure・shard | ブラウザの中で動く部分と、その守り方 |
 | UNIT 10 | エラー・クッキー・セッション・CSRF | 400・404・リダイレクトと、ログインの仕組みの土台 |
@@ -141,10 +141,10 @@ Web のサーバーは、いきなり道具（フレームワーク）から始�
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（`aarch64-pc-windows-msvc`） |
+| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（`aarch64-pc-windows-msvc`） |
 | edition | 2024 |
-| curl | 8.21.0（Windows に入っている `curl.exe`。PowerShell では `curl` だけだと別のコマンドになるので、必ず `curl.exe` と打ちます） |
-| topcoat | 0.11.0（2026-10-24 に出た版。UNIT 02 から使います。UNIT 01 では使いません） |
+| curl | 8.23.0（Windows に入っている `curl.exe`。PowerShell では `curl` だけだと別のコマンドになるので、必ず `curl.exe` と打ちます） |
+| topcoat | 0.12.1（2026-11-10 に出た版。UNIT 02 から使います。UNIT 01 では使いません） |
 
 ### 練習用のプロジェクトを用意する
 
@@ -153,8 +153,8 @@ UNIT 01 では、外のクレートを1つも使いません。練習用のプ�
 ```powershell
 cargo new http_lab
 cd http_lab
-# このフォルダでは Rust 1.99.1 を使う（第13巻 UNIT 01）
-Set-Content rust-toolchain.toml "[toolchain]`nchannel = `"1.99.1`""
+# このフォルダでは Rust 1.100.1 を使う（第13巻 UNIT 01）
+Set-Content rust-toolchain.toml "[toolchain]`nchannel = `"1.100.1`""
 New-Item -ItemType Directory src\bin
 ```
 
@@ -222,7 +222,7 @@ Web のブラウザとサーバーのやり取り（HTTP）も、同じ形をし
 <text x="34" y="56" font-size="12" fill="#0f172a" font-family="Consolas, monospace">POST /notes HTTP/1.1</text>
 <rect x="20" y="76" width="320" height="110" rx="6" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
 <text x="34" y="98" font-size="12" fill="#0f172a" font-family="Consolas, monospace">Host: 127.0.0.1:3000</text>
-<text x="34" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">User-Agent: curl/8.21.0</text>
+<text x="34" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">User-Agent: curl/8.23.0</text>
 <text x="34" y="142" font-size="12" fill="#0f172a" font-family="Consolas, monospace">Content-Length: 24</text>
 <text x="34" y="164" font-size="11" fill="#0f172a" font-family="Consolas, monospace">Content-Type: application/x-www-...</text>
 <rect x="20" y="194" width="320" height="24" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
@@ -406,12 +406,12 @@ http://127.0.0.1:3000 で待っています（Ctrl+C で終了）
 --- 届いた要求 ---
 GET /hello?name=ada HTTP/1.1
 Host: 127.0.0.1:3000
-User-Agent: curl/8.21.0
+User-Agent: curl/8.23.0
 Accept: */*
 --- 届いた要求 ---
 POST /notes HTTP/1.1
 Host: 127.0.0.1:3000
-User-Agent: curl/8.21.0
+User-Agent: curl/8.23.0
 Accept: */*
 Content-Length: 24
 Content-Type: application/x-www-form-urlencoded
@@ -420,7 +420,7 @@ title=shopping&body=milk
 --- 届いた要求 ---
 GET /hello?name=ada HTTP/1.1
 Host: 127.0.0.1:3000
-User-Agent: curl/8.21.0
+User-Agent: curl/8.23.0
 Accept: */*
 ```
 
@@ -794,10 +794,10 @@ curl.exe -i http://127.0.0.1:3000/
 ```
 
 ```text
-curl: (7) Failed to connect to 127.0.0.1:3000 after 2029 ms: Could not connect to server
+curl: (7) Failed to connect to 127.0.0.1:3000 after 1 ms: Could not connect to server
 ```
 
-- **何が起きたか:** 「127.0.0.1 の 3000 番に、約2秒試しても接続できませんでした」というエラーです。`(7)` は curl のエラーの番号で、「接続できなかった」を表します。HTTP の状態コード（404 など）は出ていません。状態コードは、サーバーが応答を返したときにだけ届くものだからです。
+- **何が起きたか:** 「127.0.0.1 の 3000 番に接続できませんでした」というエラーです。`after 1 ms` は、試し始めてから 1 ミリ秒で、すぐに断られたという意味です（同じ PC でも、前に試したときは `after 2029 ms`（約2秒）でした。待ち受けていないポートへの接続を、Windows が何度か試し直すことがあるためです）。`(7)` は curl のエラーの番号で、「接続できなかった」を表します。HTTP の状態コード（404 など）は出ていません。状態コードは、サーバーが応答を返したときにだけ届くものだからです。
 - **確かめること:** サーバーの窓で、`http://127.0.0.1:3000 で待っています` が表示されているか、ポートの番号が同じかを確かめます。サーバーが起動の途中でエラーになって止まっていることもあります。
 - **404 との違い:** 404 は「サーバーは動いていて、そのページが無い」、curl の `(7)` は「サーバーにたどり着けない」です。どちらの段階で失敗しているかを、最初に見分けます。
 
@@ -847,11 +847,11 @@ RustNote が返す状態コードの決まりは、`src/error.rs` の先頭の�
 
 ```text
 *   Trying 127.0.0.1:3000...
-* Established connection to 127.0.0.1 (127.0.0.1 port 3000) from 127.0.0.1 port 55388
+* Established connection to 127.0.0.1 (127.0.0.1 port 3000) from 127.0.0.1 port 55601 
 * using HTTP/1.x
 > GET /hello?name=ada HTTP/1.1
 > Host: 127.0.0.1:3000
-> User-Agent: curl/8.21.0
+> User-Agent: curl/8.23.0
 > Accept: */*
 > 
 * Request completely sent off
@@ -924,18 +924,18 @@ Content-Length: 34
 - 状態コードは、2xx（うまくいった）・3xx（別の場所へ。`Location` で行き先を教える）・4xx（頼み方が違う。404・403・405 は直し方が違う）・5xx（サーバーの失敗）。curl の `(7)` は、そもそもサーバーにたどり着けていない。
 - GET は見るだけ、POST は変える。POST が成功したら 303 で GET の画面へ移す（PRG）と、再読み込みで二重に保存されない。
 
-## UNIT 02: Topcoat 0.11 の最小のアプリ
+## UNIT 02: Topcoat 0.12 の最小のアプリ
 
 ### この単元のゴール
 
-- `cargo add` で Topcoat 0.11.0 と Tokio を足し、ページが1つだけの Web アプリを作って起動できる
+- `cargo add` で Topcoat 0.12.1 と Tokio を足し、ページが1つだけの Web アプリを作って起動できる
 - `#[page("/")]`・`Router::builder().discover().build()`・`topcoat::start` の3つが、それぞれ何をしているかを説明できる
 - UNIT 01 で自分で書いた処理（`Content-Length`・404・405・HEAD）を、Topcoat が代わりにしてくれることを、`curl.exe` の表示で確かめられる
 - `HOST` と `PORT` の環境変数で待ち受ける場所を変え、`.await` の書き忘れ・`use` の書き忘れ・ポートの指定の間違いのエラーを読める
 
 ### たとえ話でつかむ
 
-<img src="images/R06-02_analogy.webp" alt="たとえ話の絵（Topcoat 0.11 の最小のアプリ）: UNIT 01 では、お店の窓口を1人で切り盛りしました。お客さんの申込書を1行ずつ読み、「その窓口ではできません」「その書類はありません」" style="width: 100%;">
+<img src="images/R06-02_analogy.webp" alt="たとえ話の絵（Topcoat 0.12 の最小のアプリ）: UNIT 01 では、お店の窓口を1人で切り盛りしました。お客さんの申込書を1行ずつ読み、「その窓口ではできません」「その書類はありません」" style="width: 100%;">
 
 UNIT 01 では、お店の窓口を1人で切り盛りしました。お客さんの申込書を1行ずつ読み、「その窓口ではできません」「その書類はありません」を自分で書き、返事の紙の枚数（`Content-Length`）まで自分で数えました。
 
@@ -1013,21 +1013,21 @@ UNIT 02 では、**受付の係を雇います**。
 
 #### 例2-1: プロジェクトを作り、Topcoat と Tokio を足す
 
-> **▼ このコマンドがやること（先に日本語で）:** 新しいプロジェクトを作り、Rust の版を 1.99.1 に固定してから、`cargo add` で Topcoat（版を 0.11.0 に固定）と Tokio（非同期のランタイム）を足します。
+> **▼ このコマンドがやること（先に日本語で）:** 新しいプロジェクトを作り、Rust の版を 1.100.1 に固定してから、`cargo add` で Topcoat（版を 0.12.1 に固定）と Tokio（非同期のランタイム）を足します。
 
 ```powershell
 cargo new web_lab
 cd web_lab
-Set-Content rust-toolchain.toml "[toolchain]`nchannel = `"1.99.1`""
-cargo add topcoat@=0.11.0
-cargo add tokio@=1.54.1 --features rt-multi-thread,macros
+Set-Content rust-toolchain.toml "[toolchain]`nchannel = `"1.100.1`""
+cargo add topcoat@=0.12.1
+cargo add tokio@=1.54.2 --features rt-multi-thread,macros
 ```
 
-**▼ 実行結果**（`cargo add topcoat@=0.11.0` の表示）
+**▼ 実行結果**（`cargo add topcoat@=0.12.1` の表示）
 
 ```text
     Updating crates.io index
-      Adding topcoat =0.11.0 to dependencies
+      Adding topcoat =0.12.1 to dependencies
              Features:
              + asset
              + compression
@@ -1035,20 +1035,21 @@ cargo add tokio@=1.54.1 --features rt-multi-thread,macros
              + discover
              + font
              + icon
+             + metadata
              + router
              + runtime
              + serve
              + session
              + view
-             22 deactivated features
+             23 deactivated features
     Updating crates.io index
-     Locking 220 packages to highest Rust 1.99.1 compatible versions
+     Locking 205 packages to highest Rust 1.100.1 compatible versions
       Adding generic-array v0.14.7 (available: v0.14.9)
 ```
 
-- `+` の付いた features（`asset`・`router`・`view` など）が、既定で有効になる機能です。そのほかの機能（`tailwind`・`websocket`・`l10n` など）は既定では無効で、数が多いので、`22 deactivated features`（無効の機能が 22 個）とだけ表示されます。一覧は `cargo info -v topcoat@0.11.0` で見られます。必要なときに、自分で足します。
-- `Locking 220 packages to highest Rust 1.99.1 compatible versions` は、「Rust 1.99.1 で使える範囲で、いちばん新しい版を選んで、220 個のクレートの版を `Cargo.lock` に書きました」という意味です。`Adding generic-array v0.14.7 (available: v0.14.9)` は、「もっと新しい 0.14.9 もありますが、0.14.7 にしました」というお知らせです。間接的に使う `crypto-common` が `=0.14.7` と版を固定しているからで、気にしなくて大丈夫です。
-- `@=0.11.0` の `=` を付けているので、Topcoat に新しい版が出ても、勝手には上がりません（第13巻 UNIT 01）。Topcoat は、版が上がると書き方が変わることがあるので、版を上げるときは、自分で決めて、まとめて直します。この本も、0.10.0 から 0.11.0 に上げたときに、すべての巻のコードを動かし直しました。
+- `+` の付いた features（`asset`・`router`・`view` など）が、既定で有効になる機能です。0.12 では、ページの題名などをまとめて出す `metadata` も、既定で有効になりました。そのほかの機能（`tailwind`・`websocket`・`l10n` など）は既定では無効で、数が多いので、`23 deactivated features`（無効の機能が 23 個）とだけ表示されます。一覧は `cargo info -v topcoat@0.12.1` で見られます。必要なときに、自分で足します。
+- `Locking 205 packages to highest Rust 1.100.1 compatible versions` は、「Rust 1.100.1 で使える範囲で、いちばん新しい版を選んで、205 個のクレートの版を `Cargo.lock` に書きました」という意味です。`Adding generic-array v0.14.7 (available: v0.14.9)` は、「もっと新しい 0.14.9 もありますが、0.14.7 にしました」というお知らせです。間接的に使う `crypto-common` が `=0.14.7` と版を固定しているからで、気にしなくて大丈夫です。
+- `@=0.12.1` の `=` を付けているので、Topcoat に新しい版が出ても、勝手には上がりません（第13巻 UNIT 01）。Topcoat は、版が上がると書き方が変わることがあるので、版を上げるときは、自分で決めて、まとめて直します。この本も、0.11.0 から 0.12.1 に上げたときに、すべての巻のコードを直して、動かし直しました（0.12 で変わった書き方は、この巻の最後の「付録: Topcoat 0.11 からの書き換え」にまとめています）。
 
 できあがった `Cargo.toml` です（この単元の最後に、もう1つの機能を足したあとの形です。例2-3で説明します）。
 
@@ -1059,8 +1060,8 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros", "net"] }
-topcoat = "=0.11.0"
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros", "net"] }
+topcoat = "=0.12.1"
 ```
 
 #### 例2-2: ページが1つだけのアプリ
@@ -1070,18 +1071,19 @@ topcoat = "=0.11.0"
 **▶ 書く所と動かし方:** 練習用のプロジェクト `web_lab`の `src\bin` フォルダに、`web_lab.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`web_lab` のフォルダで `cargo run --bin web_lab` を実行します。
 
 ```rust
-//! Topcoat 0.11 の、いちばん小さな Web アプリ。GET / に HTML を返す。
+//! Topcoat 0.12 の、いちばん小さな Web アプリ。GET / に HTML を返す。
 //! 実行: cargo run
 
 use topcoat::{
     Result,
+    context::Cx,
     router::{Router, RouterBuilderDiscoverExt, page},
     view::{View, view},
 };
 
 // URL「/」に GET が来たら、この関数が HTML を作って返す
 #[page("/")]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="ja">
@@ -1115,6 +1117,8 @@ async fn main() {
 > - **`.discover()`**（Topcoat）: `Router::builder().discover()` で、`#[page]` などの付いた関数を全部自動で集めて、ルーターに登録するメソッド（第6巻 UNIT 02）。
 > - **`Router::builder()`**（Topcoat）: Topcoat のルーター（URL ごとの名簿）を組み立て始める関数。`Router::builder().discover().build()` は、`#[page]` を付けた関数を全部自動で集めて（`discover`）、ルーターを作ります（第6巻 UNIT 02）。
 > - **`RouterBuilderDiscoverExt`**（Topcoat）: `.discover()`（`#[page]` の付いた関数を自動で集める）を使えるようにする機能（トレイト）。`use` しておく必要があります。
+> - **`cx: &Cx`**（Topcoat）: ページの関数の最初の引数。`Cx`（コンテキスト：今の要求の中身と、アプリで共有する値をまとめて持っている入れ物）を借りて受け取ります。Topcoat 0.12 では、`#[page]` などの付いた関数は、中で使わないときも、最初の引数を必ず `cx: &Cx` にする決まりです。関数を呼ぶのは Topcoat なので、自分で渡す必要はありません（中身の読み方は UNIT 04）。
+> - **`context::Cx`**（Topcoat）: `use topcoat::{ context::Cx, … }` の形で、`Cx` という型の名前を使えるようにする書き方です。`context` は、Topcoat の中の「文脈」をまとめた場所（モジュール）の名前です。
 
 <!-- /first-use -->
 
@@ -1122,11 +1126,11 @@ async fn main() {
 cargo run --bin web_lab
 ```
 
-最初の1回は、Topcoat が使うクレートをコンパイルするので、少し時間がかかります（この PC では、`Compiling` の行が 164 行出て、約 22 秒でした）。
+最初の1回は、Topcoat が使うクレートをコンパイルするので、少し時間がかかります（この PC では、`Compiling` の行が 165 行出て、約 21 秒でした）。
 
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.90s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 21.06s
 ```
 
 **サーバーの窓には、何も表示されません。** `topcoat::start` は、起動しても何も表示しないからです。止まっているように見えますが、待ち受けています。2つ目の窓から、`curl.exe` で確かめます。
@@ -1143,7 +1147,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 228
-date: Fri, 30 Oct 2026 11:31:05 GMT
+date: Fri, 18 Dec 2026 19:33:26 GMT
 
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>はじめての Topcoat</title></head><body><h1>こんにちは、Topcoat！</h1><p>この HTML は Rust のプログラムが作りました。</p></body></html>
 ```
@@ -1154,6 +1158,7 @@ date: Fri, 30 Oct 2026 11:31:05 GMT
 
 - `#[page("/")]` は、「この関数は `GET /` に答える」という印です。`#[page]` は、ふつうの関数を、ページの処理に変える**属性マクロ**です。何も指定しなければ GET に答え、HEAD にも自動で答えます。
 - 関数の名前（`home`）は、URL には関係ありません。URL を決めるのは、`#[page(...)]` の中の文字列です。
+- `async fn home(cx: &Cx)` の `cx` は、「今の要求の中身」（文脈）を受け取る引数です。このページでは使っていませんが、Topcoat 0.12 では、`#[page]` の付いた関数の最初の引数は、必ず `cx: &Cx` にする決まりです。書き忘れると、``expected `cx: &Cx` as the first parameter``（最初の引数は `cx: &Cx` のはずです）というエラーになります。
 - 戻り値の `Result<impl View>` は、「HTML になる何か（`View`）を返す。失敗することもある」という意味です。`view!` の中には、HTML をほぼそのまま書けます。文字は `"..."` で囲みます（UNIT 05）。
 
 ##### 解説2: discover は、名札を自動で集める
@@ -1184,7 +1189,7 @@ curl.exe -I http://127.0.0.1:3000/
 HTTP/1.1 404 Not Found
 content-type: text/plain; charset=utf-8
 content-length: 9
-date: Fri, 30 Oct 2026 11:31:05 GMT
+date: Fri, 18 Dec 2026 19:20:09 GMT
 
 not found
 
@@ -1192,7 +1197,7 @@ not found
 HTTP/1.1 405 Method Not Allowed
 allow: GET, HEAD
 content-length: 0
-date: Fri, 30 Oct 2026 11:31:05 GMT
+date: Fri, 18 Dec 2026 19:20:09 GMT
 
 
 
@@ -1202,7 +1207,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 228
-date: Fri, 30 Oct 2026 11:31:05 GMT
+date: Fri, 18 Dec 2026 19:20:09 GMT
 ```
 
 <!-- first-use -->
@@ -1223,7 +1228,7 @@ date: Fri, 30 Oct 2026 11:31:05 GMT
 
 `topcoat::start` は、何も表示しません。「起動しました」と表示したくて、`start` の前に `println!` を書くと、困ったことが起きます。ポートを押さえる**前**に表示するので、ほかのプログラムがポートを使っていて起動に失敗したときも、「起動しました」と出てしまうのです（第12巻 UNIT 01 のエラー2で、RustNote が実際にそうなっているのを見ました）。
 
-そこで、待ち受けの場所を**自分で先に押さえて**から表示し、押さえた場所を Topcoat に渡す書き方をします。`topcoat::start` の中身（Topcoat 0.11.0 の `serve.rs`）も、`TcpListener::bind` で押さえてから `serve` を呼ぶ形になっています。
+そこで、待ち受けの場所を**自分で先に押さえて**から表示し、押さえた場所を Topcoat に渡す書き方をします。`topcoat::start` の中身（Topcoat 0.12.1 の `serve.rs`）も、`TcpListener::bind` で押さえてから `serve` を呼ぶ形になっています。
 
 <div style="max-width:720px;margin:18px auto;text-align:center;">
 <svg viewBox="0 0 720 250" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
@@ -1267,12 +1272,13 @@ date: Fri, 30 Oct 2026 11:31:05 GMT
 use tokio::net::TcpListener;
 use topcoat::{
     Result,
+    context::Cx,
     router::{Router, RouterBuilderDiscoverExt, page},
     view::{View, view},
 };
 
 #[page("/")]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <h1>"u02_serve で動いています"</h1>
     })
@@ -1295,7 +1301,7 @@ async fn main() -> std::io::Result<()> {
 このプログラムは `tokio::net::TcpListener` を使うので、Tokio の `net` の機能を、自分の `Cargo.toml` に足します。Topcoat がすでに `net` を有効にしているので、足さなくてもビルドは通りますが、**自分が使う機能は自分の `Cargo.toml` に書く**のが決まりです（第13巻 UNIT 01）。
 
 ```powershell
-cargo add tokio@=1.54.1 --features rt-multi-thread,macros,net
+cargo add tokio@=1.54.2 --features rt-multi-thread,macros,net
 ```
 
 `src/bin/u02_serve.rs` として保存し、1つ目の窓で起動します。続けて、2つ目の窓で、同じものをもう1つ起動します。
@@ -1338,17 +1344,15 @@ cargo build
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error[E0599]: no method named `expect` found for opaque type `impl Future<Output = Result<(), std::io::Error>>` in the current scope
-  --> src\main.rs:34:10
+  --> src\main.rs:35:10
    |
-33 | /     topcoat::start(router)
-34 | |         .expect("サーバーを起動できませんでした");
-   | |         -^^^^^^ method not found in `impl Future<Output = Result<(), std::io::Error>>`
-   | |_________|
-   |
+34 |     topcoat::start(router)
+35 |         .expect("サーバーを起動できませんでした");
+   |          ^^^^^^ method not found in `impl Future<Output = Result<(), std::io::Error>>`
    |
 help: consider `await`ing on the `Future` and calling the method on its `Output`
    |
-34 |         .await.expect("サーバーを起動できませんでした");
+35 |         .await.expect("サーバーを起動できませんでした");
    |          ++++++
 
 For more information about this error, try `rustc --explain E0599`.
@@ -1369,9 +1373,9 @@ cargo build
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error[E0599]: no method named `discover` found for struct `RouterBuilder` in the current scope
-  --> src\main.rs:31:36
+  --> src\main.rs:32:36
    |
-31 |     let router = Router::builder().discover().build();
+32 |     let router = Router::builder().discover().build();
    |                                    ^^^^^^^^
    |
   ::: ...\router.rs:14:8
@@ -1386,7 +1390,7 @@ help: trait `RouterBuilderDiscoverExt` which provides `discover` is implemented 
    |
 help: there is a method `discover_fonts` with a similar name
    |
-31 |     let router = Router::builder().discover_fonts().build();
+32 |     let router = Router::builder().discover_fonts().build();
    |                                            ++++++
 
 For more information about this error, try `rustc --explain E0599`.
@@ -1407,7 +1411,7 @@ cargo run --bin web_lab
 
 ```text
 
-thread 'main' (202724) panicked at src\main.rs:35:10:
+thread 'main' (23980) panicked at src\main.rs:36:10:
 サーバーを起動できませんでした: Custom { kind: InvalidInput, error: "PORT must be a valid port number: invalid digit found in string" }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -1480,12 +1484,13 @@ RustNote の `src/main.rs` の最後の部分です（抜き出しています�
 
 use topcoat::{
     Result,
+    context::Cx,
     router::{Router, RouterBuilderDiscoverExt, page},
     view::{View, view},
 };
 
 #[page("/")]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="ja">
@@ -1503,7 +1508,7 @@ async fn home() -> Result<impl View> {
 
 // 2つ目のページ。#[page] に URL を書いた関数を足すだけで、discover が見つけてくれる
 #[page("/about")]
-async fn about() -> Result<impl View> {
+async fn about(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="ja">
@@ -1548,7 +1553,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 258
-date: Fri, 30 Oct 2026 11:31:29 GMT
+date: Fri, 18 Dec 2026 19:20:12 GMT
 
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>このアプリについて</title></head><body><h1>このアプリについて</h1><p>第6巻 UNIT 02 の練習で作りました。</p><p><a href="/">トップへ戻る</a></p></body></html>
 ```
@@ -1597,7 +1602,7 @@ vary: Accept
 vary: accept-encoding
 content-encoding: gzip
 transfer-encoding: chunked
-date: Fri, 30 Oct 2026 11:31:29 GMT
+date: Fri, 18 Dec 2026 19:20:15 GMT
 ```
 
 - `--compressed` を付けると、curl は `Accept-Encoding`（受け取れる圧縮の形式）のヘッダーを付けて送ります。Topcoat は、本文を gzip で圧縮し、`content-encoding: gzip`（本文は gzip で圧縮してあります）を付けて返しました。圧縮したので、`content-length` の代わりに、`transfer-encoding: chunked`（本文を区切って少しずつ送ります）になっています。curl は、受け取った本文を元に戻して表示します（ここでは、ヘッダーの部分だけを載せています）。
@@ -1606,7 +1611,7 @@ date: Fri, 30 Oct 2026 11:31:29 GMT
 
 ### まとめ
 
-- `cargo add topcoat@=0.11.0` と Tokio を足し、`#[page("/")]` を付けた関数と、`Router::builder().discover().build()`・`topcoat::start(router).await` の数行で、Web アプリが動く。版は `=` で固定する（新しい版が出ても、勝手には上がらない）。
+- `cargo add topcoat@=0.12.1` と Tokio を足し、`#[page("/")]` を付けた関数と、`Router::builder().discover().build()`・`topcoat::start(router).await` の数行で、Web アプリが動く。版は `=` で固定する（新しい版が出ても、勝手には上がらない）。
 - 要求の振り分け・`Content-Length`・404・405 と `allow`・HEAD・圧縮は、Topcoat がする。`topcoat::start` は `HOST` と `PORT` を読み、起動しても何も表示しない。
 - 「待っています」と表示したいときは、`TcpListener::bind` で先に押さえてから表示し、`topcoat::serve` に渡す。`.await` の書き忘れ、trait の `use` の書き忘れ、実行ファイルが2つあるときの `--bin` のエラーを読めるようにしておく。
 
@@ -1761,7 +1766,7 @@ async fn root_layout(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
 
 /// GET /
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! { <h1>"トップ"</h1> })
 }
 
@@ -1770,7 +1775,7 @@ mod about {
 
     /// GET /about
     #[page]
-    pub async fn about_page() -> Result<impl View> {
+    pub async fn about_page(cx: &Cx) -> Result<impl View> {
         Ok(view! { <h1>"この場所について"</h1> })
     }
 }
@@ -1780,18 +1785,18 @@ mod blog_posts {
 
     /// GET /blog-posts（モジュール名の _ は - になる）
     #[page]
-    pub async fn list() -> Result<impl View> {
+    pub async fn list(cx: &Cx) -> Result<impl View> {
         Ok(view! { <h1>"記事の一覧"</h1> })
     }
 }
 
 mod api {
     mod health {
-        use topcoat::{Result, router::route};
+        use topcoat::{Result, context::Cx, router::route};
 
         /// GET /api/health（HTML ではなく、文字だけを返す）
         #[route(GET)]
-        async fn health() -> Result<&'static str> {
+        async fn health(cx: &Cx) -> Result<&'static str> {
             Ok("ok")
         }
     }
@@ -1845,7 +1850,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 261
-date: Fri, 30 Oct 2026 11:37:48 GMT
+date: Fri, 18 Dec 2026 19:20:16 GMT
 
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>UNIT 03 の練習</title></head><body><nav><a href="/">トップ</a><a href="/about" class="nav">この場所について</a><a href="/blog-posts">記事</a></nav><h1>トップ</h1></body></html>
 
@@ -1855,7 +1860,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 303
-date: Fri, 30 Oct 2026 11:37:48 GMT
+date: Fri, 18 Dec 2026 19:20:16 GMT
 
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>UNIT 03 の練習</title></head><body><nav><a href="/">トップ</a><a href="/about" aria-current="page" class="nav active">この場所について</a><a href="/blog-posts">記事</a></nav><h1>この場所について</h1></body></html>
 
@@ -1865,7 +1870,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 267
-date: Fri, 30 Oct 2026 11:37:48 GMT
+date: Fri, 18 Dec 2026 19:20:16 GMT
 
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>UNIT 03 の練習</title></head><body><nav><a href="/">トップ</a><a href="/about" class="nav">この場所について</a><a href="/blog-posts">記事</a></nav><h1>記事の一覧</h1></body></html>
 
@@ -1873,7 +1878,7 @@ date: Fri, 30 Oct 2026 11:37:48 GMT
 HTTP/1.1 200 OK
 content-type: text/plain; charset=utf-8
 content-length: 2
-date: Fri, 30 Oct 2026 11:37:49 GMT
+date: Fri, 18 Dec 2026 19:20:16 GMT
 
 ok
 ```
@@ -1947,7 +1952,7 @@ async fn timing(cx: &Cx, body: Body, next: Next<'_>) -> Result<Response> {
 
 /// 外側のレイアウト（/ より下の、すべてのページ）
 #[layout]
-async fn root_layout(slot: Slot<'_>) -> Result<impl View> {
+async fn root_layout(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
     Ok(view! {
         <html>
             <body>
@@ -1959,7 +1964,7 @@ async fn root_layout(slot: Slot<'_>) -> Result<impl View> {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! { <h1>"トップ"</h1> })
 }
 
@@ -1968,7 +1973,7 @@ mod settings {
 
     /// 内側のレイアウト（/settings より下のページだけ）
     #[layout]
-    async fn settings_layout(slot: Slot<'_>) -> Result<impl View> {
+    async fn settings_layout(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
         Ok(view! {
             <div class="settings">
                 <nav>"設定のメニュー"</nav>
@@ -1979,7 +1984,7 @@ mod settings {
 
     /// GET /settings
     #[page]
-    async fn settings_top() -> Result<impl View> {
+    async fn settings_top(cx: &Cx) -> Result<impl View> {
         Ok(view! { <h1>"設定"</h1> })
     }
 
@@ -1988,7 +1993,7 @@ mod settings {
 
         /// GET /settings/profile
         #[page]
-        async fn profile() -> Result<impl View> {
+        async fn profile(cx: &Cx) -> Result<impl View> {
             Ok(view! { <h1>"プロフィール"</h1> })
         }
     }
@@ -2051,9 +2056,9 @@ not found
 **▼ サーバーの窓の表示**
 
 ```text
-GET / -> 200 OK（321.8µs）
-GET /settings -> 200 OK（108.5µs）
-GET /settings/profile -> 200 OK（110.3µs）
+GET / -> 200 OK（517.2µs）
+GET /settings -> 200 OK（139.1µs）
+GET /settings/profile -> 200 OK（125.2µs）
 ```
 
 - `/settings/profile` の HTML は、外側のレイアウト（`<header>サイトの見出し</header>`）の中に、内側のレイアウト（`<div class="settings"><nav>設定のメニュー</nav>`）があり、その中にページ（`<h1>プロフィール</h1>`）が入っています。**範囲の広いレイアウトが外側、狭いレイアウトが内側**です。`/`（トップ）には、内側のレイアウトは付きません。
@@ -2072,12 +2077,13 @@ GET /settings/profile -> 200 OK（110.3µs）
 //! 同じモジュールに、GET のページを2つ書いてしまった
 use topcoat::{
     Result,
+    context::Cx,
     router::{module_router, page},
     view::{View, view},
 };
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! { <h1>"トップ"</h1> })
 }
 
@@ -2085,13 +2091,13 @@ mod about {
     use super::*;
 
     #[page]
-    async fn about_page() -> Result<impl View> {
+    async fn about_page(cx: &Cx) -> Result<impl View> {
         Ok(view! { <h1>"この場所について"</h1> })
     }
 
     // 書き足したつもりが、同じモジュール（/about）に入れてしまった
     #[page]
-    async fn contact_page() -> Result<impl View> {
+    async fn contact_page(cx: &Cx) -> Result<impl View> {
         Ok(view! { <h1>"お問い合わせ"</h1> })
     }
 }
@@ -2109,12 +2115,12 @@ async fn main() {
 
 ```text
 
-thread 'main' (212584) panicked at src\bin\e03_conflict.rs:30:35:
+thread 'main' (12916) panicked at src\bin\e03_conflict.rs:31:35:
 duplicate route registered for `GET /about`
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-- **何が起きたか:** 「`GET /about` に、ルートが二重に登録されました」という panic です。同じモジュールの `#[page]` は、どれも同じ URL（`/about`）になるので、`about_page` と `contact_page` が、同じ `GET /about` を取り合いました。30 行目の `module_router!().build()` が、名簿を作るときに見つけて止めました。
+- **何が起きたか:** 「`GET /about` に、ルートが二重に登録されました」という panic です。同じモジュールの `#[page]` は、どれも同じ URL（`/about`）になるので、`about_page` と `contact_page` が、同じ `GET /about` を取り合いました。31 行目の `module_router!().build()` が、名簿を作るときに見つけて止めました。
 - **直し方:** 「お問い合わせ」用に `mod contact` を作り、そこにページを移します（問1）。同じモジュールに置いてよいのは、**メソッドが違う**ページだけです（RustNote の `routes/notes.rs` の `GET /notes` と `POST /notes` のように）。
 - **学べること:** この間違いはコンパイルでは見つからず、**起動したとき**に分かります。名簿を作る `build()` は、起動の最初に1回だけ動くので、テスト（第11巻 UNIT 03）でルーターを組み立てるだけでも見つけられます。
 
@@ -2126,6 +2132,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 //! href! に、ページではない、ふつうの関数の名前を渡してしまった
 use topcoat::{
     Result,
+    context::Cx,
     router::{href, module_router, page},
     view::{View, view},
 };
@@ -2136,7 +2143,7 @@ async fn about_page() -> Result<String> {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <h1>"トップ"</h1>
         <a href=(href!(about_page))>"この場所について"</a>
@@ -2167,9 +2174,9 @@ cargo build --bin e03_href
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error[E0573]: cannot find type `about_page` in this scope
-  --> src\bin\e03_href.rs:17:24
+  --> src\bin\e03_href.rs:18:24
    |
-17 |         <a href=(href!(about_page))>"この場所について"</a>
+18 |         <a href=(href!(about_page))>"この場所について"</a>
    |                        ^^^^^^^^^^ not found in this scope
    |
    = note: a function named `about_page` exists in another namespace
@@ -2188,7 +2195,7 @@ error: could not compile `web_lab` (bin "e03_href") due to 1 previous error
 
 ```rust
 #[layout]
-async fn root_layout(slot: Slot<'_>) -> Result<impl View> {
+async fn root_layout(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
     Ok(view! {
         <html>
             <body>
@@ -2204,15 +2211,15 @@ async fn root_layout(slot: Slot<'_>) -> Result<impl View> {
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 warning: unused variable: `slot`
- --> src\bin\e03_noslot.rs:9:22
-  |
-9 | async fn root_layout(slot: Slot<'_>) -> Result<impl View> {
-  |                      ^^^^ help: if this is intentional, prefix it with an underscore: `_slot`
-  |
-  = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+  --> src\bin\e03_noslot.rs:10:31
+   |
+10 | async fn root_layout(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
+   |                               ^^^^ help: if this is intentional, prefix it with an underscore: `_slot`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
 
 warning: `web_lab` (bin "e03_noslot") generated 1 warning (run `cargo fix --bin "e03_noslot" -p web_lab` to apply 1 suggestion)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.45s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.44s
 ```
 
 起動して開くと、200 なのに、ページの中身（`<h1>トップ</h1>`）がありません。
@@ -2236,14 +2243,13 @@ RustNote のルーターは、`src/routes.rs` の `build_router` で作ってい
 ```rust
 pub fn build_router(state: AppState, assets: impl Into<AssetConfig>) -> Router {
     module_router!()
-        // クッキーを読み書きできるようにする（セッションとフラッシュメッセージで使う）
-        .cookies()
-        // セッション（ログイン）。トークンは __Host-session クッキーで運ばれる
-        .sessions(SessionConfig::default())
+        // クッキーを読み書きできるようにする（セッションとフラッシュメッセージで使う）。
+        // セッション（ログイン）のトークンも、既定では __Host-session クッキーで運ばれる
+        .layer(CookieLayer::new())
         // CSS を /_topcoat/assets/... で配信する
         .assets(assets)
-        // どのページからも app_state(cx) で借りられるようにする
-        .app_context(state)
+        // どのページからも app_state(cx) で借りられるようにする（全部の要求で共有する値）
+        .with(state)
         .build()
 }
 ```
@@ -2252,16 +2258,14 @@ pub fn build_router(state: AppState, assets: impl Into<AssetConfig>) -> Router {
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`.cookies()`**（Topcoat）: ルーターに、クッキーを使う仕組みを登録するメソッド（`module_router!().cookies()`）。セッションを使う時も、先にこれを登録します。
-> - **`.sessions()`**（Topcoat）: ルーターに、セッション（ログインの状態を覚える仕組み）を登録するメソッド。`.sessions(SessionConfig::default())`。先に `.cookies()` も登録します（第8巻）。
-> - **`.app_context()`**（Topcoat）: アプリ全体で共有する物（データベースの接続など）をルーターに登録するメソッド。ページの関数からは、`cx` を通して取り出せます（第6巻 UNIT 07）。
-> - **`SessionConfig::default()`**（Topcoat）: Topcoat のセッション（ログインの状態などを覚える仕組み）を、おすすめの設定で用意する書き方。`.sessions(SessionConfig::default())` でルーターに登録します（第6巻 UNIT 10）。
+> - **`.layer(…)`**（Topcoat）: ルーターに「層」（レイヤー：すべての要求の前と後ろで動く処理）を足すメソッド。`.layer(CookieLayer::new())` のように、足したい層を渡します。
+> - **`CookieLayer::new()`**（Topcoat）: クッキー（ブラウザに覚えてもらう小さな値）を読み書きできるようにする層を作る書き方。セッション（ログインの状態を覚える仕組み）も、トークンをクッキーで運ぶので、これが要ります（第6巻 UNIT 10）。セッションそのものは、登録しなくても使えます（既定は 30 日・`__Host-session` という名前のクッキー）。
+> - **`.with(値)`**（Topcoat）: アプリ全体で共有する物（データベースの接続など）をルーターに登録するメソッド。ページの関数からは、`context::<型>(cx)` で取り出せます（第6巻 UNIT 07）。
 > - **`AssetConfig`**（Topcoat）: Topcoat のアセット（CSS・画像など）の配り方の設定の型。本番は束（`AssetBundle`）から、テストは `AssetConfig::hosted_at(…)` のように、場面に合わせて渡します。
-> - **`SessionConfig`**（Topcoat）: Topcoat のセッションの設定（クッキーの名前・期限など）の型。
 
 <!-- /first-use -->
 
-- 例3-1と同じく、`module_router!()` で名簿を作っています。`.cookies()`・`.sessions(…)`・`.assets(…)`・`.app_context(…)` は、ページから使う道具を、ルーターに登録しています（UNIT 07・08・10）。
+- 例3-1と同じく、`module_router!()` で名簿を作っています。`.layer(CookieLayer::new())`・`.assets(…)`・`.with(…)` は、ページから使う道具を、ルーターに登録しています（UNIT 07・08・10）。
 - `routes.rs` の先頭のコメントには、ファイルと URL の対応の表があります。`routes/notes/id/edit.rs` が `/notes/{id}/edit` になる、のように、**ファイルの並びが、そのまま URL の並び**です。`{id}` の部分は、UNIT 04 で扱います。
 
 同じファイルに、全ページを包むレイアウトと、アクセスログのレイヤーもあります（抜き出しています）。
@@ -2304,7 +2308,7 @@ mod contact {
 
     /// GET /contact（足したページ）
     #[page]
-    pub async fn contact_page() -> Result<impl View> {
+    pub async fn contact_page(cx: &Cx) -> Result<impl View> {
         Ok(view! { <h1>"お問い合わせ"</h1> })
     }
 }
@@ -2321,7 +2325,7 @@ content-type: text/html; charset=utf-8
 vary: Accept
 vary: accept-encoding
 content-length: 311
-date: Fri, 30 Oct 2026 11:37:53 GMT
+date: Fri, 18 Dec 2026 19:20:22 GMT
 
 <!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><title>UNIT 03 の練習</title></head><body><nav><a href="/">トップ</a><a href="/about" class="nav">この場所について</a><a href="/blog-posts">記事</a><a href="/contact">お問い合わせ</a></nav><h1>お問い合わせ</h1></body></html>
 ```
@@ -2335,7 +2339,7 @@ date: Fri, 30 Oct 2026 11:37:53 GMT
 HTTP/1.1 308 Permanent Redirect
 location: /about
 content-length: 0
-date: Fri, 30 Oct 2026 11:37:49 GMT
+date: Fri, 18 Dec 2026 19:23:12 GMT
 
 
 
@@ -2343,7 +2347,7 @@ date: Fri, 30 Oct 2026 11:37:49 GMT
 HTTP/1.1 404 Not Found
 content-type: text/plain; charset=utf-8
 content-length: 9
-date: Fri, 30 Oct 2026 11:37:49 GMT
+date: Fri, 18 Dec 2026 19:23:12 GMT
 
 not found
 ```
@@ -2358,13 +2362,13 @@ not found
 HTTP/1.1 200 OK
 content-type: text/plain; charset=utf-8
 content-length: 2
-date: Fri, 30 Oct 2026 11:37:49 GMT
+date: Fri, 18 Dec 2026 19:23:13 GMT
 
 ### curl.exe -i -X POST http://127.0.0.1:3000/api/health
 HTTP/1.1 405 Method Not Allowed
 allow: GET, HEAD
 content-length: 0
-date: Fri, 30 Oct 2026 11:37:49 GMT
+date: Fri, 18 Dec 2026 19:23:13 GMT
 ```
 
 - HEAD は 200 で、GET と同じヘッダー（`content-length: 2`）で本文がありません。`GET` を書いたルートには、Topcoat が HEAD にも自動で答えます。
@@ -2380,9 +2384,9 @@ date: Fri, 30 Oct 2026 11:37:49 GMT
 
 ### この単元のゴール
 
-- `/notes/7` の `7` のような**パスの部品**を、`module_param!` と `path_param::<Id>(cx)` で、型の付いた値として読める
+- `/notes/7` の `7` のような**パスの部品**を、`module_param!` と、それが作る関数 `id(cx)` で、型の付いた値として読める
 - `?q=rust&page=2` のような**クエリ**を、`#[query_params]` を付けた構造体と `query_params::<T>(cx)` で読み、無い・空のときに `None` になることを説明できる
-- 読めなかったときの返事を `error = not_found`（404）・`error = bad_request`（400）で選び、自分で作った型（1 以上の数だけの `NoteId`）で読める
+- 読めなかったときの返事を、パスは `else not_found`（404）・`else bad_request`（400）、クエリは `error = bad_request`（400）で選び、自分で作った型（1 以上の数だけの `NoteId`）で読める
 - `cx: &Cx` から、メソッド・URL・ヘッダーを読む関数を書き、型の取り違え（E0308）・`Option` の付け忘れ・`view!` に入れられない型（E0277）を読める
 
 ### たとえ話でつかむ
@@ -2400,8 +2404,8 @@ date: Fri, 30 Oct 2026 11:37:49 GMT
 | 宅配便 | Topcoat の要求 |
 |---|---|
 | 住所の欄（決まった並び） | URL の**パス**（`/notes/7`）。`module_param!` で、区切りを1つ `{id}` にする |
-| 「7番地」を数として読む | `path_param::<Id>(cx)`（`u64` や `NoteId` に変える） |
-| 「そんな番地はありません」 | `error = not_found`（読めなければ 404） |
+| 「7番地」を数として読む | `id(cx)`（`module_param!` が作る関数。`u64` や `NoteId` に変える） |
+| 「そんな番地はありません」 | `else not_found`（読めなければ 404） |
 | 備考欄（名前と中身の組） | URL の**クエリ**（`?q=rust&page=2`）。`#[query_params]` の構造体で読む |
 | 空欄なら「指定なし」 | `Option<T>` の項目。無い・空なら `None` |
 | 机の上の伝票 | `cx: &Cx`（今の要求の中身。どの関数からでも読める） |
@@ -2432,9 +2436,9 @@ URL のどの部分を、どう読むかです。
 <rect x="40" y="100" width="300" height="150" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="190" y="124" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">パス（住所）</text>
 <text x="60" y="150" font-size="12" fill="#0f172a" font-family="Consolas, monospace">mod notes { mod id {</text>
-<text x="60" y="170" font-size="12" fill="#0f172a" font-family="Consolas, monospace">  module_param!(id: u64,</text>
-<text x="60" y="190" font-size="12" fill="#0f172a" font-family="Consolas, monospace">    error = not_found);</text>
-<text x="60" y="214" font-size="12" fill="#0f172a" font-family="Consolas, monospace">path_param::&lt;Id&gt;(cx)?</text>
+<text x="60" y="170" font-size="12" fill="#0f172a" font-family="Consolas, monospace">  module_param!(id: u64</text>
+<text x="60" y="190" font-size="12" fill="#0f172a" font-family="Consolas, monospace">    else not_found);</text>
+<text x="60" y="214" font-size="12" fill="#0f172a" font-family="Consolas, monospace">id(cx)?</text>
 <text x="190" y="238" font-size="11" fill="#1e40af" text-anchor="middle">→ &amp;u64 の 7（読めなければ 404）</text>
 <rect x="380" y="100" width="300" height="150" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="530" y="124" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">クエリ（備考欄）</text>
@@ -2446,7 +2450,7 @@ URL のどの部分を、どう読むかです。
 <line x1="280" y1="64" x2="200" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#ar-06-0401)"/>
 <line x1="420" y1="64" x2="510" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#ar-06-0401)"/>
 </svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図6-9: URL の部品の読み方。パスの区切りは module_param! で型を決めて path_param で、? より後ろは #[query_params] の構造体と query_params で読む</div>
+<div style="font-size:12px;color:#64748b;margin-top:6px;">図6-9: URL の部品の読み方。パスの区切りは module_param! で型を決めて、同じ名前の関数（id(cx)）で、? より後ろは #[query_params] の構造体と query_params で読む</div>
 </div>
 
 - パスの部品は、**モジュールの並び**で場所が決まります。`mod notes` の中の `mod id` に `module_param!(id: u64, …)` を書くと、そのモジュールの区切りが `{id}` になり、URL は `/notes/{id}` になります（UNIT 03 のモジュールルーティングの続きです）。
@@ -2470,7 +2474,7 @@ URL のどの部分を、どう読むかです。
 <rect x="260" y="82" width="200" height="34" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
 <text x="360" y="104" font-size="12" fill="#b91c1c" text-anchor="middle">Err（数ではない）</text>
 <rect x="500" y="82" width="200" height="34" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
-<text x="600" y="104" font-size="12" fill="#c2410c" text-anchor="middle">error = not_found → 404</text>
+<text x="600" y="104" font-size="12" fill="#c2410c" text-anchor="middle">else not_found → 404</text>
 <rect x="20" y="128" width="200" height="34" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
 <text x="120" y="150" font-size="12" fill="#0f172a" text-anchor="middle" font-family="Consolas, monospace">/notes?page=abc</text>
 <rect x="260" y="128" width="200" height="34" rx="6" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
@@ -2484,7 +2488,7 @@ URL のどの部分を、どう読むかです。
 <rect x="500" y="174" width="200" height="34" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="600" y="196" font-size="12" fill="#047857" text-anchor="middle">1 ページ目として 200</text>
 </svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図6-10: 読んだ結果と返事。読めなかったときは、宣言に書いた error = … の返事になり、ページの関数は動かない。Option の項目は、無いときも空のときも None になる</div>
+<div style="font-size:12px;color:#64748b;margin-top:6px;">図6-10: 読んだ結果と返事。読めなかったときは、宣言に書いた else …（パス）・error = …（クエリ）の返事になり、ページの関数は動かない。Option の項目は、無いときも空のときも None になる</div>
 </div>
 
 ### まず動かす最小コード
@@ -2553,17 +2557,17 @@ mod notes {
         use topcoat::{
             Result,
             context::Cx,
-            router::{module_param, page, path_param},
+            router::{module_param, page},
             view::{View, view},
         };
 
         // このモジュールの URL の区切りを {id} にし、u64 として読む。読めなければ 404
-        module_param!(id: u64, error = not_found);
+        module_param!(id: u64 else not_found);
 
         /// GET /notes/{id}
         #[page]
         async fn show(cx: &Cx) -> Result<impl View> {
-            let id = path_param::<Id>(cx)?;
+            let id = id(cx)?;
             Ok(view! { <h1>"ノート " (id) " 番"</h1> })
         }
     }
@@ -2574,7 +2578,7 @@ mod users {
         use topcoat::{
             Result,
             context::Cx,
-            router::{module_param, page, path_param},
+            router::{module_param, page},
             view::{View, view},
         };
 
@@ -2584,7 +2588,7 @@ mod users {
         /// GET /users/{name}
         #[page]
         async fn profile(cx: &Cx) -> Result<impl View> {
-            let name: &str = path_param::<Name>(cx);
+            let name: &str = name(cx);
             Ok(view! { <h1>(name) " さんのページ"</h1> })
         }
     }
@@ -2603,10 +2607,11 @@ async fn main() {
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`module_param!`**（Topcoat）: Topcoat のマクロ。モジュールの区切りを「URL の変わる部品」にします。`mod id` の中に `module_param!(id: u64, error = not_found);` と書くと、URL が `/notes/{id}` になり、数として読めない時は 404 になります（第6巻 UNIT 04）。
+> - **`module_param!`**（Topcoat）: Topcoat のマクロ。モジュールの区切りを「URL の変わる部品」にします。`mod id` の中に `module_param!(id: u64 else not_found);` と書くと、URL が `/notes/{id}` になり、数として読めない時は 404 になります。同じ名前の関数 `id` も作られ、`id(cx)` で部品を読めます（第6巻 UNIT 04）。
+> - **`else not_found`**（Topcoat）: `module_param!` の型の後ろに書く、「読めなかった時の返事」の指定です。`else not_found` なら 404、`else bad_request` なら 400 を返します（Topcoat 0.11 では `error = not_found` と書いていました）。
 > - **`#[query_params]`**（Topcoat）: Topcoat の印（属性）。`?q=rust&page=2` のようなクエリ（URL の `?` の後ろ）を読むための構造体に付けます。項目は `Option<T>` にしておき、無い・空の時は `None` になります（第6巻 UNIT 04）。
 > - **`.to_str()`**（文字列）: 値（HTTP のヘッダーの値・パスなど）を、`&str`（文字列）として読むメソッド。文字として読めないこともあるので、`Result` や `Option` で返ります。
-> - **`Name`**（Topcoat）: `module_param!(name: String)` で作られる、URL の部品の型（名前の頭を大文字にした形）。`path_param::<Name>(cx)` で、その部品の値を読みます。
+> - **`name(cx)`**（Topcoat）: `module_param!(name)` で作られる、URL の部品を読む関数（`module_param!` に書いた名前が、そのまま関数の名前になります）。`name(cx)` で、その部品の値を読みます（Topcoat 0.11 では `path_param::<Name>(cx)` と書いていました）。
 > - **`#[query_params(error)]`**（Topcoat）: `#[query_params(error = bad_request)]` の `error = …` は、クエリ（URL の `?page=abc` など）を読めなかった時に返す答えを決める指定です。`bad_request` なら 400、`not_found` なら 404 を返します。
 
 <!-- /first-use -->
@@ -2663,13 +2668,13 @@ content-length: 34
 
 ##### 解説1: module_param! は、区切りを {id} にして、型を決める
 
-- `mod notes` の中の `mod id` に `module_param!(id: u64, error = not_found)` と書きました。これで、`mod id` の区切りは `id` ではなく `{id}` になり、URL は `/notes/{id}` です。`/notes/7` の `7` が、`{id}` に当たります。
-- `module_param!` は、`id` から `Id` という型も作ります（名前の頭を大文字にした形）。`path_param::<Id>(cx)` と書くと、「`Id` の部品を読んで」という意味になり、`u64` に変えた値（`&u64`）が返ります。
-- `error = not_found` があるので、読めなかったとき、`path_param::<Id>(cx)?` の `?` で、404 の返事になります（例4-1の次の「読めなかったとき」で確かめます）。
+- `mod notes` の中の `mod id` に `module_param!(id: u64 else not_found)` と書きました。これで、`mod id` の区切りは `id` ではなく `{id}` になり、URL は `/notes/{id}` です。`/notes/7` の `7` が、`{id}` に当たります。
+- `module_param!` は、`id` という名前の**関数**も作ります（`module_param!` に書いた名前と同じ名前）。`id(cx)` と書くと、「`{id}` の部品を読んで」という意味になり、`u64` に変えた値（`&u64`）が返ります。
+- `else not_found` があるので、読めなかったとき、`id(cx)?` の `?` で、404 の返事になります（例4-1の次の「読めなかったとき」で確かめます）。
 
 ##### 解説2: 型を書かなければ、文字のまま読める
 
-- `/users/{name}` の `module_param!(name)` には、型を書いていません。このときは、区切りの文字が `&str` のまま返ります。数に変えないので、失敗することもありません（`error = …` も書けません）。
+- `/users/{name}` の `module_param!(name)` には、型を書いていません。このときは、区切りの文字が `&str` のまま返ります。数に変えないので、失敗することもありません（`else …` も書けません）。
 - `%E5%A4%AA%E9%83%8E` は、`%` の後ろの2文字ずつが1バイトを表す書き方（パーセントエンコーディング）で、「太郎」の UTF-8 の6バイトです。Topcoat は、これを元に戻してから渡すので、ページでは「太郎」として読めました。
 
 ##### 解説3: #[query_params] は、構造体に ? より後ろを読み込む
@@ -2740,7 +2745,7 @@ not found
 
 - `?page=abc` は 400 で、本文は ``bad request: invalid query value: invalid digit found in string (at `page`)`` でした。「クエリの値が不正です。文字列に数字ではない文字があります（`page` の所で）」という意味で、**どの項目が読めなかったか**まで教えてくれます。
 - `?page=`（空）は、エラーにならず、1 ページ目でした。ブラウザのフォームは、空の入力欄も `page=` として送ってくるので、Topcoat は「空」を `None`（無い）として扱います。
-- `/notes/abc` は 404 です。`abc` は `u64` に変えられないので、`error = not_found` の返事になりました。ページの関数は動いていません。
+- `/notes/abc` は 404 です。`abc` は `u64` に変えられないので、`else not_found` の返事になりました。ページの関数は動いていません。
 
 ### もう一歩: 実務に近い形
 
@@ -2748,7 +2753,7 @@ not found
 
 `u64` では、`/notes/0` も読めてしまいます。ノートの ID は 1 から始まるので、0 は「無いノート」です。**1 以上の数しか作れない型**を作り、その型で読みます。RustNote の `NoteId` と同じ考え方です（第4巻 UNIT 01）。
 
-> **▼ このコードがやること（先に日本語で）:** `NoteId` という型を作り、文字から作る `FromStr`（数でなければ `NotANumber`、1 未満なら `NotPositive` のエラー）と、表示の `Display` を書きます。`module_param!(id: NoteId, error = not_found)` で、URL の `{id}` を `NoteId` として読みます。
+> **▼ このコードがやること（先に日本語で）:** `NoteId` という型を作り、文字から作る `FromStr`（数でなければ `NotANumber`、1 未満なら `NotPositive` のエラー）と、表示の `Display` を書きます。`module_param!(id: NoteId else not_found)` で、URL の `{id}` を `NoteId` として読みます。
 
 **▶ 書く所と動かし方:** 練習用のプロジェクト `web_lab`の `src\bin` フォルダに、`u04_noteid.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`web_lab` のフォルダで `cargo run --bin u04_noteid` を実行します。
 
@@ -2762,7 +2767,7 @@ use std::str::FromStr;
 use topcoat::{
     Result,
     context::Cx,
-    router::{module_router, page, path_param},
+    router::{module_router, page},
     view::{View, view},
 };
 
@@ -2803,12 +2808,12 @@ mod notes {
         use topcoat::router::module_param;
 
         // 区切りの文字を NoteId::from_str で読む。読めなければ 404
-        module_param!(id: NoteId, error = not_found);
+        module_param!(id: NoteId else not_found);
 
         /// GET /notes/{id}
         #[page]
         async fn show(cx: &Cx) -> Result<impl View> {
-            let id: &NoteId = path_param::<Id>(cx)?;
+            let id: &NoteId = id(cx)?;
             // view! に入れられるのは文字や数などなので、to_string() で文字にする
             Ok(view! { <h1>"ノート " (id.to_string()) " 番"</h1> })
         }
@@ -2925,16 +2930,16 @@ content-length: 19
 - **直し方:** 付いていなくてもよい項目は、`Option<u32>` にして、ページの関数で `unwrap_or(1)` のように決まった値を使います。
 - **学べること:** 一覧のページは、ふつう、クエリを付けずに開きます（メニューのリンクなど）。クエリの項目は、ほぼ全部 `Option` にすると考えてかまいません。
 
-#### エラー2: path_param の結果を、そのまま u64 として受け取った（E0308）
+#### エラー2: id(cx) の結果を、そのまま u64 として受け取った（E0308）
 
-`error = …` を書かない `module_param!(id: u64)` で、結果を `u64` の変数に入れようとした場合です（`errs/e04_type.rs`。抜き出しています）。
+`else …` を書かない `module_param!(id: u64)` で、結果を `u64` の変数に入れようとした場合です（`errs/e04_type.rs`。抜き出しています）。
 
 ```rust
-        module_param!(id: u64); // error = ... を書いていない
+        module_param!(id: u64); // else ... を書いていない
 
         #[page]
         async fn show(cx: &Cx) -> Result<impl View> {
-            let id: u64 = path_param::<Id>(cx);
+            let id: u64 = id(cx);
 ```
 
 ```text
@@ -2942,8 +2947,8 @@ content-length: 19
 error[E0308]: mismatched types
   --> src\bin\e04_type.rs:17:27
    |
-17 |             let id: u64 = path_param::<Id>(cx);
-   |                     ---   ^^^^^^^^^^^^^^^^^^^^ expected `u64`, found `Result<&u64, &ParseIntError>`
+17 |             let id: u64 = id(cx);
+   |                     ---   ^^^^^^ expected `u64`, found `Result<&u64, &ParseIntError>`
    |                     |
    |                     expected due to this
    |
@@ -2954,8 +2959,8 @@ For more information about this error, try `rustc --explain E0308`.
 error: could not compile `web_lab` (bin "e04_type") due to 1 previous error
 ```
 
-- **何が起きたか:** 「型が合いません。`u64` のはずが、`Result<&u64, &ParseIntError>` です」というエラーです。`path_param` は、**読めなかったかもしれない**ので、`Result` を返します。中身は `u64` そのものではなく、借りた `&u64` です。
-- **直し方:** 読めなかったときの返事を宣言で決める（`module_param!(id: u64, error = not_found)` にして `path_param::<Id>(cx)?`）か、呼んだ所で決めます（`path_param::<Id>(cx).ok_or_not_found()?`。`RouterErrorExt` を `use` します）。値が `u64` で欲しいときは、`*` を付けて `let id: u64 = *path_param::<Id>(cx)?;` と書きます（RustNote の `show` も `*` を付けています）。
+- **何が起きたか:** 「型が合いません。`u64` のはずが、`Result<&u64, &ParseIntError>` です」というエラーです。`id(cx)` は、**読めなかったかもしれない**ので、`Result` を返します。中身は `u64` そのものではなく、借りた `&u64` です。
+- **直し方:** 読めなかったときの返事を宣言で決める（`module_param!(id: u64 else not_found)` にして `id(cx)?`）か、呼んだ所で決めます（`id(cx).ok_or_not_found()?`。`RouterErrorExt` を `use` します）。値が `u64` で欲しいときは、`*` を付けて `let id: u64 = *id(cx)?;` と書きます（RustNote の `show` も `*` を付けています）。
 
 #### エラー3: 自分で作った型を、view! にそのまま入れた（E0277）
 
@@ -2985,9 +2990,8 @@ error[E0277]: the trait bound `&NoteId: topcoat::view::internal::NodeClassify` i
              &i128
              &i16
              &i32
-           and 56 others
+           and 57 others
    = note: required for `&NoteId` to implement `topcoat::view::internal::NodeClassify`
-
 ```
 
 （このあとに、同じ形の `E0277` がもう1つ続きます）
@@ -3030,14 +3034,14 @@ pub async fn index(cx: &Cx) -> Result<impl View> {
 ノートの詳細（`src/routes/notes/id.rs`）は、`{id}` を `NoteId` で読んでいます（抜き出しています）。
 
 ```rust
-// URL の {id} を NoteId に変換する。`Id` という型ができ、path_param::<Id>(cx) で読める。
+// URL の {id} を NoteId に変換する。同じ名前の関数 `id` ができ、id(cx) で読める。
 // 変換に失敗したら NotFoundError（404）になる。
-module_param!(pub id: NoteId, error = not_found);
+module_param!(pub id: NoteId else not_found);
 
 #[page]
 pub async fn show(cx: &Cx) -> Result<impl View> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
 ```
 
 - 例4-2と同じく、`NoteId` の `FromStr`（`src/domain.rs`）が、数でない・1 未満の ID を断ります。`pub` が付いているのは、ほかのファイル（編集・完了・削除のページ）からも `Id` を使うからです。`/notes/{id}/edit` は `notes/id/edit.rs` で、親のモジュールの `Id` を読みます。
@@ -3049,7 +3053,7 @@ pub async fn show(cx: &Cx) -> Result<impl View> {
 
 **問2:** 例4-1のアプリで、`/users/a%2Fb`・`/users/a/b`・`/notes/99999999999999999999` を開くと、それぞれどうなるでしょうか。
 
-**問3:** 例4-2の `module_param!` の `error = not_found` を `error = bad_request` に変えると、`/notes/0` と `/notes/abc` の返事はどう変わるでしょうか。どちらを使うのがよいか、理由も考えてください。
+**問3:** 例4-2の `module_param!` の `else not_found` を `else bad_request` に変えると、`/notes/0` と `/notes/abc` の返事はどう変わるでしょうか。どちらを使うのがよいか、理由も考えてください。
 
 ### 解答と解説
 
@@ -3100,7 +3104,7 @@ not found
 
 **問3の解答:**
 
-`src/bin/u04_q3.rs` として、`error = bad_request` に変えたものを保存しました。
+`src/bin/u04_q3.rs` として、`else bad_request` に変えたものを保存しました。
 
 ```text
 ### curl.exe -i "http://127.0.0.1:3000/notes/0"
@@ -3124,7 +3128,7 @@ bad request: invalid value for path parameter "id"
 
 ### まとめ
 
-- パスの部品は `module_param!(id: 型, error = …)` で区切りを `{id}` にして、`path_param::<Id>(cx)?` で読む。型に `FromStr` を書けば、その決まり（1 以上など）が URL の読み取りにも効く。
+- パスの部品は `module_param!(id: 型 else …)` で区切りを `{id}` にして、同じ名前の関数 `id(cx)?` で読む。型に `FromStr` を書けば、その決まり（1 以上など）が URL の読み取りにも効く。
 - クエリは `#[query_params]` の構造体で読む。項目は `Option<T>` にし、無い・空は `None`。読めなかったときは、宣言の `error = …` の返事（404・400 など）になり、ページの関数は動かない。
 - `cx: &Cx` があれば、どの関数からでも、メソッド・URL・ヘッダー・パス・クエリを読める。`view!` に入れられるのは文字や数などで、自分の型は `to_string()` などで変えてから入れる。
 
@@ -3194,12 +3198,12 @@ bad request: invalid value for path parameter "id"
 <rect x="20" y="194" width="680" height="80" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
 <text x="36" y="216" font-size="12" fill="#0f172a" font-family="Consolas, monospace">panel(title: "一覧", &lt;ul&gt; … &lt;/ul&gt;)</text>
 <text x="36" y="236" font-size="11" fill="#475569">コンポーネントは、名前付きの引数で呼ぶ。引数のあとに書いた部品は、child として渡る</text>
-<text x="36" y="258" font-size="12" fill="#0f172a" font-family="Consolas, monospace">#[component] async fn panel(title: &amp;str, #[default] child: Child&lt;'_&gt;)</text>
+<text x="36" y="258" font-size="12" fill="#0f172a" font-family="Consolas, monospace">#[component] async fn panel(cx: &amp;Cx, title: &amp;str, #[default] child: Child&lt;'_&gt;)</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図6-11: view! の書き方。HTML とほぼ同じ形で書き、決まった文字は "…"、変わる値は ( ) に入れる。属性の値に Option や bool を入れると、無いときは属性ごと消える</div>
 </div>
 
-利用者が書いた文字を、置く場所ごとに、どう書き換えるかです（Topcoat 0.11 の `topcoat-view` の `escape.rs` に書いてある決まりです）。
+利用者が書いた文字を、置く場所ごとに、どう書き換えるかです（Topcoat 0.12.1 の `topcoat-view` の `html/escape.rs` に書いてある決まりです）。
 
 <div style="max-width:720px;margin:18px auto;text-align:center;">
 <svg viewBox="0 0 720 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
@@ -3248,6 +3252,7 @@ bad request: invalid value for path parameter "id"
 
 use topcoat::{
     Result,
+    context::Cx,
     router::{module_router, page},
     view::{Child, View, class, component, view},
 };
@@ -3262,7 +3267,7 @@ struct Note {
 
 /// ノート1件を表示する部品
 #[component]
-async fn note_card(title: &str, done: bool, tag: Option<&str>) -> Result<impl View> {
+async fn note_card(cx: &Cx, title: &str, done: bool, tag: Option<&str>) -> Result<impl View> {
     Ok(view! {
         <li class=(class!("note", "done" if done)) data-tag=(tag)>
             (title)
@@ -3275,7 +3280,7 @@ async fn note_card(title: &str, done: bool, tag: Option<&str>) -> Result<impl Vi
 
 /// 見出しと中身を枠で囲む部品（child に、呼んだ側の中身が入る）
 #[component]
-async fn panel(title: &str, #[default] child: Child<'_>) -> Result<impl View> {
+async fn panel(cx: &Cx, title: &str, #[default] child: Child<'_>) -> Result<impl View> {
     Ok(view! {
         <section class="panel">
             <h2>(title)</h2>
@@ -3286,7 +3291,7 @@ async fn panel(title: &str, #[default] child: Child<'_>) -> Result<impl View> {
 
 /// GET /
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     let notes = vec![
         Note {
             id: 1,
@@ -3340,7 +3345,7 @@ async fn main() {
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`#[component]`**（Topcoat）: Topcoat の印（属性）。画面の一部を作る、何度も使える部品（コンポーネント）にします。`view!` の中で `panel(title: "一覧", …)` のように、名前付きの引数で呼べます（第6巻 UNIT 05）。
+> - **`#[component]`**（Topcoat）: Topcoat の印（属性）。画面の一部を作る、何度も使える部品（コンポーネント）にします。最初の引数は、ページと同じく `cx: &Cx` です。`view!` の中で `panel(title: "一覧", …)` のように、`cx` を書かずに、名前付きの引数で呼べます（第6巻 UNIT 05）。
 > - **`#[default]`**（Topcoat）: コンポーネントの引数に付ける印。`#[default] child: Child<'_>` は、「名前を付けずにタグの間に書いた中身が、この引数に入る」という意味です。（`#[derive(Default)]` の中で、どの種類を初期値にするかの印にも使われます。）
 > - **`#[key]`**（Topcoat）: `view!` の中の `for` に付ける印。くり返しの 1 つずつを、何で見分けるか（ノートの番号など）を決めます。画面を部分的に描き直す時に、正しく対応させるために使います。
 > - **`Child`**（Topcoat）: コンポーネントの「中身」（タグの間に書いた物）を受け取る型。部品の中で `(child)` と書いた所に置かれます。
@@ -3389,6 +3394,7 @@ curl.exe -s http://127.0.0.1:3000/
 ##### 解説4: コンポーネントは、名前付きの引数で呼ぶ
 
 - `note_card(title: note.title, done: note.done, tag: note.tag)` のように、**引数の名前を書いて**呼びます。順番を間違えても、名前で合うので安心です。
+- コンポーネントの最初の引数 `cx: &Cx` は、呼ぶ側では書きません。`view!` が、まわりにある変数 `cx`（ここでは `home` の引数）を、自動で渡します。
 - `panel(title: "一覧", <ul>…</ul>)` は、名前付きの引数のあとに、`<ul>…</ul>` を書きました。これは `panel` の `child` という引数に入り、`panel` の中の `(child)` の所に置かれました。`#[default]` が付いているので、中身なしで `panel(title: "空")` と呼ぶこともできます。
 - コンポーネントは async 関数なので、中で DB を読むこともできます。RustNote の `notes_index` は、コンポーネントの中でノートを検索しています（第10巻 UNIT 01）。
 
@@ -3408,13 +3414,14 @@ curl.exe -s http://127.0.0.1:3000/
 
 use topcoat::{
     Result,
+    context::Cx,
     router::{module_router, page},
     view::{View, view},
 };
 
 /// GET /: 危ない文字を含むタイトルを、本文と属性の両方に置く
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     // 利用者がフォームに書いた、と考える文字
     let title = r#"<script>alert("x")</script> & 'quote'"#;
     Ok(view! {
@@ -3503,7 +3510,7 @@ internal server error
 
 ```text
 
-thread 'tokio-rt-worker' (210720) panicked at ...\renderer.rs:87:39:
+thread 'tokio-rt-worker' (10512) panicked at ...\renderer.rs:87:39:
 invalid attribute key "onclick=alert(1) x": forbidden character '='
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -3522,12 +3529,13 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 //! view! の中の文字を、"..." で囲み忘れた
 use topcoat::{
     Result,
+    context::Cx,
     router::{module_router, page},
     view::{View, view},
 };
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <h1>こんにちは</h1>
     })
@@ -3543,9 +3551,9 @@ async fn main() {
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error: expected view node
-  --> src\bin\e05_noquote.rs:11:13
+  --> src\bin\e05_noquote.rs:12:13
    |
-11 |         <h1>こんにちは</h1>
+12 |         <h1>こんにちは</h1>
    |             ^^^^^^^^^^
 
 error: could not compile `web_lab` (bin "e05_noquote") due to 1 previous error
@@ -3560,12 +3568,13 @@ error: could not compile `web_lab` (bin "e05_noquote") due to 1 previous error
 //! 閉じタグ </p> を書き忘れた
 use topcoat::{
     Result,
+    context::Cx,
     router::{module_router, page},
     view::{View, view},
 };
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <section>
             <p>"1つ目の段落"
@@ -3584,9 +3593,9 @@ async fn main() {
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error: closing tag `section` does not match opening tag `p`
-  --> src\bin\e05_noclose.rs:14:11
+  --> src\bin\e05_noclose.rs:15:11
    |
-14 |         </section>
+15 |         </section>
    |           ^^^^^^^
 
 error: could not compile `web_lab` (bin "e05_noclose") due to 1 previous error
@@ -3601,12 +3610,13 @@ error: could not compile `web_lab` (bin "e05_noclose") due to 1 previous error
 //! view! に入れた String を、あとでもう一度使おうとした
 use topcoat::{
     Result,
+    context::Cx,
     router::{module_router, page},
     view::{View, view},
 };
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     let title = String::from("買い物メモ");
     let header = view! { <h1>(title)</h1> };
     Ok(view! {
@@ -3625,21 +3635,21 @@ async fn main() {
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error[E0382]: use of moved value: `title`
-  --> src\bin\e05_moved.rs:12:8
+  --> src\bin\e05_moved.rs:13:8
    |
-10 |       let title = String::from("買い物メモ");
+11 |       let title = String::from("買い物メモ");
    |           ----- move occurs because `title` has type `std::string::String`, which does not implement the `Copy` trait
-11 |       let header = view! { <h1>(title)</h1> };
+12 |       let header = view! { <h1>(title)</h1> };
    |                    --------------------------
    |                    |            |
    |                    |            variable moved due to use in coroutine
    |                    value moved here
-12 |       Ok(view! {
+13 |       Ok(view! {
    |  ________^
-13 | |         (header)
-14 | |         <p>"タイトルは " (title.len()) " バイトです"</p>
+14 | |         (header)
+15 | |         <p>"タイトルは " (title.len()) " バイトです"</p>
    | |                           ----- use occurs due to use in coroutine
-15 | |     })
+16 | |     })
    | |_____^ value used here after move
    |
    = note: this error originates in the macro `view` (in Nightly builds, run with -Z macro-backtrace for more info)
@@ -3658,7 +3668,7 @@ RustNote の画面の部品は、`src/views.rs` にまとめてあります。�
 ```rust
 /// 入力欄の下に出すエラー文（無ければ何も出さない）
 #[component]
-pub async fn field_error(message: Option<String>) -> Result<impl View> {
+pub async fn field_error(cx: &Cx, message: Option<String>) -> Result<impl View> {
     Ok(view! {
         if let Some(message) = message {
             <p class="field-error">(message)</p>
@@ -3676,22 +3686,21 @@ pub async fn field_error(message: Option<String>) -> Result<impl View> {
                 #[key(note.id.get())]
                 for note in page.notes.clone() {
                     <li class=(class!("note-item", "done" if note.done))>
-                        <a href=(href!(id::show, id::Id(note.id)))>(note.title)</a>
+                        <a href=(href!(id::show, id: note.id))>(note.title)</a>
 ```
 
 - 例5-1と同じく、`#[key]` で1件ずつを見分け、`class!` で完了のクラスを足しています。`key` には、`NoteId` の中の数（`note.id.get()`）を使っています。
 - `(note.title)` は、利用者が書いたタイトルです。`view!` が本文の場所に合わせてエスケープするので、タイトルに `<script>` と書かれても、ただの文字として表示されます（例5-2）。
 
-エラーの画面を作る `error_page` は、コンポーネントではない、ふつうの関数です。そのため、`view!` の最初に `cx =>` と書いて、文脈（`Cx`）を渡しています（抜き出しています）。
+エラーの画面を作る `error_page` は、コンポーネントではない、ふつうの関数です。それでも、引数の名前を `cx` にしてあるので、`view!` は、その `cx` を文脈として使えます（抜き出しています）。
 
 ```rust
-    // 普通の関数の中で view! を使うときは、先頭に `cx =>` を書いて文脈を渡す
+    // view! は、まわりの変数 `cx` を文脈として使う（普通の関数でも、引数を cx という名前にしておく）
     Ok(view! {
-        cx =>
         (status)
 ```
 
-- コンポーネント（`#[component]`）や `#[page]` の中では、`cx` は自動で渡ります。ふつうの関数の中では、`cx =>` を書かないと、`view!` が文脈を見つけられずに、``cannot find value `__cx` in this scope``（`__cx` という値が見つかりません）というエラーになります。
+- `view!` は、同じ場所にある `cx` という名前の変数を、文脈として使います。`#[page]` や `#[component]` の関数でも、ふつうの関数でも同じです。引数の名前を `cx` 以外（`context` など）にすると、`view!` が文脈を見つけられずに、``cannot find value `cx` in this scope``（`cx` という値が見つかりません）というエラーになります（この PC で確かめました）。Topcoat 0.11 では、ふつうの関数の中では `view!` の最初に `cx =>` と書いていましたが、0.12 では要りません。
 
 ### 練習問題
 
@@ -3765,7 +3774,7 @@ impl NodeViewParts for NoteId {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     let id = NoteId(7);
     Ok(view! { <h1>"ノート " (id)</h1> })
 }
@@ -3801,7 +3810,7 @@ async fn main() {
 ### まとめ
 
 - `view!` は HTML とほぼ同じ形で書き、決まった文字は `"…"`、変わる値は `( )`。属性に `Option`・`bool` の式を入れると、`None`・`false` のときは属性ごと消える。`if`・`for`（`#[key]` 付き）・`match`・`let` も使える。
-- `#[component]` で部品を作り、名前付きの引数で呼ぶ。引数のあとに書いた部品は `child` に入る。ふつうの関数の中の `view!` には `cx =>` が要る。
+- `#[component]` で部品を作り、名前付きの引数で呼ぶ。引数のあとに書いた部品は `child` に入る。`view!` は、まわりの変数 `cx` を文脈として使う（ふつうの関数でも、引数の名前を `cx` にしておく）。
 - `( )` に入れた値は、置く場所に合わせてエスケープされる（本文は `<`・`>`・`&`、属性の値は `"`・`&`）。属性やタグの名前に危ない文字が来ると、HTML を作らずに panic で止まる。利用者の文字で名前を作らない。
 
 ## UNIT 06: フォーム・JSON・PRG
@@ -3936,7 +3945,7 @@ struct MemoForm {
 
 /// 一覧とフォームの画面（部品）。error があれば、入力欄の下に出す
 #[component]
-async fn memo_page(title: String, error: Option<&'static str>) -> Result<impl View> {
+async fn memo_page(cx: &Cx, title: String, error: Option<&'static str>) -> Result<impl View> {
     let memos = MEMOS.lock().unwrap().clone();
     Ok(view! {
         <h1>"メモ"</h1>
@@ -3957,7 +3966,7 @@ async fn memo_page(title: String, error: Option<&'static str>) -> Result<impl Vi
 
 /// GET /
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! { memo_page(title: String::new(), error: None) })
 }
 
@@ -4001,7 +4010,7 @@ async fn main() {
 この例から、構造体を JSON やフォームと変換する `serde` を使うので、`web_lab` に足します。
 
 ```powershell
-cargo add serde@=1.0.229 --features derive
+cargo add serde@=1.0.230 --features derive
 cargo run --bin u06_form
 ```
 
@@ -4094,7 +4103,7 @@ static MEMOS: Mutex<Vec<Memo>> = Mutex::new(Vec::new());
 mod api {
     pub mod memos {
         use super::super::*;
-        use topcoat::router::route;
+        use topcoat::{context::Cx, router::route};
 
         /// 受け取る JSON（{"title": "..."}）
         #[derive(Deserialize)]
@@ -4104,13 +4113,13 @@ mod api {
 
         /// GET /api/memos: 全部を JSON の配列で返す
         #[route(GET)]
-        async fn list() -> Result<Json<Vec<Memo>>> {
+        async fn list(cx: &Cx) -> Result<Json<Vec<Memo>>> {
             Ok(Json(MEMOS.lock().unwrap().clone()))
         }
 
         /// POST /api/memos: 1件足して、201 Created と、足したメモを返す
         #[route(POST)]
-        async fn create(Json(input): Json<NewMemo>) -> Result<(StatusCode, Json<Memo>)> {
+        async fn create(cx: &Cx, Json(input): Json<NewMemo>) -> Result<(StatusCode, Json<Memo>)> {
             let mut memos = MEMOS.lock().unwrap();
             let memo = Memo {
                 id: memos.len() as u32 + 1,
@@ -4223,6 +4232,7 @@ bad request: invalid JSON syntax: EOF while parsing a value at line 2 column 0 (
 //! フォームの構造体に #[derive(Deserialize)] を付け忘れた
 use topcoat::{
     Result,
+    context::Cx,
     router::{content::Form, module_router, page},
     view::{View, view},
 };
@@ -4232,7 +4242,7 @@ struct MemoForm {
 }
 
 #[page(POST)]
-async fn create(Form(input): Form<MemoForm>) -> Result<impl View> {
+async fn create(cx: &Cx, Form(input): Form<MemoForm>) -> Result<impl View> {
     Ok(view! { <p>(input.title)</p> })
 }
 
@@ -4246,15 +4256,15 @@ async fn main() {
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error[E0277]: the trait bound `MemoForm: serde::de::DeserializeOwned` is not satisfied
-  --> src\bin\e06_noderive.rs:13:30
+  --> src\bin\e06_noderive.rs:14:39
    |
-13 | async fn create(Form(input): Form<MemoForm>) -> Result<impl View> {
-   |                              ^^^^ unsatisfied trait bound
+14 | async fn create(cx: &Cx, Form(input): Form<MemoForm>) -> Result<impl View> {
+   |                                       ^^^^ unsatisfied trait bound
    |
 help: the trait `for<'de> topcoat::internal::serde::Deserialize<'de>` is not implemented for `MemoForm`
-  --> src\bin\e06_noderive.rs:8:1
+  --> src\bin\e06_noderive.rs:9:1
    |
- 8 | struct MemoForm {
+ 9 | struct MemoForm {
    | ^^^^^^^^^^^^^^^
    = help: the following other types implement trait `topcoat::internal::serde::Deserialize<'de>`:
              &'a [u8]
@@ -4268,7 +4278,6 @@ help: the trait `for<'de> topcoat::internal::serde::Deserialize<'de>` is not imp
            and 185 others
    = note: required for `MemoForm` to implement `topcoat::internal::serde::de::DeserializeOwned`
    = note: required for `Form<MemoForm>` to implement `FromRequest`
-
 ```
 
 （このあとに、同じ所を指す `E0277` がもう1つ続き、その中に ``note: for local types consider adding `#[derive(serde::Deserialize)]` to your `MemoForm` type`` という案内があります）
@@ -4282,36 +4291,38 @@ help: the trait `for<'de> topcoat::internal::serde::Deserialize<'de>` is not imp
 
 ```rust
 #[page(POST)]
-async fn create(Form(form): Form<MemoForm>, Json(json): Json<MemoForm>) -> Result<impl View> {
+async fn create(cx: &Cx, Form(form): Form<MemoForm>, Json(json): Json<MemoForm>) -> Result<impl View> {
 ```
 
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
-error: page functions cannot take more than one request body parameter
-  --> src\bin\e06_twobody.rs:18:45
+error: handler functions cannot take more than one request body parameter
+  --> src\bin\e06_twobody.rs:19:54
    |
-18 | async fn create(Form(form): Form<MemoForm>, Json(json): Json<MemoForm>) -> Result<impl View> {
-   |                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+19 | async fn create(cx: &Cx, Form(form): Form<MemoForm>, Json(json): Json<MemoForm>) -> Result<impl View> {
+   |                                                      ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-warning: unused imports: `Form`, `Json`, `Result`, `View`, and `view`
- --> src\bin\e06_twobody.rs:4:5
-  |
-4 |     Result,
-  |     ^^^^^^
-5 |     router::{
-6 |         content::{Form, Json},
-  |                   ^^^^  ^^^^
+warning: unused imports: `Form`, `Json`, `Result`, `View`, `context::Cx`, and `view`
+  --> src\bin\e06_twobody.rs:4:5
+   |
+ 4 |     Result,
+   |     ^^^^^^
+ 5 |     context::Cx,
+   |     ^^^^^^^^^^^
+ 6 |     router::{
+ 7 |         content::{Form, Json},
+   |                   ^^^^  ^^^^
 ...
-9 |     view::{View, view},
-  |            ^^^^  ^^^^
-  |
-  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+10 |     view::{View, view},
+   |            ^^^^  ^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
 
 warning: `web_lab` (bin "e06_twobody") generated 1 warning
 error: could not compile `web_lab` (bin "e06_twobody") due to 1 previous error; 1 warning emitted
 ```
 
-- **何が起きたか:** 「ページの関数は、本文の引数を2つ以上受け取れません」というエラーです。本文は、届いたものを**1回しか読めない**ので、`Form` と `Json` の両方で読むことはできません。そのあとの `unused imports` の警告は、エラーで関数が作られなかったために出たもので、気にしなくて大丈夫です。
+- **何が起きたか:** 「処理の関数（ハンドラー：`#[page]` や `#[route]` を付けた、要求を処理する関数）は、本文の引数を2つ以上受け取れません」というエラーです。本文は、届いたものを**1回しか読めない**ので、`Form` と `Json` の両方で読むことはできません。そのあとの `unused imports` の警告は、エラーで関数が作られなかったために出たもので、気にしなくて大丈夫です。
 - **直し方:** 1つの URL には、1つの形の本文だけを受け取ります。フォームと JSON の両方を受け付けたいなら、URL を分けます（例6-1の `/` と、例6-2の `/api/memos` のように）。`cx: &Cx` は本文ではないので、本文の引数と一緒に書けます。
 
 #### エラー3: 303 で移るつもりで、Ok(see_other(…)) と書いた（E0308）
@@ -4332,7 +4343,7 @@ struct MemoForm {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! { <h1>"メモ"</h1> })
 }
 
@@ -4374,7 +4385,7 @@ help: the type constructed contains `SeeOther` due to the type of the argument p
    |        |
    |        this argument influences the type of `Ok`
 note: tuple variant defined here
-  --> /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\result.rs:562:4
+  --> /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\result.rs:562:4
 
 For more information about this error, try `rustc --explain E0308`.
 error: could not compile `web_lab` (bin "e06_okredirect") due to 1 previous error
@@ -4508,34 +4519,34 @@ content too large
 - 画面（`#[page(POST)]`）は、成功したら `Err(see_other(…).into())` で 303 に移り（PRG）、失敗したら `(StatusCode::BAD_REQUEST)` で 400 の画面を返す。
 - API（`#[route(POST)]`）は、`Ok((StatusCode::CREATED, Json(…)))` のように、状態コードと JSON をそのまま返す。本文の引数は1つだけ。303 を `Ok` で返すと型が合わない。
 
-## UNIT 07: app_context・memoize
+## UNIT 07: 共有の値（with・context）・memoize
 
 ### この単元のゴール
 
-- 設定や DB のように**アプリ全体で1つ**の値を、`.app_context(値)` でルーターに登録し、`app_context::<T>(cx)` でどのページからも借りられる
+- 設定や DB のように**アプリ全体で1つ**の値を、`.with(値)` でルーターに登録し、`context::<T>(cx)` でどのページからも借りられる
 - `#[memoize]` で、**1つの要求の中**で同じ問い合わせを1回にまとめ、レイアウト・ページ・部品のどこから呼んでも DB を1回しか読まない形にできる
 - 「ミドルウェアではなく関数」という Topcoat の考え方（`cx` を受け取る小さな関数を、必要な所で呼ぶ）を説明できる
-- 登録し忘れ・同じ型を2つ登録・スレッドをまたげない値（`Rc`）のエラーを読める
+- 登録し忘れ・同じ型を2つ登録（エラーが出ない間違い）・スレッドをまたげない値（`Rc`）のエラーを読める
 
 ### たとえ話でつかむ
 
-<img src="images/R06-07_analogy.webp" alt="たとえ話の絵（app_context・memoize）: 大きな事務所を考えます。" style="width: 100%;">
+<img src="images/R06-07_analogy.webp" alt="たとえ話の絵（共有の値・memoize）: 大きな事務所を考えます。" style="width: 100%;">
 
 大きな事務所を考えます。
 
-- 事務所には、**全員で使う道具**があります。コピー機や、住所録です。1台ずつ全員の机に置くのではなく、決まった場所に1つ置いて、使う人が借りに行きます。置く場所には「コピー機」「住所録」と、**種類ごとに1つ**ずつ札が付いています。
+- 事務所には、**全員で使う道具**があります。コピー機や、住所録です。1台ずつ全員の机に置くのではなく、決まった場所に1つ置いて、使う人が借りに行きます。置く場所には「コピー機」「住所録」と、**種類ごとに**札が付いています。同じ種類の物をもう1つ置くと、新しい方が手前に来て、借りに来た人は手前の物を持っていきます。
 - ある日の仕事（1件の依頼）の中で、同じ人の住所を何度も調べることがあります。担当者は、最初に調べた住所を**その日の依頼のメモ用紙**に書いておき、2回目からはメモを見ます。依頼が終わったら、メモ用紙は捨てます（次の依頼では、住所が変わっているかもしれないからです）。
 - 「この依頼は、受付で身分を確かめてから回すこと」と、入口に決まりを貼るのではなく、**身分を確かめる手順書**を作っておき、必要な担当者が、自分の仕事の最初にその手順書を使います。
 
 | 事務所 | Topcoat |
 |---|---|
-| 全員で使う道具を、決まった場所に1つ | `.app_context(値)`（ルーターに登録。型ごとに1つ） |
-| 道具を借りに行く | `app_context::<T>(cx)` |
+| 全員で使う道具を、決まった場所に置く | `.with(値)`（ルーターに登録。値は型で見分ける） |
+| 道具を借りに行く | `context::<T>(cx)` |
 | その日の依頼のメモ用紙 | `#[memoize]`（1つの要求の中だけ、結果を覚えておく） |
 | 依頼が終わったら捨てる | 次の要求では、もう一度計算する |
 | 身分を確かめる手順書 | `require_user(cx)` のような、`cx` を受け取る関数 |
 
-> **用語:** アプリのコンテキスト（app context：アプリ全体で共有する値の置き場。DB や設定を入れる。値は型で見分ける）
+> **用語:** コンテキスト（context：要求の中身や、アプリ全体で共有する値をまとめて持つ置き場。DB や設定は `.with(値)` で入れ、`context::<型>(cx)` で取り出す。値は型で見分ける）
 
 <!-- -->
 
@@ -4561,7 +4572,7 @@ content too large
 <text x="570" y="73" font-size="12" fill="#0f172a" text-anchor="middle">AppState（DB など）</text>
 <rect x="20" y="120" width="330" height="140" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="185" y="144" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">要求 1（GET /）</text>
-<text x="40" y="170" font-size="12" fill="#0f172a">app_context で借りる（全部の要求で同じもの）</text>
+<text x="40" y="170" font-size="12" fill="#0f172a">context で借りる（全部の要求で同じもの）</text>
 <rect x="40" y="184" width="290" height="60" rx="6" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="185" y="206" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">memoize の覚え書き（この要求だけ）</text>
 <text x="185" y="228" font-size="11" fill="#0f172a" text-anchor="middle">load_user(1) → alice（2回目からはこれを返す）</text>
@@ -4574,7 +4585,7 @@ content too large
 <line x1="150" y1="90" x2="150" y2="118" stroke="#10b981" stroke-width="2"/>
 <line x1="540" y1="90" x2="540" y2="118" stroke="#10b981" stroke-width="2"/>
 </svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図6-15: app_context と memoize。app_context の値はアプリ全体で1つで、どの要求からも同じものを借りる。memoize の覚え書きは要求ごとに空から始まり、その要求が終わると捨てられる</div>
+<div style="font-size:12px;color:#64748b;margin-top:6px;">図6-15: 共有の値と memoize。.with で登録した値はアプリ全体で1つで、どの要求からも context で同じものを借りる。memoize の覚え書きは要求ごとに空から始まり、その要求が終わると捨てられる</div>
 </div>
 
 「ミドルウェア」と「関数」の違いです。
@@ -4608,19 +4619,19 @@ content too large
 
 #### 例7-1: 設定と数え上げを、どのページからも借りる
 
-> **▼ このコードがやること（先に日本語で）:** サイトの名前を持つ `AppConfig` と、表示の回数を数える `Visits` の2つを、ルーターに `.app_context(…)` で登録します。`GET /` と `GET /about` は、どちらも `config(cx)` でサイトの名前を借り、`count_visit(cx)` で回数を1つ足して表示します。
+> **▼ このコードがやること（先に日本語で）:** サイトの名前を持つ `AppConfig` と、表示の回数を数える `Visits` の2つを、ルーターに `.with(…)` で登録します。`GET /` と `GET /about` は、どちらも `config(cx)` でサイトの名前を借り、`count_visit(cx)` で回数を1つ足して表示します。
 
 **▶ 書く所と動かし方:** 練習用のプロジェクト `web_lab`の `src\bin` フォルダに、`u07_context.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`web_lab` のフォルダで `cargo run --bin u07_context` を実行します。
 
 ```rust
-//! 第6巻 UNIT 07: アプリ全体で共有する値（設定・数え上げ）を、app_context でどのページからも借りる。
+//! 第6巻 UNIT 07: アプリ全体で共有する値（設定・数え上げ）を、.with で登録し、context でどのページからも借りる。
 //! 実行: cargo run --bin u07_context
 
 use std::sync::atomic::{AtomicU64, Ordering};
 
 use topcoat::{
     Result,
-    context::{Cx, app_context},
+    context::{Cx, context},
     router::{module_router, page},
     view::{View, view},
 };
@@ -4633,14 +4644,14 @@ struct AppConfig {
 /// 来た要求の数（どの要求からも同時に足せるように、AtomicU64 にする）
 struct Visits(AtomicU64);
 
-/// 設定を借りる小さな関数（app_context::<AppConfig> を、毎回書かなくて済む）
+/// 設定を借りる小さな関数（context::<AppConfig> を、毎回書かなくて済む）
 fn config(cx: &Cx) -> &AppConfig {
-    app_context::<AppConfig>(cx)
+    context::<AppConfig>(cx)
 }
 
 /// 数を1つ足して、足したあとの数を返す
 fn count_visit(cx: &Cx) -> u64 {
-    app_context::<Visits>(cx).0.fetch_add(1, Ordering::Relaxed) + 1
+    context::<Visits>(cx).0.fetch_add(1, Ordering::Relaxed) + 1
 }
 
 /// GET /
@@ -4670,10 +4681,10 @@ mod about {
 async fn main() {
     let router = module_router!()
         // 型ごとに1つずつ登録する
-        .app_context(AppConfig {
+        .with(AppConfig {
             site_name: "UNIT 07 のメモ帳".to_string(),
         })
-        .app_context(Visits(AtomicU64::new(0)))
+        .with(Visits(AtomicU64::new(0)))
         .build();
     topcoat::start(router)
         .await
@@ -4704,9 +4715,9 @@ cargo run --bin u07_context
 
 ##### 解説1: 登録は、ルーターを作るときに1回
 
-- `main` で `.app_context(AppConfig { … })` と `.app_context(Visits(…))` を書きました。値は**起動のときに1回だけ**作られ、ルーターが持ちます。
-- どのページからでも `app_context::<AppConfig>(cx)` で借りられます。`/` も `/about` も、同じサイトの名前を表示しました。
-- 値は**型で**見分けます。`AppConfig` を借りたいときは `app_context::<AppConfig>(cx)` です。同じ型の値を2つは登録できません（エラー2）。
+- `main` で `.with(AppConfig { … })` と `.with(Visits(…))` を書きました。値は**起動のときに1回だけ**作られ、ルーターが持ちます。
+- どのページからでも `context::<AppConfig>(cx)` で借りられます。`/` も `/about` も、同じサイトの名前を表示しました。
+- 値は**型で**見分けます。`AppConfig` を借りたいときは `context::<AppConfig>(cx)` です。同じ型の値を2つ登録すると、後から登録した方だけが使われます（エラー2）。
 
 ##### 解説2: 要求をまたいで、同じ値を使う
 
@@ -4715,7 +4726,7 @@ cargo run --bin u07_context
 
 ##### 解説3: 借りる関数を、1つ作っておく
 
-- `config(cx)` と `count_visit(cx)` は、`app_context` を包んだ小さな関数です。ページの中に `app_context::<AppConfig>(cx)` と何度も書かずに済み、型の名前を変えたときも、直す所が1か所になります。RustNote の `app_state(cx)` も同じ考え方です。
+- `config(cx)` と `count_visit(cx)` は、`context` を包んだ小さな関数です。ページの中に `context::<AppConfig>(cx)` と何度も書かずに済み、型の名前を変えたときも、直す所が1か所になります。RustNote の `app_state(cx)` も同じ考え方です。
 
 ### もう一歩: 実務に近い形
 
@@ -4818,9 +4829,9 @@ cargo run --bin u07_memo
 
 ```text
 ### curl.exe -s -w " （%{time_total} 秒）" http://127.0.0.1:3000/
-<header>ログイン中: <span class="badge">alice</span></header><p>ページ: alice / id 2 は いない</p><span class="badge">alice</span><span class="badge">alice</span> （0.113606 秒）
+<header>ログイン中: <span class="badge">alice</span></header><p>ページ: alice / id 2 は いない</p><span class="badge">alice</span><span class="badge">alice</span> （0.122466 秒）
 ### curl.exe -s -w " （%{time_total} 秒）" http://127.0.0.1:3000/
-<header>ログイン中: <span class="badge">alice</span></header><p>ページ: alice / id 2 は いない</p><span class="badge">alice</span><span class="badge">alice</span> （0.116494 秒）
+<header>ログイン中: <span class="badge">alice</span></header><p>ページ: alice / id 2 は いない</p><span class="badge">alice</span><span class="badge">alice</span> （0.124510 秒）
 ```
 
 **▼ サーバーの窓の表示**
@@ -4836,17 +4847,17 @@ http://127.0.0.1:3000 で待っています
 - 1回の表示で、`load_user(cx, 1)` は5回呼ばれましたが、「DB を読みました（id = 1）」は**1回**だけでした。id = 2 も1回です。2回の要求で、合わせて4行です。
 - 2回目の要求では、もう一度 id = 1 を読みました。覚え書きは、**要求ごと**に空から始まるからです。ほかの人がプロフィールを変えたら、次の表示では新しい名前が出ます。
 - `#[memoize(as_ref)]` は、戻り値の `Option<User>` を、`Option<&User>`（覚えておいた値を借りる形）に変えます。何度呼んでも、ユーザーの値を複製しません。`as_ref` を付けない `#[memoize]` は、`&Option<User>` を返します。
-- かかった時間は約 0.11 秒でした。id = 1 と id = 2 の2回ぶん（50 ミリ秒 × 2）です。同時に動く部品が同じ id を読もうとしたときも、1回の読み込みを**みんなで待つ**ので、2回読むことはありません（問1で、`#[memoize]` を外したときと比べます）。
+- かかった時間は約 0.12 秒でした。id = 1 と id = 2 の2回ぶん（50 ミリ秒 × 2）です。同時に動く部品が同じ id を読もうとしたときも、1回の読み込みを**みんなで待つ**ので、2回読むことはありません（問1で、`#[memoize]` を外したときと比べます）。
 
 ### よくあるエラーと読み方
 
 #### エラー1: 借りる型を、登録し忘れた
 
 ```rust
-//! app_context で借りる型を、ルーターに登録し忘れた
+//! context で借りる型を、ルーターに登録し忘れた
 use topcoat::{
     Result,
-    context::{Cx, app_context},
+    context::{Cx, context},
     router::{module_router, page},
     view::{View, view},
 };
@@ -4857,13 +4868,13 @@ struct AppConfig {
 
 #[page]
 async fn home(cx: &Cx) -> Result<impl View> {
-    let config = app_context::<AppConfig>(cx);
+    let config = context::<AppConfig>(cx);
     Ok(view! { <h1>(config.site_name.as_str())</h1> })
 }
 
 #[tokio::main]
 async fn main() {
-    // .app_context(AppConfig { ... }) を書き忘れた
+    // .with(AppConfig { ... }) を書き忘れた
     let router = module_router!().build();
     topcoat::start(router).await.expect("起動できません");
 }
@@ -4883,51 +4894,62 @@ internal server error
 
 ```text
 
-thread 'tokio-rt-worker' (215316) panicked at src\bin\e07_missing.rs:15:18:
-attempted to access app context of type `"e07_missing::AppConfig"`, but this type was not registered for this context
+thread 'tokio-rt-worker' (10120) panicked at src\bin\e07_missing.rs:15:18:
+attempted to access context of type `"e07_missing::AppConfig"`, but this type was not registered for this context
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-- **何が起きたか:** 「`AppConfig` 型のアプリのコンテキストを借りようとしましたが、この型は登録されていません」という panic です。`app_context::<T>` は、無い型を借りようとすると panic します。Topcoat は panic を 500 の返事に変えます。
-- **直し方:** `main` で `.app_context(AppConfig { … })` を登録します。無くてもよい値なら、`try_app_context::<T>(cx)`（無ければ `None`）で借ります（問2）。
+- **何が起きたか:** 「`AppConfig` 型のコンテキストを借りようとしましたが、この型は登録されていません」という panic です。`context::<T>` は、無い型を借りようとすると panic します。Topcoat は panic を 500 の返事に変えます。
+- **直し方:** `main` で `.with(AppConfig { … })` を登録します。無くてもよい値なら、`try_context::<T>(cx)`（無ければ `None`）で借ります（問2）。
 - **学べること:** 登録し忘れは、**そのページを開いたときに**初めて分かります。RustNote のテストは、本物と同じ `build_router` でルーターを作るので、登録し忘れがあれば、テストで見つかります（第11巻 UNIT 03）。
 
-#### エラー2: 同じ型の値を、2つ登録しようとした
+#### エラー2（エラーが出ない間違い）: 同じ型の値を、2つ登録した
 
-本番の DB と、控えの DB の2つを、同じ `Database` 型で登録しようとした場合です（`errs/e07_twice.rs`）。
+本番の DB と、控えの DB の2つを、同じ `Database` 型で登録した場合です（`errs/e07_twice.rs`）。トップページに、借りた `Database` の場所（`url`）を表示します。
 
 ```rust
-//! 同じ型の値を、2つ登録しようとした（本番の DB と、控えの DB）
-use topcoat::router::module_router;
+//! 同じ型の値を、2つ登録した（本番の DB と、控えの DB）
+use topcoat::{
+    Result,
+    context::{Cx, context},
+    router::{module_router, page},
+    view::{View, view},
+};
 
 struct Database {
     url: String,
 }
 
+/// GET /: 借りた Database の url を表示する
+#[page]
+async fn home(cx: &Cx) -> Result<impl View> {
+    let db = context::<Database>(cx);
+    Ok(view! { <p>"使っている DB: " (&db.url)</p> })
+}
+
 #[tokio::main]
 async fn main() {
     let router = module_router!()
-        .app_context(Database { url: "file:main.db".to_string() })
-        .app_context(Database { url: "file:replica.db".to_string() })
+        .with(Database { url: "file:main.db".to_string() })
+        .with(Database { url: "file:replica.db".to_string() })
         .build();
     topcoat::start(router).await.expect("起動できません");
 }
 ```
 
 ```text
-
-thread 'main' (210860) panicked at src\bin\e07_twice.rs:12:10:
-duplicate context entry for type `"e07_twice::Database"`
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+### curl.exe -s http://127.0.0.1:3000/
+<p>使っている DB: file:replica.db</p>
 ```
 
-- **何が起きたか:** 「`Database` 型のコンテキストが二重です」という panic で、起動した途端に止まりました。値は型で見分けるので、同じ型が2つあると、`app_context::<Database>(cx)` でどちらを返せばよいか決められないからです。
+- **何が起きたか:** エラーも panic も出ずに起動し、ページには `file:replica.db`（後から登録した控えの DB）と表示されました。Topcoat 0.12 では、同じ型の値をもう1つ登録すると、**後から登録した値が、前の値を隠します**（前の値は消えずに奥に残りますが、`context::<Database>(cx)` は、いちばん手前の値を返します）。本番の DB に書いたつもりが、控えの DB に書いていた、という事故になります。
+- **学べること:** Topcoat 0.11 では、同じ型を2つ登録すると、起動した途端に panic（`duplicate context entry`）で止まりました。0.12 では、後の値が前の値を隠すようになり、間違えても止まりません。
 - **直し方:** 型を分けます。`struct PrimaryDb(Database);` と `struct ReplicaDb(Database);` のように、**包む型**（newtype。第4巻 UNIT 01）を作って、それぞれを登録します。
 
 #### エラー3: スレッドをまたげない Rc を入れた（E0277）
 
 ```rust
-//! スレッドをまたいで共有できない Rc を、app_context に入れようとした
+//! スレッドをまたいで共有できない Rc を、共有の値（.with）に入れようとした
 use std::rc::Rc;
 
 use topcoat::router::module_router;
@@ -4939,7 +4961,7 @@ struct AppConfig {
 #[tokio::main]
 async fn main() {
     let router = module_router!()
-        .app_context(AppConfig { site_name: Rc::new("メモ帳".to_string()) })
+        .with(AppConfig { site_name: Rc::new("メモ帳".to_string()) })
         .build();
     topcoat::start(router).await.expect("起動できません");
 }
@@ -4948,34 +4970,34 @@ async fn main() {
 ```text
    Compiling web_lab v0.1.0 (...\web_lab)
 error[E0277]: `Rc<std::string::String>` cannot be sent between threads safely
-   --> src\bin\e07_rc.rs:13:22
+   --> src\bin\e07_rc.rs:13:15
     |
- 13 |         .app_context(AppConfig { site_name: Rc::new("メモ帳".to_string()) })
-    |          ----------- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Rc<std::string::String>` cannot be sent between threads safely
+ 13 |         .with(AppConfig { site_name: Rc::new("メモ帳".to_string()) })
+    |          ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Rc<std::string::String>` cannot be sent between threads safely
     |          |
     |          required by a bound introduced by this call
     |
     = help: within `AppConfig`, the trait `Send` is not implemented for `Rc<std::string::String>`
 note: required because it appears within the type `AppConfig`
-   --> src\bin\e07_rc.rs:6:8
+   --> src\bin\e07_rc.rs:7:5
     |
   6 | struct AppConfig {
-    |        ^^^^^^^^^
-note: required by a bound in `RouterBuilder::app_context`
-   --> ...\builder.rs:357:18
+  7 |     site_name: Rc<String>,
+    |     ^^^^^^^^^^^^^^^^^^^^^ required by this field
+note: required by a bound in `RouterBuilder::with`
+   --> ...\builder.rs:279:18
     |
-355 |     pub fn app_context<T>(mut self, value: T) -> Self
-    |            ----------- required by a bound in this associated function
-356 |     where
-357 |         T: Any + Send + Sync,
-    |                  ^^^^ required by this bound in `RouterBuilder::app_context`
-
-error[E0277]: `Rc<std::string::String>` cannot be shared between threads safely
+ 52 | impl RouterBuilder {
+...
+277 |     pub fn with<T>(mut self, value: T) -> Self
+278 |     where
+279 |         T: Any + Send + Sync,
+    |                  ^^^^ required by this bound in `RouterBuilder::with`
 ```
 
 （このあとに、`Sync` についての同じ形のエラーが続きます）
 
-- **何が起きたか:** 「`Rc<String>` は、スレッドの間で安全に送れません」というエラーです。最後の `note:` が、`app_context` の決まり `T: Any + Send + Sync` を指しています。要求はいくつものスレッドで同時に処理されるので、登録する値は、スレッドをまたいで送れて（`Send`）、同時に借りられる（`Sync`）必要があります。`Rc` は、どちらでもありません（第3巻 UNIT 10）。
+- **何が起きたか:** 「`Rc<String>` は、スレッドの間で安全に送れません」というエラーです。最後の `note:` が、`.with` の決まり `T: Any + Send + Sync` を指しています。要求はいくつものスレッドで同時に処理されるので、登録する値は、スレッドをまたいで送れて（`Send`）、同時に借りられる（`Sync`）必要があります。`Rc` は、どちらでもありません（第3巻 UNIT 10）。
 - **直し方:** `Rc` を `Arc` に変えます。この例の `site_name` なら、包む必要は無く、ただの `String` で十分です。RustNote の `AppState` は、リポジトリを `Arc<dyn NoteRepository + Send + Sync>` で持っています。
 
 ### RustNote ではここで使う
@@ -4995,11 +5017,11 @@ pub struct AppState {
 
 /// リクエストの処理の中から AppState を借りる
 pub fn app_state(cx: &Cx) -> &AppState {
-    app_context::<AppState>(cx)
+    context::<AppState>(cx)
 }
 ```
 
-- `routes.rs` の `build_router` で `.app_context(state)` と登録し（UNIT 03）、ページからは `app_state(cx).notes.search(…)` のように使います。例7-1の `config(cx)` と同じく、借りる関数を1つ作っています。
+- `routes.rs` の `build_router` で `.with(state)` と登録し（UNIT 03）、ページからは `app_state(cx).notes.search(…)` のように使います。例7-1の `config(cx)` と同じく、借りる関数を1つ作っています。
 - DB とリポジトリを1つの型にまとめたので、登録する型は `AppState` の1つだけです。テストでは、一時フォルダの DB で作った `AppState` を登録します（第9巻 UNIT 01・第11巻 UNIT 02）。
 
 ログイン中のユーザーを読む関数は、`src/auth.rs` で `#[memoize(as_ref)]` を付けています（抜き出しています）。
@@ -5021,7 +5043,7 @@ async fn load_current_user(cx: &Cx) -> Result<Option<User>, AppError> {
 
 **問2:** 「お知らせの文」（`Banner`）を、登録してもしなくてもよい値にしたいとき、どう借りればよいでしょうか。登録したルーターとしていないルーターを、1つのプログラムで作って比べてください。
 
-**問3:** UNIT 06 の例6-1は、メモを `static MEMOS: Mutex<Vec<String>>` に覚えていました。これを `app_context` で共有する形に直してください。直すと、何が良くなるでしょうか。
+**問3:** UNIT 06 の例6-1は、メモを `static MEMOS: Mutex<Vec<String>>` に覚えていました。これを `.with(…)` と `context` で共有する形に直してください。直すと、何が良くなるでしょうか。
 
 ### 解答と解説
 
@@ -5031,7 +5053,7 @@ async fn load_current_user(cx: &Cx) -> Result<Option<User>, AppError> {
 
 ```text
 ### curl.exe -s -w " （%{time_total} 秒）" http://127.0.0.1:3000/
-<header>ログイン中: <span class="badge">alice</span></header><p>ページ: alice / id 2 は いない</p><span class="badge">alice</span><span class="badge">alice</span> （0.253671 秒）
+<header>ログイン中: <span class="badge">alice</span></header><p>ページ: alice / id 2 は いない</p><span class="badge">alice</span><span class="badge">alice</span> （0.244241 秒）
 ```
 
 **▼ サーバーの窓の表示**
@@ -5047,19 +5069,19 @@ http://127.0.0.1:3000 で待っています
 ```
 
 - 1回の表示で6回（id = 1 が5回、id = 2 が1回）読みました。呼んだ回数だけ、そのまま DB を読んでいます。
-- 時間は約 0.25 秒で、`#[memoize]` があったとき（約 0.11 秒）の倍ほどです。部品はいくつか同時に動くので、6 × 50 ミリ秒（0.3 秒）よりは短くなっていますが、本物の DB なら、問い合わせの数がそのまま DB の負担になります。
+- 時間は約 0.24 秒で、`#[memoize]` があったとき（約 0.12 秒）の倍ほどです。部品はいくつか同時に動くので、6 × 50 ミリ秒（0.3 秒）よりは短くなっていますが、本物の DB なら、問い合わせの数がそのまま DB の負担になります。
 
 **問2の解答:**
 
-`try_app_context::<Banner>(cx)` で借ります。登録されていなければ `None` で、panic しません（`src/bin/u07_q2.rs`）。
+`try_context::<Banner>(cx)` で借ります。登録されていなければ `None` で、panic しません（`src/bin/u07_q2.rs`）。
 
 ```rust
-//! 問2の解答: 無くてもよい値は try_app_context で借りる。値の違う2つのルーターを、1つのプログラムで試す。
+//! 問2の解答: 無くてもよい値は try_context で借りる。値の違う2つのルーターを、1つのプログラムで試す。
 //! 実行: cargo run --bin u07_q2
 
 use topcoat::{
     Result,
-    context::{Cx, try_app_context},
+    context::{Cx, try_context},
     router::{Body, Method, Router, module_router, page, request::Request, to_bytes},
     view::{View, view},
 };
@@ -5070,7 +5092,7 @@ struct Banner(String);
 #[page]
 async fn home(cx: &Cx) -> Result<impl View> {
     // 登録されていなければ None になる（panic しない）
-    let banner = try_app_context::<Banner>(cx).map(|b| b.0.clone());
+    let banner = try_context::<Banner>(cx).map(|b| b.0.clone());
     Ok(view! {
         if let Some(banner) = banner {
             <p class="banner">(banner)</p>
@@ -5095,7 +5117,7 @@ async fn get_home(router: &Router) -> String {
 async fn main() {
     let plain = module_router!().build();
     let with_banner = module_router!()
-        .app_context(Banner("メンテナンスのお知らせ".to_string()))
+        .with(Banner("メンテナンスのお知らせ".to_string()))
         .build();
     println!("Banner なし: {}", get_home(&plain).await);
     println!("Banner あり: {}", get_home(&with_banner).await);
@@ -5129,14 +5151,14 @@ Banner あり: <p class="banner">メンテナンスのお知らせ</p><h1>トッ
 
 **問3の解答:**
 
-`Memos(Mutex<Vec<String>>)` という型を作り、`.app_context(Memos(…))` で登録して、`memos(cx)` で借ります（`src/bin/u07_q3.rs`。抜き出しています）。
+`Memos(Mutex<Vec<String>>)` という型を作り、`.with(Memos(…))` で登録して、`memos(cx)` で借ります（`src/bin/u07_q3.rs`。抜き出しています）。
 
 ```rust
 /// 保存したメモ。ルーターに1つ登録して、どのページからも借りる
 struct Memos(Mutex<Vec<String>>);
 
 fn memos(cx: &Cx) -> &Memos {
-    app_context::<Memos>(cx)
+    context::<Memos>(cx)
 }
 ```
 
@@ -5152,13 +5174,13 @@ content-length: 0
 ```
 
 - 動きは例6-1と同じです。良くなるのは、**メモの置き場が、ルーターごとに別になる**ことです。`static` は、プログラムの中に1つしかないので、問2のようにルーターを2つ作っても、同じメモを共有してしまいます。テストを同時にいくつも動かすと、ほかのテストのメモが混ざります（第11巻 UNIT 02 のエラー2と同じ問題です）。
-- `app_context` なら、テストごとに新しい `Memos`（RustNote なら、新しい DB の `AppState`）を登録したルーターを作れます。
+- `.with(…)` なら、テストごとに新しい `Memos`（RustNote なら、新しい DB の `AppState`）を登録したルーターを作れます。
 
 ### まとめ
 
-- アプリ全体で1つの値（設定・DB）は `.app_context(値)` で登録し、`app_context::<T>(cx)` で借りる。値は型で見分け、同じ型は1つだけ。`Send + Sync` でなければならず、書き換えるなら `AtomicU64` や `Mutex` を使う。
+- アプリ全体で1つの値（設定・DB）は `.with(値)` で登録し、`context::<T>(cx)` で借りる。値は型で見分け、同じ型を2つ登録すると後の値が前の値を隠す（型を分けて登録する）。`Send + Sync` でなければならず、書き換えるなら `AtomicU64` や `Mutex` を使う。
 - `#[memoize]` は、1つの要求の中だけ結果を覚える。レイアウト・ページ・部品のどこから何回呼んでも、同じ引数なら1回しか計算しない。`as_ref` を付けると `Option<&T>` で借りられる。
-- Topcoat は、入口のミドルウェアではなく、`cx` を受け取る小さな関数（`app_state(cx)`・`require_user(cx)`）を、必要な所で呼ぶ形を勧める。無くてもよい値は `try_app_context` で借りる。
+- Topcoat は、入口のミドルウェアではなく、`cx` を受け取る小さな関数（`app_state(cx)`・`require_user(cx)`）を、必要な所で呼ぶ形を勧める。無くてもよい値は `try_context` で借りる。
 
 ## UNIT 08: アセット・CSS・束
 
@@ -5282,6 +5304,7 @@ h1 {
 
 use topcoat::{
     Result,
+    context::Cx,
     asset::{Asset, AssetBundle, RouterBuilderAssetExt, asset},
     router::{module_router, page},
     view::{View, view},
@@ -5291,7 +5314,7 @@ use topcoat::{
 const SITE_CSS: Asset = asset!("assets/site.css");
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="ja">
@@ -5438,6 +5461,7 @@ CSS を直すたびに `topcoat asset bundle` と起動をくり返すのは手�
 
 use topcoat::{
     Result,
+    context::Cx,
     asset::{Asset, AssetBundle, RouterBuilderAssetExt, asset},
     router::{module_router, page},
     view::{View, view},
@@ -5446,7 +5470,7 @@ use topcoat::{
 const SITE_CSS: Asset = asset!("assets/site.css");
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <!DOCTYPE html>
         <html lang="ja">
@@ -5477,6 +5501,8 @@ async fn main() {
 ```powershell
 topcoat dev --bin u08_dev
 ```
+
+> **注意:** 例8-2の3つの表示（topcoat dev の窓・ページ・色を変えたあと）は、Topcoat 0.11 のときに、この PC で取った物です。0.12.1 に上げた 2026年12月には、この PC で `topcoat dev` が動かなかったため（下の「エラー4」）、取り直せていません。
 
 **▼ topcoat dev の窓の表示（最後に止めるまで）**
 
@@ -5540,9 +5566,10 @@ site-7becc8b6682e6054.css
 ```text
 ### topcoat asset clean
 removed ...\web_lab\target\debug\assets
+removed ...\web_lab\target\release\assets
 ### cargo run --bin u08_assets
 
-thread 'main' (201628) panicked at src\bin\u08_assets.rs:35:37:
+thread 'main' (15992) panicked at src\bin\u08_assets.rs:36:37:
 アセットの束を読み込めません: Custom { kind: NotFound, error: "no asset bundle at ...\\web_lab\\target\\debug\\assets" }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -5556,10 +5583,16 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ```text
 ### topcoat asset bundle --bin e08_typo
-failed to bundle assets: io error for asset at ...\web_lab\assets\sitee.css: 指定されたファイルが見つかりません。 (os error 2)
+build failed
+
+error: cannot find the file `...\web_lab\assets\sitee.css`
+  --> src\bin\e08_typo.rs:13:32
+   |
+13 | const SITE_CSS: Asset = asset!("assets/sitee.css");
+   |                                ^^^^^^^^^^^^^^^^^^
 ```
 
-- **何が起きたか:** コンパイルは通りますが、`topcoat asset bundle` が「`assets\sitee.css` のファイルが見つかりません」で失敗しました。`asset!` は、ファイルがあるかをコンパイルのときには確かめず、**束を作るとき**に確かめます。
+- **何が起きたか:** `topcoat asset bundle` は、束を作る前に、プログラムをビルドします。そのビルドが「`...\web_lab\assets\sitee.css` というファイルが見つかりません」で失敗しました（`build failed` は「ビルドに失敗しました」）。Topcoat 0.12 の `asset!` は、ファイルがあるかを**コンパイルのとき**に確かめます。`cargo build` や `cargo run` でも同じエラーになるので、打ち間違いに早く気づけます（Topcoat 0.11 では、コンパイルは通り、束を作るときに初めて分かりました）。
 - **直し方:** パスを `assets/site.css` に直します。`topcoat asset list --bin …` で、どのファイルが束に入る予定かを確かめられます（問1）。
 
 #### エラー3: asset! を足したのに、束を作り直さなかった
@@ -5578,13 +5611,61 @@ internal server error
 
 ```text
 
-thread 'tokio-rt-worker' (212564) panicked at ...\renderer.rs:90:44:
-failed to resolve asset Asset { id: AssetId(582545301376341735) } in the asset catalog
+thread 'tokio-rt-worker' (36720) panicked at ...\attribute.rs:68:28:
+failed to resolve asset Asset { id: AssetId(7709682176768093194) } in the asset catalog
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
 - **何が起きたか:** 起動はできましたが、ページを開くと 500 でした。「`Asset { id: … }` を、アセットの目録の中で見つけられません」という panic です。新しい宣言の番号が、古い目録に無いからです。
 - **直し方:** 束を作り直します（`topcoat asset bundle --bin …`）。`asset!` を足した・変えたら、**必ず束を作り直す**と覚えておきます。`topcoat dev` なら、自動で作り直されます。
+
+#### エラー4: topcoat dev が、開発用のポートを押さえられなかった
+
+`topcoat dev --bin u08_dev` を実行したら、すぐに止まった場合です（2026年12月に、この PC で実際に起きました）。
+
+```text
+thread 'main' (18504) panicked at ...\broadcast_server.rs:98:5:
+failed to bind dev server port (59039-59139)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+```
+
+- **何が起きたか:** 「開発サーバーのポート（59039〜59139 番）を押さえられませんでした」という panic です。`topcoat dev` は、ブラウザに「読み直して」と知らせるための小さなサーバーを、59039 番から順に、空いている番号で立てます。その 101 個の番号が、全部使えませんでした。
+- **確かめ方:** Windows が予約している（ほかのプログラムに使わせない）ポートの範囲は、次のコマンドで見られます。見るだけで、何も変えません。
+
+```powershell
+netsh interface ipv4 show excludedportrange protocol=tcp
+```
+
+<!-- first-use -->
+
+> **▶ ここで初めて出てくるコード**
+>
+> - **`netsh interface ipv4 show excludedportrange protocol=tcp`**（Windows のコマンド）: `netsh` は、Windows のネットワークの設定を見たり変えたりするコマンドです。この形は、「TCP のポートのうち、Windows が予約していて、ほかのプログラムが使えない範囲」（除外範囲）を表示します。
+
+<!-- /first-use -->
+
+```text
+
+プロトコル tcp ポート除外範囲
+
+開始ポート    終了ポート      
+----------    --------      
+     50000       50059     *
+     58486       58585      
+     58651       58750      
+     58815       58914      
+     58915       59014      
+     59015       59114      
+     59115       59214      
+
+* - 管理されている除外ポート。
+```
+
+- `59015`〜`59114` と `59115`〜`59214` の2つの範囲が、59039〜59139 番を全部ふさいでいます。この予約は、Hyper-V・WSL・Docker Desktop など、Windows の中で別のパソコンを動かす仕組みが、自動で決めるものです。
+
+> **用語:** Hyper-V（ハイパーブイ：Windows の中で、別のパソコン（仮想マシン）を動かす仕組み。WSL や Docker Desktop も、中でこれを使う）
+
+- **直し方:** パソコンを再起動すると、予約の範囲が決め直されるので、使えるようになることがあります。それでも直らないときは、管理者に相談します（予約を作り直すコマンドもありますが、管理者の権限が要り、ほかのアプリに影響することがあるので、この本では扱いません）。`topcoat dev` が使えない間も、`topcoat asset bundle --bin …` と `cargo run --bin …` を順に動かせば、同じページを確かめられます（例8-1の流れ）。
 
 ### RustNote ではここで使う
 
@@ -5655,8 +5736,8 @@ site-7b62d7c4c2b2ded6.css
 
 ```text
 
-thread 'tokio-rt-worker' (215508) panicked at ...\renderer.rs:90:44:
-failed to resolve asset Asset { id: AssetId(6866230526714045621) } in the asset catalog
+thread 'tokio-rt-worker' (29748) panicked at ...\attribute.rs:68:28:
+failed to resolve asset Asset { id: AssetId(10617859247468879552) } in the asset catalog
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
@@ -5678,7 +5759,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 - **ブラウザから届く値は利用者の入力**であり、procedure と shard には**ページとは別の入口**があるので、中で値を確かめ、権限を確かめなければならない理由を、実際の穴で説明できる
 - 構造体を `signal` に入れたとき（E0277）・`.discover()` を忘れたとき（404）・あふれる値が来たとき（500）を読める
 
-> **注意:** Topcoat の公式の説明でも、runtime は **「とても実験的」**（highly experimental）とされています。使える Rust の型や書き方が限られ、版が上がると変わることがあります。この単元では、Topcoat 0.11.0 で実際に動かした範囲を扱います。RustNote は runtime を使っていません（後で理由を説明します）。
+> **注意:** Topcoat の公式の説明でも、runtime は **「とても実験的」**（highly experimental）とされています。使える Rust の型や書き方が限られ、版が上がると変わることがあります。この単元では、Topcoat 0.12.1 で実際に動かした範囲を扱います。RustNote は runtime を使っていません（後で理由を説明します）。
 
 ### たとえ話でつかむ
 
@@ -5792,13 +5873,13 @@ use topcoat::{
     asset::{AssetBundle, RouterBuilderAssetExt},
     context::Cx,
     router::{RouterBuilderDiscoverExt, module_router, page},
-    runtime::{RouterBuilderRuntimeExt, procedure, signal},
+    runtime::{RuntimeLayer, procedure, signal},
     view::{View, view},
 };
 
 /// サーバーで動く関数。ブラウザから POST /api/double で呼ばれる
 #[procedure("/api/double")]
-async fn double(value: usize) -> Result<usize> {
+async fn double(cx: &Cx, value: usize) -> Result<usize> {
     Ok(value * 2)
 }
 
@@ -5842,7 +5923,7 @@ async fn main() {
         .discover()
         // runtime のスクリプトは、アセットの束から配る
         .assets(AssetBundle::load().expect("アセットの束を読み込めません"))
-        .runtime()
+        .layer(RuntimeLayer::new())
         .build();
     topcoat::start(router)
         .await
@@ -5855,9 +5936,9 @@ async fn main() {
 > **▶ ここで初めて出てくるコード**
 >
 > - **`#[procedure]`**（Topcoat）: Topcoat の印（属性）。ブラウザーの中のボタンなどから、サーバーの関数を呼べるようにします（中では `POST /api/…` という通信になります。第6巻 UNIT 09）。
-> - **`.runtime()`**（Topcoat）: ルーターに、ブラウザーの中で画面を変える仕組み（runtime）を登録するメソッド（第6巻 UNIT 09）。
+> - **`.layer(RuntimeLayer::new())`**（Topcoat）: ルーターに、ブラウザーの中で画面を変える仕組み（runtime）の層を足す書き方（第6巻 UNIT 09）。Topcoat 0.11 では `.runtime()` と書いていました。
 > - **`topcoat::runtime::script()`**（Topcoat）: ブラウザーの中で画面を変える仕組み（runtime）を使うためのスクリプトを、ページに入れる関数（第6巻 UNIT 09）。
-> - **`RouterBuilderRuntimeExt`**（Topcoat）: ルーターに `.runtime()`（ブラウザーの中で画面を変える仕組み）を登録できるようにする機能（トレイト）。
+> - **`RuntimeLayer`**（Topcoat）: runtime（ブラウザーの中で画面を変える仕組み）の層の型。`RuntimeLayer::new()` で作り、`.layer(…)` でルーターに足します。
 > - **`@click=`**（Topcoat）: `view!` の中の `@click=$(|_e| …)` は、「押された時に、ブラウザーの中で動かす処理」を付ける書き方です。サーバーには送らずに、ブラウザーの中だけで動きます（`$( )` の中は JavaScript になります）。
 > - **`:hidden=`**（Topcoat）: `view!` の中の `:hidden=$(…)` は、「ブラウザーの中で、値が変わるたびに付け直す属性」の書き方です（結び付けの属性）。`$( )` の中が `true` の時は `hidden`（隠す）が付き、`false` の時は外れます。
 > - **`$( … )`**（Topcoat）: `view!` の中の `$( … )` は、「ブラウザの中でも動く式」です。サーバーが最初の画面を作る時に計算し、さらに同じ式を JavaScript にしてページに入れます。signal の値が変わるたびに、ブラウザがその式を計算し直して、画面を書きかえます。ふつうの `( … )` は、サーバーで 1 回計算するだけです。
@@ -5957,9 +6038,9 @@ use std::sync::Mutex;
 use topcoat::{
     Result,
     asset::{AssetBundle, RouterBuilderAssetExt},
-    context::{Cx, app_context},
+    context::{Cx, context},
     router::{RouterBuilderDiscoverExt, error::forbidden, module_router, page, request::headers},
-    runtime::{RouterBuilderRuntimeExt, procedure},
+    runtime::{RuntimeLayer, procedure},
     view::{View, view},
 };
 
@@ -5977,7 +6058,7 @@ fn is_admin(cx: &Cx) -> bool {
 /// してはいけない例: 中で確かめずに、メモを全部消す
 #[procedure("/api/clear")]
 async fn clear_unsafe(cx: &Cx) -> Result<usize> {
-    let mut memos = app_context::<Memos>(cx).0.lock().unwrap();
+    let mut memos = context::<Memos>(cx).0.lock().unwrap();
     let removed = memos.len();
     memos.clear();
     Ok(removed)
@@ -5989,7 +6070,7 @@ async fn clear_safe(cx: &Cx) -> Result<usize> {
     if !is_admin(cx) {
         return Err(forbidden().into());
     }
-    let mut memos = app_context::<Memos>(cx).0.lock().unwrap();
+    let mut memos = context::<Memos>(cx).0.lock().unwrap();
     let removed = memos.len();
     memos.clear();
     Ok(removed)
@@ -6004,7 +6085,7 @@ mod admin {
         if !is_admin(cx) {
             return Err(forbidden().into());
         }
-        let count = app_context::<Memos>(cx).0.lock().unwrap().len();
+        let count = context::<Memos>(cx).0.lock().unwrap().len();
         Ok(view! {
             <head>topcoat::runtime::script()</head>
             <p>"メモは " (count) " 件"</p>
@@ -6023,8 +6104,8 @@ async fn main() {
     let router = module_router!()
         .discover()
         .assets(AssetBundle::load().expect("アセットの束を読み込めません"))
-        .app_context(Memos(Mutex::new(memos)))
-        .runtime()
+        .with(Memos(Mutex::new(memos)))
+        .layer(RuntimeLayer::new())
         .build();
     topcoat::start(router)
         .await
@@ -6045,7 +6126,7 @@ topcoat asset bundle --bin u09_guard
 cargo run --bin u09_guard
 ```
 
-まず、確かめない版を試します（`noargs.json` は `[]`、引数なしの意味です）。
+まず、確かめない版を試します（`noargs.json` は `[]`、引数なしの意味です）。`/admin` の HTML は、`<p>` の部分だけを載せています（実際には、その前に runtime のスクリプトの `<head>`、後ろに「全部消す」のボタンも入っています）。
 
 ```text
 ### curl.exe -i http://127.0.0.1:3000/admin
@@ -6109,7 +6190,7 @@ use topcoat::{
     asset::{AssetBundle, RouterBuilderAssetExt},
     context::Cx,
     router::{module_router, page},
-    runtime::{RouterBuilderRuntimeExt, signal},
+    runtime::{RuntimeLayer, signal},
     view::{View, view},
 };
 
@@ -6131,7 +6212,7 @@ async fn home(cx: &Cx) -> Result<impl View> {
 async fn main() {
     let router = module_router!()
         .assets(AssetBundle::load().expect("アセットの束を読み込めません"))
-        .runtime()
+        .layer(RuntimeLayer::new())
         .build();
     topcoat::start(router).await.expect("起動できません");
 }
@@ -6163,7 +6244,7 @@ help: the trait `Surrogated` is not implemented for `Cart`
 （このあとに、`signal` の決まり `T: SignalValue` を指す `note:` と、同じ形のエラーが続きます）
 
 - **何が起きたか:** 「`Cart` に `SignalValue` が実装されていません」というエラーです。signal の値は、ブラウザ（JavaScript）とサーバー（Rust）の間を行き来するので、runtime が両方で扱える型（数・文字・`bool`・`Vec`・`Option` など。`help:` に一部が並んでいます）でなければなりません。
-- **直し方:** 構造体に `#[record]` を付けます（`use topcoat::runtime::record;`）。`#[record]` と `#[derive(Clone)]` を付けた `Cart` で、ビルドが通ることを確かめました。項目の型も、runtime が扱える型にします。
+- **直し方:** 構造体に `#[record]` を付けます（`use topcoat::runtime::record;`）。`#[record]` だけを付けた `Cart` で、ビルドが通ることを確かめました。`#[record]` は `Clone` も自動で付けるので、`#[derive(Clone)]` を一緒に書くと、``conflicting implementations of trait `Clone` ``（`Clone` の実装が二重です）のエラーになります（これも確かめました）。項目の型も、runtime が扱える型にします。
 
 #### エラー2: .discover() を書き忘れた
 
@@ -6199,7 +6280,7 @@ internal server error
 
 ```text
 
-thread 'tokio-rt-worker' (214492) panicked at src\bin\u09_runtime.rs:16:8:
+thread 'tokio-rt-worker' (31356) panicked at src\bin\u09_runtime.rs:16:8:
 attempt to multiply with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -6233,7 +6314,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
 ```rust
 #[procedure("/api/double")]
-async fn double(value: usize) -> Result<usize> {
+async fn double(cx: &Cx, value: usize) -> Result<usize> {
     // ブラウザから来た値は、利用者の入力。入りきらないなら断る
     value
         .checked_mul(2)
@@ -6294,7 +6375,7 @@ forbidden
 
 ### まとめ
 
-- runtime は、`signal` と `$( … )` の式で、ブラウザの中だけで画面を変える仕組み。`@click` はイベント、`:hidden` などは結び付けの属性。使うには `topcoat::runtime::script()`・`.runtime()`・アセットの束が要る。Topcoat 0.11 でも「とても実験的」な機能。
+- runtime は、`signal` と `$( … )` の式で、ブラウザの中だけで画面を変える仕組み。`@click` はイベント、`:hidden` などは結び付けの属性。使うには `topcoat::runtime::script()`・`.layer(RuntimeLayer::new())`・アセットの束が要る。Topcoat 0.12 でも「とても実験的」な機能。
 - `#[procedure]` は、ブラウザから `POST` で呼ばれるサーバーの関数。`.discover()` などで登録しないと 404。signal の値の型は、runtime が両方で扱える型か `#[record]` の構造体。
 - ブラウザに送ったものは全部見え、ブラウザから届く値は利用者の入力。procedure と shard には別の入口があるので、**中で値と権限を確かめる**。OriginPolicy は、ほかのサイトからの POST は止めるが、直接の要求は止めない。
 
@@ -6448,7 +6529,6 @@ fn error_page(cx: &Cx, error: Error) -> Result<impl View + '_> {
         return Err(error);
     };
     Ok(view! {
-        cx =>
         (status)
         <h1>(message)</h1>
         <p><a href="/">"トップへ"</a></p>
@@ -6466,7 +6546,7 @@ async fn root_layout(cx: &Cx, slot: Slot<'_>) -> Result<impl View> {
 }
 
 #[page]
-async fn home() -> Result<impl View> {
+async fn home(cx: &Cx) -> Result<impl View> {
     Ok(view! { <h1>"トップ"</h1> })
 }
 
@@ -6475,16 +6555,16 @@ mod items {
         use topcoat::{
             Result,
             context::Cx,
-            router::{error::RouterErrorExt, module_param, page, path_param},
+            router::{error::RouterErrorExt, module_param, page},
             view::{View, view},
         };
 
-        module_param!(id: u32, error = not_found);
+        module_param!(id: u32 else not_found);
 
         /// GET /items/{id}: 1〜3 番だけある
         #[page]
         async fn show(cx: &Cx) -> Result<impl View> {
-            let id = *path_param::<Id>(cx)?;
+            let id = *id(cx)?;
             let name = ["りんご", "みかん", "ぶどう"]
                 .get(id.wrapping_sub(1) as usize)
                 .ok_or_not_found()?;
@@ -6518,7 +6598,7 @@ mod old {
 
     /// GET /old: 古い URL。トップへ移す（画面は返さないので、戻り値は ()）
     #[page]
-    async fn old() -> Result<()> {
+    async fn old(cx: &Cx) -> Result<()> {
         Err(redirect("/").into())
     }
 }
@@ -6528,7 +6608,7 @@ mod boom {
 
     /// GET /boom: ルーターのエラーではない、ふつうのエラー
     #[page]
-    async fn boom() -> Result<impl View> {
+    async fn boom(cx: &Cx) -> Result<impl View> {
         std::fs::read_to_string("no-such-file.txt")?;
         Ok(view! { <p>"読めました"</p> })
     }
@@ -6650,7 +6730,7 @@ internal server error
 
 #### 例10-2: クッキーとセッションで、「誰が見ているか」を覚える
 
-> **▼ このコードがやること（先に日本語で）:** `GET /` は、クッキー `theme` と、セッションの名前を表示します。`POST /theme` はテーマのクッキーを書き換え、`POST /login` は `session::start` で新しいセッションを始めて、トークンのハッシュと名前を記録し、`POST /logout` は `session::stop` でセッションを終えて記録を消します。どれも、終わったら 303 でトップへ移ります。ルーターには、`.cookies()`・`.sessions(…)`・記録の置き場（`Sessions`）を登録します。
+> **▼ このコードがやること（先に日本語で）:** `GET /` は、クッキー `theme` と、セッションの名前を表示します。`POST /theme` はテーマのクッキーを書き換え、`POST /login` は `session::start` で新しいセッションを始めて、トークンのハッシュと名前を記録し、`POST /logout` は `session::stop` でセッションを終えて記録を消します。どれも、終わったら 303 でトップへ移ります。ルーターには、クッキーの層（`.layer(CookieLayer::new())`）と、記録の置き場（`Sessions`）を登録します。セッションの仕組みそのものは、登録しなくても使えます。
 
 **▶ 書く所と動かし方:** 練習用のプロジェクト `web_lab`の `src\bin` フォルダに、`u10_session.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`web_lab` のフォルダで `cargo run --bin u10_session` を実行します。
 
@@ -6664,10 +6744,10 @@ use std::sync::Mutex;
 use serde::Deserialize;
 use topcoat::{
     Result,
-    context::{Cx, app_context},
-    cookie::{Cookie, Cookies, RouterBuilderCookieExt, cookies},
+    context::{Cx, context},
+    cookie::{Cookie, Cookies, CookieLayer, cookies},
     router::{content::Form, error::see_other, module_router, page},
-    session::{self, RouterBuilderSessionExt, SessionConfig, TokenHash},
+    session::{self, TokenHash},
     view::{View, view},
 };
 
@@ -6679,7 +6759,7 @@ async fn current_name(cx: &Cx) -> Result<Option<String>> {
     let Some(hash) = session::token_hash(cx).await? else {
         return Ok(None);
     };
-    Ok(app_context::<Sessions>(cx)
+    Ok(context::<Sessions>(cx)
         .0
         .lock()
         .unwrap()
@@ -6729,7 +6809,7 @@ mod login {
     #[page(POST)]
     async fn login(cx: &Cx, Form(input): Form<LoginForm>) -> Result<()> {
         let started = session::start(cx).await?;
-        app_context::<Sessions>(cx)
+        context::<Sessions>(cx)
             .0
             .lock()
             .unwrap()
@@ -6745,7 +6825,7 @@ mod logout {
     #[page(POST)]
     async fn logout(cx: &Cx) -> Result<()> {
         if let Some(hash) = session::stop(cx).await? {
-            app_context::<Sessions>(cx).0.lock().unwrap().remove(&hash);
+            context::<Sessions>(cx).0.lock().unwrap().remove(&hash);
         }
         Err(see_other("/").into())
     }
@@ -6754,9 +6834,8 @@ mod logout {
 #[tokio::main]
 async fn main() {
     let router = module_router!()
-        .cookies()
-        .sessions(SessionConfig::default())
-        .app_context(Sessions(Mutex::new(HashMap::new())))
+        .layer(CookieLayer::new())
+        .with(Sessions(Mutex::new(HashMap::new())))
         .build();
     topcoat::start(router)
         .await
@@ -6774,8 +6853,7 @@ async fn main() {
 > - **`session::stop()`**（Topcoat）: Topcoat のセッションを終わらせる（ログアウトする）関数。消したセッションの番号を返すので、データベースからも消せます（第8巻）。
 > - **`Cookie`**（クッキー）: クッキー 1 つ（名前と値と、使う範囲・期限などの設定）を表す型。
 > - **`Cookies`**（クッキー）: 今のリクエストのクッキーを読み書きする入れ物（クッキーの瓶）。`jar.add(…)` で足し、`jar.get("名前")` で読みます。
-> - **`RouterBuilderCookieExt`**（Topcoat）: ルーターに `.cookies()`（クッキーを使う仕組み）を登録できるようにする機能（トレイト）。
-> - **`RouterBuilderSessionExt`**（Topcoat）: ルーターに `.sessions(…)`（セッションの仕組み）を登録できるようにする機能（トレイト）。セッションはクッキーを使うので、先に `.cookies()` も登録します。
+> - **`CookieLayer`**（Topcoat）: クッキーを読み書きする層の型。`.layer(CookieLayer::new())` でルーターに足します。セッションもクッキーでトークンを運ぶので、これが要ります。セッションの仕組みそのものは、登録しなくても使えます（既定は 30 日・`__Host-session` という名前のクッキー）。
 > - **`TokenHash`**（Topcoat）: セッションの印（トークン）のハッシュの型。トークンそのものではなくハッシュを保存しておくと、データベースが盗まれても、そのままではログインに使えません。
 
 <!-- /first-use -->
@@ -6809,7 +6887,7 @@ content-length: 0
 ### curl.exe -i -d "name=alice" http://127.0.0.1:3000/login
 HTTP/1.1 303 See Other
 location: /
-set-cookie: __Host-session=HA6WQQJ4_rfGYdRRfOj224DLJkenBzNG75aDu58OfEI%3D; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
+set-cookie: __Host-session=CrKFwmwAjLOgQfx7ls8IJSvsLGp8CJVC12SoHVFVKsQ%3D; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 content-length: 0
 
 ### curl.exe -s -H "Cookie: （上の __Host-session=…）" http://127.0.0.1:3000/
@@ -6821,7 +6899,7 @@ content-length: 0
 ### curl.exe -i -X POST -H "Cookie: （__Host-session=…）" http://127.0.0.1:3000/logout
 HTTP/1.1 303 See Other
 location: /
-set-cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 12:26:22 GMT
+set-cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 18 Dec 2025 19:33:35 GMT
 content-length: 0
 
 
@@ -6869,9 +6947,9 @@ content-length: 65
 
 ### よくあるエラーと読み方
 
-#### エラー1: .cookies() を書き忘れた
+#### エラー1: クッキーの層（CookieLayer）を書き忘れた
 
-`.sessions(…)` だけ書いて、`.cookies()` を書き忘れた場合です（`errs/e10_nocookies.rs`）。
+`.layer(CookieLayer::new())` を書き忘れた場合です（`errs/e10_nocookies.rs`）。セッションは使っていますが、クッキーの層がありません。
 
 ```text
 ### curl.exe -i http://127.0.0.1:3000/
@@ -6885,13 +6963,13 @@ internal server error
 
 ```text
 
-thread 'tokio-rt-worker' (209824) panicked at src\bin\e10_nocookies.rs:30:17:
-attempted to access request context of type `"topcoat_cookie::CookieJarCell"`, but this type was not registered for this context
+thread 'tokio-rt-worker' (36124) panicked at src\bin\e10_nocookies.rs:30:17:
+attempted to access cookies, but the cookie layer is not installed; install it on the router builder with `.layer(CookieLayer::new())`
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-- **何が起きたか:** 「`CookieJarCell` 型の、要求のコンテキストを使おうとしましたが、登録されていません」という panic で、500 になりました。クッキーの入れ物（jar）は、`.cookies()` が要求ごとに用意します。セッションもクッキーでトークンを運ぶので、`.cookies()` が要ります（UNIT 07 のエラー1と同じ形の panic です）。
-- **直し方:** `module_router!().cookies().sessions(SessionConfig::default())` と、両方を登録します。RustNote の `build_router` も、この順に書いています（UNIT 03）。
+- **何が起きたか:** 「クッキーを使おうとしましたが、クッキーの層が入っていません。ルーターを作るときに `.layer(CookieLayer::new())` で入れてください」という panic で、500 になりました。クッキーの入れ物（jar）は、クッキーの層が要求ごとに用意します。セッションもクッキーでトークンを運ぶので、この層が要ります。panic の文が、直し方まで教えてくれています。
+- **直し方:** `module_router!().layer(CookieLayer::new())` と、クッキーの層を足します。RustNote の `build_router` も、最初にこの層を足しています（UNIT 03）。
 
 #### エラー2（エラーが出ない間違い）: ログアウトを GET にした
 
@@ -6904,7 +6982,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ### （ほかのサイトのリンクから開かれた、と考える）curl.exe -i -H "Cookie: （同じトークン）" -H "Sec-Fetch-Site: cross-site" http://127.0.0.1:3000/logout
 HTTP/1.1 303 See Other
 location: /
-set-cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 12:27:27 GMT
+set-cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 18 Dec 2025 19:21:27 GMT
 content-length: 0
 
 
@@ -7014,11 +7092,11 @@ content-length: 0
 
 **問2の解答:**
 
-鍵（`Key`）を `.app_context(Key::generate())` で登録し、`cookies(cx)` を `signed_cookies(cx)` に変えます（`src/bin/u10_q2.rs`）。
+鍵（`Key`）を `.with(Key::generate())` で登録し、`cookies(cx)` を `signed_cookies(cx)` に変えます（`src/bin/u10_q2.rs`）。
 
 ```text
 ### curl.exe -i -X POST http://127.0.0.1:3000/theme（の set-cookie の行）
-set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
+set-cookie: theme=3c+HETDB2rx4KRXqXWT0AEklSvp0TSJe8iq7IfQwDpo%3Ddark; Path=/
 
 ### curl.exe -s -H "Cookie: （上の theme=…）" http://127.0.0.1:3000/
 <p>テーマ: dark</p><p>ログイン: （していない）</p>
@@ -7057,10 +7135,10 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 - ☐ `curl.exe` の `-i`・`-d`・`-X`・`-I`・`-L`・`-v` を使い分け、`-v` の `>`・`<`・`*` の行を読み分けられる
 - ☐ curl の `(7)`（たどり着けない）と、404（たどり着いたが、ページが無い）を見分けられる
 
-**UNIT 02: Topcoat 0.11 の最小のアプリ**
+**UNIT 02: Topcoat 0.12 の最小のアプリ**
 
-- ☐ `cargo add topcoat@=0.11.0` と Tokio で、ページが1つのアプリを作って起動できる。`=` で版を固定する理由を言える
-- ☐ `#[page("/")]`・`Router::builder().discover().build()`・`topcoat::start(router).await` の役割を説明できる
+- ☐ `cargo add topcoat@=0.12.1` と Tokio で、ページが1つのアプリを作って起動できる。`=` で版を固定する理由を言える
+- ☐ `#[page("/")]`・最初の引数 `cx: &Cx`・`Router::builder().discover().build()`・`topcoat::start(router).await` の役割を説明できる
 - ☐ 404・405 と `allow`・HEAD・`Content-Length`・圧縮を、Topcoat が代わりにしてくれることを、`curl.exe` で確かめられる
 - ☐ `HOST` と `PORT` の環境変数で待ち受ける場所を変えられる。`PORT` が数でないときのエラーを読める
 - ☐ `topcoat::start` が何も表示しないことと、`TcpListener::bind` で押さえてから表示して `topcoat::serve` に渡す書き方を説明できる
@@ -7077,7 +7155,7 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 
 **UNIT 04: URL の部品（path・query）と Cx**
 
-- ☐ `module_param!(id: u64, error = not_found)` で区切りを `{id}` にし、`path_param::<Id>(cx)?` で読める
+- ☐ `module_param!(id: u64 else not_found)` で区切りを `{id}` にし、`id(cx)?` で読める
 - ☐ 型を書かない `module_param!(name)` は、`%XX` を戻した文字が `&str` で読めることを説明できる
 - ☐ `#[query_params]` の構造体でクエリを読み、無い・空の項目が `None` になることと、項目を `Option` にする理由を言える
 - ☐ 読めなかったときに 404（`not_found`）と 400（`bad_request`）のどちらを返すかを、理由を付けて選べる
@@ -7102,14 +7180,14 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 - ☐ PowerShell 5.1 で JSON を送るとき、ファイルに書いて `--data-binary "@ファイル"` を使う理由を言える
 - ☐ `Deserialize` の付け忘れ（E0277）・本文の引数を2つ書いたとき・303 を `Ok` で返したとき（E0308）のエラーを読める
 
-**UNIT 07: app_context・memoize**
+**UNIT 07: 共有の値（with・context）・memoize**
 
-- ☐ 設定や DB のようにアプリ全体で1つの値を `.app_context(値)` で登録し、`app_context::<T>(cx)` で借りられる
-- ☐ 値は型で見分け、同じ型は1つだけ登録できることと、2つ要るときは包む型（newtype）に分ける方法を言える
+- ☐ 設定や DB のようにアプリ全体で1つの値を `.with(値)` で登録し、`context::<T>(cx)` で借りられる
+- ☐ 値は型で見分け、同じ型を2つ登録すると後の値が前の値を隠すことと、2つ要るときは包む型（newtype）に分ける方法を言える
 - ☐ 共有する値が `Send + Sync` でなければならない理由と、書き換える値に `AtomicU64` や `Mutex` を使う理由を説明できる
 - ☐ `#[memoize]`（`as_ref`）で、1つの要求の中では同じ問い合わせを1回にまとめ、要求ごとに覚え書きが空から始まることを確かめられる
 - ☐ 「ミドルウェアではなく関数」の考え方で、`require_user(cx)` のような関数を必要な所で呼ぶ理由を言える
-- ☐ 無くてもよい値を `try_app_context` で借り、`static` ではなく `app_context` を使うとテストで困らない理由を説明できる
+- ☐ 無くてもよい値を `try_context` で借り、`static` ではなく `.with(…)` を使うとテストで困らない理由を説明できる
 
 **UNIT 08: アセット・CSS・束**
 
@@ -7122,7 +7200,7 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 
 **UNIT 09: runtime・signal・procedure・shard**
 
-- ☐ `topcoat::runtime::script()`・`.runtime()`・アセットの束で runtime を有効にし、`signal`・`@click`・`:hidden` で、読み直さずに画面を変えられる
+- ☐ `topcoat::runtime::script()`・`.layer(RuntimeLayer::new())`・アセットの束で runtime を有効にし、`signal`・`@click`・`:hidden` で、読み直さずに画面を変えられる
 - ☐ `$( … )` の式が、サーバーで最初の値を作り、同じ式が JavaScript になってブラウザで計算し直されることを説明できる
 - ☐ `#[procedure]` の呼び出しが `POST /api/…` の通信であることを、ブラウザの通信の記録と curl で確かめられる
 - ☐ ページの確かめが procedure（と shard）の入口を守らない理由と、中で値と権限を確かめる書き方を言える
@@ -7198,14 +7276,15 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 | 用語 | 意味 |
 |---|---|
 | パスパラメーター | URL のパスの中で変わる部分（`/notes/7` の `7`）。Topcoat では `{id}` と書く |
-| `module_param!` | モジュールの区切りを `{id}` にし、読むための型（`Id`）を作るマクロ |
-| `path_param::<Id>(cx)` | パスパラメーターを読む関数。型を付けたときは `Result` を返す |
+| `module_param!` | モジュールの区切りを `{id}` にし、読むための関数（`id`）を作るマクロ |
+| `id(cx)` | `module_param!(id …)` が作る、パスパラメーターを読む関数。型を付けたときは `Result` を返す |
 | クエリ文字列 | URL の `?` より後ろの、`名前=中身` を `&` でつないだ部分 |
 | `#[query_params]` | クエリを読み込む構造体に付ける印。`query_params::<T>(cx)` で読む |
 | パーセントエンコーディング | URL に書けない文字を、`%` と2文字の 16 進数で1バイトずつ書く方法（`%E5%A4%AA` など） |
-| `error = not_found` / `error = bad_request` | 読めなかったときに、404 / 400 の返事にする指定 |
+| `else not_found` / `else bad_request` | `module_param!` で、読めなかったときに 404 / 400 の返事にする指定 |
+| `error = bad_request` | `#[query_params]` で、クエリを読めなかったときに 400 の返事にする指定 |
 | `FromStr` | 文字から値を作る trait。`module_param!` は、これで URL の部品を型に変える |
-| `Cx` | 今の要求の中身と、アプリで共有する値を持つ入れ物。`cx: &Cx` で受け取る |
+| `Cx` | 今の要求の中身と、アプリで共有する値を持つ入れ物。`#[page]` などの関数は、最初の引数を必ず `cx: &Cx` にする |
 | `User-Agent` | 要求を送ったプログラム（ブラウザや curl）の名前を入れるヘッダー |
 | E0277 | 必要な trait が実装されていないエラー（ここでは `view!` に入れられない型） |
 
@@ -7214,7 +7293,7 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 | 用語 | 意味 |
 |---|---|
 | `view!` | HTML とほぼ同じ形で画面を組み立てるマクロ。決まった文字は `"…"`、変わる値は `( )` |
-| コンポーネント | 何度も使える画面の部品。`#[component]` を付けた async 関数で、名前付きの引数で呼ぶ |
+| コンポーネント | 何度も使える画面の部品。`#[component]` を付けた async 関数（最初の引数は `cx: &Cx`）で、名前付きの引数で呼ぶ |
 | `Child` | コンポーネントが受け取る中身。呼び出しの引数のあとに書いた部品が入る |
 | `#[default]` | 呼ぶ側が省いた引数に、既定の値を使う印 |
 | `#[key(…)]` | `for` で並べた1件ずつを見分ける印。DB の ID などを使う |
@@ -7246,9 +7325,9 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 
 | 用語 | 意味 |
 |---|---|
-| アプリのコンテキスト | アプリ全体で共有する値の置き場。`.app_context(値)` で登録し、型で見分ける |
-| `app_context::<T>(cx)` | 登録した値を借りる関数。登録していない型だと panic する |
-| `try_app_context::<T>(cx)` | 登録した値を借りる関数。登録していなければ `None` |
+| コンテキスト（共有の値） | アプリ全体で共有する値の置き場。`.with(値)` で登録し、型で見分ける。同じ型をもう1つ登録すると、後の値が前の値を隠す |
+| `context::<T>(cx)` | 登録した値を借りる関数。登録していない型だと panic する |
+| `try_context::<T>(cx)` | 登録した値を借りる関数。登録していなければ `None` |
 | メモ化（`#[memoize]`） | 1つの要求の中で、同じ引数の関数の結果を覚えておき、2回目からは計算しない仕組み |
 | `#[memoize(as_ref)]` | 覚えた `Option<T>` や `Result<T, E>` の中身を、借りる形（`Option<&T>` など）で返す指定 |
 | ミドルウェア | すべての要求の前後に決まった処理をはさむ仕組み。Topcoat は、代わりに `cx` を受け取る関数を勧める |
@@ -7267,7 +7346,8 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 | `AssetBundle::load()` | 実行ファイルの隣の `assets/` から、束を読み込む関数 |
 | キャッシュ | 受け取ったファイルをブラウザが手元に取っておき、次は取りに行かずに使うこと |
 | `cache-control` | どれだけの間、覚えてよいかを伝えるヘッダー。`immutable` は「中身は変わらない」 |
-| `topcoat dev` | ファイルの変更を見張り、ビルド・束・起動を自動でやり直す開発用のサーバー |
+| `topcoat dev` | ファイルの変更を見張り、ビルド・束・起動を自動でやり直す開発用のサーバー。59039〜59139 番のポートを使う |
+| ポートの除外範囲 | Windows が予約していて、ほかのプログラムが使えないポートの範囲。`netsh interface ipv4 show excludedportrange protocol=tcp` で見る |
 | `topcoat asset clean` | 作った束を消すコマンド |
 | `topcoat asset list` | 束に入る予定のファイルを表示するコマンド |
 
@@ -7275,7 +7355,7 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 
 | 用語 | 意味 |
 |---|---|
-| runtime | Topcoat がページに入れる、ブラウザの中で動くプログラム。`$( … )` の式をブラウザでも動かす（0.11 でも実験的） |
+| runtime | Topcoat がページに入れる、ブラウザの中で動くプログラム。`$( … )` の式をブラウザでも動かす（0.12 でも実験的）。`.layer(RuntimeLayer::new())` で有効にする |
 | signal | ブラウザが持つ状態。値が変わると、使っている式がブラウザで計算し直される |
 | `$( … )` | runtime の式。サーバーで最初の値を作り、ブラウザでも同じ計算をする |
 | `@click` | クリックされたときに動く、ブラウザの中の処理（イベントハンドラー） |
@@ -7301,3 +7381,28 @@ set-cookie: theme=asxgipR70vCpIonhi5%2FngvMpGyTNGKrAGb77+CGeG4s%3Ddark; Path=/
 | CSRF | ほかのサイトのページから、ログイン中の人のブラウザに勝手に要求を送らせる攻撃 |
 | `Origin` / `Sec-Fetch-Site` | ブラウザが付けるヘッダー。どのサイトのページから送ったかを表す |
 | `SameSite=Lax` | ほかのサイトからの POST などには付けず、リンクでページを開くときには付けるクッキーの属性 |
+
+## 付録: Topcoat 0.11 からの書き換え
+
+この巻は、Topcoat 0.11.0 で書いたあと、0.12.1 に合わせて書き直しました。0.12 では、書き方がいくつも変わっています（Topcoat の版は「0.x」なので、「中」の数が上がると、書き方が変わることがあります。第4巻 UNIT 07）。インターネットや古い資料で、0.11 の書き方を見かけたら、次の表で読み替えます。
+
+| 0.11 の書き方 | 0.12 の書き方 | この巻の場所 |
+|---|---|---|
+| `async fn home() -> Result<impl View>`（`#[page]` の関数に引数なし） | `async fn home(cx: &Cx) -> Result<impl View>`（最初の引数は、使わなくても必ず `cx: &Cx`） | UNIT 02 |
+| `#[component] async fn panel(title: &str, …)` | `#[component] async fn panel(cx: &Cx, title: &str, …)`（呼ぶときは `cx` を書かない） | UNIT 05 |
+| ふつうの関数の中の `view! { cx => … }` | `view! { … }`（まわりの変数 `cx` を文脈として使う） | UNIT 05 |
+| `module_param!(id: u64, error = not_found)` | `module_param!(id: u64 else not_found)` | UNIT 04 |
+| `path_param::<Id>(cx)` | `id(cx)`（`module_param!` が、同じ名前の関数を作る） | UNIT 04 |
+| `href!(show, Id(7))` | `href!(show, id: 7)`（名前付きの引数） | UNIT 05（RustNote の一覧） |
+| `.app_context(値)` | `.with(値)` | UNIT 07 |
+| `app_context::<T>(cx)`・`try_app_context::<T>(cx)` | `context::<T>(cx)`・`try_context::<T>(cx)` | UNIT 07 |
+| 同じ型を2回登録すると、起動したときに panic | 後から登録した値が、前の値を隠す（止まらない） | UNIT 07 |
+| `.cookies()` | `.layer(CookieLayer::new())` | UNIT 03・UNIT 10 |
+| `.sessions(SessionConfig::default())` | 書かない（既定で使える。30 日・`__Host-session` のクッキー） | UNIT 10 |
+| `.runtime()` | `.layer(RuntimeLayer::new())` | UNIT 09 |
+| `cookie! { "flash" = 値; Path = "/"; … }` | `Cookie::build(("flash", 値)).path("/")…` | 第8巻・第10巻（RustNote の `flash.rs`） |
+| `asset!` のパスの打ち間違いは、束を作るときに分かる | コンパイルのときに分かる | UNIT 08 |
+| `#[record]` と `#[derive(Clone)]` を一緒に付ける | `#[record]` だけ（`Clone` も自動で付く） | UNIT 09 |
+
+- 表の「0.12 の書き方」は、どれも、この巻のコードを 0.12.1 で実際にコンパイルして確かめたものです。
+- 0.12 では、`topcoat fmt`（Topcoat のマクロの中も整える整形のコマンド）も増えました。RustNote の整え方は、第13巻 UNIT 01 で扱います。
