@@ -43,8 +43,8 @@ ORDER = [
 ]
 
 KINDS = [
-    ("cmd", "打つ命令（PowerShell・ターミナル）",
-     "PowerShell やターミナル（文字で命令する画面）に打つ命令と、その中の書き方です。"),
+    ("cmd", "打つ命令（PowerShell）",
+     "PowerShell（文字で命令する画面。周りの人は「ターミナル」と呼びます）に打つ命令と、その中の書き方です。"),
     ("py", "裏側のコード（Python）",
      "裏側（`kosu/`・`hozen_another/` の `.py` のファイル）に出てくる書き方です。"),
     ("ts", "画面側のコード（TypeScript・TSX）",

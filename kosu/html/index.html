@@ -209,241 +209,356 @@ li, tr { page-break-inside: avoid; }
 </style>
 </head>
 <body>
-<h1 id="業務工数システム-引き継ぎ教育資料">業務工数システム 引き継ぎ教育資料</h1>
-<p>このフォルダ（<code>kosu/</code>）には、本Webアプリ「業務工数システム」を <strong>作成・運用・保守</strong> していくために必要な知識を、<strong>プログラミング完全初心者</strong> でも学べるようにまとめた教育資料が入っています。</p>
-<blockquote>
-<p>🔰 <strong>このシステムを引き継いだ方は、最初に「<a href="000_引き継ぎ書_最初に読む.html">000_引き継ぎ書_最初に読む</a>」を読んでください。</strong> 受け取る物のチェックリスト、最初の 1 か月にやること、変更が本番に出る仕組み（<code>master</code> に push すると、そのまま本番へ出ます）、画面とプログラムの対応表、押す前にバックアップが要る操作、前任者に確かめることを、1 冊にまとめてあります。</p>
-<p><strong>アプリ本体と、この資料の置き場所:</strong> アプリのプログラム（ソースコード）は、別の場所の <code>kosu_react</code> フォルダの中の <code>hozen-kosu-React/</code> にあります（以下、資料の中で「プロジェクト直下」と書いたら、この <code>hozen-kosu-React/</code> のことです）。この資料は、それを説明する読み物で、アプリの動きには関係しません。資料を書き換えても、アプリは変わりません。</p>
-</blockquote>
-<hr>
-<h2 id="0-この資料の対象読者">0. この資料の対象読者</h2>
-<ul>
-<li>これまでプログラミングをほとんど（あるいは全く）やったことがない方</li>
-<li>このアプリの保守・運用を引き継ぐことになった方</li>
-<li>「何から手をつければいいか分からない」という状態の方</li>
-</ul>
-<p>専門用語には初出のときに必ず説明を入れています。サンプルコードは原則 <strong>1行ずつコメント</strong> を付けています。分からない単語が出てきたら、まず巻末の「<a href="10_用語集.html">10_用語集</a>」を引いてください。</p>
-<hr>
-<h2 id="1-このアプリは何をするもの30秒で理解">1. このアプリは何をするもの？（30秒で理解）</h2>
-<p>工場などの現場で、従業員が <strong>「いつ・どの作業に・何時間使ったか（＝工数）」</strong> を記録・集計するためのWebアプリです。</p>
-<ul>
-<li>従業員が自分の作業時間を入力する</li>
-<li>休憩時間を差し引いて正味の工数を自動計算する</li>
-<li>班（チーム）単位・ショップ（職場）単位で集計・グラフ表示する</li>
-<li>管理者がデータのバックアップ・復元、操作履歴の確認を行う</li>
-</ul>
-<p>詳しくは「<a href="00_導入と全体像.html">00_導入と全体像</a>」で説明します。</p>
-<hr>
-<h2 id="2-技術構成ざっくり">2. 技術構成（ざっくり）</h2>
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 400" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-REA-1-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="230" y="10" width="260" height="46" rx="8" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-<text x="360" y="38" font-size="14" fill="#334155" text-anchor="middle" font-weight="800">ブラウザ（使う人）</text>
-<line x1="360" y1="60" x2="360" y2="88" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-REA-1-475569)"/>
-<text x="372" y="78" font-size="11" fill="#475569" text-anchor="start">画面の操作</text>
-<rect x="60" y="92" width="600" height="74" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="84" y="122" font-size="15" fill="#1e40af" text-anchor="start" font-weight="800">フロントエンド</text>
-<text x="84" y="146" font-size="12" fill="#475569" text-anchor="start">見た目・画面の動き</text>
-<text x="380" y="122" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">React + TypeScript</text>
-<text x="380" y="146" font-size="12" fill="#475569" text-anchor="start">＝ frontend/ フォルダ</text>
-<line x1="360" y1="168" x2="360" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-REA-1-475569)"/>
-<text x="372" y="186" font-size="11" fill="#475569" text-anchor="start">API の通信（HTTP / JSON）</text>
-<rect x="60" y="200" width="600" height="74" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="84" y="230" font-size="15" fill="#047857" text-anchor="start" font-weight="800">バックエンド</text>
-<text x="84" y="254" font-size="12" fill="#475569" text-anchor="start">データの処理・業務の決まり</text>
-<text x="380" y="230" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">Django + Django REST Framework</text>
-<text x="380" y="254" font-size="12" fill="#475569" text-anchor="start">＝ kosu/・hozen_another/ フォルダ</text>
-<line x1="360" y1="276" x2="360" y2="304" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-REA-1-475569)"/>
-<text x="372" y="294" font-size="11" fill="#475569" text-anchor="start">SQL</text>
-<rect x="60" y="308" width="600" height="74" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
-<text x="84" y="338" font-size="15" fill="#c2410c" text-anchor="start" font-weight="800">データベース</text>
-<text x="84" y="362" font-size="12" fill="#475569" text-anchor="start">データの保存場所</text>
-<text x="380" y="338" font-size="13" fill="#0f172a" text-anchor="start" font-weight="700">PostgreSQL</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図: 技術の構成。ブラウザで動く画面（React）が、API でサーバー（Django）に頼み、Django がデータベース（PostgreSQL）を読み書きする</div>
-</div>
+<div class="kosu-style" hidden><link rel="stylesheet" href="../assets/kosu.css"></div>
 
-<p>「フロントエンド」「バックエンド」「API」などの言葉が分からなくても大丈夫です。後の資料で順を追って説明します。</p>
-<hr>
-<h2 id="3-資料の一覧と読む順番">3. 資料の一覧と読む順番</h2>
-<p><strong>上から順番に読む</strong> ことを強くおすすめします。前の資料の知識を前提に書いています。</p>
+<div class="cover">
+<p class="vol">入口</p>
+<h1 id="業務工数システム-引き継ぎ資料">業務工数システム 引き継ぎ資料</h1>
+<p class="lead">業務工数システム（工数の記録と集計のアプリ）を引き継ぐ人のための資料です。プログラミングをしたことがなくても読めるように、専門の言葉を使わずに書いています。このページで、全部の巻と、読む順番が分かります。</p>
+<p class="meta">全 19 巻 ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
+</div>
+<div class="goals">
+<p>この入口で分かること</p>
+<ul>
+<li>この資料が、だれの、何のための物か</li>
+<li>19 冊の巻が、それぞれ何の巻か</li>
+<li>どの順番で読めばよいか</li>
+<li>PDF と Web 版の読み方と、コードの写し方</li>
+<li>困った時に、どの巻を見ればよいか</li>
+</ul>
+</div>
+<div class="toc">
+<p>目次</p>
+<ul>
+<li><a href="#1-この資料について">1. この資料について</a><ul>
+<li><a href="#11-だれのための資料か">1.1 だれのための資料か</a></li>
+<li><a href="#12-アプリと資料の置き場所">1.2 アプリと資料の置き場所</a></li>
+<li><a href="#13-言葉の決まり">1.3 言葉の決まり</a></li>
+</ul>
+</li>
+<li><a href="#2-このアプリは何をする物か">2. このアプリは何をする物か</a></li>
+<li><a href="#3-読む順番">3. 読む順番</a><ul>
+<li><a href="#31-最初の-12-日">3.1 最初の 1〜2 日</a></li>
+<li><a href="#32-最初の-1-週間">3.2 最初の 1 週間</a></li>
+<li><a href="#33-最初の-1-か月">3.3 最初の 1 か月</a></li>
+</ul>
+</li>
+<li><a href="#4-巻の一覧">4. 巻の一覧</a><ul>
+<li><a href="#41-最初に読む巻">4.1 最初に読む巻</a></li>
+<li><a href="#42-手元で動かす巻">4.2 手元で動かす巻</a></li>
+<li><a href="#43-画面側を読む巻">4.3 画面側を読む巻</a></li>
+<li><a href="#44-裏側を読む巻">4.4 裏側を読む巻</a></li>
+<li><a href="#45-運用と直しの巻">4.5 運用と直しの巻</a></li>
+<li><a href="#46-引く巻">4.6 引く巻</a></li>
+</ul>
+</li>
+<li><a href="#5-資料の読み方">5. 資料の読み方</a><ul>
+<li><a href="#51-pdf-と-web-版">5.1 PDF と Web 版</a></li>
+<li><a href="#52-コードの写し方">5.2 コードの写し方</a></li>
+<li><a href="#53-色の付いた箱の見方">5.3 色の付いた箱の見方</a></li>
+</ul>
+</li>
+<li><a href="#6-困った時">6. 困った時</a></li>
+<li><a href="#7-この資料を直す時">7. この資料を直す時</a></li>
+</ul>
+</div>
+<h2 id="1-この資料について">1. この資料について</h2>
+<h3 id="11-だれのための資料か">1.1 だれのための資料か</h3>
+<ul>
+<li>このアプリの運用（毎日の仕事）と、小さな直しを引き継ぐ人</li>
+<li>プログラミングを、ほとんど、または全くしたことがない人</li>
+<li>「何から始めればよいか分からない」人</li>
+</ul>
+<p>ゴールは 4 つです。</p>
+<div class="steps">
+<ol>
+<li>自分のパソコンで、アプリを動かせる</li>
+<li>毎日・毎月の運用の仕事ができる</li>
+<li>文字や計算の小さな直しを、安全に本番に出せる</li>
+<li>困った時に、どこを見ればよいかが分かる</li>
+</ol>
+</div>
+<h3 id="12-アプリと資料の置き場所">1.2 アプリと資料の置き場所</h3>
+<div class="folder">
+<p>置き場所</p>
 <table>
 <thead>
 <tr>
-<th>No.</th>
-<th>ファイル</th>
-<th>内容</th>
-<th style="text-align: center;">重要度</th>
+<th>物</th>
+<th>置き場所</th>
+<th>中身</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>アプリの本体</td>
+<td><code>kosu_react</code> フォルダの中の <code>hozen-kosu-React</code>（GitHub の保管庫の写し）</td>
+<td>アプリのプログラム。資料の中で「保管庫の一番上」と書いたら、このフォルダのこと</td>
+</tr>
+<tr>
+<td>この資料</td>
+<td>この <code>kosu</code> フォルダ</td>
+<td>アプリを説明する読み物。資料を書き換えても、アプリは変わらない</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>この資料は、アプリの <strong>2026 年 12 月 15 日の版</strong>（GitHub の <code>master</code> の、記録の番号 <code>0f85f3c</code>）を読んで、確かめて書きました。アプリが新しくなったら、資料も合わせて直します（<a href="#7-この資料を直す時">7.</a>）。</p>
+<div class="box warn">
+<p>本番の住所・秘密の値・前任者の名前は、この資料には書いていません。前任者から、会社で決まった方法で受け取ってください（000 巻）。</p>
+</div>
+<h3 id="13-言葉の決まり">1.3 言葉の決まり</h3>
+<p>この資料は、専門の言葉の代わりに、全巻で同じ「ふつうの言葉」を使います。たとえば、「画面側」（周りの人は「フロントエンド」と呼びます）、「裏側」（「バックエンド」）、「データの置き場」（「データベース」）です。</p>
+<p>周りの人が使う言葉は、その巻で初めて出る時だけ、かっこの中に添えます（例:「窓口（周りの人は『API』と呼びます）」）。対応の表は、<a href="10_用語集.html">10 巻「言葉の言いかえ表」</a> にあります。</p>
+<h2 id="2-このアプリは何をする物か">2. このアプリは何をする物か</h2>
+<p>工場の現場で、従業員が「いつ・どの作業に・何分使ったか（工数）」を記録して、集計するアプリです。</p>
+<ul>
+<li>従業員が、自分の作業時間を 5 分ごとに入れる</li>
+<li>休憩を除いた時間を計算して、入力が足りているかを確かめる</li>
+<li>班やショップ（職場）ごとに、表やグラフで集計する</li>
+<li>管理者が、データの控え（バックアップ）を取り、操作の記録を見る</li>
+</ul>
+<p>使う人はブラウザで開きます。画面側（React）・裏側（Django）・データの置き場（PostgreSQL）の 3 つが組み合わさって動き、本番は Azure の上にあります。くわしくは <a href="00_導入と全体像.html">00 巻「このアプリの全体像」</a> にあります。</p>
+<h2 id="3-読む順番">3. 読む順番</h2>
+<p>全部を一度に読む必要はありません。下の図の ① から順に、必要な所まで読んでください。</p>
+<figure class="fig"><img src="../assets/fig/readme-1.svg" alt="読む順番の地図"><figcaption><b>図 R-1</b>読む順番の地図。①②は最初に、③〜⑤は仕事に合わせて、「いつでも引く」の巻は困った時に開く</figcaption></figure>
+
+<h3 id="31-最初の-12-日">3.1 最初の 1〜2 日</h3>
+<div class="steps">
+<ol>
+<li><a href="000_引き継ぎ書_最初に読む.html">000 巻「引き継ぎ書」</a> を読み、受け取る物をそろえる</li>
+<li>パソコンの操作に不安があれば、<a href="00a_はじめての方へ_超入門.html">00a 巻「はじめての方へ」</a> を読む</li>
+<li><a href="00_導入と全体像.html">00 巻「このアプリの全体像」</a> で、全体の地図をつかむ（分からない所があってもよい）</li>
+<li><a href="001_フォルダとファイルの役割.html">001 巻「フォルダとファイルの役割」</a> を、ざっと眺める</li>
+</ol>
+</div>
+<h3 id="32-最初の-1-週間">3.2 最初の 1 週間</h3>
+<div class="steps">
+<ol>
+<li><a href="01_環境構築.html">01 巻「自分のパソコンで動かす」</a> のとおりに、道具を入れ、アプリを立ち上げる</li>
+<li><a href="02_Git_GitHub.html">02 巻「変更の記録と共有」</a> で、直した物を記録して送る練習をする</li>
+</ol>
+</div>
+<div class="box check">
+<p>ブラウザで <code>http://localhost:5173</code> を開き、従業員番号 12345 でログインして、メインメニューが出れば、ここまでできています。</p>
+</div>
+<h3 id="33-最初の-1-か月">3.3 最初の 1 か月</h3>
+<div class="steps">
+<ol>
+<li>直す所に合わせて、画面側（03・04・05 巻）か裏側（06・07・08 巻）を読む</li>
+<li><a href="09_運用_保守_デプロイ.html">09 巻「毎日の運用・本番に出す・困った時」</a> で、バックアップと本番に出す流れを練習する</li>
+<li><a href="12_テストの書き方と実行.html">12 巻「自動の確かめ」</a> で、直した後の確かめ方を覚える</li>
+<li><a href="15_直すべき所と直し方.html">15 巻「直すべき所と直し方」</a> の「すぐ」の物から、作業用の枝で 1 つずつ直す</li>
+</ol>
+</div>
+<div class="box danger">
+<p>GitHub の <code>master</code> に入れた物は、自動の確かめが通ると、<strong>そのまま本番に出ます</strong>。直す時は、必ず作業用の枝で直し、取り込みのお願い（周りの人は「Pull Request」と呼びます）で見てもらってから入れてください（02 巻・09 巻）。</p>
+</div>
+<h2 id="4-巻の一覧">4. 巻の一覧</h2>
+<p>「目安」の ★ は引き継ぐ人にとっての大事さ（★★★ は必ず読む）、その下は読む時間の目安です。かっこの中は、書いてあるとおりに手を動かしながら進めた時の時間です。</p>
+<h3 id="41-最初に読む巻">4.1 最初に読む巻</h3>
+<div class="volmap">
+<table>
+<thead>
+<tr>
+<th>巻</th>
+<th>題</th>
+<th>何が分かるか</th>
+<th>目安</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>000</td>
-<td><a href="000_引き継ぎ書_最初に読む.html">000_引き継ぎ書_最初に読む.md</a></td>
-<td><strong>引き継いだ人が最初に読む巻</strong>。全体図・受け取る物・最初の 1 か月・本番に出る仕組み・全 49 画面とプログラムの対応表・危ない操作・よくある依頼・前任者に確かめること</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>001</td>
-<td><a href="001_フォルダとファイルの役割.html">001_フォルダとファイルの役割.md</a></td>
-<td><strong>フォルダとファイルの役割</strong>（新しい形）。保管庫の中のすべてのフォルダとファイルが何のためにあるかを、ふつうの言葉で 1 つずつ。直したい物から開くファイルを探す地図</td>
-<td style="text-align: center;">★★★</td>
+<td><a href="000_引き継ぎ書_最初に読む.html">引き継ぎ書</a></td>
+<td>受け取る物・最初の 1 か月にやること・変更が本番に出るしくみ・気を付けること・前任者に確かめること</td>
+<td>★★★<br>45 分</td>
 </tr>
 <tr>
 <td>00a</td>
-<td><a href="00a_はじめての方へ_超入門.html">00a_はじめての方へ_超入門.md</a></td>
-<td><strong>はじめての方へ ― パソコンの基本</strong>（新しい形）。ファイルとフォルダ・置き場所の書き方・VS Code・文字で命令する画面・ブラウザの住所・困った時の考え方</td>
-<td style="text-align: center;">★★★</td>
+<td><a href="00a_はじめての方へ_超入門.html">はじめての方へ</a></td>
+<td>ファイルとフォルダ・文字で命令する画面・VS Code など、この資料を読むのに要るパソコンの基本</td>
+<td>★★<br>50 分<br>（90 分）</td>
 </tr>
 <tr>
 <td>00</td>
-<td><a href="00_導入と全体像.html">00_導入と全体像.md</a></td>
-<td><strong>このアプリの全体像</strong>。何をするアプリか、だれがどのメニューを使えるか、49 の画面の 7 つのまとまり、1 つの操作が画面 → 裏側 → データの置き場と流れる様子、使っている道具、9 つの表（新しい形・2026-12-09）</td>
-<td style="text-align: center;">★★★</td>
+<td><a href="00_導入と全体像.html">このアプリの全体像</a></td>
+<td>何をするアプリで、だれが使い、どんな部分が組み合わさって動いているか</td>
+<td>★★★<br>80 分</td>
 </tr>
 <tr>
-<td>01</td>
-<td><a href="01_環境構築.html">01_環境構築.md</a></td>
-<td>VSCode・Git・Node.js・Python・PostgreSQLの導入、GitHubからのクローン、起動手順</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>02</td>
-<td><a href="02_Git_GitHub.html">02_Git_GitHub.md</a></td>
-<td>バージョン管理の基礎、毎日使うGitコマンド、GitHub運用</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>03</td>
-<td><a href="03_Web基礎_HTML_CSS.html">03_Web基礎_HTML_CSS.md</a></td>
-<td><strong>画面の骨組みと見た目（HTML と CSS）</strong>。札と名札、このアプリでは骨組みを .tsx の中に書くこと、見た目の決まりのファイル、F12 で確かめる方法（新しい形・2026-12-09）</td>
-<td style="text-align: center;">★★</td>
-</tr>
-<tr>
-<td>04</td>
-<td><a href="04_JavaScript_TypeScript.html">04_JavaScript_TypeScript.md</a></td>
-<td>JavaScript・TypeScriptの基礎、本アプリで多用する書き方</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>05</td>
-<td><a href="05_React_フロントエンド.html">05_React_フロントエンド.md</a></td>
-<td><strong>画面側のしくみ（React）</strong>。frontend フォルダの地図、住所と画面の対応（index.tsx）、画面の部品、決まった道具（use で始まる物）、窓口に頼む方法、工数入力の画面を通して読む、グラフ、よくある頼まれごと、組み立て（新しい形・2026-12-18）</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>06</td>
-<td><a href="06_Python基礎.html">06_Python基礎.md</a></td>
-<td><strong>裏側を書く言葉（Python）</strong>（新しい形）。字下げ・入れ物と値の種類・並び・場合分け・繰り返し・手順のまとまり・設計図・借りてくる・エラー・日付と時刻・Excel を、このアプリの本物のコードで</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>07</td>
-<td><a href="07_Django_バックエンド.html">07_Django_バックエンド.md</a></td>
-<td><strong>裏側のしくみ（Django）</strong>。裏側のフォルダの地図、頼みが通る 8 つの場所、住所と窓口の処理、本人の確かめと使ってよい範囲、人員の窓口を通して読む、形の変換係、操作履歴、裏で動く仕事（バックアップ）、全体の設定、よくある直し（新しい形・2026-12-18）</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>08</td>
-<td><a href="08_データベースとモデル.html">08_データベースとモデル.md</a></td>
-<td><strong>データのしまい方（表と列）</strong>。9 つの表と列、表どうしのつながり、工数を 288 の文字で持つ決まり、表の形を変える手順書（新しい形・2026-12-18）</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>09</td>
-<td><a href="09_運用_保守_デプロイ.html">09_運用_保守_デプロイ.md</a></td>
-<td><strong>毎日の運用・本番に出す・困った時</strong>。毎日・毎週・毎月・年度替わりの仕事、本番のつくり、自動の確かめと本番出し（GitHub Actions）、表の形を変える時、バックアップと戻し方、管理者のメニュー、動いた記録、困った時の流れ、秘密の値を変える時（新しい形・2026-12-18）</td>
-<td style="text-align: center;">★★★</td>
-</tr>
-<tr>
-<td>10</td>
-<td><a href="10_用語集.html">10_用語集.md</a></td>
-<td><strong>言葉の言いかえ表</strong>。この資料の「ふつうの言葉」と、周りで聞く言葉（API・データベース など）の対応、このアプリの仕事の言葉、道具の名前の読み方、逆引き（新しい形・2026-12-09）</td>
-<td style="text-align: center;">★★</td>
-</tr>
-<tr>
-<td>11</td>
-<td><a href="11_使用技術ライブラリ全カタログ.html">11_使用技術ライブラリ全カタログ.md</a></td>
-<td><strong>使っている部品の一覧</strong>。裏側の 10 個・画面側の 23 個を 1 つずつ、どのファイルで使っているか、版の読み方、版を上げる手順（pytz の件を動かして確かめた結果つき。新しい形・2026-12-09）</td>
-<td style="text-align: center;">★★</td>
-</tr>
-<tr>
-<td>12</td>
-<td><a href="12_テストの書き方と実行.html">12_テストの書き方と実行.md</a></td>
-<td>フロント(Vitest)・バック(Django)の自動テストの読み方・書き方・実行</td>
-<td style="text-align: center;">★★</td>
-</tr>
-<tr>
-<td>13</td>
-<td><a href="13_付録_出てくるコードとコマンドの一覧.html">13_付録_出てくるコードとコマンドの一覧.md</a></td>
-<td>00〜12 と 15 に出てくるコードの部品・コマンドを<strong>機能ごと</strong>に並べ、意味と初めて出てくる所を付けた一覧（「これ何だっけ？」をコードから引く）</td>
-<td style="text-align: center;">★★</td>
-</tr>
-<tr>
-<td>14</td>
-<td><a href="14_付録_逆引き_やりたいことからコードを探す.html">14_付録_逆引き_やりたいことからコードを探す.md</a></td>
-<td>「一覧をしぼり込みたい」「Excel に書き出したい」のような<strong>やりたいことから書き方を引く</strong>逆引き。本文に無い、合わせて覚えるとよいコードも</td>
-<td style="text-align: center;">★★</td>
-</tr>
-<tr>
-<td>15</td>
-<td><a href="15_直すべき所と直し方.html">15_直すべき所と直し方.md</a></td>
-<td>アプリ（2026 年 12 月 15 日の <code>master</code>（コミット <code>0f85f3c</code>））で、<strong>まだ直すべき所だけ</strong>（安全 S-6・S-9、不具合 B-16、整理 D-3・D-7・D-8・D-15・D-16）を、場所と「今／直した後」のコードつきで</td>
-<td style="text-align: center;">★★★</td>
+<td>001</td>
+<td><a href="001_フォルダとファイルの役割.html">フォルダとファイルの役割</a></td>
+<td>保管庫の中の、すべてのフォルダとファイルの役目。直したい時に開くファイルの探し方</td>
+<td>★★★<br>40 分</td>
 </tr>
 </tbody>
 </table>
-<hr>
-<h2 id="4-学習ロードマップ目安">4. 学習ロードマップ（目安）</h2>
-<p>完全初心者を想定した、無理のない進め方の目安です。<strong>焦らず、手を動かしながら</strong> 進めてください。</p>
-<h3 id="フェーズ1まず動かす12週間">フェーズ1：まず動かす（1〜2週間）</h3>
-<ol start="0">
-<li>まず <code>000</code>（引き継ぎ書）を読み、受け取る物をそろえる。パソコン操作に不安があれば、続けて <code>00a</code>（超入門）を読む</li>
-<li><code>00</code> を読んで全体像をつかむ（理解できなくてもOK、雰囲気をつかむ）</li>
-<li><code>01</code> を読みながら、自分のPCに開発環境を作る</li>
-<li><code>02</code> を読みながら、GitHubからコードを取得（クローン）できるようにする</li>
-<li>アプリをローカル（自分のPC）で起動して、画面を触ってみる</li>
-</ol>
-<blockquote>
-<p>✅ ゴール：自分のPCで <code>npm start</code> と <code>python manage.py runserver</code> を実行し、ブラウザでアプリが表示できる。</p>
-</blockquote>
-<h3 id="フェーズ2言語の基礎24週間">フェーズ2：言語の基礎（2〜4週間）</h3>
-<ol start="5">
-<li><code>03</code>（HTML/CSS）→ <code>04</code>（JS/TS）→ <code>06</code>（Python）を読む</li>
-<li>実際のコードを開いて「これはあの文法だな」と照らし合わせる</li>
-</ol>
-<blockquote>
-<p>✅ ゴール：本アプリのコードを開いたとき、「何が書いてあるか雰囲気が読める」。</p>
-</blockquote>
-<h3 id="フェーズ3フレームワークと本アプリの構造36週間">フェーズ3：フレームワークと本アプリの構造（3〜6週間）</h3>
-<ol start="7">
-<li><code>05</code>（React）と <code>07</code>（Django）を読む</li>
-<li><code>08</code>（データベース・モデル）でデータ構造を理解する</li>
-<li>小さな修正（文言の変更など）を試してみる</li>
-</ol>
-<blockquote>
-<p>✅ ゴール：「この画面のこの文字を変えたい」を自力で実現できる。</p>
-</blockquote>
-<h3 id="フェーズ4運用保守継続">フェーズ4：運用・保守(継続)</h3>
-<ol start="10">
-<li><code>09</code> を読み、バックアップ・復元・デプロイを実際に練習する</li>
-<li><code>15</code> の「🔴 すぐ」の物から、作業用のブランチで 1 つずつ直す</li>
-</ol>
-<blockquote>
-<p>✅ ゴール：本番環境を壊さずに、運用作業とリリースができる。</p>
-</blockquote>
-<hr>
-<h2 id="5-この資料の使い方のコツ">5. この資料の使い方のコツ</h2>
-<ul>
-<li><strong>分からない単語はすぐ調べる</strong>：まず <code>10_用語集</code> 、なければ検索（「○○ とは」で調べると初心者向け解説が出ます）。</li>
-<li><strong>コードは写経する</strong>：読むだけでなく、自分で打ち込むと身につきます。</li>
-<li><strong>壊しても大丈夫な環境で練習する</strong>：ローカル環境やテスト用データで試し、いきなり本番を触らない（理由は <code>09</code> で説明）。</li>
-<li><strong>エラーは敵ではない</strong>：エラーメッセージは「どこが悪いか」を教えてくれる味方です。メッセージをそのまま検索しましょう。</li>
-</ul>
-<hr>
-<h2 id="6-pdf版web版とコードのコピーのしかた">6. PDF版・Web版と、コードのコピーのしかた</h2>
-<p>各 <code>.md</code>（マークダウン）ファイルは、次の 2 つの形でも読めます。</p>
+</div>
+<h3 id="42-手元で動かす巻">4.2 手元で動かす巻</h3>
+<div class="volmap">
+<table>
+<thead>
+<tr>
+<th>巻</th>
+<th>題</th>
+<th>何が分かるか</th>
+<th>目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>01</td>
+<td><a href="01_環境構築.html">自分のパソコンで動かす</a></td>
+<td>道具の入れ方、保管庫の写しの作り方、秘密の設定（<code>.env</code>）、データの置き場の作り方、アプリの立ち上げ方、Git に名前を教える、うまくいかない時</td>
+<td>★★★<br>40 分<br>（2〜3 時間）</td>
+</tr>
+<tr>
+<td>02</td>
+<td><a href="02_Git_GitHub.html">変更の記録と共有（Git と GitHub）</a></td>
+<td>記録する・送る・取ってくる、作業用の枝、取り込みのお願い、食い違いの直し方、前に戻す方法。練習用の保管庫で実際に打ちながら覚える</td>
+<td>★★★<br>80 分<br>（150 分）</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="43-画面側を読む巻">4.3 画面側を読む巻</h3>
+<div class="volmap">
+<table>
+<thead>
+<tr>
+<th>巻</th>
+<th>題</th>
+<th>何が分かるか</th>
+<th>目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>03</td>
+<td><a href="03_Web基礎_HTML_CSS.html">画面の骨組みと見た目（HTML と CSS）</a></td>
+<td>画面が出るまでの流れ、骨組みと見た目の決まりの読み方、文字・色・幅の小さな直し</td>
+<td>★★<br>70 分</td>
+</tr>
+<tr>
+<td>04</td>
+<td><a href="04_JavaScript_TypeScript.html">画面を動かす言葉（JavaScript と TypeScript）</a></td>
+<td>入れ物・場合分け・繰り返し・窓口に頼んで返事を待つ書き方・値の種類の札</td>
+<td>★★<br>90 分</td>
+</tr>
+<tr>
+<td>05</td>
+<td><a href="05_React_フロントエンド.html">画面側のしくみ（React）</a></td>
+<td>画面の部品・画面が覚えている値・行き先の表・窓口とのやり取り・組み立て</td>
+<td>★★★<br>120 分</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="44-裏側を読む巻">4.4 裏側を読む巻</h3>
+<div class="volmap">
+<table>
+<thead>
+<tr>
+<th>巻</th>
+<th>題</th>
+<th>何が分かるか</th>
+<th>目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>06</td>
+<td><a href="06_Python基礎.html">裏側を書く言葉（Python）</a></td>
+<td>裏側のコードを読んで小さく直すための、Python の読み方</td>
+<td>★★<br>90 分</td>
+</tr>
+<tr>
+<td>07</td>
+<td><a href="07_Django_バックエンド.html">裏側のしくみ（Django）</a></td>
+<td>画面からの頼みが、裏側のどこを通り、どこで確かめられ、どこにしまわれるか</td>
+<td>★★★<br>120 分</td>
+</tr>
+<tr>
+<td>08</td>
+<td><a href="08_データベースとモデル.html">データのしまい方（表と列）</a></td>
+<td>9 つの表の形、表の形を変える手順、中身ののぞき方</td>
+<td>★★★<br>90 分</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="45-運用と直しの巻">4.5 運用と直しの巻</h3>
+<div class="volmap">
+<table>
+<thead>
+<tr>
+<th>巻</th>
+<th>題</th>
+<th>何が分かるか</th>
+<th>目安</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>09</td>
+<td><a href="09_運用_保守_デプロイ.html">毎日の運用・本番に出す・困った時</a></td>
+<td>毎日・毎月の仕事、本番に出す流れ、バックアップと戻し方、困った時に見る所</td>
+<td>★★★<br>120 分</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="12_テストの書き方と実行.html">自動の確かめ（テスト）</a></td>
+<td>自動の確かめの流し方・読み方・足し方。裏側 350 個・画面側 534 個。時々落ちる確かめ</td>
+<td>★★<br>80 分<br>（120 分）</td>
+</tr>
+<tr>
+<td>15</td>
+<td><a href="15_直すべき所と直し方.html">直すべき所と直し方</a></td>
+<td>まだ直すべき所（安全・不具合・整理）の場所と、「今」と「直した後」のコード、直す順番。10 項目</td>
+<td>★★★<br>60 分</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id="46-引く巻">4.6 引く巻</h3>
+<p>困った時や、言葉・書き方を探す時に開く巻です。初めから読む必要はありません。</p>
+<div class="volmap">
+<table>
+<thead>
+<tr>
+<th>巻</th>
+<th>題</th>
+<th>何が分かるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td><a href="10_用語集.html">言葉の言いかえ表</a></td>
+<td>この資料の「ふつうの言葉」と、周りで聞く言葉の対応</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="11_使用技術ライブラリ全カタログ.html">使っている部品の一覧</a></td>
+<td>アプリが借りて使っている部品と、その版の上げ方</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="13_付録_出てくるコードとコマンドの一覧.html">出てくるコードと命令の一覧</a></td>
+<td>全巻に出てくるコードと命令の意味と、初めて出てくる所</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="14_付録_逆引き_やりたいことからコードを探す.html">やりたいことから探す</a></td>
+<td>「〇〇を変えたい」から、開くファイルと直し方を探す</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id="5-資料の読み方">5. 資料の読み方</h2>
+<h3 id="51-pdf-と-web-版">5.1 PDF と Web 版</h3>
+<p>どの巻も、3 つの形があります。中身は同じです。</p>
 <table>
 <thead>
 <tr>
@@ -454,36 +569,134 @@ li, tr { page-break-inside: avoid; }
 </thead>
 <tbody>
 <tr>
-<td><strong>PDF版</strong></td>
-<td><code>kosu/pdf/</code></td>
-<td>VS Code・Adobe Acrobat・ブラウザーで読む／紙に印刷する</td>
+<td>元の文</td>
+<td><code>kosu/&lt;巻&gt;.md</code></td>
+<td>資料を直す時に開く</td>
 </tr>
 <tr>
-<td><strong>Web版（HTML版）</strong></td>
-<td><code>kosu/html/</code>（入口は <code>index.html</code>）。インターネット上の <code>https://oltotlo79-rgb.github.io/education/kosu/html/</code> にも同じ物があります</td>
-<td>ブラウザーで読む。コードの「コピー」ボタンで、字下げもそのままコピーできる</td>
+<td>PDF</td>
+<td><code>kosu/pdf/</code></td>
+<td>VS Code・Adobe Acrobat・ブラウザで読む。紙に刷る</td>
+</tr>
+<tr>
+<td>Web 版</td>
+<td><code>kosu/html/</code>（入口は <code>index.html</code>）。インターネットの <code>https://oltotlo79-rgb.github.io/education/kosu/html/</code> にも同じ物がある</td>
+<td>ブラウザで読む。コードの「コピー」ボタンが使える</td>
 </tr>
 </tbody>
 </table>
-<p><strong>コードのコピーのしかた（見ている物ごとに違います）:</strong></p>
+<h3 id="52-コードの写し方">5.2 コードの写し方</h3>
+<p>見ている物によって、写し方が違います。</p>
+<table>
+<thead>
+<tr>
+<th>見ている物</th>
+<th>写し方</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web 版</td>
+<td>コードの枠の右上の「コピー」を押す</td>
+</tr>
+<tr>
+<td>PDF を VS Code で</td>
+<td>枠の 1 行目の最初の字から、最後の行の最後の字までを、マウスでなぞって選び、<kbd>Ctrl</kbd> + <kbd>C</kbd>。枠の上にオレンジの字で注意が出ている枠だけは、右上の「コピー」を使う</td>
+</tr>
+<tr>
+<td>PDF を Adobe Acrobat で</td>
+<td>枠の右上の青い「コピー」を押す。窓が開き、コードが選ばれた状態になっているので、<kbd>Ctrl</kbd> + <kbd>C</kbd> を押して、窓を閉じる。なぞって写さない（字下げが消える）</td>
+</tr>
+<tr>
+<td>PDF を Chrome・Edge で</td>
+<td>枠の右上の「コピー」を押すと、Web 版の同じ所が開くので、そこで「コピー」を押す。なぞって写さない（字下げが崩れる）</td>
+</tr>
+</tbody>
+</table>
+<div class="box warn">
+<p>Python のコードは、行の頭の空白（字下げ）が崩れると動きません。写した後は、字下げが元のとおりか見てください。</p>
+</div>
+<h3 id="53-色の付いた箱の見方">5.3 色の付いた箱の見方</h3>
+<p>本文の中の、色の付いた箱には、意味があります。</p>
+<div class="box point">
+<p><strong>ポイント（青）:</strong> その節で、いちばん大事なこと。</p>
+</div>
+<div class="box tip">
+<p><strong>コツ（緑）:</strong> 知っていると楽になること。</p>
+</div>
+<div class="box warn">
+<p><strong>注意（黄）:</strong> 間違えやすい所。</p>
+</div>
+<div class="box danger">
+<p><strong>危ない（赤）:</strong> 本番のデータが消える・本番が止まる操作。押す前に、必ずバックアップを取る。</p>
+</div>
+<div class="box memo">
+<p><strong>補足（灰）:</strong> 読み飛ばしてよい、細かい話。</p>
+</div>
+<p>このほかに、たとえ話（紫）・やってみよう（青緑）・確かめ（白）・言葉の意味（白）の箱があります。コードの枠のすぐ下の表は、そのコードの大事な行の意味を、ふつうの言葉で書いた物です。</p>
+<h2 id="6-困った時">6. 困った時</h2>
+<table>
+<thead>
+<tr>
+<th>困ったこと</th>
+<th>見る所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>何から手を付ければよいか分からない</td>
+<td><a href="000_引き継ぎ書_最初に読む.html">000 巻「引き継ぎ書」</a> の最初の 1 か月</td>
+</tr>
+<tr>
+<td>現場の人から頼まれごとをされた</td>
+<td>000 巻のよくある頼まれごと、<a href="14_付録_逆引き_やりたいことからコードを探す.html">14 巻「やりたいことから探す」</a></td>
+</tr>
+<tr>
+<td>画面が動かない・エラーが出る</td>
+<td><a href="09_運用_保守_デプロイ.html">09 巻</a> の「困った時」</td>
+</tr>
+<tr>
+<td>手元でアプリが立ち上がらない</td>
+<td><a href="01_環境構築.html">01 巻</a> の「うまくいかない時」</td>
+</tr>
+<tr>
+<td>分からない言葉が出てきた</td>
+<td><a href="10_用語集.html">10 巻「言葉の言いかえ表」</a></td>
+</tr>
+<tr>
+<td>コードの書き方の意味が分からない</td>
+<td><a href="13_付録_出てくるコードとコマンドの一覧.html">13 巻「出てくるコードと命令の一覧」</a></td>
+</tr>
+<tr>
+<td>前に聞いた質問と答えを探したい</td>
+<td>アプリの「問い合わせ」の画面</td>
+</tr>
+</tbody>
+</table>
+<p>それでも分からない時は、前任者か、社内の IT の担当の人に相談してください。前任者に確かめておくことは、000 巻にまとめてあります。</p>
+<h2 id="7-この資料を直す時">7. この資料を直す時</h2>
+<p>アプリが新しくなった時や、資料に間違いを見つけた時は、資料も直します。</p>
+<div class="steps">
+<ol>
+<li>書き方の決まり（言葉・形・図・事実の確かめ方）は、<code>kosu/_handoff/STYLE.md</code> にあります。直す前に読みます</li>
+<li>巻の元の文（<code>.md</code>）を直し、<code>kosu/_tools/</code> の道具で、目次を作り直して、確かめます</li>
+<li><code>_build_pdfs.py</code> で、Web 版と PDF を作り直します</li>
+</ol>
+</div>
+<p>くわしい手順は、<a href="09_運用_保守_デプロイ.html#12-この資料の作り直し方">09 巻の「この資料の作り直し方」</a> にあります。10 巻（言いかえ表）と 13 巻（コードと命令の一覧）は、道具で作る巻なので、手で直さずに作り直します。</p>
+<div class="summary">
+<p>この入口のまとめ</p>
 <ul>
-<li><strong>PDF を VS Code で見ている時:</strong> コードの枠の 1 行目の最初の文字の上から、最後の行の最後の文字の上までをマウスでなぞって選び、<code>Ctrl</code> ＋ <code>C</code> を押します。字下げ（行の先頭の空白）もそのままコピーできます（枠の上にオレンジの字で「なぞってコピーすると…」と書いてある枠だけは、次の「コピー」を使います）。</li>
-<li><strong>PDF を Adobe Acrobat（Acrobat Reader）で見ている時:</strong> 枠の右上の青い「コピー」を押します。Acrobat の中に窓が開き、コードが全部青く選ばれているので、そのまま <code>Ctrl</code> ＋ <code>C</code> を押して、窓は「閉じる」で閉じます（窓の下の赤い字「警告 : JavaScript ウィンドウ」は、PDF の中のボタンから開いた窓だという印で、エラーではありません）。Acrobat では、なぞってコピーしません（字下げと空の行が消えます）。</li>
-<li><strong>PDF を Chrome や Edge で見ている時:</strong> 枠の右上の青い「コピー」を押すと、Web 版のその場所が開きます。そこで「コピー」ボタンを押します。Chrome や Edge の PDF では、なぞってコピーしないでください（字下げが縮まり、空の行が消えます。Python は字下げが崩れると動きません）。</li>
-<li><strong>Web 版を見ている時:</strong> 枠の右上の「コピー」ボタンを押すだけです。</li>
+<li>この資料は、プログラミングを知らない人が、業務工数システムを引き継ぐための物。ふつうの言葉で書いてある</li>
+<li>アプリの 2026 年 12 月 15 日の版（<code>0f85f3c</code>）に合わせてある</li>
+<li>最初は 000 → 00a → 00 → 001 → 01 → 02 の順に読み、手元でアプリを動かす</li>
+<li>その後は、仕事に合わせて、画面側・裏側・運用の巻を読む</li>
+<li><code>master</code> に入れた物は、そのまま本番に出る。直す時は作業用の枝から</li>
+<li>困った時は、09 巻・14 巻・15 巻と、言いかえ表（10 巻）を引く</li>
 </ul>
-<blockquote>
-<p><strong>初めて出てきた言葉・書き方の説明（「初出の解説」）:</strong> コードの枠の下の、色の付いた箱は、その巻で初めて出てきた関数・書き方・記号などを、短く説明した物です。あとで探したい時は、巻末の「13_付録_出てくるコードとコマンドの一覧」（コードから意味を引く）と「14_付録_逆引き_やりたいことからコードを探す」（やりたいことから書き方を引く）を使います。</p>
-</blockquote>
-<p>PDF・Web版を作り直す手順は「<a href="09_運用_保守_デプロイ.html">09_運用_保守_デプロイ.md</a>」の §17.2 にあります。</p>
-<hr>
-<h2 id="7-困ったときの連絡先情報源">7. 困ったときの連絡先・情報源</h2>
-<ul>
-<li>「<a href="000_引き継ぎ書_最初に読む.html">000_引き継ぎ書_最初に読む</a>」の §9（よくある依頼）と §10（前任者に確かめること）を見ます。</li>
-<li>アプリ内の「問い合わせ」機能（<code>InquirPage</code>）で、過去の質問・回答が確認できます。</li>
-<li>コードの全体方針は、プロジェクト直下の <code>CLAUDE.md</code> にも記載があります。</li>
-<li>それでも解決しない場合は、前任者・社内のIT担当者に相談してください。</li>
-</ul>
-<p>それでは、「<a href="00_導入と全体像.html">00_導入と全体像.md</a>」から始めましょう。</p>
+</div>
+<div class="nextnav">
+<p><a href="000_引き継ぎ書_最初に読む.html">000 巻 引き継ぎ書 →</a></p>
+</div>
 </body>
 </html>
