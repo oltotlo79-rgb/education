@@ -1,0 +1,4 @@
+
+thread 'tokio-rt-worker' (36124) panicked at src\bin\e10_nocookies.rs:30:17:
+attempted to access cookies, but the cookie layer is not installed; install it on the router builder with `.layer(CookieLayer::new())`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

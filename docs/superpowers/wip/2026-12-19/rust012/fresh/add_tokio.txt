@@ -1,0 +1,29 @@
+    Updating crates.io index
+      Adding tokio =1.54.2 to dependencies
+             Features:
+             + macros
+             + rt
+             + rt-multi-thread
+             + tokio-macros
+             - bytes
+             - fs
+             - full
+             - io-std
+             - io-uring
+             - io-util
+             - libc
+             - mio
+             - net
+             - parking_lot
+             - process
+             - schedule-latency
+             - signal
+             - signal-hook-registry
+             - socket2
+             - sync
+             - taskdump
+             - test-util
+             - time
+             - tracing
+             - windows-sys
+exit=0

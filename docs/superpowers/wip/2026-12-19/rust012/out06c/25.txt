@@ -1,0 +1,3 @@
+GET / -> 200 OK（517.2µs）
+GET /settings -> 200 OK（139.1µs）
+GET /settings/profile -> 200 OK（125.2µs）

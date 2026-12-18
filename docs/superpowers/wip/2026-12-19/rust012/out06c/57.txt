@@ -1,0 +1,24 @@
+   Compiling web_lab v0.1.0 (...\web_lab)
+error[E0277]: the trait bound `MemoForm: serde::de::DeserializeOwned` is not satisfied
+  --> src\bin\e06_noderive.rs:14:39
+   |
+14 | async fn create(cx: &Cx, Form(input): Form<MemoForm>) -> Result<impl View> {
+   |                                       ^^^^ unsatisfied trait bound
+   |
+help: the trait `for<'de> topcoat::internal::serde::Deserialize<'de>` is not implemented for `MemoForm`
+  --> src\bin\e06_noderive.rs:9:1
+   |
+ 9 | struct MemoForm {
+   | ^^^^^^^^^^^^^^^
+   = help: the following other types implement trait `topcoat::internal::serde::Deserialize<'de>`:
+             &'a [u8]
+             &'a std::path::Path
+             &'a str
+             ()
+             (T,)
+             (T0, T1)
+             (T0, T1, T2)
+             (T0, T1, T2, T3)
+           and 185 others
+   = note: required for `MemoForm` to implement `topcoat::internal::serde::de::DeserializeOwned`
+   = note: required for `Form<MemoForm>` to implement `FromRequest`

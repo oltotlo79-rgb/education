@@ -1,0 +1,19 @@
+    Updating crates.io index
+      Adding topcoat =0.12.1 to dependencies
+             Features:
+             + asset
+             + compression
+             + cookie
+             + discover
+             + font
+             + icon
+             + metadata
+             + router
+             + runtime
+             + serve
+             + session
+             + view
+             23 deactivated features
+    Updating crates.io index
+     Locking 205 packages to highest Rust 1.100.1 compatible versions
+      Adding generic-array v0.14.7 (available: v0.14.9)

@@ -1,0 +1,4 @@
+
+thread 'tokio-rt-worker' (36720) panicked at ...\attribute.rs:68:28:
+failed to resolve asset Asset { id: AssetId(7709682176768093194) } in the asset catalog
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

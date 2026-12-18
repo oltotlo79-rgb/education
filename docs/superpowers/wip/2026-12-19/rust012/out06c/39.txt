@@ -1,0 +1,21 @@
+   Compiling web_lab v0.1.0 (...\web_lab)
+error[E0277]: the trait bound `&NoteId: topcoat::view::internal::NodeClassify` is not satisfied
+  --> src\bin\e04_display.rs:57:36
+   |
+57 |             Ok(view! { <h1>"ノート " (id) " 番"</h1> })
+   |                -----------------------^^--------------
+   |                |                      |
+   |                |                      the trait `NodeViewParts` is not implemented for `&NoteId`
+   |                required by a bound introduced by this call
+   |
+   = help: the following other types implement trait `NodeViewParts`:
+             &&'b T
+             &bool
+             &char
+             &f32
+             &f64
+             &i128
+             &i16
+             &i32
+           and 57 others
+   = note: required for `&NoteId` to implement `topcoat::view::internal::NodeClassify`

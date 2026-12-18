@@ -1,0 +1,4 @@
+
+thread 'main' (18504) panicked at C:\Users\oltot\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\topcoat-cli-0.12.1\src\dev\broadcast_server.rs:98:5:
+failed to bind dev server port (59039-59139)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

@@ -1,0 +1,4 @@
+
+thread 'main' (12916) panicked at src\bin\e03_conflict.rs:31:35:
+duplicate route registered for `GET /about`
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

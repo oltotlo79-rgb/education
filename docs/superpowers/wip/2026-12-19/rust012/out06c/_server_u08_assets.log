@@ -1,0 +1,4 @@
+
+thread 'tokio-rt-worker' (29748) panicked at C:\Users\oltot\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\topcoat-view-0.12.1\src\html\attribute.rs:68:28:
+failed to resolve asset Asset { id: AssetId(10617859247468879552) } in the asset catalog
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace

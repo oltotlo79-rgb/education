@@ -1,0 +1,20 @@
+   Compiling web_lab v0.1.0 (...\web_lab)
+error[E0277]: the trait bound `Cart: SignalValue` is not satisfied
+   --> src\bin\e09_struct.rs:18:16
+    |
+ 18 |     let cart = signal(cx, || Cart { items: 0 });
+    |                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ unsatisfied trait bound
+    |
+help: the trait `Surrogated` is not implemented for `Cart`
+   --> src\bin\e09_struct.rs:12:1
+    |
+ 12 | struct Cart {
+    | ^^^^^^^^^^^
+    = help: the following other types implement trait `Surrogated`:
+              &'__lifetime Option<T>
+              &'__lifetime Result<T, E>
+              &'__lifetime Signal<T>
+              &'__lifetime Vec<T>
+              &'__lifetime [T; N]
+              &'__lifetime [T]
+              &'__lifetime bool

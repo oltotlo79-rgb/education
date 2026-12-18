@@ -1,0 +1,8 @@
+### topcoat asset bundle --bin e08_typo
+build failed
+
+error: cannot find the file `...\web_lab\assets\sitee.css`
+  --> src\bin\e08_typo.rs:13:32
+   |
+13 | const SITE_CSS: Asset = asset!("assets/sitee.css");
+   |                                ^^^^^^^^^^^^^^^^^^

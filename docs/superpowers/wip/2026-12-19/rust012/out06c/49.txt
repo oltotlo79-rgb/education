@@ -1,0 +1,23 @@
+   Compiling web_lab v0.1.0 (...\web_lab)
+error[E0382]: use of moved value: `title`
+  --> src\bin\e05_moved.rs:13:8
+   |
+11 |       let title = String::from("買い物メモ");
+   |           ----- move occurs because `title` has type `std::string::String`, which does not implement the `Copy` trait
+12 |       let header = view! { <h1>(title)</h1> };
+   |                    --------------------------
+   |                    |            |
+   |                    |            variable moved due to use in coroutine
+   |                    value moved here
+13 |       Ok(view! {
+   |  ________^
+14 | |         (header)
+15 | |         <p>"タイトルは " (title.len()) " バイトです"</p>
+   | |                           ----- use occurs due to use in coroutine
+16 | |     })
+   | |_____^ value used here after move
+   |
+   = note: this error originates in the macro `view` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+For more information about this error, try `rustc --explain E0382`.
+error: could not compile `web_lab` (bin "e05_moved") due to 1 previous error

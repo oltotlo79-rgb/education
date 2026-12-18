@@ -1,0 +1,2 @@
+### curl.exe -s http://127.0.0.1:3000/
+<p>使っている DB: file:replica.db</p>

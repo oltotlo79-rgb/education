@@ -1,0 +1,1 @@
+bundled assets into ...\web_lab\target\debug\assets

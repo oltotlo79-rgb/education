@@ -1,0 +1,224 @@
+[1] 386 text ← L379: curl.exe -i "http://127.0.0.1:3000/hello?name=ada" | curl.exe -i -d "title=shopping&body=milk" http://127.0.0.1:3000/notes
+     HTTP/1.1 200 OK
+[2] 394 text ← L379: curl.exe -i "http://127.0.0.1:3000/hello?name=ada" | curl.exe -i -d "title=shopping&body=milk" http://127.0.0.1:3000/notes
+     HTTP/1.1 200 OK
+[3] 404 text ← L379: curl.exe -i "http://127.0.0.1:3000/hello?name=ada" | curl.exe -i -d "title=shopping&body=milk" http://127.0.0.1:3000/notes
+     http://127.0.0.1:3000 で待っています（Ctrl+C で終了）
+[4] 595 text ← L589: cargo run --bin u01_status
+     ### curl.exe -i http://127.0.0.1:3000/
+[5] 659 text ← L589: cargo run --bin u01_status
+     http://127.0.0.1:3000 で待っています（Ctrl+C で終了）
+[6] 776 text ← L772: curl.exe -i http://127.0.0.1:3000/
+     HTTP/1.1 200 OK
+[7] 796 text ← L792: curl.exe -i http://127.0.0.1:3000/
+     curl: (7) Failed to connect to 127.0.0.1:3000 after 2029 ms: Could not connect to server
+[8] 848 text ← L792: curl.exe -i http://127.0.0.1:3000/
+     *   Trying 127.0.0.1:3000...
+[9] 888 text ← L884: cargo run --bin u01_q1
+     ### curl.exe -i http://127.0.0.1:3000/health
+[10] 1028 text ← L1018: cargo new web_lab | cd web_lab | Set-Content rust-toolchain.toml "[toolchain]`nchannel = `"1.99.1`"" | cargo add topcoat@=0.11.0 | cargo add tokio@=1.
+         Updating crates.io index
+[11] 1127 text ← L1121: cargo run --bin web_lab
+        Compiling web_lab v0.1.0 (...\web_lab)
+[12] 1140 text ← L1134: curl.exe -i http://127.0.0.1:3000/
+     HTTP/1.1 200 OK
+[13] 1182 text ← L1174: curl.exe -i http://127.0.0.1:3000/nothing | curl.exe -i -X POST http://127.0.0.1:3000/ | curl.exe -I http://127.0.0.1:3000/
+     ### curl.exe -i http://127.0.0.1:3000/nothing
+[14] 1309 text ← L1303: cargo run --bin u02_serve
+     http://127.0.0.1:3000 で待っています（Ctrl+C で止めます）
+[15] 1315 text ← L1303: cargo run --bin u02_serve
+     Error: Os { code: 10048, kind: AddrInUse, message: "通常、各ソケット アドレスに対してプロトコル、ネットワーク アドレス、またはポートのどれか 1 つのみを使用できます
+[16] 1338 text ← L1334: cargo build
+        Compiling web_lab v0.1.0 (...\web_lab)
+[17] 1369 text ← L1365: cargo build
+        Compiling web_lab v0.1.0 (...\web_lab)
+[18] 1408 text ← L1403: $env:PORT = "abc" | cargo run --bin web_lab
+     
+[19] 1426 text ← L1422: cargo run
+     error: `cargo run` could not determine which binary to run. Use the `--bin` option to specify a binary, or the
+[20] 1544 text ← L1540: cargo run --bin u02_q1
+     ### curl.exe -i http://127.0.0.1:3000/about
+[21] 1568 text ← L1561: $env:PORT = "3001" | cargo run --bin web_lab
+     ### curl.exe -s -o NUL -w "%{http_code}" http://127.0.0.1:3001/
+[22] 1593 text ← L1581: curl.exe -i --compressed http://127.0.0.1:3000/about
+     HTTP/1.1 200 OK
+[23] 1841 text ← L1832: curl.exe -i http://127.0.0.1:3000/ | curl.exe -i http://127.0.0.1:3000/about | curl.exe -i http://127.0.0.1:3000/blog-posts | curl.exe -i http://127.0
+     ### curl.exe -i http://127.0.0.1:3000/
+[24] 2021 text ← L2015: cargo run --bin u03_nested
+     ### /
+[25] 2053 text ← L2015: cargo run --bin u03_nested
+     GET / -> 200 OK（321.8µs）
+[26] 2110 text ← L2015: cargo run --bin u03_nested
+     
+[27] 2167 text ← L2155: cargo build --bin e03_href
+        Compiling web_lab v0.1.0 (...\web_lab)
+[28] 2204 text ← L2155: cargo build --bin e03_href
+        Compiling web_lab v0.1.0 (...\web_lab)
+[29] 2220 text ← L2155: cargo build --bin e03_href
+     ### curl.exe -i http://127.0.0.1:3000/
+[30] 2317 text ← L2313: cargo run --bin u03_q1
+     ### curl.exe -i http://127.0.0.1:3000/contact
+[31] 2333 text ← L2313: cargo run --bin u03_q1
+     ### curl.exe -i http://127.0.0.1:3000/about/
+[32] 2356 text ← L2313: cargo run --bin u03_q1
+     ### curl.exe -I http://127.0.0.1:3000/api/health
+[33] 2629 text ← L2620: curl.exe -i "http://127.0.0.1:3000/notes" | curl.exe -i "http://127.0.0.1:3000/notes?q=rust&page=2" | curl.exe -i "http://127.0.0.1:3000/notes/7" | cu
+     ### curl.exe -i "http://127.0.0.1:3000/notes"
+[34] 2697 text ← L2685: curl.exe -i -A "RustNote-test/1.0" http://127.0.0.1:3000/whoami
+     ### curl.exe -i -A "RustNote-test/1.0" http://127.0.0.1:3000/whoami
+[35] 2716 text ← L2710: curl.exe -i "http://127.0.0.1:3000/notes?page=abc" | curl.exe -i "http://127.0.0.1:3000/notes?page=" | curl.exe -i "http://127.0.0.1:3000/notes/abc"
+     ### curl.exe -i "http://127.0.0.1:3000/notes?page=abc"
+[36] 2831 text ← L2827: cargo run --bin u04_noteid
+     ### curl.exe -i http://127.0.0.1:3000/notes/7
+[37] 2907 text ← L2827: cargo run --bin u04_noteid
+     ### curl.exe -i "http://127.0.0.1:3000/notes"
+[38] 2940 text ← L2827: cargo run --bin u04_noteid
+        Compiling web_lab v0.1.0 (...\web_lab)
+[39] 2968 text ← L2827: cargo run --bin u04_noteid
+        Compiling web_lab v0.1.0 (...\web_lab)
+[40] 3058 text ← L2827: cargo run --bin u04_noteid
+     ### curl.exe -i "http://127.0.0.1:3000/notes?q=a+b%26c"
+[41] 3072 text ← L2827: cargo run --bin u04_noteid
+     ### curl.exe -i "http://127.0.0.1:3000/users/a%2Fb"
+[42] 3105 text ← L2827: cargo run --bin u04_noteid
+     ### curl.exe -i "http://127.0.0.1:3000/notes/0"
+[43] 3366 text ← L3359: cargo run --bin u05_view | curl.exe -s http://127.0.0.1:3000/
+     ### curl.exe -s "http://127.0.0.1:3000/"
+[44] 3472 text ← L3467: cargo run --bin u05_escape | curl.exe -s http://127.0.0.1:3000/
+     ### curl.exe -s "http://127.0.0.1:3000/"
+[45] 3487 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+     ### curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok"
+[46] 3504 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+     
+[47] 3543 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+        Compiling web_lab v0.1.0 (...\web_lab)
+[48] 3584 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+        Compiling web_lab v0.1.0 (...\web_lab)
+[49] 3625 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+        Compiling web_lab v0.1.0 (...\web_lab)
+[50] 3723 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+     ### curl.exe -s "http://127.0.0.1:3000/"
+[51] 3732 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+     ### curl.exe -s "http://127.0.0.1:3000/"
+[52] 3792 text ← L3482: curl.exe -i "http://127.0.0.1:3000/name?attr=data-ok" | curl.exe -i "http://127.0.0.1:3000/name?attr=onclick%3Dalert(1)%20x"
+     ### curl.exe -s "http://127.0.0.1:3000/"
+[53] 4017 text ← L4010: curl.exe -i -d "title=%E8%B2%B7%E3%81%84%E7%89%A9" http://127.0.0.1:3000/ | curl.exe -s http://127.0.0.1:3000/
+     ### curl.exe -i -d "title=%E8%B2%B7%E3%81%84%E7%89%A9" http://127.0.0.1:3000/
+[54] 4051 text ← L4047: curl.exe -i -d "title=++" http://127.0.0.1:3000/
+     ### curl.exe -i -d "title=++" http://127.0.0.1:3000/
+[55] 4158 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+     ### curl.exe -i http://127.0.0.1:3000/api/memos
+[56] 4198 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+     ### curl.exe -i -H "Content-Type: application/json" --data-binary "@empty.json" http://127.0.0.1:3000/api/memo
+[57] 4246 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+        Compiling web_lab v0.1.0 (...\web_lab)
+[58] 4288 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+        Compiling web_lab v0.1.0 (...\web_lab)
+[59] 4354 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+        Compiling web_lab v0.1.0 (...\web_lab)
+[60] 4451 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+     ### curl.exe -i -L -d "title=%E6%9C%AC" http://127.0.0.1:3000/
+[61] 4469 text ← L4149: Set-Content memo.json '{"title":"milk"}' -Encoding ascii | curl.exe -i http://127.0.0.1:3000/api/memos | curl.exe -i -H "Content-Type: application/jso
+     ### curl.exe -i -d "title=milk" http://127.0.0.1:3000/api/memos
+[62] 4490 text ← L4485: Set-Content big.json ('{"title":"' + ('a' * 3145728) + '"}') -Encoding ascii | curl.exe -i -H "Content-Type: application/json" --data-binary "@big.jso
+     ### curl.exe -i -H "Content-Type: application/json" --data-binary "@big.json" http://127.0.0.1:3000/api/memos
+[63] 4692 text ← L4684: cargo run --bin u07_context
+     ### curl.exe -s http://127.0.0.1:3000/
+[64] 4819 text ← L4813: cargo run --bin u07_memo
+     ### curl.exe -s -w " （%{time_total} 秒）" http://127.0.0.1:3000/
+[65] 4828 text ← L4813: cargo run --bin u07_memo
+     http://127.0.0.1:3000 で待っています
+[66] 4874 text ← L4813: cargo run --bin u07_memo
+     ### curl.exe -i http://127.0.0.1:3000/
+[67] 4884 text ← L4813: cargo run --bin u07_memo
+     
+[68] 4917 text ← L4813: cargo run --bin u07_memo
+     
+[69] 4948 text ← L4813: cargo run --bin u07_memo
+        Compiling web_lab v0.1.0 (...\web_lab)
+[70] 5032 text ← L4813: cargo run --bin u07_memo
+     ### curl.exe -s -w " （%{time_total} 秒）" http://127.0.0.1:3000/
+[71] 5039 text ← L4813: cargo run --bin u07_memo
+     http://127.0.0.1:3000 で待っています
+[72] 5122 text ← L5118: cargo run --bin u07_q2
+     Banner なし: <h1>トップ</h1>
+[73] 5143 text ← L5118: cargo run --bin u07_q2
+     ### curl.exe -i -d "title=milk" http://127.0.0.1:3000/
+[74] 5344 text ← L5332: topcoat asset bundle --bin u08_assets
+     bundled assets into ...\web_lab\target\debug\assets
+[75] 5353 text ← L5348: Get-ChildItem target\debug\assets -Name | Get-Content target\debug\assets\manifest.toml
+     manifest.toml
+[76] 5386 text ← L5382: cargo run --bin u08_assets
+     ### curl.exe -s http://127.0.0.1:3000/
+[77] 5483 text ← L5477: topcoat dev --bin u08_dev
+     
+[78] 5503 text ← L5477: topcoat dev --bin u08_dev
+     ### curl.exe -s http://127.0.0.1:3000/
+[79] 5510 text ← L5477: topcoat dev --bin u08_dev
+     ### （h1 の色を #047857 に変えて保存したあと）curl.exe -s http://127.0.0.1:3000/ の <link>
+[80] 5523 text ← L5477: topcoat dev --bin u08_dev
+     ### topcoat asset bundle --release --bin u08_assets
+[81] 5540 text ← L5477: topcoat dev --bin u08_dev
+     ### topcoat asset clean
+[82] 5557 text ← L5477: topcoat dev --bin u08_dev
+     ### topcoat asset bundle --bin e08_typo
+[83] 5569 text ← L5477: topcoat dev --bin u08_dev
+     ### curl.exe -i http://127.0.0.1:3000/
+[84] 5579 text ← L5477: topcoat dev --bin u08_dev
+     
+[85] 5626 text ← L5477: topcoat dev --bin u08_dev
+     ...\web_lab\assets\site.css
+[86] 5635 text ← L5477: topcoat dev --bin u08_dev
+     ### （h1 の色を変えてから）topcoat asset bundle --bin u08_assets
+[87] 5643 text ← L5477: topcoat dev --bin u08_dev
+     ### curl.exe -s http://127.0.0.1:3000/
+[88] 5656 text ← L5477: topcoat dev --bin u08_dev
+     
+[89] 5878 text ← L5869: topcoat asset bundle --bin u09_runtime | cargo run --bin u09_runtime
+     （開いた直後）                数: 1
+[90] 5899 text ← L5895: curl.exe -s http://127.0.0.1:3000/
+     ### curl.exe -s http://127.0.0.1:3000/
+[91] 5932 text ← L5927: Set-Content args21.json '[{"t":"usize","bits":64,"v":"21"}]' -Encoding ascii | curl.exe -i -H "Content-Type: application/json" --data-binary "@args21.
+     ### curl.exe -i -H "Content-Type: application/json" --data-binary "@args21.json" http://127.0.0.1:3000/api/dou
+[92] 6050 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     ### curl.exe -i http://127.0.0.1:3000/admin
+[93] 6079 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     ### curl.exe -i -H "Content-Type: application/json" --data-binary "@noargs.json" http://127.0.0.1:3000/api/cle
+[94] 6140 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+        Compiling web_lab v0.1.0 (...\web_lab)
+[95] 6172 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     ### curl.exe -s -o NUL -w "%{http_code}" http://127.0.0.1:3000/
+[96] 6190 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     ### curl.exe -i -H "Content-Type: application/json" --data-binary "@argsbig.json" http://127.0.0.1:3000/api/do
+[97] 6200 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     
+[98] 6252 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     ### curl.exe -i -H "Content-Type: application/json" --data-binary "@args21.json" http://127.0.0.1:3000/api/dou
+[99] 6279 text ← L6043: topcoat asset bundle --bin u09_guard | cargo run --bin u09_guard
+     ### curl.exe -i -H "Origin: https://evil.example" -H "Sec-Fetch-Site: cross-site" -H "Content-Type: applicatio
+[100] 6566 text ← L6560: cargo run --bin u10_errors
+     ### curl.exe -i "http://127.0.0.1:3000/"
+[101] 6609 text ← L6560: cargo run --bin u10_errors
+     ### curl.exe -i "http://127.0.0.1:3000/search"
+[102] 6630 text ← L6560: cargo run --bin u10_errors
+     ### curl.exe -i "http://127.0.0.1:3000/old"
+[103] 6789 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -s http://127.0.0.1:3000/
+[104] 6808 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -i -d "name=alice" http://127.0.0.1:3000/login
+[105] 6842 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -i -X POST -H "Origin: https://evil.example" -H "Sec-Fetch-Site: cross-site" http://127.0.0.1:300
+[106] 6876 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -i http://127.0.0.1:3000/
+[107] 6886 text ← L6783: cargo run --bin u10_session
+     
+[108] 6900 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -s -H "Cookie: （alice の __Host-session=…）" http://127.0.0.1:3000/
+[109] 6922 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -i http://127.0.0.1:3000/old
+[110] 6991 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -i http://127.0.0.1:3000/boom
+[111] 7008 text ← L6783: cargo run --bin u10_session
+     [error] 指定されたファイルが見つかりません。 (os error 2)
+[112] 7019 text ← L6783: cargo run --bin u10_session
+     ### curl.exe -i -X POST http://127.0.0.1:3000/theme（の set-cookie の行）

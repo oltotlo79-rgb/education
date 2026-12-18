@@ -1,0 +1,25 @@
+   Compiling web_lab v0.1.0 (...\web_lab)
+error[E0277]: `Rc<std::string::String>` cannot be sent between threads safely
+   --> src\bin\e07_rc.rs:13:15
+    |
+ 13 |         .with(AppConfig { site_name: Rc::new("メモ帳".to_string()) })
+    |          ---- ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ `Rc<std::string::String>` cannot be sent between threads safely
+    |          |
+    |          required by a bound introduced by this call
+    |
+    = help: within `AppConfig`, the trait `Send` is not implemented for `Rc<std::string::String>`
+note: required because it appears within the type `AppConfig`
+   --> src\bin\e07_rc.rs:7:5
+    |
+  6 | struct AppConfig {
+  7 |     site_name: Rc<String>,
+    |     ^^^^^^^^^^^^^^^^^^^^^ required by this field
+note: required by a bound in `RouterBuilder::with`
+   --> ...\builder.rs:279:18
+    |
+ 52 | impl RouterBuilder {
+...
+277 |     pub fn with<T>(mut self, value: T) -> Self
+278 |     where
+279 |         T: Any + Send + Sync,
+    |                  ^^^^ required by this bound in `RouterBuilder::with`
