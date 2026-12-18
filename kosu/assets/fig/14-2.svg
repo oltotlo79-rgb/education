@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 452" width="720" height="452" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>同じ決まりが、いくつもの所に書いてある</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="452" fill="#ffffff"/><text x="105" y="30.0" font-size="13" fill="#374151" text-anchor="middle" font-weight="700">決まり</text>
+<text x="317" y="30.0" font-size="13" fill="#15803d" text-anchor="middle" font-weight="700">裏側（kosu/）</text>
+<text x="575" y="30.0" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="700">画面側（frontend/src/）</text>
+<rect x="20" y="46" width="170" height="82" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="105.0" y="82.8" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">ショップの選択肢</text>
+<text x="105.0" y="105.2" font-size="12" fill="#4b5563" text-anchor="middle">13 個の名前</text>
+<rect x="210" y="46" width="215" height="82" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="317.5" y="89.7" font-size="12.5" fill="#4b5563" text-anchor="middle">models.py の shop_list</text>
+<rect x="445" y="46" width="260" height="82" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="575.0" y="89.7" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">Components/ShopSelect.tsx</text>
+<line x1="193" y1="87.0" x2="205" y2="87.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="428" y1="87.0" x2="440" y2="87.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<rect x="20" y="144" width="170" height="82" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="105.0" y="180.9" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">組立系のショップ</text>
+<text x="105.0" y="203.2" font-size="12" fill="#4b5563" text-anchor="middle">W1・W2・A1・A2・J など</text>
+<rect x="210" y="144" width="215" height="82" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="317.5" y="178.6" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">utils/main_utils.py</text>
+<text x="317.5" y="196.8" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">utils/kosu_utils.py</text>
+<rect x="445" y="144" width="260" height="82" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="575.0" y="178.6" font-size="12.5" fill="#4b5563" text-anchor="middle">KosuDisplay.tsx・KosuNew.tsx</text>
+<text x="575.0" y="196.8" font-size="12.5" fill="#4b5563" text-anchor="middle">KosuBarChart.tsx・KosuEdit.tsx</text>
+<line x1="193" y1="185.0" x2="205" y2="185.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="428" y1="185.0" x2="440" y2="185.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<rect x="20" y="242" width="170" height="82" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="105.0" y="278.9" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">入力 OK／NG の基準</text>
+<text x="105.0" y="301.1" font-size="12" fill="#4b5563" text-anchor="middle">出勤なら 470 分 など</text>
+<rect x="210" y="242" width="215" height="82" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="317.5" y="276.6" font-size="12.5" fill="#4b5563" text-anchor="middle">utils/kosu_utils.py の</text>
+<text x="317.5" y="294.8" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">judgement_check</text>
+<rect x="445" y="242" width="260" height="82" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="575.0" y="285.7" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">Components/KosuDisplay.tsx</text>
+<line x1="193" y1="283.0" x2="205" y2="283.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="428" y1="283.0" x2="440" y2="283.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<rect x="20" y="340" width="170" height="82" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="105.0" y="376.9" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">グラフの色</text>
+<text x="105.0" y="399.1" font-size="12" fill="#4b5563" text-anchor="middle">50 色の並び</text>
+<rect x="210" y="340" width="215" height="82" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="317.5" y="383.7" font-size="12.5" fill="#4b5563" text-anchor="middle">（無い）</text>
+<rect x="445" y="340" width="260" height="82" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="575.0" y="374.6" font-size="12.5" fill="#4b5563" text-anchor="middle">KosuTotal.tsx・DefTable.tsx</text>
+<text x="575.0" y="392.8" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">KosuBarChart.tsx</text>
+<line x1="193" y1="381.0" x2="205" y2="381.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<line x1="428" y1="381.0" x2="440" y2="381.0" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4"/>
+<text x="360" y="444.0" font-size="13" fill="#b91c1c" text-anchor="middle" font-weight="700">1 か所だけ直すと、画面と裏側で食い違う。名前で全部を探してから直す</text></svg>

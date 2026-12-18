@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>バックアップの種類を 1 つ足す時に直す所</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="420" fill="#ffffff"/><rect x="20" y="40" width="300" height="92" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="170.0" y="72.4" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">画面: AdministratorLoading.tsx</text>
+<text x="170.0" y="95.5" font-size="12.5" fill="#4b5563" text-anchor="middle">「バックアップ開始」のボタンと</text>
+<text x="170.0" y="113.6" font-size="12.5" fill="#4b5563" text-anchor="middle">頼む先の住所を足す</text>
+<circle cx="29" cy="49" r="13" fill="#2b6cb0"/>
+<text x="29" y="53.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="400" y="40" width="300" height="92" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="550.0" y="72.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/urls.py</text>
+<text x="550.0" y="95.5" font-size="12.5" fill="#4b5563" text-anchor="middle">住所を 1 行足す</text>
+<text x="550.0" y="113.6" font-size="12.5" fill="#4b5563" text-anchor="middle">（窓口の処理は backup）</text>
+<circle cx="409" cy="49" r="13" fill="#2f855a"/>
+<text x="409" y="53.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="400" y="172" width="300" height="104" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="550.0" y="201.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">views/asynchronous_views.py</text>
+<text x="550.0" y="224.4" font-size="12.5" fill="#4b5563" text-anchor="middle">3 つの表のどれかに 1 行足す</text>
+<text x="550.0" y="242.5" font-size="12.5" fill="#4b5563" text-anchor="middle">PERIOD_TASKS・BACKUP_TASKS</text>
+<text x="550.0" y="260.6" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">LOAD_TASKS</text>
+<circle cx="409" cy="181" r="13" fill="#2f855a"/>
+<text x="409" y="185.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="20" y="172" width="300" height="104" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="170.0" y="210.4" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/tasks.py</text>
+<text x="170.0" y="233.5" font-size="12.5" fill="#4b5563" text-anchor="middle">仕事の中身を書く</text>
+<text x="170.0" y="251.6" font-size="12.5" fill="#4b5563" text-anchor="middle">（Excel を作る・読み込む）</text>
+<circle cx="29" cy="181" r="13" fill="#2f855a"/>
+<text x="29" y="185.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="20" y="316" width="300" height="76" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="170.0" y="349.5" font-size="14" font-weight="700" fill="#8a5a12" text-anchor="middle">media/ フォルダ</text>
+<text x="170.0" y="372.5" font-size="12.5" fill="#4b5563" text-anchor="middle">できた Excel。渡した後に消える</text>
+<line x1="324" y1="86.0" x2="394" y2="86.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="359.0" y="80.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">頼む</text>
+<line x1="550.0" y1="136" x2="550.0" y2="166" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="558.0" y="145.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">住所の名前</text>
+<line x1="396" y1="224.0" x2="326" y2="224.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="361.0" y="218.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">表で選ぶ</text>
+<line x1="170.0" y1="280" x2="170.0" y2="310" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="400" y="316" width="300" height="76" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="550.0" y="347.6" font-size="12.5" fill="#4b5563" text-anchor="middle">表に無い名前は</text>
+<text x="550.0" y="365.8" font-size="12.5" fill="#4b5563" text-anchor="middle">「無効なタスクタイプです。」（400）</text></svg>

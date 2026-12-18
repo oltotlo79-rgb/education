@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>作業用の枝と合流</title><defs><marker id="ah0f8b7d" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0f8b7d"/></marker><marker id="ah6b46c1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6b46c1"/></marker></defs><rect x="0" y="0" width="760" height="300" fill="#ffffff"/><text x="20" y="105.0" font-size="15" fill="#51339a" text-anchor="start" font-weight="700">master</text>
+<line x1="90" y1="100" x2="730" y2="100" stroke="#6b46c1" stroke-width="2.2"/>
+<circle cx="151" cy="101" r="14" fill="#6b46c1"/>
+<text x="151" y="105.5" font-size="14.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<text x="150" y="50.0" font-size="12" fill="#4b5563" text-anchor="middle">メインメニューの</text>
+<text x="150" y="67.4" font-size="12" fill="#4b5563" text-anchor="middle">一覧を作る</text>
+<circle cx="291" cy="101" r="14" fill="#6b46c1"/>
+<text x="291" y="105.5" font-size="14.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<text x="290" y="50.0" font-size="12" fill="#4b5563" text-anchor="middle">班員MENU を</text>
+<text x="290" y="67.4" font-size="12" fill="#4b5563" text-anchor="middle">足す</text>
+<text x="20" y="205.0" font-size="15" fill="#0b6c61" text-anchor="start" font-weight="700">toiawase</text>
+<text x="20" y="227.0" font-size="12.5" fill="#0b6c61" text-anchor="start">（作業用の枝）</text>
+<path d="M300,110 L370,200 L560,200" fill="none" stroke="#0f8b7d" stroke-width="2.2"/>
+<circle cx="466" cy="201" r="14" fill="#0f8b7d"/>
+<text x="466" y="205.5" font-size="14.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<text x="465" y="238.0" font-size="12" fill="#4b5563" text-anchor="middle">問い合わせMENU を足す</text>
+<text x="465" y="272.0" font-size="12.5" fill="#4b5563" text-anchor="middle">枝で記録している間、master は変わらない</text>
+<path d="M560,200 L628,116" fill="none" stroke="#0f8b7d" stroke-width="2.2" marker-end="url(#ah0f8b7d)"/>
+<circle cx="641" cy="101" r="14" fill="#6b46c1"/>
+<text x="641" y="105.5" font-size="14.7" font-weight="700" fill="#fff" text-anchor="middle">★</text>
+<text x="640" y="64.0" font-size="12" fill="#4b5563" text-anchor="middle">master にも 3 が入る</text>
+<text x="350" y="150.0" font-size="12.5" fill="#4b5563" text-anchor="start">git switch -c</text>
+<text x="350" y="168.0" font-size="12.5" fill="#4b5563" text-anchor="start">（枝を作る）</text>
+<text x="612" y="156.0" font-size="12.5" fill="#4b5563" text-anchor="start">git merge</text>
+<text x="612" y="174.0" font-size="12.5" fill="#4b5563" text-anchor="start">（合流）</text></svg>
