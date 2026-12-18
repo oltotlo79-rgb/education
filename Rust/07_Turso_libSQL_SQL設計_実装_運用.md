@@ -215,10 +215,10 @@ cargo test
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0・tokio 1.53.3 で取り、2026-10-31 に rustc 1.99.1・tokio 1.54.1 で全部の例を動かし直して比べた（違いが出た表示は取り直した。時間など毎回変わる物は、そのまま） |
+| Rust | **1.99 以上**（本書シリーズの基準）。実行結果は rustc 1.99.0・tokio 1.53.3 で取り、2026-10-31 に rustc 1.99.1・tokio 1.54.1 で、2026-12-19 に rustc 1.100.1・tokio 1.54.2 で全部の例を動かし直して比べた（違いが出た表示は取り直した。時間など毎回変わる物は、そのまま） |
 | edition | 2024（`cargo new` の既定値） |
 | libsql | 0.10.0（Rust から libSQL を使うクレート。中で動く SQLite エンジンは 3.47.0） |
-| tokio | 1.54.1（`rt-multi-thread` と `macros` の機能つき。`.await` を動かす土台） |
+| tokio | 1.54.2（`rt-multi-thread` と `macros` の機能つき。`.await` を動かす土台） |
 | thiserror | 2.0.21（エラー型を短く書く。第4巻 UNIT 05 と同じ） |
 | Turso CLI | この巻の練習では使いません。Windows 版は無く、使うときは WSL（Windows の中の Linux）に入れます（UNIT 08・10 の例） |
 
@@ -232,7 +232,7 @@ cd sql-lab
 mkdir src/bin
 mkdir sql
 cargo add libsql@0.10.0
-cargo add tokio@1.54.1 --features rt-multi-thread,macros
+cargo add tokio@1.54.2 --features rt-multi-thread,macros
 cargo add thiserror@2.0.21
 ```
 
@@ -258,10 +258,10 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
              - encryption
              - wasm
     Updating crates.io index
-     Locking 211 packages to highest Rust 1.99.1 compatible versions
+     Locking 211 packages to highest Rust 1.100.1 compatible versions
       Adding generic-array v0.14.7 (available: v0.14.9)
     Updating crates.io index
-      Adding tokio v1.54.1 to dependencies
+      Adding tokio v1.54.2 to dependencies
              Features:
              + macros
              + rt
@@ -293,7 +293,7 @@ note: see more `Cargo.toml` keys and their definitions at https://doc.rust-lang.
              Features:
              + std
     Updating crates.io index
-     Locking 2 packages to highest Rust 1.99.1 compatible versions
+     Locking 2 packages to highest Rust 1.100.1 compatible versions
       Adding thiserror v2.0.21
       Adding thiserror-impl v2.0.21
 ```
@@ -313,7 +313,7 @@ rust-version = "1.99"
 [dependencies]
 libsql = "0.10.0"
 thiserror = "2.0.21"
-tokio = { version = "1.54.1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "1.54.2", features = ["rt-multi-thread", "macros"] }
 ```
 
 <!-- first-use -->
@@ -5525,8 +5525,9 @@ error[E0277]: the trait bound `!: libsql::rows::FromValue` is not satisfied
 note: required by a bound in `Row::get`
    --> C:\Users\...\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\libsql-0.10.0\src\rows.rs:116:12
     |
+103 | impl Row {
+...
 114 |     pub fn get<T>(&self, idx: i32) -> Result<T>
-    |            --- required by a bound in this associated function
 115 |     where
 116 |         T: FromValue,
     |            ^^^^^^^^^ required by this bound in `Row::get`
@@ -5536,7 +5537,7 @@ error: could not compile `sql-lab` (bin "u07_ce_infer") due to 1 previous error
 ```
 
 - **何が起きたか:** `let n = row.get(0)?;` には型が書いてありません。`println!` で表示するだけでは型が1つに決まらないので、コンパイラは「どの型で受け取るか」を決められず、`!` という特別な型（ここでは「決まらなかった」印と思ってください）で試して失敗しました。
-- **読み方:** `help:` の一覧が「`FromValue` を実装している型」、つまり **`get` で受け取れる型の一覧**です。
+- **読み方:** `help:` の一覧が「`FromValue` を実装している型」、つまり **`get` で受け取れる型の一覧**です。`note:` の部分は、libsql の中で `get` が「`T: FromValue`（受け取る型は `FromValue` を実装していること）」という条件付きで書かれている場所を見せています。`103 | impl Row {` と次の `...` は、「`get` は `Row` の `impl` の中にある（間の行は省いた）」という意味です（Rust 1.100 から、この形で見せるようになりました）。
 - **直し方:** `let n: i64 = row.get(0)?;` か `row.get::<i64>(0)?` と、型を書きます。
 
 #### エラー2: E0308 — 配列に違う型の値を並べた
