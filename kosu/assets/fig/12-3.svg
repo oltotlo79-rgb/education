@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" width="760" height="470" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>裏側と画面側の、自動の確かめの道具</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="470" fill="#ffffff"/><rect x="10" y="10" width="360" height="450" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#22643f">裏側（保管庫のいちばん上で打つ）</text>
+<rect x="30" y="46" width="320" height="58" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="190.0" y="70.8" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">manage.py test kosu</text>
+<text x="190.0" y="93.2" font-size="12" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">--settings=hozen_another.test_settings</text>
+<rect x="30" y="132" width="320" height="58" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="190.0" y="156.9" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">test_backend.py・test_security.py</text>
+<text x="190.0" y="179.2" font-size="12" fill="#4b5563" text-anchor="middle">350 個の確かめ（Django の道具で書く）</text>
+<rect x="30" y="218" width="320" height="58" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="190.0" y="242.9" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">疑似ブラウザ（APIClient・Client）</text>
+<text x="190.0" y="265.2" font-size="12" fill="#4b5563" text-anchor="middle">本物の窓口に、本当に頼む</text>
+<rect x="30" y="304" width="320" height="58" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="190.0" y="328.9" font-size="14" font-weight="700" fill="#22643f" text-anchor="middle">本物の窓口の処理（kosu/views/）</text>
+<text x="190.0" y="351.1" font-size="12" fill="#4b5563" text-anchor="middle">置き換え役は、ほとんど使わない</text>
+<rect x="30" y="390" width="320" height="58" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="190.0" y="414.9" font-size="14" font-weight="700" fill="#8a5a12" text-anchor="middle">メモリの上の仮の置き場（SQLite）</text>
+<text x="190.0" y="437.1" font-size="12" fill="#4b5563" text-anchor="middle">毎回まっさら。本番の置き場には触らない</text>
+<line x1="190.0" y1="108" x2="190.0" y2="126" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="190.0" y1="194" x2="190.0" y2="212" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="190.0" y1="280" x2="190.0" y2="298" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="190.0" y1="366" x2="190.0" y2="384" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="390" y="10" width="360" height="450" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="404" y="31" font-size="13" font-weight="700" fill="#1d4f86">画面側（frontend フォルダで打つ）</text>
+<rect x="410" y="46" width="320" height="58" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="570.0" y="70.8" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">npm run test:run</text>
+<text x="570.0" y="93.2" font-size="12" fill="#4b5563" text-anchor="middle">Vitest（画面側の確かめの道具）が流す</text>
+<rect x="410" y="132" width="320" height="58" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="570.0" y="156.9" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">src/tests/ の 65 ファイル</text>
+<text x="570.0" y="179.2" font-size="12" fill="#4b5563" text-anchor="middle">534 個の確かめ（画面 1 つに 1 ファイル）</text>
+<rect x="410" y="218" width="320" height="58" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="570.0" y="242.9" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">jsdom（ブラウザのふり）</text>
+<text x="570.0" y="265.2" font-size="12" fill="#4b5563" text-anchor="middle">本物のブラウザを開かずに画面を作る</text>
+<rect x="410" y="304" width="320" height="58" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="570.0" y="328.9" font-size="14" font-weight="700" fill="#1d4f86" text-anchor="middle">画面の部品（Login.tsx など）</text>
+<text x="570.0" y="351.1" font-size="12" fill="#4b5563" text-anchor="middle">Testing Library で探す・押す</text>
+<rect x="410" y="390" width="320" height="58" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="570.0" y="414.9" font-size="14" font-weight="700" fill="#374151" text-anchor="middle">置き換え役（api の代わり）</text>
+<text x="570.0" y="437.1" font-size="12" fill="#4b5563" text-anchor="middle">裏側には頼まず、決めた答えを返す</text>
+<line x1="570.0" y1="108" x2="570.0" y2="126" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="570.0" y1="194" x2="570.0" y2="212" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="570.0" y1="280" x2="570.0" y2="298" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="570.0" y1="366" x2="570.0" y2="384" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/></svg>

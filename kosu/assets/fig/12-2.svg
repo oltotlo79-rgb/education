@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>1 つの確かめは、準備・頼む（押す）・確かめる の 3 つでできている</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="400" fill="#ffffff"/><rect x="150" y="14" width="180" height="40" rx="20" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="240.0" y="38.9" font-size="15" font-weight="700" fill="#1d3557" text-anchor="middle">① 準備</text>
+<rect x="360" y="14" width="180" height="40" rx="20" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="450.0" y="38.9" font-size="15" font-weight="700" fill="#1d3557" text-anchor="middle">② 頼む・押す</text>
+<rect x="570" y="14" width="180" height="40" rx="20" fill="#e9eef5" stroke="#1d3557" stroke-width="2"/>
+<text x="660.0" y="38.9" font-size="15" font-weight="700" fill="#1d3557" text-anchor="middle">③ 確かめる</text>
+<text x="18" y="120.0" font-size="15" fill="#22643f" text-anchor="start" font-weight="700">裏側</text>
+<text x="18" y="142.0" font-size="12" fill="#4b5563" text-anchor="start">ログアウト</text>
+<text x="18" y="159.4" font-size="12" fill="#4b5563" text-anchor="start">の確かめ</text>
+<rect x="150" y="80" width="180" height="112" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="240.0" y="120.6" font-size="12.5" fill="#4b5563" text-anchor="middle">12345 でログイン</text>
+<text x="240.0" y="138.7" font-size="12.5" fill="#4b5563" text-anchor="middle"></text>
+<text x="240.0" y="156.8" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">self.login(12345)</text>
+<rect x="360" y="80" width="180" height="112" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="450.0" y="120.6" font-size="12.5" fill="#4b5563" text-anchor="middle">ログアウトを頼む</text>
+<text x="450.0" y="138.7" font-size="12.5" fill="#4b5563" text-anchor="middle"></text>
+<text x="450.0" y="156.8" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">post(&#x27;/api/logout/&#x27;)</text>
+<rect x="570" y="80" width="180" height="112" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="660.0" y="111.5" font-size="12.5" fill="#4b5563" text-anchor="middle">返事が 200 で、</text>
+<text x="660.0" y="129.6" font-size="12.5" fill="#4b5563" text-anchor="middle">その後のメニューが 401</text>
+<text x="660.0" y="147.8" font-size="12.5" fill="#4b5563" text-anchor="middle"></text>
+<text x="660.0" y="165.9" font-size="12.5" fill="#4b5563" text-anchor="middle">assertEqual(…, 401)</text>
+<text x="18" y="280.0" font-size="15" fill="#1d4f86" text-anchor="start" font-weight="700">画面側</text>
+<text x="18" y="302.0" font-size="12" fill="#4b5563" text-anchor="start">ログイン失敗</text>
+<text x="18" y="319.4" font-size="12" fill="#4b5563" text-anchor="start">の確かめ</text>
+<rect x="150" y="236" width="180" height="112" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="240.0" y="267.5" font-size="12.5" fill="#4b5563" text-anchor="middle">置き換え役の答えを</text>
+<text x="240.0" y="285.6" font-size="12.5" fill="#4b5563" text-anchor="middle">決めて、画面を出す</text>
+<text x="240.0" y="303.8" font-size="12.5" fill="#4b5563" text-anchor="middle"></text>
+<text x="240.0" y="321.9" font-size="12.5" fill="#4b5563" text-anchor="middle">render(…)</text>
+<rect x="360" y="236" width="180" height="112" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="450.0" y="267.5" font-size="12.5" fill="#4b5563" text-anchor="middle">番号を入れて、</text>
+<text x="450.0" y="285.6" font-size="12.5" fill="#4b5563" text-anchor="middle">「ログイン」を押す</text>
+<text x="450.0" y="303.8" font-size="12.5" fill="#4b5563" text-anchor="middle"></text>
+<text x="450.0" y="321.9" font-size="12.5" fill="#4b5563" text-anchor="middle">fireEvent.click(…)</text>
+<rect x="570" y="236" width="180" height="112" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="660.0" y="267.5" font-size="12.5" fill="#4b5563" text-anchor="middle">「従業員が見つかりません」</text>
+<text x="660.0" y="285.6" font-size="12.5" fill="#4b5563" text-anchor="middle">が出ている</text>
+<text x="660.0" y="303.8" font-size="12.5" fill="#4b5563" text-anchor="middle"></text>
+<text x="660.0" y="321.9" font-size="12.5" fill="#4b5563" text-anchor="middle">expect(…)</text>
+<line x1="334" y1="136.0" x2="354" y2="136.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="544" y1="136.0" x2="564" y2="136.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="334" y1="292.0" x2="354" y2="292.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="544" y1="292.0" x2="564" y2="292.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="380" y="384.0" font-size="12.5" fill="#4b5563" text-anchor="middle">③ で、思ったとおりでなければ、その確かめは「落ちた」になる</text></svg>

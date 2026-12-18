@@ -33,7 +33,7 @@ JARGON = [t for t in jargon_terms() if t not in PROPER]
 SECRET_PATTERNS = [
     (re.compile(r"azurewebsites\.net"), "本番のホスト名"),
     (re.compile(r"PUBLISHPROFILE_[0-9A-F]{6,}"), "発行プロファイルの名前"),
-    (re.compile(r"[\w.+-]+@(?!example\.com)[\w-]+\.[\w.]+"), "メールアドレス"),
+    (re.compile(r"[\w.+-]+@(?!example\.com)[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b"), "メールアドレス"),
 ]
 # 本番のホスト名の、決まった文字の部分。文字そのものは公開の資料に書けないので、
 # 指紋（sha256）だけを持ち、本文の英数字 16 字のかたまりの指紋と比べる。
