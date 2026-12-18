@@ -1,0 +1,42 @@
+[package]
+name = "rustnote"
+version = "0.1.0"
+edition = "2024"
+# Topcoat 0.12 は Rust 1.99 以上が必要（動作確認は 1.100.1）
+rust-version = "1.99"
+description = "RustNote（Windows 仮想サーバー版）: Topcoat + PostgreSQL + Windows のログインで動くメモアプリ（教材のサンプル）"
+publish = false
+default-run = "rustnote"
+
+[dependencies]
+# アプリの入口（main）でエラーに文脈を付けて表示する
+anyhow = "=1.0.105"
+# trait に async fn を書き、dyn（Arc<dyn NoteRepository + Send + Sync>）で使えるようにする
+async-trait = "=0.1.92"
+# Windows の認証のデータ（Authorization: Negotiate の値）を base64 で読み書きする
+base64 = "=0.23.1"
+# PostgreSQL のつなぎを作り置きして貸し出す「プール」
+deadpool-postgres = "=0.15.0"
+# .env・rustnote.env ファイルを環境変数として読み込む
+dotenvy = "=0.15.7"
+# 画像を読み、縮める（JPEG・PNG・GIF・WebP を読める）
+image = { version = "=0.25.10", default-features = false, features = ["jpeg", "png", "gif", "webp"] }
+# フォームや JSON を構造体に変換する
+serde = { version = "=1.0.230", features = ["derive"] }
+# エラー型を短く書く
+thiserror = "=2.0.21"
+# 非同期ランタイム（signal: Ctrl+C を受け取る、sync・time: 待ち合わせと時間）
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros", "signal", "sync", "time"] }
+# HTTPS（Windows の SChannel を使う TLS）
+tokio-native-tls = "=0.3.1"
+# PostgreSQL のクライアント
+tokio-postgres = "=0.7.19"
+# Web フレームワーク（multipart: ファイルを送るフォームを受け取る）
+topcoat = { version = "=0.12.1", features = ["multipart"] }
+# 画像を WebP の形に圧縮する（中で Google の libwebp を使う）
+webp = { version = "=0.3.1", default-features = false }
+# Windows サービスとして動かす
+windows-service = "=0.8.1"
+# Windows の関数（SSPI など）を Rust から呼ぶ
+windows-sys = { version = "=0.101.0", features = ["Win32_Foundation", "Win32_Security", "Win32_Security_Authentication_Identity", "Win32_Security_Credentials", "Win32_System_Console", "Win32_System_SystemInformation"] }
+

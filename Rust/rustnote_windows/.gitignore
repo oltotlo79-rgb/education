@@ -1,0 +1,15 @@
+# ビルドの成果物（cargo build / topcoat asset bundle が作る）
+/target/
+
+# 秘密の値を書いた設定ファイル（.env.example だけを共有する）
+.env
+rustnote.env
+
+# HTTPS の証明書（秘密の鍵が入っている）
+*.pfx
+
+# サービスのログ
+/logs/
+
+# OS やエディタが作るファイル
+Thumbs.db
