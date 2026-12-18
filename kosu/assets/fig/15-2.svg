@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>手元の画面から書き込むと 403 になるわけ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="400" fill="#ffffff"/><rect x="15" y="30" width="195" height="118" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="112.5" y="66.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">ブラウザ</text>
+<text x="112.5" y="90.1" font-size="12.5" fill="#4b5563" text-anchor="middle">localhost:5173 を開く</text>
+<text x="112.5" y="108.2" font-size="12.5" fill="#4b5563" text-anchor="middle">送り元（Origin）は</text>
+<text x="112.5" y="126.3" font-size="12.5" fill="#4b5563" text-anchor="middle">localhost:5173</text>
+<rect x="283" y="30" width="195" height="118" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="380.5" y="66.7" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">Vite（5173 番）</text>
+<text x="380.5" y="90.1" font-size="12.5" fill="#4b5563" text-anchor="middle">/api の頼みを中継する</text>
+<text x="380.5" y="108.2" font-size="12.5" fill="#4b5563" text-anchor="middle">宛先（Host）を</text>
+<text x="380.5" y="126.3" font-size="12.5" fill="#4b5563" text-anchor="middle">localhost:8000 に変える</text>
+<rect x="550" y="30" width="195" height="118" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="647.5" y="66.7" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">裏側 Django（8000 番）</text>
+<text x="647.5" y="90.1" font-size="12.5" fill="#4b5563" text-anchor="middle">送り元を、宛先と</text>
+<text x="647.5" y="108.2" font-size="12.5" fill="#4b5563" text-anchor="middle">「信頼できる送信元の</text>
+<text x="647.5" y="126.3" font-size="12.5" fill="#4b5563" text-anchor="middle">一覧」と比べる</text>
+<line x1="214" y1="89.0" x2="277" y2="89.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="245.5" y="83.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">書き込む</text>
+<line x1="482" y1="89.0" x2="544" y2="89.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="513.0" y="83.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">中継</text>
+<rect x="20" y="210" width="345" height="140" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2"/>
+<text x="192.5" y="248.6" font-size="15" font-weight="700" fill="#9b2424" text-anchor="middle">今（.env に何も無い）</text>
+<text x="192.5" y="272.0" font-size="12.5" fill="#4b5563" text-anchor="middle">送り元 5173 は、宛先（8000）とも</text>
+<text x="192.5" y="290.1" font-size="12.5" fill="#4b5563" text-anchor="middle">一覧（本番の住所・8000 番）とも違う</text>
+<text x="192.5" y="308.2" font-size="12.5" fill="#4b5563" text-anchor="middle">→ ログインの後の書き込みが</text>
+<text x="192.5" y="326.4" font-size="12.5" fill="#4b5563" text-anchor="middle">403 で断られる</text>
+<rect x="395" y="210" width="345" height="140" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="567.5" y="248.6" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">.env に 1 行足した後</text>
+<text x="567.5" y="272.0" font-size="12.5" fill="#4b5563" text-anchor="middle">一覧に 5173 番が入る</text>
+<text x="567.5" y="290.1" font-size="12.5" fill="#4b5563" text-anchor="middle">→ 書き込みが通る（200）</text>
+<text x="567.5" y="308.2" font-size="12.5" fill="#4b5563" text-anchor="middle">12 月 19 日に、ログアウトで</text>
+<text x="567.5" y="326.4" font-size="12.5" fill="#4b5563" text-anchor="middle">403 → 200 を確かめた</text>
+<line x1="607.5" y1="152" x2="325" y2="204" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="456.2" y="172.0" font-size="12" fill="#4b5563" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">足さないと</text>
+<line x1="667.5" y1="152" x2="667.5" y2="204" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="675.5" y="172.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">足すと</text>
+<text x="380" y="384.0" font-size="12.5" fill="#4b5563" text-anchor="middle">本番は、画面と窓口が同じ住所なので、この 403 は起きない</text></svg>

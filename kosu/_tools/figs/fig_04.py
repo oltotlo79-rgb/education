@@ -2,7 +2,7 @@
 
     python kosu/_tools/figs/fig_04.py
 
-で kosu/assets/fig/04-1.svg 〜 04-3.svg ができる。
+で kosu/assets/fig/04-1.svg 〜 04-4.svg ができる。
 """
 import sys
 from pathlib import Path
@@ -10,7 +10,9 @@ from pathlib import Path
 TOOLS = Path(__file__).resolve().parent.parent          # kosu/_tools
 FIG = TOOLS.parent / "assets" / "fig"                   # kosu/assets/fig
 sys.path.insert(0, str(TOOLS))
-from svgkit import Fig  # noqa: E402
+from svgkit import MONO, Fig, esc  # noqa: E402
+
+SOFT = "#4b5563"
 
 
 def fig1():
@@ -37,6 +39,32 @@ def fig1():
 
 
 def fig2():
+    """並びとひとまとめの値（工数一覧の data）。"""
+    f = Fig(720, 350, "並びとひとまとめの値")
+    f.band(10, 10, 700, 230, "data ― 並び [ … ]（工数一覧の 1 ページ分）", "blue")
+    rows = [
+        ("0", "1", "2026-11-09", "true"),
+        ("1", "2", "2026-11-10", "false"),
+        ("2", "3", "2026-11-11", "true"),
+    ]
+    for i, (idx, id_, day, ok) in enumerate(rows):
+        x = 30 + i * 226
+        f.pill(x, 50, f"{idx} 番目", "navy", size=12)
+        f.box(x, 80, 210, 140, "", "", "white", radius=10)
+        f.text(x + 14, 108, "ひとまとめの値 { … }", 12, "#1d4f86", bold=True)
+        f.text(x + 14, 138, f"id: {id_}", 13, "#1f2937")
+        f.text(x + 14, 164, f'work_day2: "{day}"', 13, "#1f2937")
+        f.text(x + 14, 190, f"judgement: {ok}", 13, "#1f2937")
+    for y, code, say in ((274, "data.length", "並びの数（ここでは 3）"),
+                         (302, "data[0]", "0 番目のひとまとめの値（数えるのは 0 から）"),
+                         (330, "data[0].work_day2", "0 番目の就業日（\"2026-11-09\"）")):
+        f.parts.append(f'<text x="30" y="{y}" font-size="13" font-weight="700" fill="#1d4f86" '
+                       f'font-family="{esc(MONO)}">{esc(code)}</text>')
+        f.text(200, y, "… " + say, 13, "#1f2937")
+    f.save(FIG / "04-2.svg")
+
+
+def fig3():
     """窓口に頼んで、返事を待つ流れ（Login.tsx の handleSubmit）。"""
     f = Fig(720, 420, "窓口に頼んで返事を待つ")
     a = f.box(20, 14, 260, 64, "画面側（Login.tsx）", "handleSubmit の中", "blue")
@@ -52,36 +80,39 @@ def fig2():
     f.box(20, 340, 220, 66, "try の続きへ", "navigate(\"/\") でメニューへ", "green", title_size=13, sub_size=12)
     f.box(250, 340, 220, 66, "catch へ飛ぶ", "エラーの文を出す・\nログイン画面へ", "red", title_size=13, sub_size=12)
     f.box(480, 340, 220, 66, "finally（あれば）", "どちらの時も、最後に通る", "gray", title_size=13, sub_size=12)
-    f.save(FIG / "04-2.svg")
-
-
-def fig3():
-    """Login.tsx が借りてくる物。"""
-    f = Fig(760, 390, "Login.tsx が借りてくる物")
-    f.band(10, 10, 220, 262, "借りてきた部品（node_modules）", "gray")
-    r1 = f.box(22, 44, 196, 60, "react", "useState など", "white", title_size=13, sub_size=12)
-    r2 = f.box(22, 122, 196, 60, "react-router-dom", "Link・useNavigate", "white", title_size=13, sub_size=12)
-    r3 = f.box(22, 200, 196, 60, "axios", "isAxiosError", "white", title_size=13, sub_size=12)
-    f.band(530, 10, 220, 262, "このアプリの中（./ や ../）", "blue")
-    l1 = f.box(542, 44, 196, 60, "../api/axios", "api（窓口に頼む係）", "white", title_size=13, sub_size=12)
-    l2 = f.box(542, 122, 196, 60, "../img/TitleRogo.png", "ロゴの絵の住所", "white", title_size=13, sub_size=12)
-    l3 = f.box(542, 200, 196, 60, "Login.module.css", "styles（名札の表）", "white", title_size=13, sub_size=12)
-    c = f.box(290, 112, 180, 80, "Login.tsx", "ログインの画面\nexport default Login", "blue", title_size=15)
-    for r in (r1, r2, r3):
-        f.line(r.right + 4, r.cy, c.x - 6, c.cy + (r.cy - c.cy) / 4, "")
-    for l in (l1, l2, l3):
-        f.line(l.x - 4, l.cy, c.right + 6, c.cy + (l.cy - c.cy) / 4, "")
-    i = f.box(290, 300, 180, 70, "index.tsx", "import Login from\n'./MainPage/Login'", "blue", title_size=14, sub_size=12)
-    f.line(c.cx, c.bottom + 4, c.cx, i.y - 6, "")
-    f.text(c.cx + 12, 244, "外に出した Login を", size=12, color="#374151")
-    f.text(c.cx + 12, 262, "index.tsx が借りる", size=12, color="#374151")
-    f.text(24, 300, "axios.ts も、この axios を", size=12, color="#374151")
-    f.text(24, 318, "借りて api を作っている", size=12, color="#374151")
     f.save(FIG / "04-3.svg")
+
+
+def fig4():
+    """Login.tsx が借りてくる物。"""
+    f = Fig(760, 400, "Login.tsx が借りてくる物")
+    f.band(10, 10, 210, 262, "借りてきた部品", "gray")
+    r1 = f.box(22, 44, 186, 60, "react", "useState など", "white", title_size=13, sub_size=12)
+    r2 = f.box(22, 122, 186, 60, "react-router-dom", "Link・useNavigate", "white", title_size=13, sub_size=12)
+    r3 = f.box(22, 200, 186, 60, "axios", "isAxiosError", "white", title_size=13, sub_size=12)
+    f.band(540, 10, 210, 262, "このアプリの中（./ や ../）", "blue")
+    l1 = f.box(552, 44, 186, 60, "../api/axios", "api（窓口に頼む係）", "white", title_size=13, sub_size=12)
+    l2 = f.box(552, 122, 186, 60, "../img/TitleRogo.png", "ロゴの絵の住所", "white", title_size=13, sub_size=12)
+    l3 = f.box(552, 200, 186, 60, "Login.module.css", "styles（名札の表）", "white", title_size=13, sub_size=12)
+    c = f.box(305, 112, 150, 80, "Login.tsx", "ログインの画面", "blue", title_size=15)
+    for r in (r1, r2, r3):
+        f.line(226, r.cy, c.x - 6, c.cy + (r.cy - c.cy) / 3, "")
+    for l in (l1, l2, l3):
+        f.line(534, l.cy, c.right + 6, c.cy + (l.cy - c.cy) / 3, "")
+    i = f.box(290, 306, 180, 76, "index.tsx", "import Login from\n'./MainPage/Login'", "blue", title_size=14, sub_size=12)
+    f.line(c.cx, c.bottom + 4, c.cx, i.y - 6, "")
+    f.text(c.cx + 12, 252, "外に出した Login を", size=12, color=SOFT)
+    f.text(c.cx + 12, 270, "index.tsx が借りる", size=12, color=SOFT)
+    f.text(22, 300, "frontend/node_modules/", size=12, color=SOFT)
+    f.text(22, 318, "の中（npm ci で入れた物）", size=12, color=SOFT)
+    f.text(552, 300, "frontend/src/", size=12, color=SOFT)
+    f.text(552, 318, "の中（自分たちで書いた物）", size=12, color=SOFT)
+    f.save(FIG / "04-4.svg")
 
 
 if __name__ == "__main__":
     fig1()
     fig2()
     fig3()
+    fig4()
     print("ok")

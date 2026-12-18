@@ -1,27 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 420" width="720" height="420" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>窓口に頼んで返事を待つ</title><defs><marker id="ah2f855a" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2f855a"/></marker><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker><marker id="ah94a3b8" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#94a3b8"/></marker><marker id="ahc53030" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c53030"/></marker></defs><rect x="0" y="0" width="720" height="420" fill="#ffffff"/><rect x="20" y="14" width="260" height="64" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
-<text x="150.0" y="41.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">画面側（Login.tsx）</text>
-<text x="150.0" y="65.2" font-size="12.5" fill="#4b5563" text-anchor="middle">handleSubmit の中</text>
-<rect x="440" y="14" width="260" height="64" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
-<text x="570.0" y="41.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle">裏側の窓口</text>
-<text x="570.0" y="65.2" font-size="12.5" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">/api/login/</text>
-<line x1="150.0" y1="82" x2="150.0" y2="330" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 4"/>
-<line x1="570.0" y1="82" x2="570.0" y2="330" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="6 4"/>
-<line x1="156.0" y1="116" x2="562.0" y2="116" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
-<text x="359.0" y="107.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">① await api.post(…) で頼む</text>
-<rect x="30" y="136" width="240" height="56" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
-<text x="150.0" y="159.5" font-size="13" font-weight="700" fill="#1f2937" text-anchor="middle">② 返事が来るまで、ここで待つ</text>
-<text x="150.0" y="181.5" font-size="12" fill="#4b5563" text-anchor="middle">（その間も画面は止まらない）</text>
-<line x1="564.0" y1="226" x2="158.0" y2="226" stroke="#2f855a" stroke-width="2.2" marker-end="url(#ah2f855a)"/>
-<text x="361.0" y="217.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">③ うまくいった返事（200）</text>
-<line x1="564.0" y1="286" x2="158.0" y2="286" stroke="#c53030" stroke-width="2.2" marker-end="url(#ahc53030)"/>
-<text x="361.0" y="277.0" font-size="12" fill="#4b5563" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">④ 断られた返事（400・401 など）</text>
-<rect x="20" y="340" width="220" height="66" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
-<text x="130.0" y="368.5" font-size="13" font-weight="700" fill="#22643f" text-anchor="middle">try の続きへ</text>
-<text x="130.0" y="390.5" font-size="12" fill="#4b5563" text-anchor="middle">navigate(&quot;/&quot;) でメニューへ</text>
-<rect x="250" y="340" width="220" height="66" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2"/>
-<text x="360.0" y="359.8" font-size="13" font-weight="700" fill="#9b2424" text-anchor="middle">catch へ飛ぶ</text>
-<text x="360.0" y="381.8" font-size="12" fill="#4b5563" text-anchor="middle">エラーの文を出す・</text>
-<text x="360.0" y="399.2" font-size="12" fill="#4b5563" text-anchor="middle">ログイン画面へ</text>
-<rect x="480" y="340" width="220" height="66" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
-<text x="590.0" y="368.5" font-size="13" font-weight="700" fill="#374151" text-anchor="middle">finally（あれば）</text>
-<text x="590.0" y="390.5" font-size="12" fill="#4b5563" text-anchor="middle">どちらの時も、最後に通る</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 350" width="720" height="350" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>並びとひとまとめの値</title><defs></defs><rect x="0" y="0" width="720" height="350" fill="#ffffff"/><rect x="10" y="10" width="700" height="230" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#1d4f86">data ― 並び [ … ]（工数一覧の 1 ページ分）</text>
+<rect x="30" y="50" width="65" height="22" rx="11.0" fill="#1d3557"/>
+<text x="62.5" y="64.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">0 番目</text>
+<rect x="30" y="80" width="210" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="44" y="108.0" font-size="12" fill="#1d4f86" text-anchor="start" font-weight="700">ひとまとめの値 { … }</text>
+<text x="44" y="138.0" font-size="13" fill="#1f2937" text-anchor="start">id: 1</text>
+<text x="44" y="164.0" font-size="13" fill="#1f2937" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">work_day2: &quot;2026-11-09&quot;</text>
+<text x="44" y="190.0" font-size="13" fill="#1f2937" text-anchor="start">judgement: true</text>
+<rect x="256" y="50" width="65" height="22" rx="11.0" fill="#1d3557"/>
+<text x="288.5" y="64.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">1 番目</text>
+<rect x="256" y="80" width="210" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="270" y="108.0" font-size="12" fill="#1d4f86" text-anchor="start" font-weight="700">ひとまとめの値 { … }</text>
+<text x="270" y="138.0" font-size="13" fill="#1f2937" text-anchor="start">id: 2</text>
+<text x="270" y="164.0" font-size="13" fill="#1f2937" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">work_day2: &quot;2026-11-10&quot;</text>
+<text x="270" y="190.0" font-size="13" fill="#1f2937" text-anchor="start">judgement: false</text>
+<rect x="482" y="50" width="65" height="22" rx="11.0" fill="#1d3557"/>
+<text x="514.5" y="64.5" font-size="12" font-weight="700" fill="#fff" text-anchor="middle">2 番目</text>
+<rect x="482" y="80" width="210" height="140" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+<text x="496" y="108.0" font-size="12" fill="#1d4f86" text-anchor="start" font-weight="700">ひとまとめの値 { … }</text>
+<text x="496" y="138.0" font-size="13" fill="#1f2937" text-anchor="start">id: 3</text>
+<text x="496" y="164.0" font-size="13" fill="#1f2937" text-anchor="start" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">work_day2: &quot;2026-11-11&quot;</text>
+<text x="496" y="190.0" font-size="13" fill="#1f2937" text-anchor="start">judgement: true</text>
+<text x="30" y="274" font-size="13" font-weight="700" fill="#1d4f86" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">data.length</text>
+<text x="200" y="274.0" font-size="13" fill="#1f2937" text-anchor="start">… 並びの数（ここでは 3）</text>
+<text x="30" y="302" font-size="13" font-weight="700" fill="#1d4f86" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">data[0]</text>
+<text x="200" y="302.0" font-size="13" fill="#1f2937" text-anchor="start">… 0 番目のひとまとめの値（数えるのは 0 から）</text>
+<text x="30" y="330" font-size="13" font-weight="700" fill="#1d4f86" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">data[0].work_day2</text>
+<text x="200" y="330.0" font-size="13" fill="#1f2937" text-anchor="start">… 0 番目の就業日（&quot;2026-11-09&quot;）</text></svg>

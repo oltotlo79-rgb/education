@@ -449,7 +449,7 @@ li, tr { page-break-inside: avoid; }
 </div>
 <p><code>index-NijM2j3d.js</code> の <code>NijM2j3d</code> のような英数字は、組み立て（周りの人は「ビルド」と呼びます）の時に、中身から自動で付けられる印です。中身が変わると印も変わるので、ブラウザが古いファイルを使い続けることがありません。組み立ては <code>npm run build</code> という命令でします。本番に出す時は、GitHub Actions（GitHub の上で、自動の確かめと本番出しをする仕組みの名前）が組み立て直してから出します（09 巻）。</p>
 <h3 id="13-手元で試す時npm-start">1.3 手元で試す時（npm start）</h3>
-<p>自分のパソコン（手元。周りの人は「ローカル」と呼びます）で画面を直しながら見る時は、<code>frontend</code> フォルダで <code>npm start</code> と打ちます。すると <strong>Vite</strong>（ヴィート。画面側を手元で動かし、本番用に組み立てる道具の名前）が立ち上がり、<code>http://localhost:5173</code> で画面が見られるようになります。</p>
+<p>自分のパソコン（手元。周りの人は「ローカル」と呼びます）で画面を直しながら見る時は、<code>frontend</code> フォルダで <code>npm start</code> と打ちます（<code>npm.cmd run dev</code> と打っても同じです。01 巻）。すると <strong>Vite</strong>（ヴィート。画面側を手元で動かし、本番用に組み立てる道具の名前）が立ち上がり、<code>http://localhost:5173</code> で画面が見られるようになります。</p>
 <figure class="fig"><img src="../assets/fig/03-2.svg" alt="ブラウザが手元の Vite から画面のファイルを受け取り、/api/ の頼みだけが Django に中継される様子"><figcaption><b>図 3-2</b>手元で試す時は、Vite が画面のファイルを配り、窓口への頼みだけを Django に回す</figcaption></figure>
 
 <p>この時に Vite が最初に配るのは、<code>frontend/build/index.html</code> ではなく、<code>frontend/index.html</code> です。</p>
