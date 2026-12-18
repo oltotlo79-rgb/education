@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" width="760" height="640" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>読む順番の地図</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="760" height="640" fill="#ffffff"/><rect x="10" y="10" width="740" height="122" rx="16" fill="#fff6e0" fill-opacity="0.55" stroke="#b7791f" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#8a5a12">① 最初に読む（1〜2 日）</text>
+<rect x="25" y="44" width="150" height="72" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="100.0" y="75.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">000 引き継ぎ書</text>
+<text x="100.0" y="98.2" font-size="12.5" fill="#4b5563" text-anchor="middle">受け取る物と最初の月</text>
+<rect x="215" y="44" width="150" height="72" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="290.0" y="75.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">00a はじめての方へ</text>
+<text x="290.0" y="98.2" font-size="12.5" fill="#4b5563" text-anchor="middle">パソコンの基本</text>
+<rect x="405" y="44" width="150" height="72" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="480.0" y="75.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">00 全体像</text>
+<text x="480.0" y="98.2" font-size="12.5" fill="#4b5563" text-anchor="middle">何をするアプリか</text>
+<rect x="595" y="44" width="150" height="72" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="670.0" y="75.3" font-size="13.5" font-weight="700" fill="#8a5a12" text-anchor="middle">001 ファイルの役割</text>
+<text x="670.0" y="98.2" font-size="12.5" fill="#4b5563" text-anchor="middle">どこに何があるか</text>
+<line x1="179" y1="80.0" x2="209" y2="80.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="369" y1="80.0" x2="399" y2="80.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="559" y1="80.0" x2="589" y2="80.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="10" y="147" width="740" height="122" rx="16" fill="#e6f6f3" fill-opacity="0.55" stroke="#0f8b7d" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="168" font-size="13" font-weight="700" fill="#0b6c61">② 手元で動かす（1 週目）</text>
+<rect x="25" y="181" width="225" height="72" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="137.5" y="212.3" font-size="13.5" font-weight="700" fill="#0b6c61" text-anchor="middle">01 自分のパソコンで動かす</text>
+<text x="137.5" y="235.2" font-size="12.5" fill="#4b5563" text-anchor="middle">道具を入れて、アプリを立ち上げる</text>
+<rect x="295" y="181" width="215" height="72" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="402.5" y="212.3" font-size="13.5" font-weight="700" fill="#0b6c61" text-anchor="middle">02 変更の記録と共有</text>
+<text x="402.5" y="235.2" font-size="12.5" fill="#4b5563" text-anchor="middle">Git と GitHub。直した物を送る</text>
+<line x1="254" y1="217.0" x2="289" y2="217.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="540" y="208.0" font-size="13" fill="#0f5f5a" text-anchor="start" font-weight="700">ゴール:</text>
+<text x="540" y="228.0" font-size="12.5" fill="#0f5f5a" text-anchor="start">手元でアプリが動き、</text>
+<text x="540" y="246.1" font-size="12.5" fill="#0f5f5a" text-anchor="start">12345 でログインできる</text>
+<rect x="10" y="284" width="240" height="262" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="305" font-size="13" font-weight="700" fill="#1d4f86">③ 画面側を読む</text>
+<rect x="25" y="316" width="210" height="54" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="130.0" y="338.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">03 HTML と CSS</text>
+<text x="130.0" y="360.8" font-size="12" fill="#4b5563" text-anchor="middle">画面の骨組みと見た目</text>
+<rect x="25" y="394" width="210" height="54" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="130.0" y="416.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">04 JavaScript・TypeScript</text>
+<text x="130.0" y="438.8" font-size="12" fill="#4b5563" text-anchor="middle">画面を動かす言葉</text>
+<line x1="130.0" y1="374" x2="130.0" y2="388" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="25" y="472" width="210" height="54" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="130.0" y="494.7" font-size="13.5" font-weight="700" fill="#1d4f86" text-anchor="middle">05 React</text>
+<text x="130.0" y="516.8" font-size="12" fill="#4b5563" text-anchor="middle">画面側のしくみ</text>
+<line x1="130.0" y1="452" x2="130.0" y2="466" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="260" y="284" width="240" height="262" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="274" y="305" font-size="13" font-weight="700" fill="#22643f">④ 裏側を読む</text>
+<rect x="275" y="316" width="210" height="54" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="380.0" y="338.7" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">06 Python</text>
+<text x="380.0" y="360.8" font-size="12" fill="#4b5563" text-anchor="middle">裏側を書く言葉</text>
+<rect x="275" y="394" width="210" height="54" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="380.0" y="416.7" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">07 Django</text>
+<text x="380.0" y="438.8" font-size="12" fill="#4b5563" text-anchor="middle">裏側のしくみ</text>
+<line x1="380.0" y1="374" x2="380.0" y2="388" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="275" y="472" width="210" height="54" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="380.0" y="494.7" font-size="13.5" font-weight="700" fill="#22643f" text-anchor="middle">08 表と列</text>
+<text x="380.0" y="516.8" font-size="12" fill="#4b5563" text-anchor="middle">データのしまい方</text>
+<line x1="380.0" y1="452" x2="380.0" y2="466" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="510" y="284" width="240" height="262" rx="16" fill="#f2eefc" fill-opacity="0.55" stroke="#6b46c1" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="524" y="305" font-size="13" font-weight="700" fill="#51339a">⑤ 運用と直し</text>
+<rect x="525" y="316" width="210" height="54" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="630.0" y="338.7" font-size="13.5" font-weight="700" fill="#51339a" text-anchor="middle">09 毎日の運用</text>
+<text x="630.0" y="360.8" font-size="12" fill="#4b5563" text-anchor="middle">本番に出す・困った時</text>
+<rect x="525" y="394" width="210" height="54" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="630.0" y="416.7" font-size="13.5" font-weight="700" fill="#51339a" text-anchor="middle">12 自動の確かめ</text>
+<text x="630.0" y="438.8" font-size="12" fill="#4b5563" text-anchor="middle">壊していないかを確かめる</text>
+<line x1="630.0" y1="374" x2="630.0" y2="388" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="525" y="472" width="210" height="54" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="630.0" y="494.7" font-size="13.5" font-weight="700" fill="#51339a" text-anchor="middle">15 直すべき所</text>
+<text x="630.0" y="516.8" font-size="12" fill="#4b5563" text-anchor="middle">場所と直し方</text>
+<line x1="630.0" y1="452" x2="630.0" y2="466" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<rect x="10" y="561" width="740" height="70" rx="16" fill="#f3f5f8" fill-opacity="0.55" stroke="#64748b" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="582" font-size="13" font-weight="700" fill="#374151">いつでも引く</text>
+<rect x="47" y="588" width="153" height="22.5" rx="11.25" fill="#64748b"/>
+<text x="123.4" y="603.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">10 言葉の言いかえ表</text>
+<rect x="213.75" y="588" width="140" height="22.5" rx="11.25" fill="#64748b"/>
+<text x="284.0" y="603.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">11 使っている部品</text>
+<rect x="368.25" y="588" width="165" height="22.5" rx="11.25" fill="#64748b"/>
+<text x="450.8" y="603.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">13 コードと命令の一覧</text>
+<rect x="547.25" y="588" width="177" height="22.5" rx="11.25" fill="#64748b"/>
+<text x="635.9" y="603.0" font-size="12.5" font-weight="700" fill="#fff" text-anchor="middle">14 やりたいことから探す</text></svg>
