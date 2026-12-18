@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 500" width="720" height="500" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>画面からコードへたどる道</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="720" height="500" fill="#ffffff"/><rect x="10" y="10" width="340" height="480" rx="16" fill="#eaf2fb" fill-opacity="0.55" stroke="#2b6cb0" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#1d4f86">画面側（frontend/src/）</text>
+<rect x="370" y="10" width="340" height="480" rx="16" fill="#eaf7ef" fill-opacity="0.55" stroke="#2f855a" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="384" y="31" font-size="13" font-weight="700" fill="#22643f">裏側（kosu/）</text>
+<rect x="30" y="50" width="300" height="76" rx="12" fill="#f3f5f8" stroke="#64748b" stroke-width="2"/>
+<text x="180.0" y="83.8" font-size="15" font-weight="700" fill="#374151" text-anchor="middle">ブラウザの住所</text>
+<text x="180.0" y="107.2" font-size="12.5" fill="#4b5563" text-anchor="middle">例: /kosu-new</text>
+<circle cx="39" cy="59" r="13" fill="#64748b"/>
+<text x="39" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="30" y="158" width="300" height="76" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="180.0" y="191.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle">index.tsx の行き先の表</text>
+<text x="180.0" y="215.2" font-size="12.5" fill="#4b5563" text-anchor="middle">/kosu-new → KosuNew の画面</text>
+<circle cx="39" cy="167" r="13" fill="#2b6cb0"/>
+<text x="39" y="171.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="30" y="266" width="300" height="76" rx="12" fill="#eaf2fb" stroke="#2b6cb0" stroke-width="2"/>
+<text x="180.0" y="299.8" font-size="15" font-weight="700" fill="#1d4f86" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">KosuPage/KosuNew.tsx</text>
+<text x="180.0" y="323.2" font-size="12.5" fill="#4b5563" text-anchor="middle">画面の文字・ボタン・頼む先</text>
+<circle cx="39" cy="275" r="13" fill="#2b6cb0"/>
+<text x="39" y="279.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="30" y="386" width="300" height="76" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="180.0" y="411.5" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">見た目の決まり</text>
+<text x="180.0" y="434.1" font-size="12" fill="#4b5563" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">styles/KosuPage/KosuNew.module.css</text>
+<text x="180.0" y="451.5" font-size="12" fill="#4b5563" text-anchor="middle">（全部の画面に共通: styles/global.css）</text>
+<rect x="390" y="158" width="300" height="76" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="540.0" y="191.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">kosu/urls.py</text>
+<text x="540.0" y="215.2" font-size="12.5" fill="#4b5563" text-anchor="middle">kosu_new/ → KosuNew の窓口</text>
+<circle cx="399" cy="167" r="13" fill="#2f855a"/>
+<text x="399" y="171.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="390" y="266" width="300" height="76" rx="12" fill="#eaf7ef" stroke="#2f855a" stroke-width="2"/>
+<text x="540.0" y="299.8" font-size="15" font-weight="700" fill="#22643f" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">views/kosu_views.py</text>
+<text x="540.0" y="323.2" font-size="12.5" fill="#4b5563" text-anchor="middle">窓口の処理 class KosuNew</text>
+<circle cx="399" cy="275" r="13" fill="#2f855a"/>
+<text x="399" y="279.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="390" y="386" width="300" height="76" rx="12" fill="#fff6e0" stroke="#b7791f" stroke-width="2"/>
+<text x="540.0" y="419.8" font-size="15" font-weight="700" fill="#8a5a12" text-anchor="middle">models.py・utils/</text>
+<text x="540.0" y="443.2" font-size="12.5" fill="#4b5563" text-anchor="middle">表の形・工数の計算</text>
+<circle cx="399" cy="395" r="13" fill="#b7791f"/>
+<text x="399" y="399.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<line x1="180.0" y1="130" x2="180.0" y2="152" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="180.0" y1="238" x2="180.0" y2="260" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="180.0" y1="346" x2="180.0" y2="380" stroke="#475569" stroke-width="2.2" stroke-dasharray="6 4" marker-end="url(#ah475569)"/>
+<path d="M 334 304.0 L 360 304.0 L 360 196.0 L 384 196.0" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="392" y="146.0" font-size="12.5" fill="#374151" text-anchor="start">/api/kosu_new/ に頼む</text>
+<line x1="540.0" y1="238" x2="540.0" y2="260" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="540.0" y1="346" x2="540.0" y2="380" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="540" y="64.0" font-size="12.5" fill="#374151" text-anchor="middle">全体の決まり:</text>
+<text x="540" y="84.0" font-size="12.5" fill="#374151" text-anchor="middle" font-family="&#x27;Cascadia Mono&#x27;, Consolas, &#x27;BIZ UDGothic&#x27;, monospace">hozen_another/settings.py</text>
+<text x="540" y="112.0" font-size="12.5" fill="#374151" text-anchor="middle">裏で動く仕事: kosu/tasks.py</text></svg>

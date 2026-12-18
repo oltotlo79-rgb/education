@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 380" width="780" height="380" font-family="BIZ UDPGothic, &#x27;BIZ UDPゴシック&#x27;, &#x27;Yu Gothic UI&#x27;, &#x27;Yu Gothic&#x27;, Meiryo, &#x27;Noto Sans JP&#x27;, sans-serif"><title>毎日の流れ</title><defs><marker id="ah475569" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs><rect x="0" y="0" width="780" height="380" fill="#ffffff"/><rect x="10" y="10" width="760" height="170" rx="16" fill="#e6f6f3" fill-opacity="0.55" stroke="#0f8b7d" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="31" font-size="13" font-weight="700" fill="#0b6c61">手元</text>
+<rect x="10" y="196" width="760" height="174" rx="16" fill="#f2eefc" fill-opacity="0.55" stroke="#6b46c1" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="24" y="217" font-size="13" font-weight="700" fill="#51339a">GitHub</text>
+<rect x="30" y="50" width="165" height="112" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="112.5" y="93.5" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">取ってくる</text>
+<text x="112.5" y="116.1" font-size="12" fill="#4b5563" text-anchor="middle">git switch master</text>
+<text x="112.5" y="133.5" font-size="12" fill="#4b5563" text-anchor="middle">git pull</text>
+<circle cx="39" cy="59" r="13" fill="#0f8b7d"/>
+<text x="39" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">1</text>
+<rect x="215" y="50" width="165" height="112" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="297.5" y="93.1" font-size="14" font-weight="700" fill="#0b6c61" text-anchor="middle">作業用の枝を作る</text>
+<text x="297.5" y="115.4" font-size="12" fill="#4b5563" text-anchor="middle">git switch -c</text>
+<text x="297.5" y="132.8" font-size="12" fill="#4b5563" text-anchor="middle">枝の名前</text>
+<circle cx="224" cy="59" r="13" fill="#0f8b7d"/>
+<text x="224" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">2</text>
+<rect x="400" y="50" width="165" height="112" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="482.5" y="84.8" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">直して確かめる</text>
+<text x="482.5" y="107.4" font-size="12" fill="#4b5563" text-anchor="middle">VS Code で直す</text>
+<text x="482.5" y="124.8" font-size="12" fill="#4b5563" text-anchor="middle">手元で動かす</text>
+<text x="482.5" y="142.2" font-size="12" fill="#4b5563" text-anchor="middle">自動の確かめ</text>
+<circle cx="409" cy="59" r="13" fill="#0f8b7d"/>
+<text x="409" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">3</text>
+<rect x="585" y="50" width="165" height="112" rx="12" fill="#e6f6f3" stroke="#0f8b7d" stroke-width="2"/>
+<text x="667.5" y="84.8" font-size="15" font-weight="700" fill="#0b6c61" text-anchor="middle">記録する</text>
+<text x="667.5" y="107.4" font-size="12" fill="#4b5563" text-anchor="middle">git status</text>
+<text x="667.5" y="124.8" font-size="12" fill="#4b5563" text-anchor="middle">git add</text>
+<text x="667.5" y="142.2" font-size="12" fill="#4b5563" text-anchor="middle">git commit</text>
+<circle cx="594" cy="59" r="13" fill="#0f8b7d"/>
+<text x="594" y="63.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">4</text>
+<rect x="585" y="236" width="165" height="112" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="667.5" y="279.5" font-size="15" font-weight="700" fill="#51339a" text-anchor="middle">送る</text>
+<text x="667.5" y="302.1" font-size="12" fill="#4b5563" text-anchor="middle">git push -u</text>
+<text x="667.5" y="319.5" font-size="12" fill="#4b5563" text-anchor="middle">origin 枝の名前</text>
+<circle cx="594" cy="245" r="13" fill="#6b46c1"/>
+<text x="594" y="249.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">5</text>
+<rect x="400" y="236" width="165" height="112" rx="12" fill="#f2eefc" stroke="#6b46c1" stroke-width="2"/>
+<text x="482.5" y="279.2" font-size="14" font-weight="700" fill="#51339a" text-anchor="middle">取り込みのお願い</text>
+<text x="482.5" y="301.4" font-size="12" fill="#4b5563" text-anchor="middle">確かめが緑か</text>
+<text x="482.5" y="318.9" font-size="12" fill="#4b5563" text-anchor="middle">中身を見てもらう</text>
+<circle cx="409" cy="245" r="13" fill="#6b46c1"/>
+<text x="409" y="249.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">6</text>
+<rect x="215" y="236" width="165" height="112" rx="12" fill="#fdeded" stroke="#c53030" stroke-width="2"/>
+<text x="297.5" y="279.5" font-size="15" font-weight="700" fill="#9b2424" text-anchor="middle">合流</text>
+<text x="297.5" y="302.1" font-size="12" fill="#4b5563" text-anchor="middle">ここで本番に出る</text>
+<text x="297.5" y="319.5" font-size="12" fill="#4b5563" text-anchor="middle">（図 2-2）</text>
+<circle cx="224" cy="245" r="13" fill="#c53030"/>
+<text x="224" y="249.5" font-size="13.7" font-weight="700" fill="#fff" text-anchor="middle">7</text>
+<line x1="199" y1="106.0" x2="209" y2="106.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="384" y1="106.0" x2="394" y2="106.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="569" y1="106.0" x2="579" y2="106.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="667.5" y1="166" x2="667.5" y2="230" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="581" y1="292.0" x2="571" y2="292.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<line x1="396" y1="292.0" x2="386" y2="292.0" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<path d="M211,292.0 L112,292.0 L112,168" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#ah475569)"/>
+<text x="34" y="314.0" font-size="12" fill="#4b5563" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">次の作業は 1 から</text></svg>

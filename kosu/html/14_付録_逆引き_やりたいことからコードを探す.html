@@ -209,3233 +209,1182 @@ li, tr { page-break-inside: avoid; }
 </style>
 </head>
 <body>
-<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/14_%E4%BB%98%E9%8C%B2_%E9%80%86%E5%BC%95%E3%81%8D_%E3%82%84%E3%82%8A%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%E3%81%8B%E3%82%89%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E6%8E%A2%E3%81%99.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div style="text-align: center; padding: 28px 0 8px;">
-<div style="font-size: 14px; color: #475569;">業務工数システム 引き継ぎ教育資料</div>
-<div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">14 付録 — 逆引き: やりたいことからコードを探す</div>
-<div style="font-size: 13px; color: #475569; margin-top: 8px;">「一覧をしぼり込みたい」「Excel に書き出したい」から、書き方を 465 個引く。本文に出てくる所と、合わせて覚えるコードつき</div>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/14_%E4%BB%98%E9%8C%B2_%E9%80%86%E5%BC%95%E3%81%8D_%E3%82%84%E3%82%8A%E3%81%9F%E3%81%84%E3%81%93%E3%81%A8%E3%81%8B%E3%82%89%E3%82%B3%E3%83%BC%E3%83%89%E3%82%92%E6%8E%A2%E3%81%99.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div class="kosu-style" hidden><link rel="stylesheet" href="../assets/kosu.css"></div>
+
+<div class="cover">
+<p class="vol">14 巻</p>
+<h1 id="やりたいことから探す">やりたいことから探す</h1>
+<p class="lead">「ボタンの文字を変えたい」「バックアップの種類を足したい」のような、やりたいことから、開く画面とファイル・すること・確かめ方を引く巻です。</p>
+<p class="meta">読む時間の目安: 要る所だけ（全部で 60 分） ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 </div>
-
-<style>
-/* 逆引きの表: 書き方の列を広めにして、コードが途中で折れにくくする */
-table th:nth-child(1), table td:nth-child(1) { width: 22%; }
-table th:nth-child(2), table td:nth-child(2) { width: 38%; }
-table td:nth-child(2) code { word-break: normal; overflow-wrap: anywhere; }
-table th:nth-child(4), table td:nth-child(4) { width: 16%; }
-/* 長い表は、ページの途中から始めて、次のページへ続ける（表全体を 1 ページに収めようとして、見出しの下を空けない） */
-table { page-break-inside: auto; }
-</style>
-
-<h1 id="14-付録-逆引き--やりたいことからコードを探す">14 付録: 逆引き — やりたいことからコードを探す</h1>
-<h2 id="この逆引きについて">この逆引きについて</h2>
-<p>13 付録「出てくるコードとコマンドの一覧」は、「この <code>useEffect</code> は何だっけ？」のように、<strong>コードから意味を引く</strong>ための物です。この 14 付録は、その反対です。「<strong>人員の一覧を条件でしぼり込みたい</strong>」「<strong>工数のデータを Excel に書き出したい</strong>」のような、<strong>やりたいことから、書き方を引く</strong>ための物です。</p>
+<div class="goals">
+<p>この巻で分かること</p>
 <ul>
-<li><strong>全部で 465 個</strong>の「やりたいこと」を、<strong>23 の分類</strong>に分けています。分類は、引き継いだ人が触る順（道具 → Git → HTML・CSS → TypeScript・React → Python・Django → Excel・テスト・運用）です。下の「分類の一覧」から選ぶか、Web 版（<code>kosu\html</code>）で <code>Ctrl</code> ＋ <code>F</code> を押して、やりたいことの言葉（「しぼる」「並べかえる」「送る」など）で探してください。</li>
-<li><strong>同じやりたいことでも、言語ごとに書き方が違います。</strong> 例えば「並びから条件に合う物だけを集める」は、TypeScript では <code>items.filter(…)</code>、Python では <code>[r for r in rows if …]</code>、Django では <code>member.objects.filter(…)</code> です。それぞれの言語の分類に載せています。</li>
-<li><strong>「書き方」の列:</strong> そのまま使える形の、短いコードです。<code>…</code> の所は、自分の場面に合わせて書きます。このアプリのモデル（<code>member</code>・<code>Business_Time_graph</code> など）を使った例も多く入れています。</li>
-<li><strong>「ひとこと」の列:</strong> 気をつけることや、結果の例です。くわしい意味は、13 付録の一覧と、本文の「▶ ここで初めて出てくるコード」の箱にあります。</li>
-<li><strong>「出てくる所」の列:</strong> その書き方が、00〜12 と 15 で初めて出てくる巻と章です（375 個）。</li>
-<li><strong>「＋ 合わせて覚える」:</strong> 本文で使った書き方と一緒に覚えておくと、保守ですぐ役に立つ書き方です（90 個）。この付録で足しました。本番のアプリに入れる前に、13 付録の一覧や、それぞれの説明書で、くわしい使い方を確かめ、自分のパソコン（ローカル）で試してください。</li>
+<li>やりたいことから、開く画面とファイルを見つけられる</li>
+<li>画面に出ている文字から、裏側のコードまでたどれる</li>
+<li>1 か所だけ直すと食い違う所（画面側と裏側の両方に書いてある決まり）が分かる</li>
+<li>直した後に、どう確かめればよいかが分かる</li>
+<li>くわしく読むなら、どの巻を開けばよいかが分かる</li>
 </ul>
-<blockquote>
-<p><strong>ヒント:</strong> 直したい所がある時は、「何をしたいか」を短い言葉にしてから、この付録を開いてください。1 つの分類の表を上から下まで一度ながめておくと、あとで探す時に思い出しやすくなります。</p>
-</blockquote>
-<h2 id="分類の一覧">分類の一覧</h2>
+</div>
+<div class="toc">
+<p>目次</p>
+<ul>
+<li><a href="#1-この巻の使い方">1. この巻の使い方</a><ul>
+<li><a href="#11-1-つの項目の形">1.1 1 つの項目の形</a></li>
+<li><a href="#12-画面からコードへたどる道">1.2 画面からコードへたどる道</a></li>
+<li><a href="#13-vs-code-で探す">1.3 VS Code で探す</a></li>
+<li><a href="#14-どの直しにも共通の流れ">1.4 どの直しにも共通の流れ</a></li>
+</ul>
+</li>
+<li><a href="#2-画面の文字と見た目を変える">2. 画面の文字と見た目を変える</a><ul>
+<li><a href="#21-ボタンや見出しの文字を変える">2.1 ボタンや見出しの文字を変える</a></li>
+<li><a href="#22-裏側から返ってくる文を変える">2.2 裏側から返ってくる文を変える</a></li>
+<li><a href="#23-ブラウザのタブの題を変える">2.3 ブラウザのタブの題を変える</a></li>
+<li><a href="#24-ボタンの色を変える">2.4 ボタンの色を変える</a></li>
+<li><a href="#25-1-つの画面だけ見た目を変える">2.5 1 つの画面だけ見た目を変える</a></li>
+<li><a href="#26-ロゴや画像を差し替える">2.6 ロゴや画像を差し替える</a></li>
+<li><a href="#27-ホーム画面に追加した時の名前を変える">2.7 ホーム画面に追加した時の名前を変える</a></li>
+</ul>
+</li>
+<li><a href="#3-画面窓口選択肢を足す">3. 画面・窓口・選択肢を足す</a><ul>
+<li><a href="#31-画面を-1-つ足す">3.1 画面を 1 つ足す</a></li>
+<li><a href="#32-メニューにボタンを足す">3.2 メニューにボタンを足す</a></li>
+<li><a href="#33-窓口を-1-つ足す">3.3 窓口を 1 つ足す</a></li>
+<li><a href="#34-ショップの選択肢を足す">3.4 ショップの選択肢を足す</a></li>
+<li><a href="#35-直就業形態の選択肢を変える">3.5 直・就業形態の選択肢を変える</a></li>
+<li><a href="#36-問い合わせの内容の選択肢を変える">3.6 問い合わせの内容の選択肢を変える</a></li>
+</ul>
+</li>
+<li><a href="#4-一覧と入れた値の確かめ">4. 一覧と、入れた値の確かめ</a><ul>
+<li><a href="#41-一覧の-1-ページの行の数を変える">4.1 一覧の 1 ページの行の数を変える</a></li>
+<li><a href="#42-一覧の並び順を変える">4.2 一覧の並び順を変える</a></li>
+<li><a href="#43-登録の時の確かめを変える">4.3 登録の時の確かめを変える</a></li>
+<li><a href="#44-選べる年月期間の幅を変える">4.4 選べる年月・期間の幅を変える</a></li>
+</ul>
+</li>
+<li><a href="#5-工数の計算と休憩">5. 工数の計算と休憩</a><ul>
+<li><a href="#51-工数がどうしまわれているかを知る">5.1 工数がどうしまわれているかを知る</a></li>
+<li><a href="#52-入力-okng-の基準を変える">5.2 入力 OK／NG の基準を変える</a></li>
+<li><a href="#53-新しい人の休憩時間の初めの値を変える">5.3 新しい人の休憩時間の初めの値を変える</a></li>
+<li><a href="#54-休憩の時間を変える休憩の時間にも工数を入れる">5.4 休憩の時間を変える・休憩の時間にも工数を入れる</a></li>
+</ul>
+</li>
+<li><a href="#6-集計グラフexcel">6. 集計・グラフ・Excel</a><ul>
+<li><a href="#61-工数集計の数え方を変える">6.1 工数集計の数え方を変える</a></li>
+<li><a href="#62-グラフの色を変える">6.2 グラフの色を変える</a></li>
+<li><a href="#63-班員の工数入力状況を-excel-に出す形を変える">6.3 班員の工数入力状況を Excel に出す・形を変える</a></li>
+<li><a href="#64-バックアップの-excel-の列を変える">6.4 バックアップの Excel の列を変える</a></li>
+</ul>
+</li>
+<li><a href="#7-人員使ってよい範囲班定義問い合わせ">7. 人員・使ってよい範囲・班・定義・問い合わせ</a><ul>
+<li><a href="#71-だれが何を使えるかを変える">7.1 だれが何を使えるかを変える</a></li>
+<li><a href="#72-表に列を足す">7.2 表に列を足す</a></li>
+<li><a href="#73-班員の人数15-人までを変える">7.3 班員の人数（15 人まで）を変える</a></li>
+<li><a href="#74-班員のフォローお知らせの決まりを変える">7.4 班員のフォロー（お知らせ）の決まりを変える</a></li>
+<li><a href="#75-工数区分定義を足す切り替える">7.5 工数区分定義を足す・切り替える</a></li>
+<li><a href="#76-問い合わせの担当者とお知らせ">7.6 問い合わせの担当者とお知らせ</a></li>
+</ul>
+</li>
+<li><a href="#8-管理者の仕事バックアップ記録">8. 管理者の仕事・バックアップ・記録</a><ul>
+<li><a href="#81-バックアップを取る戻す期間で消す">8.1 バックアップを取る・戻す・期間で消す</a></li>
+<li><a href="#82-バックアップの種類を-1-つ足す">8.2 バックアップの種類を 1 つ足す</a></li>
+<li><a href="#83-動いた記録を見る書き足す">8.3 動いた記録を見る・書き足す</a></li>
+<li><a href="#84-操作履歴を見る残す表を変える">8.4 操作履歴を見る・残す表を変える</a></li>
+<li><a href="#85-ヘルプで初めのデータに戻す">8.5 ヘルプで初めのデータに戻す</a></li>
+</ul>
+</li>
+<li><a href="#9-ログイン安全手元本番">9. ログイン・安全・手元・本番</a><ul>
+<li><a href="#91-ログインのしかたを変える">9.1 ログインのしかたを変える</a></li>
+<li><a href="#92-ログインが続く長さを変える">9.2 ログインが続く長さを変える</a></li>
+<li><a href="#93-書き込みが-403-になる">9.3 書き込みが 403 になる</a></li>
+<li><a href="#94-秘密の設定envを足す変える">9.4 秘密の設定（.env）を足す・変える</a></li>
+<li><a href="#95-手元で動かす">9.5 手元で動かす</a></li>
+<li><a href="#96-自動の確かめを流す">9.6 自動の確かめを流す</a></li>
+<li><a href="#97-本番に出す">9.7 本番に出す</a></li>
+<li><a href="#98-本番を前の版に戻す">9.8 本番を前の版に戻す</a></li>
+</ul>
+</li>
+<li><a href="#10-この資料を直す">10. この資料を直す</a><ul>
+<li><a href="#101-資料の巻を直して確かめる">10.1 資料の巻を直して確かめる</a></li>
+</ul>
+</li>
+</ul>
+</div>
+<h2 id="1-この巻の使い方">1. この巻の使い方</h2>
+<h3 id="11-1-つの項目の形">1.1 1 つの項目の形</h3>
+<p>この巻は、辞書のように引いて使う巻です。目次から、やりたいことに近い題を探してください。どの項目も、次の 4 つが同じ順に並んでいます。</p>
 <table>
 <thead>
 <tr>
-<th>分類</th>
-<th>数</th>
-<th>分類</th>
-<th>数</th>
+<th>印</th>
+<th>書いてあること</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><a href="#rev-1">道具を確かめる・フォルダを移る（PowerShell）</a></td>
-<td>21</td>
-<td><a href="#rev-13">Python の基本</a></td>
-<td>29</td>
+<td><strong>開く</strong></td>
+<td>画面での道筋（メインMENU →「工数MENU」→ …）と、開くファイル・探す名前</td>
 </tr>
 <tr>
-<td><a href="#rev-2">Python の道具（仮想環境・pip）</a></td>
-<td>14</td>
-<td><a href="#rev-14">Python の文字・数・並び・辞書・日時・ファイル</a></td>
-<td>32</td>
+<td><strong>すること</strong></td>
+<td>直す時にすること</td>
 </tr>
 <tr>
-<td><a href="#rev-3">Django の道具（manage.py）</a></td>
-<td>14</td>
-<td><a href="#rev-15">Django（モデル・ORM）</a></td>
-<td>36</td>
+<td><strong>確かめ方</strong></td>
+<td>直した後に、うまくいったかを見る方法</td>
 </tr>
 <tr>
-<td><a href="#rev-4">npm と画面の開発用サーバー</a></td>
-<td>16</td>
-<td><a href="#rev-16">Django（URL・ビュー・セッション・設定・ログ）</a></td>
-<td>25</td>
-</tr>
-<tr>
-<td><a href="#rev-5">Git と GitHub（毎日の作業）</a></td>
-<td>26</td>
-<td><a href="#rev-17">Django REST framework（API）</a></td>
-<td>15</td>
-</tr>
-<tr>
-<td><a href="#rev-6">Git（間違えた時に戻す）</a></td>
-<td>11</td>
-<td><a href="#rev-18">Excel を読む・書く（openpyxl・pandas）</a></td>
-<td>13</td>
-</tr>
-<tr>
-<td><a href="#rev-7">HTML（画面の中身）</a></td>
-<td>21</td>
-<td><a href="#rev-19">重い処理を裏で動かす（スレッド・タスク）</a></td>
-<td>6</td>
-</tr>
-<tr>
-<td><a href="#rev-8">CSS（画面の見た目）</a></td>
-<td>37</td>
-<td><a href="#rev-20">テスト（画面: Vitest と Testing Library）</a></td>
-<td>20</td>
-</tr>
-<tr>
-<td><a href="#rev-9">TypeScript の基本</a></td>
-<td>31</td>
-<td><a href="#rev-21">テスト（サーバー: Django）</a></td>
-<td>11</td>
-</tr>
-<tr>
-<td><a href="#rev-10">TypeScript でよく使う道具（並び・文字・数・日付）</a></td>
-<td>31</td>
-<td><a href="#rev-22">データベース（psql・SQL）</a></td>
-<td>9</td>
-</tr>
-<tr>
-<td><a href="#rev-11">React（部品・状態・画面の切り替え）</a></td>
-<td>29</td>
-<td><a href="#rev-23">運用・デプロイ（本番に出す）</a></td>
-<td>6</td>
-</tr>
-<tr>
-<td><a href="#rev-12">サーバーとの通信（axios）</a></td>
-<td>12</td>
-<td></td>
-<td></td>
+<td><strong>くわしく</strong></td>
+<td>くわしく書いてある巻</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-1">道具を確かめる・フォルダを移る（PowerShell）</h2>
-<p>ターミナル（PowerShell）で、道具の版を確かめたり、フォルダを移ったりします。</p>
+<ul>
+<li>ファイルの置き場所は、保管庫（周りの人は「リポジトリ」と呼びます）<code>hozen-kosu-React</code> のいちばん上から書いています。<code>frontend/src/</code> で始まる物は画面側（ブラウザの中で動く部分）、<code>kosu/</code> と <code>hozen_another/</code> で始まる物は裏側（頼みを受けて計算し、データを読み書きする部分）です。</li>
+<li>行番号は、2026 年 12 月 15 日の版（0f85f3c）で数えた物です。アプリが新しくなると行番号は変わります。行番号で見つからない時は、手順のまとまりの名前（例: <code>KosuTotal</code>）や、画面に出る文字で探してください。</li>
+<li>「試していない」と書いた所は、コードを読んで分かったことです。</li>
+</ul>
+<div class="box danger">
+<p>直した物を GitHub の <code>master</code> に送ると、自動の確かめが通った後、すぐに本番（現場の人が使っている所）に出ます。どの直しも、1.4 の流れで、作業用の枝の上でしてください。</p>
+</div>
+<h3 id="12-画面からコードへたどる道">1.2 画面からコードへたどる道</h3>
+<p>画面で見ている物が、どのファイルに書いてあるかは、次の順にたどると見つかります。工数入力の画面を例にします。</p>
+<figure class="fig"><img src="../assets/fig/14-1.svg" alt="画面からコードへたどる道。1 ブラウザの住所 /kosu-new、2 index.tsx の行き先の表、3 KosuPage/KosuNew.tsx、見た目は styles の module.css。3 から /api/kosu_new/ に頼むと、4 kosu/urls.py、5 views/kosu_views.py の KosuNew、6 models.py と utils/ へ進む"><figcaption><b>図 14-1</b>画面からコードへたどる道（工数入力の画面の例）。左が画面側、右が裏側</figcaption></figure>
+
+<p><strong>1 と 2.</strong> ブラウザの住所が <code>http://localhost:5173/kosu-new</code> なら、<code>/kosu-new</code> の所を、<code>frontend/src/index.tsx</code> の中で探します。</p>
+<div class="code-title">frontend/src/index.tsx（189 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p">&lt;</span><span class="nt">Route</span><span class="w"> </span><span class="na">path</span><span class="o">=</span><span class="s">&quot;/kosu-new&quot;</span><span class="w"> </span><span class="na">element</span><span class="o">=</span><span class="p">{&lt;</span><span class="nt">KosuNew</span><span class="w"> </span><span class="p">/&gt;}</span><span class="w"> </span><span class="p">/&gt;</span>
+</code></pre></div></div>
+
+<p><strong>3.</strong> <code>KosuNew</code> が、画面のファイルの名前です。<code>frontend/src/KosuPage/KosuNew.tsx</code> を開きます。画面の文字・ボタン・入れる欄は、ここに書いてあります。裏側に頼む所は、<code>api.</code> で探すと見つかります。</p>
+<div class="code-title">frontend/src/KosuPage/KosuNew.tsx（245 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="kd">const</span><span class="w"> </span><span class="nx">response</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">await</span><span class="w"> </span><span class="nx">api</span><span class="p">.</span><span class="nx">get</span><span class="p">(</span><span class="s2">&quot;/api/kosu_new/&quot;</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>4.</strong> 頼む先の住所 <code>/api/kosu_new/</code> から、前の <code>/api/</code> を除いた <code>kosu_new/</code> を、<code>kosu/urls.py</code> で探します。</p>
+<div class="code-title">kosu/urls.py（63 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="n">path</span><span class="p">(</span><span class="s1">&#39;kosu_new/&#39;</span><span class="p">,</span> <span class="n">kosu_views</span><span class="o">.</span><span class="n">KosuNew</span><span class="o">.</span><span class="n">as_view</span><span class="p">(),</span> <span class="n">name</span><span class="o">=</span><span class="s1">&#39;kosu_new&#39;</span><span class="p">),</span>
+</code></pre></div></div>
+
+<p><strong>5.</strong> <code>kosu_views.KosuNew</code> は、「<code>kosu/views/kosu_views.py</code> の中の <code>KosuNew</code>」という意味です。そのファイルで <code>class KosuNew</code> を探します。</p>
+<div class="code-title">kosu/views/kosu_views.py（141 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">class</span><span class="w"> </span><span class="nc">KosuNew</span><span class="p">(</span><span class="n">APIView</span><span class="p">):</span>
+</code></pre></div></div>
+
+<div class="explain">
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Git の版を見る</td>
-<td><code>git --version</code></td>
-<td></td>
-<td>01 3. 道具をそろえる②：Git</td>
-</tr>
-<tr>
-<td>Python の版を見る</td>
-<td><code>python --version</code></td>
-<td>3.12.x なら OK</td>
-<td>01 4. 道具をそろえる③：Python 3.12</td>
-</tr>
-<tr>
-<td>Node.js と npm の版を見る</td>
-<td><code>node --version</code><br><code>npm --version</code></td>
-<td>v20 か v22</td>
-<td>01 5. 道具をそろえる④：Node.js v22</td>
-</tr>
-<tr>
-<td>PostgreSQL の道具の版を見る</td>
-<td><code>psql --version</code></td>
-<td></td>
-<td>01 6. 道具をそろえる⑤：PostgreSQL</td>
-</tr>
-<tr>
-<td>VS Code で今のフォルダを開く</td>
-<td><code>code .</code></td>
-<td></td>
-<td>01 7. ソースコードを手元に持ってくる</td>
-</tr>
-<tr>
-<td>今いるフォルダを知る</td>
-<td><code>pwd</code></td>
-<td></td>
-<td>00a 4. コマンド ― 命令の言葉</td>
-</tr>
-<tr>
-<td>フォルダを移る</td>
-<td><code>cd hozen-kosu-React</code></td>
-<td>cd .. で 1 つ上へ</td>
-<td>00a 4. コマンド ― 命令の言葉</td>
-</tr>
-<tr>
-<td>フォルダの中を見る</td>
-<td><code>ls</code></td>
-<td>正式な名前は Get-ChildItem</td>
-<td>00a 4. コマンド ― 命令の言葉</td>
-</tr>
-<tr>
-<td>隠しファイル（.env など）も見る</td>
-<td><code>Get-ChildItem -Force</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>フォルダを作る</td>
-<td><code>mkdir "$HOME\Documents\git-projects" -Force</code></td>
-<td>-Force で、あってもエラーにしない</td>
-<td>01 7. ソースコードを手元に持ってくる</td>
-</tr>
-<tr>
-<td>ファイルの中を見る</td>
-<td><code>Get-Content web_console.log</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ファイルの最後の 50 行を見る</td>
-<td><code>Get-Content web_console.log -Tail 50</code></td>
-<td>ログの確かめに便利</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ログを見張って、増えた行を出し続ける</td>
-<td><code>Get-Content web_console.log -Wait -Tail 20</code></td>
-<td>Ctrl＋C で止める</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ファイルの中から言葉を探す</td>
-<td><code>Select-String -Path web_console.log -Pattern "ERROR"</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ファイルを写す</td>
-<td><code>Copy-Item .env .env.bak</code></td>
-<td>書き換える前の控え</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ファイルを消す</td>
-<td><code>Remove-Item 古いファイル.xlsx</code></td>
-<td>ごみ箱に入らないので注意</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>空白の入った場所のプログラムを動かす</td>
-<td><code>&amp; "C:\Program Files\PostgreSQL\16\bin\psql.exe" --version</code></td>
-<td>先頭の &amp; が要る</td>
-<td>01 12. バックエンド準備④：データベースを作って migr…</td>
-</tr>
-<tr>
-<td>環境変数を入れる（この窓だけ）</td>
-<td><code>$env:DEBUG = "True"</code></td>
-<td>窓を閉じると消える</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>スクリプトの実行を許す（自分だけ）</td>
-<td><code>Set-ExecutionPolicy -Scope CurrentUser RemoteSigned</code></td>
-<td>Activate.ps1 が動かない時</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>動いているプログラムを止める</td>
-<td><code>Ctrl ＋ C</code></td>
-<td>runserver・npm start を止める</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>前に打ったコマンドを呼び出す</td>
-<td><code>↑ キー</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-2">Python の道具（仮想環境・pip）</h2>
-<p>サーバー側の部品は、このアプリ専用の入れ物（仮想環境 <code>venv</code>）に入れて使います。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>仮想環境を作る</td>
-<td><code>python -m venv venv</code></td>
-<td>venv フォルダができる</td>
-<td>01 8. バックエンド準備①：仮想環境</td>
-</tr>
-<tr>
-<td>仮想環境に入る</td>
-<td><code>.\venv\Scripts\Activate.ps1</code></td>
-<td>行の頭に (venv) と出る</td>
-<td>01 8. バックエンド準備①：仮想環境</td>
-</tr>
-<tr>
-<td>仮想環境から出る</td>
-<td><code>deactivate</code></td>
-<td></td>
-<td>01 8. バックエンド準備①：仮想環境</td>
-</tr>
-<tr>
-<td>pip の版と場所を見る</td>
-<td><code>pip --version</code></td>
-<td>venv の中か確かめる</td>
-<td>01 4. 道具をそろえる③：Python 3.12</td>
-</tr>
-<tr>
-<td>部品を全部入れる</td>
-<td><code>pip install -r requirements.txt</code></td>
-<td></td>
-<td>01 9. バックエンド準備②：requirements.txt…</td>
-</tr>
-<tr>
-<td>部品を 1 つ足す</td>
-<td><code>pip install 部品の名前</code></td>
-<td>足したら requirements.txt にも書く</td>
-<td>01 9. バックエンド準備②：requirements.txt…</td>
-</tr>
-<tr>
-<td>部品の版を決めて入れる</td>
-<td><code>pip install Django==4.2.7</code></td>
-<td>== で版を決める</td>
-<td>01 9. バックエンド準備②：requirements.txt…</td>
-</tr>
-<tr>
-<td>入っている部品の一覧</td>
-<td><code>pip list</code></td>
-<td></td>
-<td>01 9. バックエンド準備②：requirements.txt…</td>
-</tr>
-<tr>
-<td>古くなった部品を調べる</td>
-<td><code>pip list --outdated</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>入っている部品を書き出す</td>
-<td><code>pip freeze &gt; requirements.txt</code></td>
-<td>今の版を全部書く（要らない物も入るので確かめる）</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>部品を消す</td>
-<td><code>pip uninstall xlwings</code></td>
-<td>requirements.txt からも消す</td>
-<td>11 12. 不要な依存を安全に整理する手順</td>
-</tr>
-<tr>
-<td>部品の説明（版・依存）を見る</td>
-<td><code>pip show django</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>Python の短いプログラムをその場で動かす</td>
-<td><code>python -c "print(1 + 2)"</code></td>
-<td></td>
-<td>01 10. バックエンド準備③：.env を作る</td>
-</tr>
-<tr>
-<td>秘密の鍵（SECRET_KEY）を作る</td>
-<td><code>python -c "from django.core.management.utils import get_random_secret_key; print(get_random_secret_key())"</code></td>
-<td>.env に書く</td>
-<td>01 10. バックエンド準備③：.env を作る</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-3">Django の道具（manage.py）</h2>
-<p><code>manage.py</code> があるフォルダ（<code>hozen-kosu-React/</code>）で、仮想環境に入ってから打ちます。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>開発用のサーバーを動かす</td>
-<td><code>python manage.py runserver</code></td>
-<td>http://localhost:8000</td>
-<td>01 14. バックエンドを起動する</td>
-</tr>
-<tr>
-<td>別の番号（ポート）で動かす</td>
-<td><code>python manage.py runserver 8001</code></td>
-<td>8000 が使用中の時</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>裏方の係（django-q）を動かす</td>
-<td><code>python manage.py qcluster</code></td>
-<td></td>
-<td>01 9. バックエンド準備②：requirements.txt…</td>
-</tr>
-<tr>
-<td>モデルの変更から設計図を作る</td>
-<td><code>python manage.py makemigrations</code></td>
-<td></td>
-<td>08 21. 保守の心得</td>
-</tr>
-<tr>
-<td>設計図をデータベースに当てる</td>
-<td><code>python manage.py migrate</code></td>
-<td></td>
-<td>01 12. バックエンド準備④：データベースを作って migr…</td>
-</tr>
-<tr>
-<td>当てた・まだの設計図を見る</td>
-<td><code>python manage.py showmigrations</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>設計図の SQL を見る</td>
-<td><code>python manage.py sqlmigrate kosu 0001</code></td>
-<td>本番の前の確かめ</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>管理画面の利用者を作る</td>
-<td><code>python manage.py createsuperuser</code></td>
-<td></td>
-<td>01 13. バックエンド準備⑤：管理者を作る</td>
-</tr>
-<tr>
-<td>静的ファイルを集める（本番）</td>
-<td><code>python manage.py collectstatic</code></td>
-<td>staticfiles/ に集まる</td>
-<td>09 3. 日常運用コマンド集</td>
-</tr>
-<tr>
-<td>テストを全部流す</td>
-<td><code>python manage.py test --settings=hozen_another.test_settings</code></td>
-<td></td>
-<td>12 13. テストの実行コマンドと出力例</td>
-</tr>
-<tr>
-<td>テストを 1 つのクラスだけ流す</td>
-<td><code>python manage.py test kosu.tests.test_backend.TestModels --settings=hozen_another.test_settings</code></td>
-<td></td>
-<td>12 13. テストの実行コマンドと出力例</td>
-</tr>
-<tr>
-<td>Django の中で Python を打つ</td>
-<td><code>python manage.py shell</code></td>
-<td>モデルを直接さわって確かめる</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>設定の誤りを調べる</td>
-<td><code>python manage.py check</code></td>
-<td></td>
-<td>11 12. 不要な依存を安全に整理する手順</td>
-</tr>
-<tr>
-<td>本番向けの設定の誤りを調べる</td>
-<td><code>python manage.py check --deploy</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-4">npm と画面の開発用サーバー</h2>
-<p>画面側（React）は <code>frontend/</code> フォルダで打ちます。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>画面のフォルダへ移る</td>
-<td><code>cd frontend</code></td>
-<td></td>
-<td>01 16. フロントエンド準備①：package.json 全…</td>
-</tr>
-<tr>
-<td>部品を全部入れる</td>
-<td><code>npm install</code></td>
-<td>package.json のとおり</td>
-<td>01 16. フロントエンド準備①：package.json 全…</td>
-</tr>
-<tr>
-<td>package-lock.json のとおりに入れる</td>
-<td><code>npm ci</code></td>
-<td>版がそろう（本番・CI 向け）</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>部品を足す</td>
-<td><code>npm install dayjs</code></td>
-<td>dependencies に入る</td>
-<td>01 16. フロントエンド準備①：package.json 全…</td>
-</tr>
-<tr>
-<td>開発の時だけの部品を足す</td>
-<td><code>npm install -D vitest</code></td>
-<td>devDependencies に入る</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>部品を消す</td>
-<td><code>npm uninstall @fullcalendar/daygrid</code></td>
-<td></td>
-<td>11 12. 不要な依存を安全に整理する手順</td>
-</tr>
-<tr>
-<td>開発用サーバーを動かす</td>
-<td><code>npm start</code></td>
-<td>http://localhost:3000</td>
-<td>01 18. フロントエンドを起動する</td>
-</tr>
-<tr>
-<td>本番用に作る</td>
-<td><code>npm run build</code></td>
-<td>frontend/build/ にできる</td>
-<td>01 19. 本番ビルド</td>
-</tr>
-<tr>
-<td>テスト（見張り続ける）</td>
-<td><code>npm test</code></td>
-<td>q で終わる</td>
-<td>09 4. テストの実行</td>
-</tr>
-<tr>
-<td>テストを 1 回だけ流す</td>
-<td><code>npm run test:run</code></td>
-<td>直した後・提出前に</td>
-<td>09 4. テストの実行</td>
-</tr>
-<tr>
-<td>テストの結果を画面で見る</td>
-<td><code>npm run test:ui</code></td>
-<td></td>
-<td>09 4. テストの実行</td>
-</tr>
-<tr>
-<td>古くなった部品を調べる</td>
-<td><code>npm outdated</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>弱点のある部品を調べる</td>
-<td><code>npm audit</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>部品が壊れた時に入れ直す</td>
-<td><code>Remove-Item -Recurse -Force node_modules</code><br><code>npm install</code></td>
-<td>package-lock.json は残す</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>登録したコマンドの一覧</td>
-<td><code>"scripts": { "start": "react-scripts start", … }</code></td>
-<td>package.json</td>
-<td>01 16. フロントエンド準備①：package.json 全…</td>
-</tr>
-<tr>
-<td>動くのに要る部品の一覧</td>
-<td><code>"dependencies": { "axios": "^1.11.0", … }</code></td>
-<td>^ は「上の版でもよい」</td>
-<td>01 16. フロントエンド準備①：package.json 全…</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-5">Git と GitHub（毎日の作業）</h2>
-<p>直す前に <code>git pull</code>、直したら <code>add</code> → <code>commit</code> → <code>push</code> が、毎日の流れです。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>最初に名前とメールを登録</td>
-<td><code>git config --global user.name "Yamada Taro"</code><br><code>git config --global user.email "you@example.com"</code></td>
-<td></td>
-<td>01 3. 道具をそろえる②：Git</td>
-</tr>
-<tr>
-<td>リポジトリを写してくる</td>
-<td><code>git clone https://github.com/your-company/hozen-kosu-React.git</code></td>
-<td></td>
-<td>01 7. ソースコードを手元に持ってくる</td>
-</tr>
-<tr>
-<td>今どうなっているか</td>
-<td><code>git status</code></td>
-<td>まず打つ</td>
-<td>02 3. このプロジェクトの Git の状態を見てみる</td>
-</tr>
-<tr>
-<td>短く表示</td>
-<td><code>git status -s</code></td>
-<td></td>
-<td>02 4. git status ― 今どうなっているか</td>
-</tr>
-<tr>
-<td>変えた所を見る</td>
-<td><code>git diff</code></td>
-<td></td>
-<td>02 5. git diff ― 何をどう変えたか</td>
-</tr>
-<tr>
-<td>add 済みの変更を見る</td>
-<td><code>git diff --staged</code></td>
-<td></td>
-<td>02 5. git diff ― 何をどう変えたか</td>
-</tr>
-<tr>
-<td>次のコミットに入れる</td>
-<td><code>git add frontend/src/MainPage/Help.tsx</code></td>
-<td></td>
-<td>02 6. git add ― 記録の準備</td>
-</tr>
-<tr>
-<td>全部の変更を入れる</td>
-<td><code>git add .</code></td>
-<td>.env などが入らないか先に status で確かめる</td>
-<td>02 6. git add ― 記録の準備</td>
-</tr>
-<tr>
-<td>記録する（コミット）</td>
-<td><code>git commit -m "人員一覧で異動・退社を後ろに変更"</code></td>
-<td>何をしたかを書く</td>
-<td>02 7. git commit ― 記録を確定する</td>
-</tr>
-<tr>
-<td>GitHub へ送る</td>
-<td><code>git push origin master</code></td>
-<td></td>
-<td>02 9. リモートとの同期：push / pull / fet…</td>
-</tr>
-<tr>
-<td>GitHub の新しい物を取り込む</td>
-<td><code>git pull origin master</code></td>
-<td>作業の前に</td>
-<td>02 9. リモートとの同期：push / pull / fet…</td>
-</tr>
-<tr>
-<td>取ってくるだけ（混ぜない）</td>
-<td><code>git fetch origin</code></td>
-<td></td>
-<td>02 9. リモートとの同期：push / pull / fet…</td>
-</tr>
-<tr>
-<td>歴史を見る</td>
-<td><code>git log --oneline</code></td>
-<td></td>
-<td>02 8. git log ― 過去の記録を読む</td>
-</tr>
-<tr>
-<td>最新の 5 件</td>
-<td><code>git log --oneline -5</code></td>
-<td></td>
-<td>02 8. git log ― 過去の記録を読む</td>
-</tr>
-<tr>
-<td>枝分かれを絵で見る</td>
-<td><code>git log --oneline --graph --all</code></td>
-<td></td>
-<td>02 8. git log ― 過去の記録を読む</td>
-</tr>
-<tr>
-<td>1 つのコミットの中身を見る</td>
-<td><code>git show 9156f15</code></td>
-<td></td>
-<td>02 8. git log ― 過去の記録を読む</td>
-</tr>
-<tr>
-<td>ファイルごとの変更の歴史</td>
-<td><code>git log -p -- kosu/models.py</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>その行を最後に変えたのはだれか</td>
-<td><code>git blame kosu/models.py</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>つながっている GitHub を見る</td>
-<td><code>git remote -v</code></td>
-<td></td>
-<td>02 3. このプロジェクトの Git の状態を見てみる</td>
-</tr>
-<tr>
-<td>ブランチの一覧</td>
-<td><code>git branch -a</code></td>
-<td></td>
-<td>02 3. このプロジェクトの Git の状態を見てみる</td>
-</tr>
-<tr>
-<td>ブランチを作って移る</td>
-<td><code>git switch -c help-fix</code></td>
-<td></td>
-<td>02 10. ブランチ ― 作業の枝分かれ</td>
-</tr>
-<tr>
-<td>ブランチを移る</td>
-<td><code>git switch master</code></td>
-<td></td>
-<td>02 10. ブランチ ― 作業の枝分かれ</td>
-</tr>
-<tr>
-<td>ブランチを取り込む</td>
-<td><code>git merge help-fix</code></td>
-<td>master にいる時に</td>
-<td>02 11. merge</td>
-</tr>
-<tr>
-<td>ブランチを消す</td>
-<td><code>git branch -d help-fix</code></td>
-<td></td>
-<td>02 11. merge</td>
-</tr>
-<tr>
-<td>Git に入れないファイルを決める</td>
-<td><code>.gitignore に .env と書く</code></td>
-<td>秘密・大きな物は入れない</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>GitHub のパスワードを覚えさせる</td>
-<td><code>git config --global credential.helper manager</code></td>
-<td></td>
-<td>02 15. トークン認証 ― GitHub への安全なログイン</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-6">Git（間違えた時に戻す）</h2>
-<p>戻す前に、必ず <code>git status</code> で今の様子を見ます。<code>--hard</code> は消えた物が戻らないことがあります。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>add を取り消す</td>
-<td><code>git restore --staged Help.tsx</code></td>
-<td>ファイルの中身はそのまま</td>
-<td>02 6. git add ― 記録の準備</td>
-</tr>
-<tr>
-<td>ファイルの変更を捨てる</td>
-<td><code>git restore frontend/src/MainPage/Help.tsx</code></td>
-<td>元に戻せない</td>
-<td>02 6. git add ― 記録の準備</td>
-</tr>
-<tr>
-<td>直前のコミットのメッセージを直す</td>
-<td><code>git commit --amend -m "正しいメッセージ"</code></td>
-<td>push 前だけ</td>
-<td>02 16. 復旧コマンドと「やってしまった」対処集</td>
-</tr>
-<tr>
-<td>コミットを取り消す（変更は add 済みで残す）</td>
-<td><code>git reset --soft HEAD~1</code></td>
-<td></td>
-<td>02 16. 復旧コマンドと「やってしまった」対処集</td>
-</tr>
-<tr>
-<td>コミットと add を取り消す（変更は残す）</td>
-<td><code>git reset --mixed HEAD~1</code></td>
-<td></td>
-<td>02 16. 復旧コマンドと「やってしまった」対処集</td>
-</tr>
-<tr>
-<td>全部消して戻す</td>
-<td><code>git reset --hard HEAD~1</code></td>
-<td>変更が消える</td>
-<td>02 16. 復旧コマンドと「やってしまった」対処集</td>
-</tr>
-<tr>
-<td>push 済みのコミットを打ち消す</td>
-<td><code>git revert 9156f15</code></td>
-<td>打ち消すコミットを新しく作る（歴史は消さない）</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>消えたコミットを探す</td>
-<td><code>git reflog</code></td>
-<td></td>
-<td>02 16. 復旧コマンドと「やってしまった」対処集</td>
-</tr>
-<tr>
-<td>誤って入れた .env を Git から外す</td>
-<td><code>git rm --cached .env</code></td>
-<td>ファイルは残る</td>
-<td>02 14. .gitignore ― 追跡しないファイルの指定</td>
-</tr>
-<tr>
-<td>作業を一時しまう</td>
-<td><code>git stash</code><br><code>git stash pop</code></td>
-<td>pull する前に</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ぶつかり（コンフリクト）を直した後</td>
-<td><code>git add ファイル</code><br><code>git commit</code></td>
-<td>&lt;&lt;&lt;&lt;&lt;&lt;&lt; の印を消してから</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-7">HTML（画面の中身）</h2>
-<p>React の画面（JSX）も、元は HTML のタグです。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>見出し</td>
-<td><code>&lt;h1&gt;工数入力&lt;/h1&gt;</code></td>
-<td>h1〜h6</td>
-<td>03 0. 前提知識：ブラウザが画面を作るしくみ</td>
-</tr>
-<tr>
-<td>段落</td>
-<td><code>&lt;p&gt;…&lt;/p&gt;</code></td>
-<td></td>
-<td>03 0. 前提知識：ブラウザが画面を作るしくみ</td>
-</tr>
-<tr>
-<td>リンク</td>
-<td><code>&lt;a href="/help"&gt;ヘルプ&lt;/a&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>新しいタブで開くリンク</td>
-<td><code>&lt;a href="/help" target="_blank"&gt;ヘルプ&lt;/a&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>画像</td>
-<td><code>&lt;img src="../logo.png" alt="ロゴ"&gt;</code></td>
-<td>alt は画像の説明</td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>囲み（意味なし）</td>
-<td><code>&lt;div class="container"&gt;…&lt;/div&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>文の一部を囲む</td>
-<td><code>&lt;span&gt;…&lt;/span&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>箇条書き</td>
-<td><code>&lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;</code></td>
-<td>番号付きは <ol></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>表</td>
-<td><code>&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;日付&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;…&lt;/tbody&gt;&lt;/table&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>表のマスを横につなぐ</td>
-<td><code>&lt;td colspan="4"&gt;</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>入力欄</td>
-<td><code>&lt;input type="text" id="numberInput"&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>入力欄の名前</td>
-<td><code>&lt;label for="numberInput"&gt;従業員番号&lt;/label&gt;</code></td>
-<td>for と id をそろえる</td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>日付の入力欄</td>
-<td><code>&lt;input type="date"&gt;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>選ぶ欄（プルダウン）</td>
-<td><code>&lt;select&gt;&lt;option value="1"&gt;1直&lt;/option&gt;&lt;/select&gt;</code></td>
-<td>value が送られる値</td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>何行も書ける入力欄</td>
-<td><code>&lt;textarea rows="5"&gt;&lt;/textarea&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>ボタン</td>
-<td><code>&lt;button type="button"&gt;検索&lt;/button&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>押せないボタン</td>
-<td><code>&lt;button disabled&gt;…&lt;/button&gt;</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>読み上げソフトに「警告」と伝える</td>
-<td><code>&lt;div role="alert"&gt;…&lt;/div&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>横線</td>
-<td><code>&lt;hr&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>改行</td>
-<td><code>&lt;br&gt;</code></td>
-<td></td>
-<td>03 1. HTMLの基本</td>
-</tr>
-<tr>
-<td>コメント</td>
-<td><code>&lt;!-- … --&gt;</code></td>
-<td>画面には出ない</td>
-<td>03 1. HTMLの基本</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-8">CSS（画面の見た目）</h2>
-<p>このアプリは、画面ごとの <code>○○.module.css</code>（CSS Modules）と、共通の <code>global.css</code> を使います。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>クラスに見た目を付ける</td>
-<td><code>.blue_button { … }</code></td>
-<td></td>
-<td>03 7. Flexbox</td>
-</tr>
-<tr>
-<td>中にある物を選ぶ</td>
-<td><code>.search-bar input { … }</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>属性で選ぶ</td>
-<td><code>input[type="date"] { … }</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>マウスが乗った時</td>
-<td><code>.blue_button:hover { … }</code></td>
-<td></td>
-<td>03 8. 擬似クラスと擬似要素</td>
-</tr>
-<tr>
-<td>入力中の欄</td>
-<td><code>input:focus { … }</code></td>
-<td></td>
-<td>03 8. 擬似クラスと擬似要素</td>
-</tr>
-<tr>
-<td>押せないボタン</td>
-<td><code>button:disabled { … }</code></td>
-<td></td>
-<td>03 8. 擬似クラスと擬似要素</td>
-</tr>
-<tr>
-<td>1 行おきに色を変える</td>
-<td><code>tr:nth-child(even) { … }</code></td>
-<td></td>
-<td>03 8. 擬似クラスと擬似要素</td>
-</tr>
-<tr>
-<td>前に飾りを足す</td>
-<td><code>.icon::before { content: "⚠️ "; }</code></td>
-<td></td>
-<td>03 8. 擬似クラスと擬似要素</td>
-</tr>
-<tr>
-<td>文字の色・背景の色</td>
-<td><code>color: #333;</code><br><code>background-color: #007bff;</code></td>
-<td></td>
-<td>03 4. CSSの基本文法</td>
-</tr>
-<tr>
-<td>文字の大きさ・太さ</td>
-<td><code>font-size: 16px;</code><br><code>font-weight: bold;</code></td>
-<td></td>
-<td>03 4. CSSの基本文法</td>
-</tr>
-<tr>
-<td>文字を真ん中にそろえる</td>
-<td><code>text-align: center;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>内側・外側の余白</td>
-<td><code>padding: 10px;</code><br><code>margin: 0 auto;</code></td>
-<td>auto で横の真ん中</td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>枠線と角の丸み</td>
-<td><code>border: 1px solid #ccc;</code><br><code>border-radius: 8px;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>幅と高さ</td>
-<td><code>width: 100%;</code><br><code>height: 100%;</code></td>
-<td></td>
-<td>03 10. メディアクエリ</td>
-</tr>
-<tr>
-<td>幅の上限・下限</td>
-<td><code>max-width: 1200px;</code><br><code>min-width: unset;</code></td>
-<td></td>
-<td>03 10. メディアクエリ</td>
-</tr>
-<tr>
-<td>横に並べる</td>
-<td><code>display: flex;</code><br><code>gap: 10px;</code></td>
-<td></td>
-<td>03 7. Flexbox</td>
-</tr>
-<tr>
-<td>横の真ん中・縦の真ん中</td>
-<td><code>justify-content: center;</code><br><code>align-items: center;</code></td>
-<td></td>
-<td>03 7. Flexbox</td>
-</tr>
-<tr>
-<td>隠す</td>
-<td><code>display: none;</code></td>
-<td></td>
-<td>03 7. Flexbox</td>
-</tr>
-<tr>
-<td>画面の決まった所に置く（スクロールしても動かない）</td>
-<td><code>position: fixed;</code><br><code>bottom: 30px;</code><br><code>right: 30px;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>親を基準に好きな所へ置く</td>
-<td><code>position: absolute;</code><br><code>top: 0;</code><br><code>left: 0;</code></td>
-<td>親は position: relative</td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>重なりの上下</td>
-<td><code>z-index: 1;</code></td>
-<td>大きいほど手前</td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>はみ出したらスクロール</td>
-<td><code>overflow-x: auto;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>影</td>
-<td><code>box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>半透明の色</td>
-<td><code>rgba(0, 0, 0, 0.1)</code></td>
-<td></td>
-<td>03 6. 単位と色</td>
-</tr>
-<tr>
-<td>なめらかに変える</td>
-<td><code>transition: background-color 0.3s ease;</code></td>
-<td></td>
-<td>03 9. トランジションとアニメーション</td>
-</tr>
-<tr>
-<td>動きを付ける</td>
-<td><code>@keyframes fadeInUp { from { … } to { … } }</code><br><code>animation: fadeInUp 1s ease-out;</code></td>
-<td></td>
-<td>03 9. トランジションとアニメーション</td>
-</tr>
-<tr>
-<td>回す・ずらす</td>
-<td><code>transform: rotate(45deg);</code><br><code>transform: translateY(50px);</code></td>
-<td></td>
-<td>03 9. トランジションとアニメーション</td>
-</tr>
-<tr>
-<td>画面の幅で大きさを変える</td>
-<td><code>clamp(1.5rem, 1.5rem + 3vw, 4rem)</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>計算した幅</td>
-<td><code>width: calc(100% - 40px);</code></td>
-<td></td>
-<td>03 12. 実コード全解説：Login.module.css …</td>
-</tr>
-<tr>
-<td>画面の高さいっぱい</td>
-<td><code>min-height: 100vh;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>共通の色を変数にする</td>
-<td><code>:root { --main-color: #007bff; }</code><br><code>color: var(--main-color);</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>スマホの幅の時だけ</td>
-<td><code>@media (max-width: 768px) { … }</code></td>
-<td></td>
-<td>03 10. メディアクエリ</td>
-</tr>
-<tr>
-<td>表の線を 1 本にまとめる</td>
-<td><code>border-collapse: collapse;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>長い言葉を折り返す</td>
-<td><code>word-break: break-all;</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-<tr>
-<td>画像を枠に収める</td>
-<td><code>object-fit: contain;</code></td>
-<td></td>
-<td>03 12. 実コード全解説：Login.module.css …</td>
-</tr>
-<tr>
-<td>いちばん強くする</td>
-<td><code>display: none !important;</code></td>
-<td>使いすぎない</td>
-<td>03 13. 実コード追加解説：KosuList / MainM…</td>
-</tr>
-<tr>
-<td>日付欄のカレンダーの印を消す</td>
-<td><code>input[type=date]::-webkit-calendar-picker-indicator { … }</code></td>
-<td></td>
-<td>03 11. 実コード全解説：global.css 全342行を…</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-9">TypeScript の基本</h2>
-<p>型（値の種類）を書いておくと、まちがいを、動かす前にエディターが教えてくれます。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>変えない値に名前を付ける</td>
-<td><code>const pageSize = 20;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>あとで変える値</td>
-<td><code>let count = 0;</code></td>
-<td></td>
-<td>04 2. 変数 ― 値に名前を付ける</td>
-</tr>
-<tr>
-<td>型を書く</td>
-<td><code>let age: number = 42;</code></td>
-<td></td>
-<td>04 14. TypeScript ― 型という安全装置</td>
-</tr>
-<tr>
-<td>文字・数・真偽</td>
-<td><code>string</code><br><code>number</code><br><code>boolean</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>どちらかの型</td>
-<td><code>value: string &#124; number</code></td>
-<td></td>
-<td>04 14. TypeScript ― 型という安全装置</td>
-</tr>
-<tr>
-<td>無いかもしれない</td>
-<td><code>string &#124; null</code></td>
-<td></td>
-<td>04 14. TypeScript ― 型という安全装置</td>
-</tr>
-<tr>
-<td>オブジェクトの形に名前を付ける</td>
-<td><code>interface Employee { employeeNo: number; name: string; }</code></td>
-<td></td>
-<td>04 14. TypeScript ― 型という安全装置</td>
-</tr>
-<tr>
-<td>無くてもよい項目</td>
-<td><code>buttonColor?: string;</code></td>
-<td></td>
-<td>05 3. props ― 親から子へ渡す設定値</td>
-</tr>
-<tr>
-<td>型に名前を付ける</td>
-<td><code>type Props = { isLoading: boolean };</code></td>
-<td></td>
-<td>04 14. TypeScript ― 型という安全装置</td>
-</tr>
-<tr>
-<td>キーが何でもよい辞書</td>
-<td><code>{ [key: string]: string }</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-<tr>
-<td>並び（配列）の型</td>
-<td><code>string[]</code></td>
-<td></td>
-<td>05 4. state と useState ― 画面が覚える値</td>
-</tr>
-<tr>
-<td>関数を作る</td>
-<td><code>const getDayOfWeek = (dateStr: string): string =&gt; { … };</code></td>
-<td></td>
-<td>04 19. 実コード全解説：KosuList.tsx の型と関…</td>
-</tr>
-<tr>
-<td>条件で分ける</td>
-<td><code>if (…) { … } else if (…) { … } else { … }</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>値ごとに分ける</td>
-<td><code>switch (value) { case "1": … break; default: … }</code></td>
-<td></td>
-<td>04 6. 条件分岐 ― if / else / 三項演算子 /…</td>
-</tr>
-<tr>
-<td>条件で値を選ぶ</td>
-<td><code>a ? b : c</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>同じか（型も）</td>
-<td><code>a === b</code><br><code>a !== b</code></td>
-<td>== は使わない</td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>かつ・または・ではない</td>
-<td><code>a &amp;&amp; b</code><br><code>a &#124;&#124; b</code><br><code>!a</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>無ければ右を使う</td>
-<td><code>value ?? ""</code></td>
-<td>null・undefined の時だけ</td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>無ければ止まらずに undefined</td>
-<td><code>err.response?.data</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>決まった回数くり返す</td>
-<td><code>for (let i = 0; i &lt; 5; i++) { … }</code></td>
-<td></td>
-<td>04 7. 繰り返し ― for とループ</td>
-</tr>
-<tr>
-<td>並びを 1 つずつ</td>
-<td><code>for (const item of items) { … }</code></td>
-<td></td>
-<td>04 7. 繰り返し ― for とループ</td>
-</tr>
-<tr>
-<td>文字の中に値を入れる</td>
-<td><code>&#96;${year}-${month}&#96;</code></td>
-<td></td>
-<td>04 5. テンプレートリテラル ― 文字列に値を埋め込む</td>
-</tr>
-<tr>
-<td>中身を広げる</td>
-<td><code>{ ...base, filter: true }</code><br><code>[...arr1, 3, 4]</code></td>
-<td></td>
-<td>04 13. 分割代入・スプレッド・オプショナルチェイニング</td>
-</tr>
-<tr>
-<td>取り出して名前を付ける</td>
-<td><code>const { data } = response;</code><br><code>const [a, b] = arr;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>エラーを受け止める</td>
-<td><code>try { … } catch (err) { … } finally { … }</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>完了を待つ関数</td>
-<td><code>const fetchData = async () =&gt; { const res = await api.get(…); }</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>外から使えるようにする</td>
-<td><code>export default Login;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>ほかのファイルから読む</td>
-<td><code>import api from "../api/axios";</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>何の型でもよい（使いすぎない）</td>
-<td><code>any</code></td>
-<td>テストのにせ物など</td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>型をこれだと伝える</td>
-<td><code>e.target as HTMLInputElement</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>コメント</td>
-<td><code>// 1 行</code><br><code>/* 何行も */</code></td>
-<td>JSX の中は {/<em> … </em>/}</td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-10">TypeScript でよく使う道具（並び・文字・数・日付）</h2>
-<p>一覧の画面で、データを並べかえたり、しぼったり、形を整えたりする時に使います。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>並びの数</td>
-<td><code>items.length</code></td>
-<td></td>
-<td>04 10. 配列 ― 値を並べて持つ</td>
-</tr>
-<tr>
-<td>1 つずつ形を変えた並び</td>
-<td><code>items.map((item) =&gt; …)</code></td>
-<td>JSX の一覧に使う</td>
-<td>04 11. 配列の必殺技 ― map と filter</td>
-</tr>
-<tr>
-<td>条件に合う物だけ</td>
-<td><code>items.filter((item) =&gt; item.shop === "P")</code></td>
-<td></td>
-<td>04 11. 配列の必殺技 ― map と filter</td>
-</tr>
-<tr>
-<td>最初に合う 1 つ</td>
-<td><code>items.find((item) =&gt; item.id === id)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>入っているか</td>
-<td><code>items.includes("P")</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>1 つでも合うか・全部合うか</td>
-<td><code>items.some(…)</code><br><code>items.every(…)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>合計を出す</td>
-<td><code>items.reduce((sum, x) =&gt; sum + x.time, 0)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>並べかえる</td>
-<td><code>items.sort((a, b) =&gt; a.id - b.id)</code></td>
-<td>元の並びも変わる</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>後ろに足す</td>
-<td><code>items.push(x)</code></td>
-<td></td>
-<td>04 10. 配列 ― 値を並べて持つ</td>
-</tr>
-<tr>
-<td>文字で区切って並びに</td>
-<td><code>"08:30".split(":")</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>並びを文字でつなぐ</td>
-<td><code>list.join(" / ")</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>前後の空白を取る</td>
-<td><code>text.trim()</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>前を 0 でうめる</td>
-<td><code>String(n).padStart(2, "0")</code></td>
-<td>5 → "05"</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>一部を取り出す</td>
-<td><code>text.slice(0, 4)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>置きかえる</td>
-<td><code>text.replace("-", "/")</code></td>
-<td>全部なら replaceAll</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>文字を数に</td>
-<td><code>Number(employee_no)</code></td>
-<td>数でない時は NaN</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>小数を切り上げる</td>
-<td><code>Math.ceil(count / pageSize)</code></td>
-<td>ページの数</td>
-<td>04 19. 実コード全解説：KosuList.tsx の型と関…</td>
-</tr>
-<tr>
-<td>小数を切り捨てる・四捨五入</td>
-<td><code>Math.floor(x)</code><br><code>Math.round(x)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>数か調べる</td>
-<td><code>Number.isNaN(n)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>日付を作る</td>
-<td><code>new Date(dateStr)</code></td>
-<td></td>
-<td>04 19. 実コード全解説：KosuList.tsx の型と関…</td>
-</tr>
-<tr>
-<td>曜日（0＝日曜）</td>
-<td><code>date.getDay()</code></td>
-<td></td>
-<td>04 19. 実コード全解説：KosuList.tsx の型と関…</td>
-</tr>
-<tr>
-<td>年・月・日</td>
-<td><code>date.getFullYear()</code><br><code>date.getMonth() + 1</code><br><code>date.getDate()</code></td>
-<td>月は 0 から</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>日付を YYYY-MM-DD に</td>
-<td><code>date.toISOString().slice(0, 10)</code></td>
-<td>時差でずれることがある</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>軽い日付の道具で形を整える</td>
-<td><code>dayjs(date).format("YYYY-MM-DD")</code></td>
-<td>dayjs を使う</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>オブジェクトを JSON の文字に</td>
-<td><code>JSON.stringify(obj)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>JSON の文字をオブジェクトに</td>
-<td><code>JSON.parse(text)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>キーの一覧</td>
-<td><code>Object.keys(obj)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>少したってから動かす</td>
-<td><code>setTimeout(() =&gt; { … }, 3000)</code></td>
-<td>ミリ秒</td>
-<td>05 10. 実コード全解説：Loading.tsx 全42行</td>
-</tr>
-<tr>
-<td>くり返し動かす（見張り）</td>
-<td><code>const id = setInterval(check, 2000);</code><br><code>clearInterval(id);</code></td>
-<td>タスクの状態を見に行く時など</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>画面に出す（調べ物）</td>
-<td><code>console.log(value)</code></td>
-<td>ブラウザーの F12 → Console</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>タブの名前を変える</td>
-<td><code>document.title = "ログイン - 業務工数システム";</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-</tbody>
-</table>
-<h2 id="rev-11">React（部品・状態・画面の切り替え）</h2>
-<p>画面は「部品（コンポーネント）」の組み合わせです。値が変わると、React が画面を描き直します。</p>
-<table>
-<thead>
-<tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>部品を作る</td>
-<td><code>const Login: React.FC = () =&gt; { return (&lt;div&gt;…&lt;/div&gt;); };</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>覚えておく値（状態）</td>
-<td><code>const [employee_no, setNumber] = useState&lt;string&gt;("");</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>値を変えて描き直す</td>
-<td><code>setNumber(e.target.value)</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>表示の後に動かす</td>
-<td><code>useEffect(() =&gt; { … }, [])</code></td>
-<td>[] で最初の 1 回だけ</td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-<tr>
-<td>値が変わるたびに動かす</td>
-<td><code>useEffect(() =&gt; { … }, [location])</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-<tr>
-<td>片付け（部品が消える時）</td>
-<td><code>useEffect(() =&gt; { … return () =&gt; clearInterval(id); }, [])</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-<tr>
-<td>描き直さずに覚える・部品を指す</td>
-<td><code>const searchBarRef = useRef&lt;HTMLDivElement&gt;(null);</code></td>
-<td></td>
-<td>05 6. useRef ― 再描画を起こさない箱</td>
-</tr>
-<tr>
-<td>ref の中身</td>
-<td><code>searchDayRef.current</code></td>
-<td></td>
-<td>05 5. useEffect ― タイミングで処理を走らせる</td>
-</tr>
-<tr>
-<td>入力欄と値を結ぶ</td>
-<td><code>&lt;input value={employee_no} onChange={(e) =&gt; setNumber(e.target.value)} /&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>最初の値だけ入れる入力欄</td>
-<td><code>&lt;input defaultValue={searchDayRef.current} /&gt;</code></td>
-<td></td>
-<td>05 8. 実コード全解説：KosuList.tsx 全215行</td>
-</tr>
-<tr>
-<td>押した時</td>
-<td><code>&lt;button onClick={() =&gt; handleSearch(true)}&gt;検索&lt;/button&gt;</code></td>
-<td></td>
-<td>04 9. アロー関数 ― 関数の短い書き方</td>
-</tr>
-<tr>
-<td>キーを押した時</td>
-<td><code>onKeyDown={(e) =&gt; { if (e.key === "Enter") … }}</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>フォームを送った時</td>
-<td><code>&lt;form onSubmit={handleSubmit}&gt;</code><br><code>e.preventDefault();</code></td>
-<td>画面の読み直しを止める</td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>条件が合う時だけ出す</td>
-<td><code>{errorMessage &amp;&amp; (&lt;div role="alert"&gt;{errorMessage}&lt;/div&gt;)}</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>どちらかを出す</td>
-<td><code>{loading ? &lt;Loading isLoading={loading} /&gt; : &lt;TableContainer …&gt;}</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>読み込み中は先に返す</td>
-<td><code>if (loading) return &lt;div&gt;&lt;Loading isLoading={loading} /&gt;&lt;/div&gt;;</code></td>
-<td></td>
-<td>05 8. 実コード全解説：KosuList.tsx 全215行</td>
-</tr>
-<tr>
-<td>一覧を並べる</td>
-<td><code>{items.map((item) =&gt; &lt;tr key={item.id}&gt;…&lt;/tr&gt;)}</code></td>
-<td>key が要る</td>
-<td>04 19. 実コード全解説：KosuList.tsx の型と関…</td>
-</tr>
-<tr>
-<td>クラスを付ける（CSS Modules）</td>
-<td><code>className={styles["login-wrapper"]}</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>直接スタイルを書く</td>
-<td><code>style={{ marginTop: 8 }}</code></td>
-<td></td>
-<td>05 9. 実コード全解説：Pagination.tsx 全71行</td>
-</tr>
-<tr>
-<td>押せなくする</td>
-<td><code>disabled={currentPage === 1}</code></td>
-<td></td>
-<td>05 9. 実コード全解説：Pagination.tsx 全71行</td>
-</tr>
-<tr>
-<td>部品に値を渡す</td>
-<td><code>&lt;Loading isLoading={loading} /&gt;</code></td>
-<td></td>
-<td>05 8. 実コード全解説：KosuList.tsx 全215行</td>
-</tr>
-<tr>
-<td>画像を取り込んで出す</td>
-<td><code>import logo from "../img/TitleRogo.png";</code><br><code>&lt;img src={logo} alt="…" /&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>画面と URL を結ぶ</td>
 <td><code>&lt;Route path="/kosu-new" element={&lt;KosuNew /&gt;} /&gt;</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
+<td>住所が <code>/kosu-new</code> の時は、<code>KosuNew</code> の画面を出す</td>
 </tr>
 <tr>
-<td>URL の中の番号を受け取る</td>
-<td><code>const { id } = useParams();</code></td>
-<td>path="/kosu-update/:id" の :id</td>
-<td>＋ 合わせて覚える</td>
+<td><code>api.get("/api/kosu_new/")</code></td>
+<td>裏側の <code>/api/kosu_new/</code> の窓口（周りの人は「API」と呼びます）に、中身をください、と頼む</td>
 </tr>
 <tr>
-<td>プログラムで画面を移る</td>
-<td><code>const navigate = useNavigate();</code><br><code>navigate("/");</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
+<td><code>path('kosu_new/', kosu_views.KosuNew.as_view(), …)</code></td>
+<td><code>/api/kosu_new/</code> に来た頼みは、<code>kosu_views.py</code> の <code>KosuNew</code> が受け持つ</td>
 </tr>
 <tr>
-<td>リンクで画面を移る</td>
-<td><code>&lt;Link to="/help"&gt;ヘルプ&lt;/Link&gt;</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>今の URL を知る</td>
-<td><code>const location = useLocation();</code><br><code>location.pathname</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-<tr>
-<td>アプリ全体を画面に描く</td>
-<td><code>ReactDOM.createRoot(document.getElementById("root") as HTMLElement).render(&lt;App /&gt;)</code></td>
-<td></td>
-<td>00 10. 実コード⑥：index.tsx</td>
-</tr>
-<tr>
-<td>中身（子）を受け取る部品</td>
-<td><code>const Box = ({ children }: { children: React.ReactNode }) =&gt; &lt;div&gt;{children}&lt;/div&gt;;</code></td>
-<td></td>
-<td>05 11. 実コード全解説：TableContainer.ts…</td>
+<td><code>class KosuNew(APIView):</code></td>
+<td>窓口の処理（周りの人は「ビュー」と呼びます）<code>KosuNew</code> の始まり。この下に、頼みを受けた時にすることが書いてある</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-12">サーバーとの通信（axios）</h2>
-<p>画面は <code>api</code>（<code>axios.create</code> で作った係）で、Django の API とやりとりします。</p>
+</div>
+<p><strong>6.</strong> 窓口の処理の中で、表の形の決まり（<code>kosu/models.py</code>）や、共通の計算（<code>kosu/utils/</code>）を使っています。全体の決まりは <code>hozen_another/settings.py</code>、バックアップなどの裏で動く仕事は <code>kosu/tasks.py</code> にあります。</p>
+<p>画面は 49 あり、住所と画面のファイルの組は、<code>index.tsx</code> に 49 行並んでいます。窓口は 85 あり、<code>kosu/urls.py</code> に並んでいます。</p>
+<h3 id="13-vs-code-で探す">1.3 VS Code で探す</h3>
+<p>VS Code（プログラムを読み書きする道具）で、保管庫のフォルダ <code>hozen-kosu-React</code> を開いておくと、次のキーで探せます。</p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>キー</th>
+<th>すること</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>通信の係を作る</td>
-<td><code>const api = axios.create({ baseURL: process.env.REACT_APP_API_BASE_URL, withCredentials: true });</code></td>
-<td></td>
-<td>04 17. 実コード全解説：axios.ts 全8行</td>
+<td><kbd>Ctrl</kbd> + <kbd>P</kbd></td>
+<td>ファイルを名前で開く（<code>KosuNew.tsx</code> と打つ）</td>
 </tr>
 <tr>
-<td>環境変数を読む</td>
-<td><code>process.env.REACT_APP_API_BASE_URL</code></td>
-<td>REACT_APP_ で始まる名前だけ読める</td>
-<td>04 17. 実コード全解説：axios.ts 全8行</td>
+<td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd></td>
+<td>フォルダの中の全部のファイルから、文字を探す</td>
 </tr>
 <tr>
-<td>データを取ってくる</td>
-<td><code>const response = await api.get("/api/member_list/", { params: { page: 1 } });</code></td>
-<td>params は ?page=1 になる</td>
-<td>04 19. 実コード全解説：KosuList.tsx の型と関…</td>
+<td><kbd>Ctrl</kbd> + <kbd>F</kbd></td>
+<td>開いているファイルの中で、文字を探す</td>
 </tr>
 <tr>
-<td>データを送る</td>
-<td><code>await api.post("/api/login/", { employee_no: Number(employee_no) });</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>データを直す・消す</td>
-<td><code>await api.put(&#96;/api/member_update/${employeeNo}/&#96;, formData)</code><br><code>await api.delete(…)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>返事の中身</td>
-<td><code>response.data</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>返事の番号</td>
-<td><code>response.status</code></td>
-<td>200 成功・400 入力の誤り・401 ログインしていない</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>通信のエラーか調べる</td>
-<td><code>if (axios.isAxiosError(err)) { … }</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>エラーの返事の中身</td>
-<td><code>err.response?.data.message</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>ログインしていない時にログイン画面へ</td>
-<td><code>if (err.response?.status === 401) navigate("/login");</code></td>
-<td></td>
-<td>00 5. 実コード①：Login.tsx</td>
-</tr>
-<tr>
-<td>ファイルを送る</td>
-<td><code>const form = new FormData();</code><br><code>form.append("file", file);</code><br><code>await api.post(url, form);</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ファイルを受け取って保存</td>
-<td><code>api.get(url, { responseType: "blob" })</code></td>
-<td>Excel のダウンロードなど</td>
-<td>＋ 合わせて覚える</td>
+<td><kbd>Ctrl</kbd> + <kbd>G</kbd></td>
+<td>行番号を打って、その行へ飛ぶ</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-13">Python の基本</h2>
-<p>字下げ（このアプリは空白 2 つ）で、まとまりを表します。字下げがずれると動きません。</p>
+<div class="box tip">
+<p><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> で探すと、<code>frontend/build/</code> や <code>frontend/dist/</code> の中の物も出ることがあります。これは組み立てた結果のファイルなので、直しません。画面側を直すのは <code>frontend/src/</code> の中だけです。探す所の下の「…」を押して出る「含めるファイル」に <code>frontend/src</code> や <code>kosu</code> と書くと、しぼれます。</p>
+</div>
+<h3 id="14-どの直しにも共通の流れ">1.4 どの直しにも共通の流れ</h3>
+<p>この巻の「すること」は、どれも次の流れの 2. に当たります。前と後ろは、どの直しでも同じです。</p>
+<div class="steps">
+<ol>
+<li>作業用の枝（周りの人は「ブランチ」と呼びます）を作る（02 巻）</li>
+<li>直す（この巻の各項目）</li>
+<li>手元（自分のパソコン）で動かして、画面で見る（この巻の 9.5）</li>
+<li>自動の確かめを流す（この巻の 9.6）</li>
+<li>記録して GitHub に送り、取り込みのお願い（Pull Request）を出す（02 巻）</li>
+<li>合流させると、自動の確かめが通った後に本番に出る（09 巻）</li>
+<li>表の形を変えた時は、本番のデータの置き場にも手順書を当てる（09 巻）</li>
+</ol>
+</div>
+<p><strong>くわしく</strong>　<a href="02_Git_GitHub.html">02 巻『変更の記録と共有（Git と GitHub）』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a>・<a href="12_テストの書き方と実行.html">12 巻『自動の確かめ（テスト）』</a></p>
+<h2 id="2-画面の文字と見た目を変える">2. 画面の文字と見た目を変える</h2>
+<h3 id="21-ボタンや見出しの文字を変える">2.1 ボタンや見出しの文字を変える</h3>
+<p><strong>開く</strong>　変えたい文字が出ている画面のファイル <code>frontend/src/&lt;まとまり&gt;Page/&lt;画面&gt;.tsx</code>。どのファイルかは、住所から <code>index.tsx</code> で引きます（1.2）。</p>
+<p><strong>すること</strong>　次の 3 つです。</p>
+<ul>
+<li><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> で、変えたい文字を <code>frontend/src</code> の中から探し、画面のファイルの文字を書きかえます。</li>
+<li>同じ文字が <code>frontend/src/tests/</code> の中（画面の自動の確かめ）にも出ていたら、そちらも同じに直します。確かめは、画面の文字を目印にしていることが多いからです。</li>
+<li>メニューのボタンと、押して行った先の画面の見出しは、別々のファイルに書いてあります。たとえば、管理者MENU のボタンは「設定変更」（<code>AdministratorPage/AdministratorMenu.tsx</code>）で、行った先の見出しは「設定編集」（<code>AdministratorPage/AdministratorUpdate.tsx</code>）です。メインMENU のボタンは「工数定義区分MENU」、行った先の見出しは「工数区分定義MENU」です。</li>
+</ul>
+<p><strong>確かめ方</strong>　手元で画面を開いて見ます。それから画面側の自動の確かめ（<code>npm.cmd run test:run</code>）を流します。</p>
+<p>次は、ログインの画面の見出し（<code>MainPage/Login.tsx</code> の <code>&lt;h2&gt;ログイン&lt;/h2&gt;</code>）を、わざと「ログインする」に変えて流した時に出た物です（2026 年 12 月 8 日に、作業用の写しで試した結果。画面側のファイルは 12 月 15 日の版と同じ。試した後に元に戻した）。確かめが、見出しの文字を目印にしていたので落ちました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code> FAIL  src/tests/MainPage/Login.test.tsx &gt; Login Component &gt; ログイン見出しと従業員番号入力欄が表示されること
+TestingLibraryElementError: Unable to find an accessible element with the role &quot;heading&quot; and name &quot;ログイン&quot;
+</code></pre></div></div>
+
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a>・<a href="12_テストの書き方と実行.html">12 巻『自動の確かめ（テスト）』</a></p>
+<h3 id="22-裏側から返ってくる文を変える">2.2 裏側から返ってくる文を変える</h3>
+<p><strong>開く</strong>　画面に赤い字で出た文で、<code>kosu/views/</code> の中を探します。たとえば「入力された従業員番号は登録がありません。ERROR048」は、<code>kosu/views/main_views.py</code> の <code>Login</code> の中にあります。</p>
+<p><strong>すること</strong>　次の 2 つです。</p>
+<ul>
+<li>画面に出る文には 2 通りあります。画面のファイルに書いてある文と、裏側が返事に入れて送ってくる文（<code>'message': '…'</code>）です。<code>frontend/src</code> で探して見つからなければ、裏側の文です。</li>
+<li>文を書きかえます。番号の付いた文（<code>ERROR048</code>・<code>ERROR052</code>）は、<code>Login</code> の中の 2 つだけです。</li>
+</ul>
+<p><strong>確かめ方</strong>　裏側の自動の確かめは、ほとんどが返事の番号（400 など）だけを見ているので、文を変えても落ちにくいです。ただし、文そのものを見ている確かめもあります（例: <code>無効なファイルフォーマット</code>）。変える前の文で <code>kosu/tests/</code> の中も探し、あれば同じに直します。それから裏側の自動の確かめを流し、画面で同じ操作をして文を見ます。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h3 id="23-ブラウザのタブの題を変える">2.3 ブラウザのタブの題を変える</h3>
+<p><strong>開く</strong>　<code>frontend/src/index.tsx</code> の <code>routeTitles</code>（113〜162 行目）</p>
+<p><strong>すること</strong>　住所ごとに「工数入力 - 業務工数システム」のような題が並んでいるので、書きかえます。新しい画面を足した時は、ここにも 1 行足します（3.1）。</p>
+<p>住所に <code>:id</code> などが付いた画面（例: <code>/kosu-update/:id</code>）は、本当の住所（<code>/kosu-update/12</code>）と文字が一致しないので、題は次の行で「業務工数システム」になります。</p>
+<div class="code-title">frontend/src/index.tsx（167 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="nb">document</span><span class="p">.</span><span class="nx">title</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nx">routeTitles</span><span class="p">[</span><span class="nx">location</span><span class="p">.</span><span class="nx">pathname</span><span class="p">]</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="s2">&quot;業務工数システム&quot;</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p><code>frontend/index.html</code> の <code>&lt;title&gt;保全工数管理&lt;/title&gt;</code> は、画面が出るまでの一瞬だけ出る題です。</p>
+<p><strong>確かめ方</strong>　手元で画面を開き、ブラウザのタブを見ます。</p>
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a></p>
+<h3 id="24-ボタンの色を変える">2.4 ボタンの色を変える</h3>
+<p><strong>開く</strong>　<code>frontend/src/styles/global.css</code>（全部の画面に効く見た目の決まり）</p>
+<p><strong>すること</strong>　ボタンの色は、まとまりごとに、次の名前で決まっています。<code>background-color</code> の後ろの色を書きかえます。<code>:hover</code> が付いた方は、マウスを乗せた時の色です。</p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>名前（行）</th>
+<th>色</th>
+<th>使う画面</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>変数に入れる</td>
-<td><code>input_number = data.get('employee_no')</code></td>
-<td>型は書かなくてよい</td>
-<td>00 7. 実コード③：main_views.py の Login</td>
+<td><code>blue_button</code>（204 行目）</td>
+<td>青</td>
+<td>ログイン・メインMENU・工数</td>
 </tr>
 <tr>
-<td>関数を作る</td>
-<td><code>def time_index(time):</code></td>
-<td></td>
-<td>08 8. kosu_utils.py 逐行解説①: time_…</td>
+<td><code>light_blue_button</code>（270 行目）</td>
+<td>水色</td>
+<td>工数</td>
 </tr>
 <tr>
-<td>値を返す</td>
-<td><code>return start_time_hour, start_time_min</code></td>
-<td>2 つ返すとタプル</td>
-<td>＋ 合わせて覚える</td>
+<td><code>yellow_button</code>（226 行目）</td>
+<td>黄</td>
+<td>人員</td>
 </tr>
 <tr>
-<td>いくつでも受け取る</td>
-<td><code>def save(self, *args, **kwargs):</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
+<td><code>green_button</code>（248 行目）</td>
+<td>緑</td>
+<td>工数区分定義（と工数入力の一部）</td>
 </tr>
 <tr>
-<td>辞書をばらして渡す</td>
-<td><code>member.objects.create(…, **break_times)</code></td>
-<td></td>
-<td>12 8. 実コード全解説：test_backend.py の土台</td>
+<td><code>orange_button</code>（292 行目）</td>
+<td>オレンジ</td>
+<td>班員</td>
 </tr>
 <tr>
-<td>名前を付けて渡す</td>
-<td><code>models.CharField('氏名', max_length=100)</code></td>
-<td></td>
-<td>00 6. 実コード②：kosu/urls.py</td>
+<td><code>pink_button</code>（316 行目）</td>
+<td>ピンク</td>
+<td>問い合わせ</td>
 </tr>
 <tr>
-<td>条件で分ける</td>
-<td><code>if …: … elif …: … else: …</code></td>
-<td></td>
-<td>06 4. 条件分岐 if</td>
-</tr>
-<tr>
-<td>条件で値を選ぶ</td>
-<td><code>a if 条件 else b</code></td>
-<td></td>
-<td>06 8. 三項演算子・f文字列</td>
-</tr>
-<tr>
-<td>かつ・または・ではない</td>
-<td><code>a and b</code><br><code>a or b</code><br><code>not a</code></td>
-<td></td>
-<td>06 4. 条件分岐 if</td>
-</tr>
-<tr>
-<td>入っているか</td>
-<td><code>'temp_file_path' in locals()</code><br><code>val not in [None, '']</code></td>
-<td></td>
-<td>08 16. モデル④: kosu_division</td>
-</tr>
-<tr>
-<td>無いか</td>
-<td><code>if obj is None:</code></td>
-<td></td>
-<td>06 4. 条件分岐 if</td>
-</tr>
-<tr>
-<td>くり返す</td>
-<td><code>for d in range(1, 8):</code></td>
-<td></td>
-<td>06 5. 繰り返し for</td>
-</tr>
-<tr>
-<td>番号つきでくり返す</td>
-<td><code>for i, e in enumerate(detail_list):</code></td>
-<td></td>
-<td>08 13. kosu_utils.py 逐行解説⑥: deta…</td>
-</tr>
-<tr>
-<td>条件の間くり返す</td>
-<td><code>while 条件:</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>くり返しを抜ける・飛ばす</td>
-<td><code>break</code><br><code>continue</code></td>
-<td></td>
-<td>06 5. 繰り返し for</td>
-</tr>
-<tr>
-<td>並びを作り直す（内包表記）</td>
-<td><code>[today - datetime.timedelta(days=d) for d in range(1, 8)]</code></td>
-<td></td>
-<td>06 5. 繰り返し for</td>
-</tr>
-<tr>
-<td>エラーを受け止める</td>
-<td><code>try: … except json.JSONDecodeError: …</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>何でも受け止める</td>
-<td><code>except Exception as e:</code></td>
-<td>最後の守り</td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>自分でエラーを起こす</td>
-<td><code>raise ValueError("未入力箇所があります")</code></td>
-<td></td>
-<td>08 7. 【最重要】休憩文字列 #HHMMHHMM の読み方</td>
-</tr>
-<tr>
-<td>必ず最後に動かす</td>
-<td><code>finally: os.remove(temp_file_path)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>クラスを作る</td>
-<td><code>class member(models.Model):</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>作る時に動く関数</td>
-<td><code>def __init__(self, name, age):</code></td>
-<td></td>
-<td>06 9. クラスとインスタンス</td>
-</tr>
-<tr>
-<td>表示の時の文字</td>
-<td><code>def __str__(self): return self.name</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>親の処理も動かす</td>
-<td><code>super().save(*args, **kwargs)</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>自分と同じクラス</td>
-<td><code>self.__class__.objects.count()</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>部品を読み込む</td>
-<td><code>from django.db import models</code><br><code>import json</code></td>
-<td></td>
-<td>00 6. 実コード②：kosu/urls.py</td>
-</tr>
-<tr>
-<td>開いて自動で閉じる</td>
-<td><code>with open(path, encoding="utf-8") as f:</code></td>
-<td></td>
-<td>06 7. 関数 def</td>
-</tr>
-<tr>
-<td>何もしない</td>
-<td><code>pass</code></td>
-<td></td>
-<td>06 9. クラスとインスタンス</td>
-</tr>
-<tr>
-<td>画面に出す（調べ物）</td>
-<td><code>print(value)</code></td>
-<td>本番ではログを使う</td>
-<td>06 1. インデント ― Python最大の特徴</td>
+<td><code>gray_button</code>（340 行目）</td>
+<td>灰</td>
+<td>管理者・ヘルプ</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-14">Python の文字・数・並び・辞書・日時・ファイル</h2>
-<p>よく使う型の道具です。</p>
+<div class="code-title">frontend/src/styles/global.css（204〜205 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="p">.</span><span class="nc">blue_button</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="k">background-color</span><span class="p">:</span><span class="w"> </span><span class="mh">#007bff</span><span class="p">;</span><span class="w"> </span><span class="c">/* 背景色: 青 */</span>
+</code></pre></div></div>
+
+<p><code>global.css</code> を変えると、その名前を使う全部の画面が変わります。1 つの画面だけを変えたい時は、2.5 を見てください。メインMENU の大きなボタン（工数MENU など）は、<code>global.css</code> ではなく、<code>styles/MainPage/MainMenu.module.css</code> の <code>kosu-menu-button</code> などで決まっています。</p>
+<p><strong>確かめ方</strong>　手元で <code>npm.cmd run dev</code> で画面を開いていれば、保存するとすぐ画面の色が変わります。</p>
+<p><strong>くわしく</strong>　<a href="03_Web基礎_HTML_CSS.html">03 巻『画面の骨組みと見た目（HTML と CSS）』</a></p>
+<h3 id="25-1-つの画面だけ見た目を変える">2.5 1 つの画面だけ見た目を変える</h3>
+<p><strong>開く</strong>　<code>frontend/src/styles/&lt;まとまり&gt;Page/&lt;画面&gt;.module.css</code>（例: 工数入力の画面は <code>styles/KosuPage/KosuNew.module.css</code>）</p>
+<p><strong>すること</strong>　画面のファイルに <code>className={styles["h1-collar"]}</code> のように書いてある名前（ここでは <code>h1-collar</code>）を探し、同じ名前を、その画面の <code>.module.css</code> の中で探して直します。<code>.module.css</code> に書いた決まりは、その画面の中だけに効きます。</p>
+<p><strong>確かめ方</strong>　直した画面が変わり、ほかの画面が変わっていないことを見ます。</p>
+<p><strong>くわしく</strong>　<a href="03_Web基礎_HTML_CSS.html">03 巻『画面の骨組みと見た目（HTML と CSS）』</a>・<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a></p>
+<h3 id="26-ロゴや画像を差し替える">2.6 ロゴや画像を差し替える</h3>
+<p><strong>開く</strong>　<code>frontend/src/img/</code>（10 個の画像）</p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>画像</th>
+<th>出る所</th>
+<th>使っているファイル</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>文字の中に値を入れる</td>
-<td><code>f'{member_name}氏の工数未入力があります。'</code></td>
-<td></td>
-<td>06 5. 繰り返し for</td>
+<td><code>TitleRogo.png</code></td>
+<td>ログインの画面のロゴ</td>
+<td><code>MainPage/Login.tsx</code></td>
 </tr>
 <tr>
-<td>前を 0 でうめる</td>
-<td><code>f"{n:02d}"</code></td>
-<td>5 → 05</td>
-<td>12 9. 実コード全解説：TestModels</td>
+<td><code>MenuRogo.png</code></td>
+<td>メインMENU のロゴ</td>
+<td><code>MainPage/MainMenu.tsx</code></td>
 </tr>
 <tr>
-<td>区切りで分ける</td>
-<td><code>post_time.split(':')</code></td>
-<td></td>
-<td>09 7. tasks.py 全解説②：予測データ出力</td>
+<td><code>Note.png</code>・<code>Balance.png</code>・<code>Personnel.png</code>・<code>Team.png</code>・<code>Mail.png</code>・<code>Setting.png</code></td>
+<td>メインMENU のボタンの絵（工数・工数区分定義・人員・班員・問い合わせ・管理者）</td>
+<td><code>MainPage/MainMenu.tsx</code></td>
 </tr>
 <tr>
-<td>文字の場所</td>
-<td><code>post_time.index(':')</code></td>
-<td>無いとエラー</td>
-<td>08 8. kosu_utils.py 逐行解説①: time_…</td>
+<td><code>helmet.png</code></td>
+<td>読み込み中に揺れるヘルメット</td>
+<td><code>Components/Loading.tsx</code></td>
 </tr>
 <tr>
-<td>一部を取り出す</td>
-<td><code>text[1:5]</code><br><code>text[-1]</code></td>
-<td></td>
-<td>08 7. 【最重要】休憩文字列 #HHMMHHMM の読み方</td>
-</tr>
-<tr>
-<td>置きかえる</td>
-<td><code>text.replace('#', '')</code></td>
-<td></td>
-<td>08 7. 【最重要】休憩文字列 #HHMMHHMM の読み方</td>
-</tr>
-<tr>
-<td>前後の空白を取る</td>
-<td><code>text.strip()</code></td>
-<td></td>
-<td>06 1. インデント ― Python最大の特徴</td>
-</tr>
-<tr>
-<td>文字を数に・数を文字に</td>
-<td><code>int("12")</code><br><code>str(12)</code></td>
-<td></td>
-<td>06 2. 変数とデータ型</td>
-</tr>
-<tr>
-<td>長さ</td>
-<td><code>len(detail_list)</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>後ろに足す</td>
-<td><code>items.append(x)</code></td>
-<td></td>
-<td>06 3. リスト・辞書・タプル</td>
-</tr>
-<tr>
-<td>辞書から読む（無ければ None）</td>
-<td><code>data.get('employee_no')</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>辞書の中身を全部</td>
-<td><code>for key, value in d.items():</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>辞書をまとめて足す</td>
-<td><code>d.update(other)</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>JSON の文字を辞書に</td>
-<td><code>json.loads(request.body)</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>辞書を JSON の文字に</td>
-<td><code>json.dumps(data, ensure_ascii=False)</code></td>
-<td>日本語をそのまま</td>
-<td>12 8. 実コード全解説：test_backend.py の土台</td>
-</tr>
-<tr>
-<td>今日の日付</td>
-<td><code>datetime.date.today()</code></td>
-<td></td>
-<td>06 12. import と相対import</td>
-</tr>
-<tr>
-<td>今の日時（時間帯つき）</td>
-<td><code>timezone.now()</code></td>
-<td>Django の道具</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>何日前・何日後</td>
-<td><code>today - datetime.timedelta(days=1)</code></td>
-<td></td>
-<td>06 5. 繰り返し for</td>
-</tr>
-<tr>
-<td>文字を日付に</td>
-<td><code>datetime.datetime.strptime(start_day, '%Y-%m-%d').date()</code></td>
-<td></td>
-<td>08 7. 【最重要】休憩文字列 #HHMMHHMM の読み方</td>
-</tr>
-<tr>
-<td>日付を文字に</td>
-<td><code>day.strftime('%Y-%m-%d')</code></td>
-<td></td>
-<td>06 16. 実コード全解説③：asynchronous_vie…</td>
-</tr>
-<tr>
-<td>日本の時間に直す</td>
-<td><code>value.astimezone(pytz.timezone('Asia/Tokyo'))</code></td>
-<td></td>
-<td>09 9. tasks.py 全解説④：人員・班員・定義・その他…</td>
-</tr>
-<tr>
-<td>ファイルの場所をつなぐ</td>
-<td><code>os.path.join(settings.MEDIA_ROOT, 'backup.xlsx')</code></td>
-<td></td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>ファイルがあるか</td>
-<td><code>os.path.exists(path)</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>フォルダを作る</td>
-<td><code>os.makedirs(media_dir)</code></td>
-<td>途中も作る</td>
-<td>09 6. tasks.py 全解説①：工数バックアップ</td>
-</tr>
-<tr>
-<td>ファイルを消す</td>
-<td><code>os.remove(temp_file_path)</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>場所の最後の名前</td>
-<td><code>os.path.basename(file_path)</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>プロジェクトのいちばん上</td>
-<td><code>Path(__file__).resolve().parent.parent</code></td>
-<td></td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>一時ファイルを作る</td>
-<td><code>tempfile.NamedTemporaryFile(suffix=".xlsx", delete=False)</code></td>
-<td></td>
-<td>06 11. with 文</td>
-</tr>
-<tr>
-<td>ファイルを全部の行で読む</td>
-<td><code>log_file.readlines()</code></td>
-<td></td>
-<td>06 7. 関数 def</td>
-</tr>
-<tr>
-<td>環境変数を読む</td>
-<td><code>os.getenv('DB_NAME', '')</code></td>
-<td></td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>ほかと重ならない ID</td>
-<td><code>str(uuid.uuid4())</code></td>
-<td></td>
-<td>06 16. 実コード全解説③：asynchronous_vie…</td>
-</tr>
-<tr>
-<td>少し待つ</td>
-<td><code>time.sleep(3)</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
+<td><code>RAV4.png</code></td>
+<td>表の後ろに薄く出る車の絵</td>
+<td>勤務入力・班員工数入力状況・班員残業・工数入力状況(全体) の <code>.module.css</code></td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-15">Django（モデル・ORM）</h2>
-<p>データベースの表を Python のクラス（モデル）で書き、ORM（SQL を書かずに読み書きする仕組み）で使います。</p>
+<p><strong>すること</strong>　同じ名前・同じ種類（<code>.png</code>）のファイルで上書きするのが、いちばん簡単です。名前を変える時は、画像を借りてくる行（例: <code>MainMenu.tsx</code> 33〜39 行目）や、<code>.module.css</code> の <code>url("../../img/RAV4.png")</code> も直します。</p>
+<p><strong>確かめ方</strong>　画面で見ます。組み立て（<code>npm.cmd run build</code>）を流して、止まらないことも見ます。</p>
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a></p>
+<h3 id="27-ホーム画面に追加した時の名前を変える">2.7 ホーム画面に追加した時の名前を変える</h3>
+<p><strong>開く</strong>　<code>kosu/views/main_views.py</code> の <code>manifest</code>（124〜133 行目）</p>
+<p><strong>すること</strong>　スマートフォンのホーム画面に追加した時の名前（<code>"name": "業務工数システム"</code>・<code>"short_name": "業務工数"</code>）と色が書いてあり、<code>/manifest.json</code> の住所で返します（<code>hozen_another/urls.py</code> 35 行目）。<code>frontend/public/manifest.json</code> も別にありますが、中身は道具の見本のまま（<code>"Create React App Sample"</code>）です。</p>
+<div class="box warn">
+<p>今の <code>frontend/index.html</code> には、この中身をブラウザに読ませる行（<code>&lt;link rel="manifest" …&gt;</code>）がありません。なので、どちらも今は読まれていないはずです（コードを読んで分かったこと。スマートフォンでは試していない）。効かせるには、<code>index.html</code> に読ませる行を足す直しが要ります。足すかどうかは、前任者に確かめてください。</p>
+</div>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h2 id="3-画面窓口選択肢を足す">3. 画面・窓口・選択肢を足す</h2>
+<h3 id="31-画面を-1-つ足す">3.1 画面を 1 つ足す</h3>
+<p><strong>開く</strong>　<code>frontend/src/&lt;まとまり&gt;Page/</code>・<code>frontend/src/index.tsx</code>・メニューの画面（<code>&lt;まとまり&gt;Menu.tsx</code>）・<code>frontend/src/styles/&lt;まとまり&gt;Page/</code>・<code>frontend/src/tests/&lt;まとまり&gt;Page/</code></p>
+<p><strong>すること</strong>　工数のまとまりに <code>KosuWeek</code> という画面を足す、という見本で書きます（アプリに、この画面はありません）。</p>
+<div class="steps">
+<ol>
+<li>似た画面のファイルを写して、名前を変えます（例: <code>KosuPage/KosuList.tsx</code> を写して <code>KosuPage/KosuWeek.tsx</code>）。</li>
+<li><code>index.tsx</code> に 3 か所足します。上の方の、画面を借りてくる行（<code>import KosuNew from './KosuPage/KosuNew';</code> の並び）・<code>routeTitles</code> の題（2.3）・<code>&lt;Routes&gt;</code> の中の <code>&lt;Route path="/kosu-week" element={&lt;KosuWeek /&gt;} /&gt;</code> です。</li>
+<li>メニューに、行き先のボタンを足します（3.2）。</li>
+<li>見た目の決まりを <code>styles/KosuPage/KosuWeek.module.css</code> に作ります（2.5）。</li>
+<li>自動の確かめを <code>src/tests/KosuPage/KosuWeek.test.tsx</code> に作ります。今は、画面と部品のファイル 65 個の全部に、同じ名前の確かめのファイルがあります。</li>
+<li>画面が裏側から中身をもらうなら、窓口も足します（3.3）。</li>
+</ol>
+</div>
+<p><strong>確かめ方</strong>　手元で住所（<code>http://localhost:5173/kosu-week</code>）を打って開き、タブの題も見ます。画面側の自動の確かめと、組み立て（<code>npm.cmd run build</code>）を流します。</p>
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a>・<a href="12_テストの書き方と実行.html">12 巻『自動の確かめ（テスト）』</a></p>
+<h3 id="32-メニューにボタンを足す">3.2 メニューにボタンを足す</h3>
+<p><strong>開く</strong>　工数MENU なら <code>frontend/src/KosuPage/KosuMenu.tsx</code>。ほかのメニューは <code>DefinitionPage/DefMenu.tsx</code>・<code>MemberPage/MemberMenu.tsx</code>・<code>TeamPage/TeamMenu.tsx</code>・<code>InquirPage/InquirMenu.tsx</code>・<code>AdministratorPage/AdministratorMenu.tsx</code>、いちばん上は <code>MainPage/MainMenu.tsx</code> です。</p>
+<div class="code-title">frontend/src/KosuPage/KosuMenu.tsx（108〜116 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/kosu-new&quot;</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="nx">styles</span><span class="p">[</span><span class="s2">&quot;kosu-button1&quot;</span><span class="p">]}&gt;</span><span class="nx">工数入力</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* 工数履歴一覧画面へ */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/kosu-list&quot;</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="nx">styles</span><span class="p">[</span><span class="s2">&quot;kosu-button2&quot;</span><span class="p">]}&gt;</span><span class="nx">工数履歴</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* 休憩時間変更画面（毎日の休憩時間）へ */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/break-time&quot;</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="nx">styles</span><span class="p">[</span><span class="s2">&quot;kosu-button3&quot;</span><span class="p">]}&gt;</span><span class="nx">休憩変更</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* 勤務入力画面（カレンダーで月単位に勤務・直を入力）へ */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/kosu-calendar&quot;</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="nx">styles</span><span class="p">[</span><span class="s2">&quot;kosu-button4&quot;</span><span class="p">]}&gt;</span><span class="nx">勤務入力</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+<span class="w">      </span><span class="p">{</span><span class="cm">/* 工数集計画面へ */</span><span class="p">}</span>
+<span class="w">      </span><span class="p">&lt;</span><span class="nt">Link</span><span class="w"> </span><span class="na">to</span><span class="o">=</span><span class="s">&quot;/kosu-total&quot;</span><span class="w"> </span><span class="na">className</span><span class="o">=</span><span class="p">{</span><span class="nx">styles</span><span class="p">[</span><span class="s2">&quot;kosu-button5&quot;</span><span class="p">]}&gt;</span><span class="nx">工数集計</span><span class="p">&lt;/</span><span class="nt">Link</span><span class="p">&gt;</span>
+</code></pre></div></div>
+
+<div class="explain">
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>表を作る（モデル）</td>
-<td><code>class member(models.Model):</code></td>
-<td>変えたら makemigrations → migrate</td>
-<td>00 8. 実コード④：models.py</td>
+<td><code>&lt;Link to="/kosu-new" …&gt;工数入力&lt;/Link&gt;</code></td>
+<td>「工数入力」と書いたボタン。押すと <code>/kosu-new</code> の画面へ行く</td>
 </tr>
 <tr>
-<td>整数の列</td>
-<td><code>employee_no = models.IntegerField('従業員番号')</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
+<td><code>className={styles["kosu-button1"]}</code></td>
+<td>見た目は、<code>styles/KosuPage/KosuMenu.module.css</code> の <code>kosu-button1</code> の決まりを使う</td>
 </tr>
 <tr>
-<td>文字の列</td>
-<td><code>name = models.CharField('氏名', max_length=100)</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>選び肢つきの列</td>
-<td><code>models.CharField('ショップ', choices=shop_list, max_length=15)</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>真偽の列</td>
-<td><code>models.BooleanField('権限')</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>日付・日時の列</td>
-<td><code>models.DateField('就業日')</code><br><code>models.DateTimeField(auto_now_add=True)</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>ほかの表を指す</td>
-<td><code>models.ForeignKey(member, verbose_name='氏名', null=True, on_delete=models.SET_NULL)</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>空でもよい</td>
-<td><code>null=True, blank=True</code></td>
-<td>null はデータベース、blank は入力の確かめ</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>全部</td>
-<td><code>kosu_division.objects.all()</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>しぼる</td>
-<td><code>member.objects.filter(employee_no=input_number)</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>除く</td>
-<td><code>member.objects.exclude(shop='異動・退社')</code></td>
-<td></td>
-<td>15 5. 不具合</td>
-</tr>
-<tr>
-<td>1 つだけ取る</td>
-<td><code>member.objects.get(employee_no=no)</code></td>
-<td>無いと DoesNotExist</td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>無かった時を受け止める</td>
-<td><code>except member.DoesNotExist:</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>1 つ取る（無ければ None）</td>
-<td><code>member.objects.filter(…).first()</code></td>
-<td></td>
-<td>06 8. 三項演算子・f文字列</td>
-</tr>
-<tr>
-<td>最後の 1 つ</td>
-<td><code>kosu_division.objects.order_by("id").last()</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>あるか</td>
-<td><code>member.objects.filter(employee_no=no).exists()</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>数える</td>
-<td><code>AsyncTask.objects.count()</code></td>
-<td></td>
-<td>00 8. 実コード④：models.py</td>
-</tr>
-<tr>
-<td>並べかえる</td>
-<td><code>order_by('-id')</code></td>
-<td>- で逆</td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>期間でしぼる</td>
-<td><code>filter(work_day2__gte=start_day, work_day2__lte=end_day)</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>含む（部分一致）</td>
-<td><code>filter(employee_no__icontains=search_number)</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>並びのどれか</td>
-<td><code>filter(shop__in=['P', 'R'])</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>つながった表の列でしぼる</td>
-<td><code>filter(name__shop='…')</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>条件で値を作って並べる</td>
-<td><code>annotate(shop_order=Case(When(shop='異動・退社', then=Value(1)), default=Value(0), output_field=IntegerField())).order_by('shop_order')</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>作って保存</td>
-<td><code>AsyncTask.objects.create(task_id=task_id, status='pending')</code></td>
-<td></td>
-<td>06 16. 実コード全解説③：asynchronous_vie…</td>
-</tr>
-<tr>
-<td>変えて保存</td>
-<td><code>obj.name = "…"</code><br><code>obj.save()</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>まとめて変える</td>
-<td><code>member.objects.filter(…).update(shop='…')</code></td>
-<td>save() は呼ばれない</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>消す</td>
-<td><code>obj.delete()</code><br><code>AsyncTask.objects.filter(…).delete()</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>あれば取り、無ければ作る</td>
-<td><code>obj, created = member.objects.get_or_create(employee_no=no, defaults={…})</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>あれば直し、無ければ作る</td>
-<td><code>member.objects.update_or_create(employee_no=no, defaults={…})</code></td>
-<td>バックアップのロードに向く</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>必要な列だけ辞書で</td>
-<td><code>member.objects.values('employee_no', 'name')</code></td>
-<td></td>
-<td>15 5. 不具合</td>
-</tr>
-<tr>
-<td>1 列だけの並び</td>
-<td><code>values_list('employee_no', flat=True)</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>つながった表を一緒に読む（速くする）</td>
-<td><code>Business_Time_graph.objects.select_related('name')</code></td>
-<td>何度も読みに行かない</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>全部成功か、全部取り消すか</td>
-<td><code>with transaction.atomic():</code></td>
-<td>ロードの途中で失敗した時に半端にしない</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>重なりのエラー</td>
-<td><code>except IntegrityError:</code></td>
-<td></td>
-<td>09 6. tasks.py 全解説①：工数バックアップ</td>
-</tr>
-<tr>
-<td>保存の後に動かす（シグナル）</td>
-<td><code>@receiver(post_save, sender=member)</code></td>
-<td></td>
-<td>06 13. デコレータ @</td>
-</tr>
-<tr>
-<td>管理画面に出す</td>
-<td><code>admin.site.register(member)</code></td>
-<td></td>
-<td>00 9. 実コード⑤：hozen_another/urls.py</td>
+<td><code>{/* … */}</code></td>
+<td>説明書き。画面には出ない</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-16">Django（URL・ビュー・セッション・設定・ログ）</h2>
-<p>URL ごとに、答える係（ビュー）を決めます。設定は <code>hozen_another/settings.py</code> にあります。</p>
+</div>
+<p><strong>すること</strong>　<code>&lt;Link …&gt;…&lt;/Link&gt;</code> の行を 1 つ足し、<code>KosuMenu.module.css</code> に <code>kosu-button6</code> のような見た目の決まりを足します（<code>kosu-button1</code>〜<code>5</code> をまねる）。</p>
+<div class="box warn">
+<p>人によって出し分けているボタンがあります。メインMENU の人員MENU・班員MENU は <code>{data?.authority &amp;&amp; (</code>（「権限」がある人だけ）、管理者MENU は <code>{data?.administrator &amp;&amp; (</code>（「管理者権限」がある人だけ）の下にあります（<code>MainMenu.tsx</code> 280・297 行目）。画面でボタンを隠しても、住所を打てば画面は開けます。本当に止めるのは、裏側の窓口の決まり（7.1）です。</p>
+</div>
+<p><strong>確かめ方</strong>　メニューにボタンが出て、押すと行き先の画面が開くことを見ます。メニューの自動の確かめ（例: <code>src/tests/KosuPage/KosuMenu.test.tsx</code>）も流します。</p>
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a></p>
+<h3 id="33-窓口を-1-つ足す">3.3 窓口を 1 つ足す</h3>
+<p><strong>開く</strong>　<code>kosu/views/&lt;まとまり&gt;_views.py</code>・<code>kosu/urls.py</code>・<code>kosu/tests/test_backend.py</code></p>
+<p><strong>すること</strong>　次の順に足します。</p>
+<div class="steps">
+<ol>
+<li><code>kosu/views/</code> の似た窓口の処理を写して、<code>class 〇〇(APIView):</code> を作ります。</li>
+<li>その中に <code>permission_classes = [ … ]</code> を書いて、だれが使ってよいかを決めます（7.1）。書かなければ、次の初めの決まりで「ログインした人」になります。</li>
+<li><code>kosu/urls.py</code> に <code>path('〇〇/', 〇〇_views.〇〇.as_view(), name='〇〇'),</code> を 1 行足します。住所は <code>/api/〇〇/</code> になります（<code>hozen_another/urls.py</code> 34 行目で、<code>api/</code> の下に付くため）。</li>
+<li>画面からは <code>api.get("/api/〇〇/")</code> のように頼みます。最後の <code>/</code> を忘れないでください。忘れると、窓口ではなく画面の骨組みが返ってきます（07 巻）。</li>
+<li><code>kosu/tests/test_backend.py</code> に、確かめを足します（12 巻）。</li>
+</ol>
+</div>
+<div class="code-title">hozen_another/settings.py（144〜145 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    <span class="s1">&#39;DEFAULT_AUTHENTICATION_CLASSES&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;kosu.permissions.LoginNoAuthentication&#39;</span><span class="p">],</span>  <span class="c1"># だれがログインしているか</span>
+    <span class="s1">&#39;DEFAULT_PERMISSION_CLASSES&#39;</span><span class="p">:</span> <span class="p">[</span><span class="s1">&#39;kosu.permissions.IsLoggedIn&#39;</span><span class="p">],</span>                 <span class="c1"># 最初から全部の API でログインが要る</span>
+</code></pre></div></div>
+
+<p><strong>確かめ方</strong>　画面から使って、ブラウザの開発者ツール（<kbd>F12</kbd>）の「ネットワーク」で、その頼みの返事の番号が 200 になることを見ます。裏側の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a>・<a href="12_テストの書き方と実行.html">12 巻『自動の確かめ（テスト）』</a></p>
+<h3 id="34-ショップの選択肢を足す">3.4 ショップの選択肢を足す</h3>
+<p><strong>開く</strong>　<code>kosu/models.py</code> の <code>shop_list</code>（55〜69 行目）と、<code>frontend/src/Components/ShopSelect.tsx</code>（46〜59 行目）</p>
+<p><strong>すること</strong>　次の順に足します。</p>
+<div class="steps">
+<div class="step">
+<p><strong>表の形の決まりに足す。</strong> <code>kosu/models.py</code> の <code>shop_list</code> の並びに、<code>('B', 'B'),</code> のような 1 行を足します（左がしまう値、右が画面に出す名前。今は 13 個とも両方同じ）。</p>
+</div>
+<div class="step">
+<p><strong>画面の選ぶ欄に足す。</strong> <code>ShopSelect.tsx</code> の並びに、<code>{ value: "B", label: "B" },</code> を足します。</p>
+</div>
+<div class="step">
+<p><strong>表の形を変える手順書を作る。</strong> 保管庫のいちばん上で、Python の部品の箱（<code>..\venv</code>）を使える状態にして打ちます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">makemigrations</span>
+</code></pre></div></div>
+
+<p>この資料を書く時に、作業用の写しで <code>shop_list</code> に <code>('B', 'B'),</code> を足し、<code>--dry-run</code>（手順書を作らずに、何ができるかだけを出す）を付けて打った結果です（データの置き場は、PostgreSQL の代わりに一時的な物を使った）。選択肢を足すだけでも、手順書が 1 つできます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Migrations for &#39;kosu&#39;:
+  kosu\migrations\0014_alter_member_shop.py
+    - Alter field shop on member
+</code></pre></div></div>
+
+</div>
+</div>
+<p>足すショップを「組立系」（W1・W2・A1・A2・J・組長以上(W,A) と同じ休憩の初めの値と、入力 OK／NG の基準）にしたい時は、もっと多くの所を直します。どれも <code>組長以上(W,A)</code> という文字で探すと見つかります。</p>
+<figure class="fig"><img src="../assets/fig/14-2.svg" alt="同じ決まりが、いくつもの所に書いてある。ショップの選択肢は models.py と ShopSelect.tsx、組立系のショップは main_utils.py・kosu_utils.py と KosuDisplay.tsx・KosuBarChart.tsx・KosuNew.tsx・KosuEdit.tsx、入力 OK／NG の基準は kosu_utils.py の judgement_check と KosuDisplay.tsx、グラフの色は KosuTotal.tsx・KosuBarChart.tsx・DefTable.tsx"><figcaption><b>図 14-2</b>同じ決まりが、いくつもの所に書いてある。1 か所だけ直すと食い違う</figcaption></figure>
+
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>ファイル</th>
+<th>中身</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>URL と係を結ぶ</td>
-<td><code>path('kosu_update/&lt;int:pk&gt;/', kosu_views.KosuUpdate.as_view(), name='kosu_update')</code></td>
-<td></td>
-<td>00 6. 実コード②：kosu/urls.py</td>
+<td>裏側の <code>kosu/utils/main_utils.py</code> の <code>ASSEMBLY_SHOPS</code>（155 行目）</td>
+<td>新しい人の休憩の初めの値を選ぶ（5.3）</td>
 </tr>
 <tr>
-<td>URL から数を受け取る</td>
-<td><code>&lt;int:pk&gt;</code></td>
-<td></td>
-<td>00 6. 実コード②：kosu/urls.py</td>
+<td>裏側の <code>kosu/utils/kosu_utils.py</code> の <code>judgement_check</code>・<code>kosu_sort</code></td>
+<td>入力 OK／NG の基準（5.2）と、作業の並べ方</td>
 </tr>
 <tr>
-<td>ほかの URL の決まりを取り込む</td>
-<td><code>path('api/', include('kosu.urls'))</code></td>
-<td></td>
-<td>00 9. 実コード⑤：hozen_another/urls.py</td>
-</tr>
-<tr>
-<td>React の画面を返す（どの URL でも）</td>
-<td><code>re_path(r'^(?!admin).*$', react_view)</code></td>
-<td>admin を除く。最後に書く</td>
-<td>00 9. 実コード⑤：hozen_another/urls.py</td>
-</tr>
-<tr>
-<td>URL から係の名前を調べる</td>
-<td><code>resolve(request.path).url_name</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>今の URL</td>
-<td><code>request.path</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>URL の ?○○= の値</td>
-<td><code>request.GET.get('task_id')</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>送られた本文（JSON）</td>
-<td><code>json.loads(request.body)</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>ログインを覚える</td>
-<td><code>request.session['login_No'] = input_number</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>覚えた値を読む</td>
-<td><code>request.session.get('login_No')</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>ログアウトで忘れる</td>
-<td><code>request.session.flush()</code></td>
-<td>セッションを全部消す</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>JSON で返す</td>
-<td><code>return JsonResponse({'status': 'error', 'message': '…'}, status=400)</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
-</tr>
-<tr>
-<td>ファイルを返す（ダウンロード）</td>
-<td><code>FileResponse(open(path, 'rb'), as_attachment=True, filename=os.path.basename(path))</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>設定の値を読む</td>
-<td><code>from django.conf import settings</code><br><code>settings.MEDIA_ROOT</code></td>
-<td></td>
-<td>00 6. 実コード②：kosu/urls.py</td>
-</tr>
-<tr>
-<td>.env の値を読む</td>
-<td><code>env = environ.Env()</code><br><code>env.read_env(…)</code><br><code>env('SECRET_KEY')</code></td>
-<td></td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>.env の真偽を読む</td>
-<td><code>DEBUG = env.bool('DEBUG')</code></td>
-<td></td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>本番で受け付けるドメイン</td>
-<td><code>ALLOWED_HOSTS = ['…']</code></td>
-<td>無いと 400</td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>POST を許すドメイン</td>
-<td><code>CSRF_TRUSTED_ORIGINS = ['https://…']</code></td>
-<td>無いと 403</td>
-<td>01 11. settings.py を1行ずつ読む</td>
-</tr>
-<tr>
-<td>ログの係を取る</td>
-<td><code>views_logger = logging.getLogger('views_logger')</code></td>
-<td></td>
-<td>06 14. 実コード全解説①：main_views.py の …</td>
-</tr>
-<tr>
-<td>ログに書く</td>
-<td><code>views_logger.info(message)</code><br><code>.warning(…)</code><br><code>.error(…)</code></td>
-<td></td>
-<td>06 1. インデント ― Python最大の特徴</td>
-</tr>
-<tr>
-<td>エラーの詳しい場所もログに</td>
-<td><code>logger.exception("ロードに失敗しました")</code></td>
-<td>except の中で使う</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>大きくなったら切り替えるログ</td>
-<td><code>RotatingFileHandler</code></td>
-<td></td>
-<td>00 12. 実コード⑦：settings.py の主要設定を1…</td>
-</tr>
-<tr>
-<td>リクエストの前後に必ず通す（ミドルウェア）</td>
-<td><code>def __call__(self, request): response = self.get_response(request)</code></td>
-<td></td>
-<td>07 10. 実コード全解説：middleware と apps…</td>
-</tr>
-<tr>
-<td>起動の時の準備</td>
-<td><code>class KosuConfig(AppConfig): def ready(self): import kosu.signals</code></td>
-<td></td>
-<td>07 10. 実コード全解説：middleware と apps…</td>
-</tr>
-<tr>
-<td>本番サーバーから呼ぶ入口</td>
-<td><code>application = get_wsgi_application()</code></td>
-<td></td>
-<td>09 12. wsgi.py 全解説：Webサーバーとの玄関</td>
+<td>画面側の <code>Components/KosuDisplay.tsx</code>・<code>Components/KosuBarChart.tsx</code>・<code>KosuPage/KosuNew.tsx</code>・<code>KosuPage/KosuEdit.tsx</code></td>
+<td>基準の時間と、グラフの時間の幅</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-17">Django REST framework（API）</h2>
-<p>画面（React）からの JSON の要求に答える API を作ります。</p>
+<p><strong>確かめ方</strong>　手元で <code>python manage.py migrate</code> をしてから、人員登録の画面のショップの選ぶ欄に出ること、その人を登録できることを見ます。裏側と画面側の自動の確かめを流します。本番に出す時は、本番のデータの置き場にも手順書を当てます（09 巻）。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="35-直就業形態の選択肢を変える">3.5 直・就業形態の選択肢を変える</h3>
+<p><strong>開く</strong>　直は <code>frontend/src/Components/TyokuSelect.tsx</code>（45〜51 行目）、就業形態は <code>frontend/src/Components/WorkSelect.tsx</code>（47〜69 行目）</p>
+<p><strong>すること</strong>　直と就業形態で、気を付ける所が違います。</p>
+<ul>
+<li><strong>直</strong>は、しまう値が番号（<code>"1"</code>〜<code>"6"</code>）で、画面に出す名前（1直・2直・3直・常昼・1直(連2)・2直(連2)）とは別です。名前だけを変えるなら、<code>label: "…"</code> だけを直します。番号の意味（<code>"4"</code> が常昼など）は、裏側の休憩の名前（<code>break_time4</code> など）や基準でも使っているので、番号は変えません。</li>
+<li><strong>就業形態</strong>は、しまう値と画面に出す名前が同じ文字です。名前を変えると、前にしまった工数の文字と合わなくなります。また、入力 OK／NG の基準（5.2）が就業形態の文字で決まっているので、<code>judgement_check</code> と <code>KosuDisplay.tsx</code> も直します。選ぶ欄は 2 つあり、出勤する物 9 個（<code>limitedWorkOptions</code>）と、それに休みの 6 個を足した物（<code>allWorkOptions</code>）です。</li>
+<li>「常昼」などの文字は、自動の確かめを除いても 19 個のファイルに書いてあります。変える前に <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> で全部を探してください。</li>
+</ul>
+<p><strong>確かめ方</strong>　工数入力と勤務入力の画面で、選ぶ欄と、OK／NG の出方を見ます。両方の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a>・<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h3 id="36-問い合わせの内容の選択肢を変える">3.6 問い合わせの内容の選択肢を変える</h3>
+<p><strong>開く</strong>　<code>kosu/models.py</code> の <code>content_list</code>（537〜541 行目）と、<code>frontend/src/Components/ItemSelect.tsx</code>（43〜46 行目）</p>
+<div class="code-title">kosu/models.py（537〜541 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="n">content_list</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s1">&#39;要望&#39;</span><span class="p">,</span> <span class="s1">&#39;要望&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;不具合&#39;</span><span class="p">,</span> <span class="s1">&#39;不具合&#39;</span><span class="p">),</span>
+    <span class="p">(</span><span class="s1">&#39;問い合わせ&#39;</span> <span class="p">,</span><span class="s1">&#39;問い合わせ&#39;</span><span class="p">),</span>
+  <span class="p">]</span>
+</code></pre></div></div>
+
+<p><strong>すること</strong>　両方に同じ選択肢を足し、<code>python manage.py makemigrations</code> で手順書を作ります（3.4）。この列は <code>max_length=5</code>（545 行目）で、5 文字までしかしまえません。今の「問い合わせ」がちょうど 5 文字です。6 文字以上の選択肢を足す時は、<code>max_length</code> も大きくします（PostgreSQL は、決めた長さを超える文字をしまえません）。</p>
+<p><code>Components/ContentSelect.tsx</code> も同じ選択肢を持っていますが、どの画面からも使われていません。直すのは <code>ItemSelect.tsx</code> です。</p>
+<p><strong>確かめ方</strong>　問い合わせの画面で選べること、問い合わせ履歴のしぼり込みで選べることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h2 id="4-一覧と入れた値の確かめ">4. 一覧と、入れた値の確かめ</h2>
+<h3 id="41-一覧の-1-ページの行の数を変える">4.1 一覧の 1 ページの行の数を変える</h3>
+<p><strong>開く</strong>　画面: メインMENU →「管理者MENU」→「設定変更」→ 設定編集の画面の「一覧表示項目数」。コード: <code>kosu/utils/main_utils.py</code> の <code>CustomPagination</code>（46 行目から）</p>
+<p><strong>すること</strong>　コードは直さず、画面で数を入れて「編集」を押します。全部の一覧が、その数で区切られます。設定が 1 件も無い時だけ、20 になります（<code>main_utils.py</code> 47 行目）。<code>settings.py</code> の <code>'PAGE_SIZE': 20</code>（134 行目）は、このアプリの一覧では使われていません。</p>
+<p><strong>確かめ方</strong>　工数履歴などの一覧を開き直して、1 ページの行の数を見ます。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="42-一覧の並び順を変える">4.2 一覧の並び順を変える</h3>
+<p><strong>開く</strong>　一覧ごとに、窓口の処理の中の <code>order_by( … )</code> で決まっています。</p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>一覧の画面</th>
+<th>ファイル（窓口の処理・行）</th>
+<th>今の並び</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>API の係を作る</td>
-<td><code>class Login(APIView): def post(self, request):</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
+<td>工数履歴</td>
+<td><code>kosu_views.py</code>（<code>KosuList</code>・109 行目）</td>
+<td>就業日の新しい順</td>
 </tr>
 <tr>
-<td>関数で API を作る</td>
-<td><code>@api_view(['GET'])</code></td>
-<td></td>
-<td>06 13. デコレータ @</td>
+<td>人員一覧</td>
+<td><code>member_views.py</code>（<code>MemberList</code>・71〜78 行目）</td>
+<td>「異動・退社」の人を最後に、従業員番号の小さい順</td>
 </tr>
 <tr>
-<td>受け取れる形を決める</td>
-<td><code>@parser_classes([MultiPartParser, JSONParser, FormParser])</code></td>
-<td>ファイルも受け取る</td>
-<td>06 13. デコレータ @</td>
+<td>問い合わせ履歴</td>
+<td><code>inquiry_views.py</code>（<code>InquirList</code>・128 行目）</td>
+<td>登録の新しい順</td>
 </tr>
 <tr>
-<td>返事を返す</td>
-<td><code>return Response(serializer.data, status=status.HTTP_200_OK)</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
+<td>工数区分定義一覧</td>
+<td><code>def_views.py</code>（<code>DefList</code>・128 行目）</td>
+<td>登録の新しい順</td>
 </tr>
 <tr>
-<td>返事の番号の名前</td>
-<td><code>status.HTTP_400_BAD_REQUEST</code></td>
-<td></td>
-<td>00 7. 実コード③：main_views.py の Login</td>
+<td>作業詳細選択肢一覧</td>
+<td><code>def_views.py</code>（<code>DefDetailList</code>・415〜421 行目）</td>
+<td>休憩（<code>$</code>）を最後に、定義の記号の順</td>
 </tr>
 <tr>
-<td>URL の ?○○= の値</td>
-<td><code>request.query_params.get('employee_no', None)</code></td>
-<td></td>
-<td>06 7. 関数 def</td>
+<td>全工数データ管理</td>
+<td><code>main_views.py</code>（<code>AdministratorKosuList</code>・731 行目）</td>
+<td>就業日の新しい順</td>
 </tr>
 <tr>
-<td>送られたデータ</td>
-<td><code>request.data</code></td>
-<td>JSON もフォームも</td>
-<td>00 7. 実コード③：main_views.py の Login</td>
+<td>非同期タスクデータ管理</td>
+<td><code>main_views.py</code>（<code>AdministratorTaskList</code>・954 行目）</td>
+<td>作った時の新しい順</td>
 </tr>
 <tr>
-<td>送られたファイル</td>
-<td><code>request.FILES.get('file')</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
-</tr>
-<tr>
-<td>モデルと JSON を相互に変える</td>
-<td><code>class MemberSerializer(serializers.ModelSerializer): class Meta: model = member; fields = '__all__'</code></td>
-<td></td>
-<td>07 6. 実コード全解説：serializers.py</td>
-</tr>
-<tr>
-<td>全部の項目を使う</td>
-<td><code>fields = '__all__'</code></td>
-<td></td>
-<td>07 6. 実コード全解説：serializers.py</td>
-</tr>
-<tr>
-<td>入力を確かめる</td>
-<td><code>if serializer.is_valid(): serializer.save()</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>確かめの誤り</td>
-<td><code>serializer.errors</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ページに分ける</td>
-<td><code>class CustomPagination(PageNumberPagination): page_size = 20</code></td>
-<td>管理者設定の menu_row があれば、その件数</td>
-<td>06 9. クラスとインスタンス</td>
-</tr>
-<tr>
-<td>そのページの分だけ取る</td>
-<td><code>result_page = paginator.paginate_queryset(members, request)</code></td>
-<td></td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
-</tr>
-<tr>
-<td>ページつきで返す</td>
-<td><code>return paginator.get_paginated_response(serializer.data)</code></td>
-<td>count・next・results が入る</td>
-<td>07 5. 実コード全解説：member_views.py 全2…</td>
+<td>データ操作履歴管理</td>
+<td><code>main_views.py</code>（<code>AdministratorHistoryList</code>・1093 行目）</td>
+<td>新しい順</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-18">Excel を読む・書く（openpyxl・pandas）</h2>
-<p>バックアップ（DB → Excel）とロード（Excel → DB）で使います。</p>
+<p><strong>すること</strong>　<code>order_by( … )</code> の中の列の名前を変えます。名前の前に <code>-</code> を付けると大きい順（日付なら新しい順）、付けないと小さい順です。<code>order_by('shop_order', 'employee_no')</code> のように 2 つ書くと、1 つ目が同じ物どうしを、2 つ目で並べます。</p>
+<p><strong>確かめ方</strong>　その一覧を開いて、並びを見ます。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h3 id="43-登録の時の確かめを変える">4.3 登録の時の確かめを変える</h3>
+<p><strong>開く</strong>　出た文で探します。主な物です。</p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>出る文</th>
+<th>ある所</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>新しい Excel を作る</td>
-<td><code>wb = openpyxl.Workbook()</code><br><code>ws = wb.active</code></td>
-<td></td>
-<td>09 6. tasks.py 全解説①：工数バックアップ</td>
+<td>「入力した従業員番号はすでに登録されています。」</td>
+<td><code>member_views.py</code>（<code>MemberNew</code> 140 行目・<code>MemberUpdate</code> 238 行目）</td>
 </tr>
 <tr>
-<td>1 行足す</td>
-<td><code>ws.append(['従業員番号', '氏名'])</code></td>
-<td>見出しの行にも</td>
-<td>09 6. tasks.py 全解説①：工数バックアップ</td>
+<td>「管理者は、管理者だけが登録できます。」</td>
+<td><code>member_views.py</code>（144 行目）</td>
 </tr>
 <tr>
-<td>保存する</td>
-<td><code>wb.save(filepath)</code></td>
-<td></td>
-<td>09 6. tasks.py 全解説①：工数バックアップ</td>
+<td>「同一の工数区分定義Ver名が既に登録されています。」</td>
+<td><code>def_views.py</code>（<code>DefNew</code> 229 行目）</td>
 </tr>
 <tr>
-<td>Excel を読む</td>
-<td><code>wb = openpyxl.load_workbook(temp_file_path)</code></td>
-<td></td>
-<td>09 8. tasks.py 全解説③：ロード</td>
+<td>「この工数区分定義で入力した工数データが ○ 件あるため、削除できません。」</td>
+<td><code>def_views.py</code>（<code>DefDelete</code> 377 行目）</td>
 </tr>
 <tr>
-<td>マスの値</td>
-<td><code>ws.cell(1, col).value</code></td>
-<td>1 から数える</td>
-<td>09 8. tasks.py 全解説③：ロード</td>
+<td>「入力した作業詳細はすでに登録されています。」</td>
+<td><code>def_views.py</code>（505・630 行目）</td>
 </tr>
 <tr>
-<td>全部の行を値で読む</td>
-<td><code>for row in ws.iter_rows(min_row=2, values_only=True):</code></td>
-<td>2 行目から（見出しを飛ばす）</td>
-<td>＋ 合わせて覚える</td>
+<td>「ユーザーが存在しません。」（問い合わせ担当者の番号の人がいない）</td>
+<td><code>main_views.py</code>（<code>AdministratorUpdate</code> 638 行目）</td>
 </tr>
 <tr>
-<td>見出しが合っているか確かめる</td>
-<td><code>actual_headers = [ws.cell(1, col).value for col in range(1, len(expected_headers) + 1)]</code></td>
-<td></td>
-<td>09 8. tasks.py 全解説③：ロード</td>
-</tr>
-<tr>
-<td>表（データフレーム）を作る</td>
-<td><code>df = pd.DataFrame(data, columns=['工数定義区分', '作業詳細'])</code></td>
-<td></td>
-<td>09 7. tasks.py 全解説②：予測データ出力</td>
-</tr>
-<tr>
-<td>条件に合わない行を除く</td>
-<td><code>df = df[~df['工数定義区分'].isin(['', '#', '$'])]</code></td>
-<td>~ で「ではない」</td>
-<td>09 7. tasks.py 全解説②：予測データ出力</td>
-</tr>
-<tr>
-<td>重なった行を消す</td>
-<td><code>df.drop_duplicates(subset=['工数定義区分', '作業詳細'], keep='first')</code></td>
-<td></td>
-<td>09 7. tasks.py 全解説②：予測データ出力</td>
-</tr>
-<tr>
-<td>Excel に書く</td>
-<td><code>with pd.ExcelWriter(filepath, engine='openpyxl') as writer: df.to_excel(writer, index=False)</code></td>
-<td></td>
-<td>09 7. tasks.py 全解説②：予測データ出力</td>
-</tr>
-<tr>
-<td>Excel を表で読む</td>
-<td><code>df = pd.read_excel(path)</code></td>
-<td>簡単に読む時</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>アップロードされたファイルを一時ファイルに書く</td>
-<td><code>for chunk in kosu_file.chunks(): temp_file.write(chunk)</code></td>
-<td></td>
-<td>06 11. with 文</td>
+<td>「一覧表示項目数は自然数で入力してください。」</td>
+<td><code>AdministratorPage/AdministratorUpdate.tsx</code>（209 行目。画面側だけ）</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-19">重い処理を裏で動かす（スレッド・タスク）</h2>
-<p>バックアップなどの重い処理は、別のスレッドで動かし、画面はタスクの状態を見に来ます。</p>
+<p><strong>すること</strong>　次の 2 つに気を付けます。</p>
+<ul>
+<li>確かめは、画面側（<code>.tsx</code>）と裏側（<code>kosu/views/</code>）の両方にあることが多いです。画面側だけを直すと、裏側は前の決まりのまま断ります。裏側だけを直すと、画面が先に断ります。両方をそろえます。</li>
+<li>同じ従業員番号の人員・同じ人の同じ就業日の工数・同じ班長の班・同じ Ver 名の工数区分定義は、データの置き場の決まり（<code>models.py</code> の <code>UniqueConstraint</code>。123・176・218・455 行目）でも断ります。これを外すのは、表の形を変える直しです。</li>
+</ul>
+<p><strong>確かめ方</strong>　画面で、同じ物を 2 回登録して、文が出ることを見ます。<code>test_backend.py</code> には「すでに登録されています」の確かめがあるので、裏側の自動の確かめも流します。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a>・<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h3 id="44-選べる年月期間の幅を変える">4.4 選べる年月・期間の幅を変える</h3>
+<p><strong>開く</strong>　年と月は <code>kosu/utils/main_utils.py</code> の <code>parse_year_month</code>（214〜221 行目。勤務入力・班員残業・工数入力状況(全体)・Excel 出しで使う）。データ管理の期間は <code>kosu/views/asynchronous_views.py</code> の <code>validate_dates</code>（266 行目から）</p>
+<div class="code-title">kosu/utils/main_utils.py（219〜220 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="mi">2000</span> <span class="o">&lt;=</span> <span class="n">year</span> <span class="o">&lt;=</span> <span class="mi">2100</span> <span class="ow">and</span> <span class="mi">1</span> <span class="o">&lt;=</span> <span class="n">month</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s1">&#39;年・月の範囲が正しくありません&#39;</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>すること</strong>　年の幅を変えるなら、<code>2000</code> と <code>2100</code> を直します。<code>validate_dates</code> は、次の 4 つを順に確かめて、最初に見つかった物で断ります。</p>
+<ol>
+<li>始めと終わりの日のどちらかが無い →「日付を指定してください。」</li>
+<li>日付の形が <code>2026-12-15</code> の形でない →「日付の形式が不正です。」</li>
+<li>終わりの日が今日か、それより後 →「昨日の日付までしか指定できません。」</li>
+<li>始めの日が終わりの日より後</li>
+</ol>
+<div class="box warn">
+<p>データ管理の画面の期間は、初めの値が今日です（<code>AdministratorLoading.tsx</code> 247 行目）。そのまま押すと 3. で断られ、画面には「〜の開始中にネットワークエラーが発生しました。」と出ます。ネットワークの不調ではありません（09 巻）。</p>
+</div>
+<p><strong>確かめ方</strong>　画面で幅の外の日付を入れて、断られることを見ます。裏側の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h2 id="5-工数の計算と休憩">5. 工数の計算と休憩</h2>
+<h3 id="51-工数がどうしまわれているかを知る">5.1 工数がどうしまわれているかを知る</h3>
+<p><strong>開く</strong>　<code>kosu/utils/kosu_utils.py</code> の頭の説明書き（7〜14 行目）と、<code>kosu/models.py</code> の <code>Business_Time_graph</code>（156 行目から）</p>
+<div class="code-title">kosu/utils/kosu_utils.py（7〜14 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># 前提となるデータ形式（このファイルの多くの関数がこれを前提にしている）:</span>
+<span class="c1">#   - 1日（0:00〜24:00）を5分刻みの 288 コマに分け、コマ番号（インデックス）で時刻を表す。</span>
+<span class="c1">#       インデックス = 時 × 12 + 分 ÷ 5   例: 08:30 → 8×12 + 30÷5 = 102</span>
+<span class="c1">#   - 作業内容（time_work）: 288 文字の文字列。1文字が5分1コマ分の工数区分記号</span>
+<span class="c1">#       &#39;#&#39; = 未入力 / &#39;$&#39; = 休憩 / &#39;A&#39;〜&#39;Z&#39;,&#39;a&#39;〜&#39;x&#39; = 工数区分1〜50</span>
+<span class="c1">#   - 作業詳細（detail_work）: 288 コマ分の作業詳細を &#39;$&#39; でつないだ文字列</span>
+<span class="c1">#       （何も入力していない日は &#39;$&#39; が287個並ぶだけの文字列になる）</span>
+<span class="c1">#   - 休憩時間（breaktime など）: &quot;#HHMMHHMM&quot; 形式（例: &quot;#11401240&quot; は 11:40〜12:40）</span>
+</code></pre></div></div>
+
+<div class="explain">
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>タスクの番号を作る</td>
-<td><code>task_id = str(uuid.uuid4())</code></td>
-<td></td>
-<td>06 16. 実コード全解説③：asynchronous_vie…</td>
+<td>5分刻みの 288 コマ</td>
+<td>1 日（24 時間）を 5 分ずつに区切ると 288 こまになる</td>
 </tr>
 <tr>
-<td>タスクの状態を記録</td>
-<td><code>AsyncTask.objects.create(task_id=task_id, status='pending')</code></td>
-<td></td>
-<td>06 16. 実コード全解説③：asynchronous_vie…</td>
+<td><code>時 × 12 + 分 ÷ 5</code></td>
+<td>何こま目かの数え方。8 時 30 分は 102 こま目（0 から数える）</td>
 </tr>
 <tr>
-<td>別のスレッドで動かす</td>
-<td><code>thread = threading.Thread(target=handle_task, args=(task_id, task_function, *args))</code><br><code>thread.start()</code></td>
-<td></td>
-<td>07 11. 実コード全解説：asynchronous_view…</td>
+<td>288 文字の文字列</td>
+<td>1 人 1 日の工数は、288 文字を 1 列に並べてしまう。1 文字が 1 こま</td>
 </tr>
 <tr>
-<td>スレッドごとの入れ物</td>
-<td><code>_thread_locals = local()</code></td>
-<td></td>
-<td>06 18. 実コード全解説⑤：signals.py の差分計算</td>
+<td><code>'#'</code> ／ <code>'$'</code> ／ 英字</td>
+<td><code>#</code> はまだ入れていない、<code>$</code> は休憩、英字（A〜Z と a〜x の 50 字）は工数区分の 1〜50 番</td>
 </tr>
 <tr>
-<td>状態を見に行く（画面から）</td>
-<td><code>api.get(&#96;/api/check_backup_status?task_id=${taskId}&#96;)</code></td>
-<td>終わるまで少しおきに</td>
-<td>07 7. 実コード全解説：urls.py</td>
-</tr>
-<tr>
-<td>裏方の係を動かす（django-q）</td>
-<td><code>python manage.py qcluster</code></td>
-<td></td>
-<td>01 9. バックエンド準備②：requirements.txt…</td>
+<td><code>"#HHMMHHMM"</code></td>
+<td>休憩は、<code>#</code> の後に始めと終わりの時と分を 4 けたずつ並べる</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-20">テスト（画面: Vitest と Testing Library）</h2>
-<p><code>frontend/src/tests/</code> の <code>*.test.tsx</code>。<code>npm run test:run</code> で流します。</p>
+</div>
+<p><strong>すること</strong>　読むだけの項目です。時刻とこまの数の変え方を直すなら、<code>kosu_utils.py</code> の <code>time_index</code>（53 行目）などです。</p>
+<p><strong>確かめ方</strong>　計算を直した時は、裏側の自動の確かめを全部流します。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h3 id="52-入力-okng-の基準を変える">5.2 入力 OK／NG の基準を変える</h3>
+<p><strong>開く</strong>　裏側は <code>kosu/utils/kosu_utils.py</code> の <code>judgement_check</code>（247 行目から）、画面側は <code>frontend/src/Components/KosuDisplay.tsx</code>（246 行目あたりから。基準の時間を出す所）</p>
+<p>作業の時間は、1 日の 1440 分から、まだ入れていないこまと休憩のこまの分を引いた物です。</p>
+<div class="code-title">kosu/utils/kosu_utils.py（250 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  <span class="n">kosu_total</span> <span class="o">=</span> <span class="mi">1440</span> <span class="o">-</span> <span class="p">(</span><span class="n">kosu_def</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">&#39;#&#39;</span><span class="p">)</span><span class="o">*</span><span class="mi">5</span><span class="p">)</span> <span class="o">-</span> <span class="p">(</span><span class="n">kosu_def</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="s1">&#39;$&#39;</span><span class="p">)</span><span class="o">*</span><span class="mi">5</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p>主な基準です（作業の時間から残業を引いた時間で見ます）。</p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>就業形態</th>
+<th>OK になる時</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>テストのまとまり</td>
-<td><code>describe("Login Component", () =&gt; { … })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
+<td>出勤・シフト出</td>
+<td>470 分（7 時間 50 分）</td>
 </tr>
 <tr>
-<td>テストを 1 つ</td>
-<td><code>it("ログイン画面が表示される", () =&gt; { … })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
+<td>出勤(時短なし)</td>
+<td>480 分</td>
 </tr>
 <tr>
-<td>毎回の準備</td>
-<td><code>beforeEach(() =&gt; { vi.clearAllMocks(); })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
+<td>半前年休(時短なし)・半後年休(時短なし)</td>
+<td>240 分</td>
 </tr>
 <tr>
-<td>部品を描く</td>
-<td><code>render(&lt;MemoryRouter&gt;&lt;Login /&gt;&lt;/MemoryRouter&gt;)</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
+<td>休出</td>
+<td>作業の時間と残業が同じ（0 分は NG）</td>
 </tr>
 <tr>
-<td>役割と名前で探す</td>
-<td><code>screen.getByRole("heading", { name: "ログイン" })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
+<td>早退・遅刻</td>
+<td>作業が 1 こまでも入っている</td>
 </tr>
 <tr>
-<td>ラベルで入力欄を探す</td>
-<td><code>screen.getByLabelText("従業員番号")</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>出てくるまで待って探す</td>
-<td><code>await screen.findByRole("alert")</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>無いことを確かめる</td>
-<td><code>expect(screen.queryByRole("alert")).not.toBeInTheDocument()</code></td>
-<td>queryBy は無くても失敗しない</td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>文字を入れる</td>
-<td><code>fireEvent.change(input, { target: { value: "12345" } })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>押す</td>
-<td><code>fireEvent.click(button)</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>確かめる</td>
-<td><code>expect(x).toBe(5)</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>画面にある</td>
-<td><code>expect(el).toBeInTheDocument()</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>その文字がある</td>
-<td><code>expect(el).toHaveTextContent("…")</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>待ちながら確かめる</td>
-<td><code>await waitFor(() =&gt; { expect(…) })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>部品をにせ物にする</td>
-<td><code>vi.mock("../../api/axios")</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>にせの関数</td>
-<td><code>vi.fn()</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>次の 1 回だけ成功させる</td>
-<td><code>mockedApi.post.mockResolvedValueOnce({ data: { status: "success" } })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>次の 1 回だけ失敗させる</td>
-<td><code>mockedApi.post.mockRejectedValueOnce({ response: { status: 401 } })</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>呼ばれたか・何で呼ばれたか</td>
-<td><code>expect(mockedNavigate).toHaveBeenCalledWith("/")</code></td>
-<td></td>
-<td>12 4. 実コード全解説：Login.test.tsx 全13…</td>
-</tr>
-<tr>
-<td>1 つのファイルだけ流す</td>
-<td><code>npx vitest run src/tests/MainPage/Login.test.tsx</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
+<td>半前年休・半後年休</td>
+<td>直とショップで違う（例: 常昼は 230 分・240 分）</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-21">テスト（サーバー: Django）</h2>
-<p><code>kosu/tests/</code> の <code>test_*.py</code>。<code>python manage.py test --settings=hozen_another.test_settings</code> で流します。</p>
+<p><strong>すること</strong>　裏側と画面側の両方を、同じ数に直します（図 14-2）。</p>
+<p>OK／NG は、工数を登録・直した時に計算して、工数の表の <code>judgement</code> の列にしまいます。基準を変えても、すでにしまってある日の OK／NG は、その日を登録し直すまで前のままです。班員MENU のお知らせ（7.4）は、しまってある方を見ます。</p>
+<p><strong>確かめ方</strong>　工数入力の画面で、基準ちょうどの時間を入れて「更新」を押し、OK になることを見ます。1 こま（5 分）ずらして NG になることも見ます。両方の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h3 id="53-新しい人の休憩時間の初めの値を変える">5.3 新しい人の休憩時間の初めの値を変える</h3>
+<p><strong>開く</strong>　<code>kosu/utils/main_utils.py</code> の <code>_BREAK_TIMES_COMMON</code>・<code>BREAK_TIMES_ASSEMBLY</code>・<code>BREAK_TIMES_STANDARD</code>（133〜155 行目）</p>
+<p><strong>すること</strong>　値は <code>"#HHMMHHMM"</code> の形です（例: <code>"#11401240"</code> は 11 時 40 分〜12 時 40 分）。名前の <code>break_time1</code> の <code>1</code> が直の番号（1＝1直・2＝2直・3＝3直・4＝常昼・5＝1直(連2)・6＝2直(連2)）で、<code>_over1</code>〜<code>_over3</code> が付いた物は残業の休憩です。1直〜3直は、組立系のショップ（<code>ASSEMBLY_SHOPS</code>）とそれ以外で、値が違います。</p>
+<p>この値は、人員登録で新しい人を作る時（<code>member_views.py</code> の <code>MemberNew</code>）と、ヘルプで初めの管理者を作る時（8.5）に、その人の行へ写されます。<strong>すでにいる人の休憩は変わりません。</strong> 変えるなら、その人が自分で、工数MENU →「休憩変更」で直します。</p>
+<p><strong>確かめ方</strong>　人員登録で新しい人を作り、その人でログインして、工数MENU →「休憩変更」を開くと、新しい初めの値が出ます。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h3 id="54-休憩の時間を変える休憩の時間にも工数を入れる">5.4 休憩の時間を変える・休憩の時間にも工数を入れる</h3>
+<p>コードは直さず、画面で操作する項目です。</p>
+<p><strong>開く</strong>　やりたいことごとに、次の画面です。</p>
+<ul>
+<li>毎日の休憩を変える: 工数MENU →「休憩変更」（休憩時間変更の画面。<code>KosuPage/BreakTime.tsx</code>・<code>kosu_views.py</code> の <code>BreakTime</code>）</li>
+<li>その日だけ休憩を変える: 工数入力の画面の「休憩変更登録」（<code>KosuPage/TodayBreakTime.tsx</code>・<code>kosu_views.py</code> の <code>TodayBreakTime</code>）</li>
+<li>休憩の時間にも工数を入れる: 工数入力の画面の「休憩時間工数入力可」を ON にしてから「更新」</li>
+</ul>
+<p><strong>すること</strong>　画面で直して「登録」を押します。</p>
+<div class="box memo">
+<p>人員には「休憩エラー有効チェック」（<code>break_check</code>）という値もあります。ON の人は、休憩の時間に工数が入っていると「休憩時間に工数を入力できません。休憩変更するor休憩エラー無効で入力できます。」と断られ、OFF の人は、休憩の時間の工数が消されます（<code>kosu_utils.py</code> の <code>break_time_delete</code>、146 行目から）。人員登録では OFF で作られ、ON／OFF を変える画面はありません。人員のバックアップの Excel には「休憩エラー有効チェック」の列があります。</p>
+</div>
+<p><strong>確かめ方</strong>　工数入力の画面のグラフで、休憩の所が変わったことを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h2 id="6-集計グラフexcel">6. 集計・グラフ・Excel</h2>
+<h3 id="61-工数集計の数え方を変える">6.1 工数集計の数え方を変える</h3>
+<p><strong>開く</strong>　画面: 工数MENU →「工数集計」（<code>KosuPage/KosuTotal.tsx</code>）。裏側: <code>kosu/views/kosu_views.py</code> の <code>KosuTotal</code>（1597 行目から）</p>
+<p><strong>すること</strong>　次の 4 つを知っておくと、直す所が分かります。</p>
+<ul>
+<li>画面で「日付」と「期間」（日間・月間・年間）と「並び順」（標準・多い順）を選ぶと、裏側が、日間はその日の 1 件、月間は同じ年と月の全部、年間は同じ年の全部の工数を返します（1699〜1726 行目あたり）。集める日の幅を変えるなら、ここの <code>filter( … )</code> を直します。</li>
+<li>月間・年間では、工数区分の名前を、Ver が入っている最初の 1 件の Ver で全部に当てています（1737 行目あたり）。途中で Ver が変わった月や年は、正しく数えられません。直し方は <a href="15_直すべき所と直し方.html#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">15 巻の B-16</a> にあります。</li>
+<li>工数が 1 件も無い日・月・年を選ぶと、作業が空の工数を 1 件返します（しまいはしない）。前はエラー（500）になっていましたが、12 月 15 日の版で直りました。</li>
+<li>棒の上の数は、<code>KosuTotal.tsx</code> の <code>datalabels</code>（348 行目から。借りてきた部品 chartjs-plugin-datalabels の決まり）で出しています。</li>
+</ul>
+<p><strong>確かめ方</strong>　工数を入れた日と、入れていない日・月・年で、3 つの期間を選んで見ます。裏側の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="15_直すべき所と直し方.html#51-b-16-月間年間の集計で最初の-1-件の定義-ver-で全部を数える">15 巻の B-16</a>・<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a></p>
+<h3 id="62-グラフの色を変える">6.2 グラフの色を変える</h3>
+<p><strong>開く</strong>　<code>generateColorPalette</code> という同じ手順のまとまりが、画面側の 3 つのファイルにあります。<code>KosuPage/KosuTotal.tsx</code>（110 行目から）・<code>Components/KosuBarChart.tsx</code>（106 行目から）・<code>Components/DefTable.tsx</code>（47 行目から）です。</p>
+<div class="code-title">frontend/src/KosuPage/KosuTotal.tsx（110〜117 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="kd">const</span><span class="w"> </span><span class="nx">generateColorPalette</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">()</span><span class="o">:</span><span class="w"> </span><span class="kt">string</span><span class="p">[]</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">colors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[];</span>
+<span class="w">  </span><span class="kd">const</span><span class="w"> </span><span class="nx">step</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Math</span><span class="p">.</span><span class="nx">floor</span><span class="p">(</span><span class="mf">360</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="mf">50</span><span class="p">);</span>
+<span class="w">  </span><span class="k">for</span><span class="w"> </span><span class="p">(</span><span class="kd">let</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mf">0</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="w"> </span><span class="o">&lt;</span><span class="w"> </span><span class="mf">50</span><span class="p">;</span><span class="w"> </span><span class="nx">i</span><span class="o">++</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="nx">colors</span><span class="p">.</span><span class="nx">push</span><span class="p">(</span><span class="sb">`hsl(</span><span class="si">${</span><span class="p">(</span><span class="nx">i</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nx">step</span><span class="p">)</span><span class="w"> </span><span class="o">%</span><span class="w"> </span><span class="mf">360</span><span class="si">}</span><span class="sb">, 70%, 50%)`</span><span class="p">);</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="k">return</span><span class="w"> </span><span class="nx">colors</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<div class="explain">
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>テストのクラス</td>
-<td><code>class TestModels(BaseTestCase):</code></td>
-<td>TestCase を元にする</td>
-<td>12 8. 実コード全解説：test_backend.py の土台</td>
+<td><code>Math.floor(360 / 50)</code></td>
+<td>色の輪（0〜360）を 50 に分けた幅。小数を切り捨てて 7</td>
 </tr>
 <tr>
-<td>毎回の準備</td>
-<td><code>def setUp(self):</code></td>
-<td></td>
-<td>12 8. 実コード全解説：test_backend.py の土台</td>
+<td><code>for (let i = 0; i &lt; 50; i++)</code></td>
+<td>0 から 49 まで、50 回くり返す</td>
 </tr>
 <tr>
-<td>テストを 1 つ</td>
-<td><code>def test_member_creation_and_str(self):</code></td>
-<td>名前は test_ で始める</td>
-<td>12 9. 実コード全解説：TestModels</td>
-</tr>
-<tr>
-<td>同じか</td>
-<td><code>self.assertEqual(response.status_code, 200)</code></td>
-<td></td>
-<td>12 9. 実コード全解説：TestModels</td>
-</tr>
-<tr>
-<td>真・偽か</td>
-<td><code>self.assertTrue(…)</code><br><code>self.assertFalse(…)</code></td>
-<td></td>
-<td>12 10. APIの 401 / 403 / 200 を確かめ…</td>
-</tr>
-<tr>
-<td>入っているか</td>
-<td><code>self.assertIn('…', text)</code></td>
-<td></td>
-<td>12 9. 実コード全解説：TestModels</td>
-</tr>
-<tr>
-<td>以下か</td>
-<td><code>self.assertLessEqual(AsyncTask.objects.count(), AsyncTask.MAX_RECORDS)</code></td>
-<td></td>
-<td>12 9. 実コード全解説：TestModels</td>
-</tr>
-<tr>
-<td>API を呼ぶ</td>
-<td><code>self.client = APIClient()</code><br><code>self.client.post('/api/login/', {…}, format='json')</code></td>
-<td></td>
-<td>12 8. 実コード全解説：test_backend.py の土台</td>
-</tr>
-<tr>
-<td>にせ物に取り替える</td>
-<td><code>with patch('kosu.views.….threading.Thread') as mock_thread:</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>何を呼ばれても答えるにせ物</td>
-<td><code>MagicMock()</code></td>
-<td></td>
-<td>12 8. 実コード全解説：test_backend.py の土台</td>
-</tr>
-<tr>
-<td>エラーが起きることを確かめる</td>
-<td><code>with self.assertRaises(ValueError):</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
+<td><code>`hsl(${(i * step) % 360}, 70%, 50%)`</code></td>
+<td>色の種類を 7 ずつずらした色を作る。<code>70%</code> は鮮やかさ、<code>50%</code> は明るさ</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-22">データベース（psql・SQL）</h2>
-<p>ふだんは ORM を使いますが、確かめの時に SQL を打つことがあります。</p>
+</div>
+<p><strong>すること</strong>　3 か所を、全く同じに直します。1 か所だけ直すと、同じ工数区分が、画面によって違う色になります（図 14-2）。工数区分の 1 番が 0 番目の色です。</p>
+<p><strong>確かめ方</strong>　工数入力・工数集計・工数区分定義確認の画面で、同じ区分が同じ色になっていることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="05_React_フロントエンド.html">05 巻『画面側のしくみ（React）』</a></p>
+<h3 id="63-班員の工数入力状況を-excel-に出す形を変える">6.3 班員の工数入力状況を Excel に出す・形を変える</h3>
+<p><strong>開く</strong>　画面: 班員MENU →「工数入力状況(全体)」→「Excelに出力」。裏側: <code>kosu/views/team_views.py</code> の <code>TeamExport</code>（476 行目から）と、1 人分のシートを書く <code>kosu/utils/team_utils.py</code> の <code>excel_function</code>（65 行目から）</p>
+<p><strong>すること</strong>　選んだショップの人を従業員番号の順に並べ、1 人 1 枚のシートにして、1 つの Excel にまとめます。シートの中身を変えるなら <code>excel_function</code> を、ファイルの名前（「2026年12月度_工数入力状況_W1.xlsx」の形）を変えるなら <code>team_views.py</code> 545 行目を直します。</p>
+<p><strong>確かめ方</strong>　手元でボタンを押して、できた Excel を開きます。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h3 id="64-バックアップの-excel-の列を変える">6.4 バックアップの Excel の列を変える</h3>
+<p><strong>開く</strong>　<code>kosu/tasks.py</code> の、作る方 <code>generate_〇〇_backup</code> と、読み込む方 <code>load_〇〇_file</code> の組。人員なら <code>generate_member_backup</code>（314 行目から）と <code>load_member_file</code>（397 行目から）</p>
+<p><strong>すること</strong>　作る方の見出し（<code>headers = [ … ]</code>）と、読み込む方の見出し（<code>expected_headers = [ … ]</code>）を、同じ並びにそろえて直します。読み込む方は、Excel の 1 行目が <code>expected_headers</code> と違うと、「無効なファイルフォーマットです。」で断ります。</p>
+<div class="box warn">
+<p>前に取ったバックアップの Excel は、前の列の並びのままです。列を変えた版を本番に出したら、新しい形でバックアップを取り直してください。前の形の Excel は、新しい版では読み込めません。</p>
+</div>
+<p><strong>確かめ方</strong>　手元で、バックアップを取ってすぐに、その Excel をロードし、データが元のままであることを見ます。裏側の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h2 id="7-人員使ってよい範囲班定義問い合わせ">7. 人員・使ってよい範囲・班・定義・問い合わせ</h2>
+<h3 id="71-だれが何を使えるかを変える">7.1 だれが何を使えるかを変える</h3>
+<p><strong>開く</strong>　人ごとの ON／OFF は、人員MENU →「人員一覧」→「編集」→ 人員データ編集の画面の「権限」「管理者権限」。コードは、裏側の <code>kosu/permissions.py</code> と、各窓口の処理の <code>permission_classes = [ … ]</code></p>
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th><code>permission_classes</code> に書く物</th>
+<th>使ってよい人</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>データベースを作る</td>
-<td><code>psql -U postgres -c "CREATE DATABASE hozen_kosu;"</code></td>
-<td></td>
-<td>01 12. バックエンド準備④：データベースを作って migr…</td>
+<td><code>AllowAny</code></td>
+<td>だれでも（ログインの前に使う窓口）</td>
 </tr>
 <tr>
-<td>つなぐ</td>
-<td><code>psql -U postgres -d hozen_kosu</code></td>
-<td><code>\q</code> で抜ける</td>
-<td>01 12. バックエンド準備④：データベースを作って migr…</td>
+<td><code>IsLoggedIn</code></td>
+<td>ログインした人（何も書かない時はこれ）</td>
 </tr>
 <tr>
-<td>表の一覧</td>
-<td><code>\dt</code></td>
-<td>psql の中で</td>
-<td>＋ 合わせて覚える</td>
+<td><code>HasAuthority</code></td>
+<td>人員の「権限」が ON の人</td>
 </tr>
 <tr>
-<td>表の形</td>
-<td><code>\d kosu_member</code></td>
-<td>psql の中で</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>行を見る</td>
-<td><code>SELECT * FROM kosu_member LIMIT 10;</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>数える</td>
-<td><code>SELECT count(*) FROM kosu_business_time_graph;</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>条件でしぼる</td>
-<td><code>SELECT … WHERE employee_no = 12345;</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>データベースを丸ごと控える</td>
-<td><code>pg_dump -U postgres -d hozen_kosu -f backup.sql</code></td>
-<td>直す前に</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>控えから戻す</td>
-<td><code>psql -U postgres -d hozen_kosu -f backup.sql</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
+<td><code>IsAdministrator</code></td>
+<td>人員の「管理者権限」が ON の人</td>
 </tr>
 </tbody>
 </table>
-<h2 id="rev-23">運用・デプロイ（本番に出す）</h2>
-<p>本番（Azure）へ出す前に、ローカルで動作とテストを確かめます。</p>
+<p><strong>すること</strong>　窓口の <code>permission_classes</code> を書きかえます。画面のボタンの出し分け（3.2）も合わせて直します。「管理者権限」の人の行は、管理者だけが直せる・消せる決まりもあります（<code>member_views.py</code> 226・297 行目）。</p>
+<p><strong>確かめ方</strong>　使ってよくない人でログインし、その画面の住所を直接打って、中身が出ないことを見ます（メニューの画面は、窓口が 403 を返すとメインMENU に戻ります）。裏側の自動の確かめ（<code>test_security.py</code> など）を流します。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h3 id="72-表に列を足す">7.2 表に列を足す</h3>
+<p><strong>開く</strong>　<code>kosu/models.py</code> → 表の形を変える手順書 → 画面の <code>.tsx</code> → <code>kosu/tasks.py</code></p>
+<p><strong>すること</strong>　次の順にします。</p>
+<div class="steps">
+<ol>
+<li><code>kosu/models.py</code> の、その表の設計図に 1 行足します。</li>
+<li><code>python manage.py makemigrations</code> で手順書（<code>kosu/migrations/0014_….py</code>）を作り、<code>python manage.py migrate</code> で手元のデータの置き場に当てます。</li>
+<li>形の変換係（<code>kosu/views/serializers.py</code>）は、9 つとも全部の列を返す決まり（<code>fields = '__all__'</code>）なので、足した列は自動で返事に入ります。</li>
+<li>画面の <code>.tsx</code> に、入れる欄や出す所を足します。</li>
+<li>バックアップに残すなら、<code>kosu/tasks.py</code> の作る方と読み込む方の両方に足します（6.4）。</li>
+<li>操作履歴（8.4）は、表の全部の列を順に見て残すので、足した列のためにコードを直す要はありません（残り方の細かい決まりは 07 巻）。</li>
+</ol>
+</div>
+<div class="box danger">
+<p>本番に出す時は、本番のデータの置き場にも <code>migrate</code> をします。自動ではしません。忘れると、その表を使う画面が全部エラー（500）になります（09 巻）。</p>
+</div>
+<p><strong>確かめ方</strong>　手元で、足した列に入れて保存し、もう一度開いて残っていることを見ます。両方の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="73-班員の人数15-人までを変える">7.3 班員の人数（15 人まで）を変える</h3>
+<p><strong>開く</strong>　<code>kosu/models.py</code> の <code>team_member</code> の <code>member1</code>〜<code>member15</code>（196〜212 行目）・<code>frontend/src/TeamPage/TeamNew.tsx</code>（<code>member1</code>〜<code>member15</code>）・<code>kosu/utils/team_utils.py</code> の <code>member_number_list</code>（195〜197 行目の <code>range(1, 16)</code>）</p>
+<p><strong>すること</strong>　大きな直しです。表に列を足す直し（7.2）と同じ手順に、画面の欄（<code>TeamNew.tsx</code>）と、1〜15 を数える所（<code>range(1, 16)</code> など）と、班員のバックアップの作る方・読み込む方（6.4）を加えます。<code>member15</code> や <code>range(1, 16)</code> で全部を探してから始めてください。</p>
+<p><strong>確かめ方</strong>　手元で、16 人目まで登録して、班員工数履歴・班員工数入力状況・班員残業に全員が出ることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="08_データベースとモデル.html">08 巻『データのしまい方（表と列）』</a></p>
+<h3 id="74-班員のフォローお知らせの決まりを変える">7.4 班員のフォロー（お知らせ）の決まりを変える</h3>
+<p><strong>開く</strong>　画面: 班員登録の画面の「フォローON/OFF」で ON にすると、班員MENU の「お知らせ」に出ます。裏側: <code>kosu/views/main_views.py</code> の <code>TeamMenu</code>（488 行目から）</p>
+<div class="code-title">kosu/views/main_views.py（516〜519 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      <span class="c1"># 過去7日分の日付リスト作成（今日は含まず、昨日〜7日前）</span>
+      <span class="c1">#   例: 今日が 11/9 → [11/8, 11/7, 11/6, 11/5, 11/4, 11/3, 11/2]</span>
+      <span class="n">today</span> <span class="o">=</span> <span class="n">datetime</span><span class="o">.</span><span class="n">date</span><span class="o">.</span><span class="n">today</span><span class="p">()</span>
+      <span class="n">day_list</span> <span class="o">=</span> <span class="p">[</span><span class="n">today</span> <span class="o">-</span> <span class="n">datetime</span><span class="o">.</span><span class="n">timedelta</span><span class="p">(</span><span class="n">days</span><span class="o">=</span><span class="n">d</span><span class="p">)</span> <span class="k">for</span> <span class="n">d</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">8</span><span class="p">)]</span>
+</code></pre></div></div>
+
+<p><strong>すること</strong>　昨日から 7 日前までの毎日を見て、工数が無い日か、しまってある判定が NG の日が 1 日でもある班員ごとに、「〇〇氏の工数未入力があります。」を 1 件出します。見る日の数を変えるなら、<code>range(1, 8)</code>（1 から 7 まで）の <code>8</code> を変えます。</p>
+<p><strong>確かめ方</strong>　手元で、班員の 1 人の工数を入れずにおき、班員MENU を開いてお知らせが出ることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="75-工数区分定義を足す切り替える">7.5 工数区分定義を足す・切り替える</h3>
+<p><strong>開く</strong>　画面: メインMENU →「工数定義区分MENU」→ 工数区分定義MENU の「工数区分定義登録」（「管理者権限」の人だけに出る）と「工数区分定義切り替え」（全員に出る）。裏側: <code>kosu/views/def_views.py</code></p>
+<p><strong>すること</strong>　次の 3 つを知っておきます。</p>
+<ul>
+<li>ログインした時は、いちばん新しく登録した Ver（<code>id</code> が最大の物）が使われます（<code>main_views.py</code> 178 行目）。「工数区分定義切り替え」で選ぶと、ログインの覚え書き（周りの人は「セッション」と呼びます）の <code>input_def</code> が、選んだ Ver 名に書きかわります（<code>def_views.py</code> の <code>DefVer</code>、101 行目）。</li>
+<li>1 つの Ver に、工数区分は 50 まで（記号 A〜Z・a〜x）入れられます。同じ Ver 名は登録できません。工数が入っている Ver は消せません。</li>
+<li>年度替わりの区分の入れ替えは、新しい Ver を足してします。古い Ver は消しません（09 巻）。全部の Ver を消すと、だれもログインできなくなります（「利用可能な工数区分がありません。ERROR052」）。</li>
+</ul>
+<p><strong>確かめ方</strong>　新しい Ver を足してからログインし直し、工数入力の画面の区分が新しくなっていることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="76-問い合わせの担当者とお知らせ">7.6 問い合わせの担当者とお知らせ</h3>
+<p><strong>開く</strong>　担当者: 管理者MENU →「設定変更」→ 設定編集の画面の「問い合わせ担当者従業員番号1」〜「3」。裏側: <code>kosu/views/inquiry_views.py</code> の <code>inquiry_permission</code>（51 行目から）・<code>remove_pop_up</code>（73 行目から）・<code>InquirNew</code>（お知らせを足す所は 220〜231 行目）</p>
+<p><strong>すること</strong>　次の 4 つを知っておきます。</p>
+<ul>
+<li>問い合わせが来ると、担当者向けのお知らせ（設定の 5 枠を担当者 1〜3 で共有）の、空いている最初の枠に「〇〇さんからの新しい問い合わせがあります。」が入ります。回答すると、本人向けのお知らせ（人員の 5 枠）に入ります。空きが無いと足されません。</li>
+<li>その問い合わせの中身を開くと、その問い合わせのお知らせが消えて、前に詰まります（<code>remove_pop_up</code>）。</li>
+<li>回答するには、「管理者権限」と、担当者に入っていることの両方が要ります。問い合わせを直す・消すのは、本人か担当者だけです（<code>inquiry_permission</code>）。</li>
+<li>枠を 5 より増やすのは、表に列を足す直し（7.2）に、<code>range(1, 6)</code> で 1〜5 を数える所と、メインMENU でお知らせを出す所（<code>MainMenu.tsx</code> の <code>pop_up_id1</code>〜<code>5</code>）を加える直しです。</li>
+</ul>
+<p><strong>確かめ方</strong>　手元で、担当者でない人で問い合わせをし、担当者でログインしてメインMENU にお知らせが出ること、中身を開くと消えることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h2 id="8-管理者の仕事バックアップ記録">8. 管理者の仕事・バックアップ・記録</h2>
+<h3 id="81-バックアップを取る戻す期間で消す">8.1 バックアップを取る・戻す・期間で消す</h3>
+<p>コードは直さず、画面で操作する項目です。</p>
+<p><strong>開く</strong>　管理者MENU →「データ管理」（<code>/manager-loading</code>。<code>AdministratorPage/AdministratorLoading.tsx</code>）</p>
+<p><strong>すること</strong>　9 種類のデータの全部に「バックアップ開始」（Excel を作って渡す）があります。そのうち 7 種類には「ロード開始」（Excel を読み込んで戻す）、工数・裏で動いた仕事の記録・操作履歴の 3 種類には「削除開始」（期間を選んで消す）もあります。押すと、裏で動く仕事が始まり、画面が 1 秒ごとに様子を聞きに行きます（<code>AdministratorLoading.tsx</code> 165〜185 行目）。</p>
+<div class="box danger">
+<p>「ロード開始」と「削除開始」は、押すとすぐ始まり、「よろしいですか」の窓は出ません。作業詳細選択肢と設定のロードは、今のデータを全部消してから入れ直します。押す前に、必ず同じ種類のバックアップを取ってください。</p>
+</div>
+<p><strong>確かめ方</strong>　バックアップは、渡された Excel を開いて中身を見ます。ロードと削除は、その一覧の画面で行の数を見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="82-バックアップの種類を-1-つ足す">8.2 バックアップの種類を 1 つ足す</h3>
+<p><strong>開く</strong>　図 14-3 の 4 か所です。</p>
+<figure class="fig"><img src="../assets/fig/14-3.svg" alt="バックアップの種類を 1 つ足す時に直す所。1 画面の AdministratorLoading.tsx にボタンと頼む先を足す、2 kosu/urls.py に住所を 1 行足す、3 views/asynchronous_views.py の 3 つの表のどれかに 1 行足す、4 kosu/tasks.py に仕事の中身を書く。できた Excel は media フォルダに置かれ、渡した後に消える。表に無い名前は「無効なタスクタイプです。」で断られる"><figcaption><b>図 14-3</b>バックアップの種類を 1 つ足す時に直す所</figcaption></figure>
+
+<p>バックアップ・ロード・削除の 19 の住所は、どれも同じ窓口の処理 <code>backup</code> に来ます。<code>backup</code> は、来た住所の名前で、3 つの表から仕事を選びます。</p>
+<div class="code-title">kosu/views/asynchronous_views.py（100〜107 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">BACKUP_TASKS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">&#39;def_backup&#39;</span><span class="p">:</span> <span class="n">generate_def_backup</span><span class="p">,</span>
+    <span class="s1">&#39;choice_backup&#39;</span><span class="p">:</span> <span class="n">generate_choice_backup</span><span class="p">,</span>
+    <span class="s1">&#39;member_backup&#39;</span><span class="p">:</span> <span class="n">generate_member_backup</span><span class="p">,</span>
+    <span class="s1">&#39;team_backup&#39;</span><span class="p">:</span> <span class="n">generate_team_backup</span><span class="p">,</span>
+    <span class="s1">&#39;inquiry_backup&#39;</span><span class="p">:</span> <span class="n">generate_inquiry_backup</span><span class="p">,</span>
+    <span class="s1">&#39;setting_backup&#39;</span><span class="p">:</span> <span class="n">generate_setting_backup</span><span class="p">,</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<div class="explain">
 <table>
 <thead>
 <tr>
-<th>やりたいこと</th>
-<th>書き方</th>
-<th>ひとこと</th>
-<th>出てくる所</th>
+<th>書いてあること</th>
+<th>意味（ふつうの言葉で）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>画面を本番用に作る</td>
-<td><code>npm run build</code></td>
-<td>frontend/ で</td>
-<td>01 19. 本番ビルド</td>
+<td><code>BACKUP_TASKS = { … }</code></td>
+<td>全部のデータを Excel にする仕事の表。ほかに、期間を選ぶ仕事の <code>PERIOD_TASKS</code>（91 行目）と、読み込む仕事の <code>LOAD_TASKS</code>（109 行目）がある</td>
 </tr>
 <tr>
-<td>静的ファイルを集める</td>
-<td><code>python manage.py collectstatic</code></td>
-<td></td>
-<td>09 3. 日常運用コマンド集</td>
-</tr>
-<tr>
-<td>設計図を本番に当てる</td>
-<td><code>python manage.py migrate</code></td>
-<td>列を消す変更は特に注意</td>
-<td>01 12. バックエンド準備④：データベースを作って migr…</td>
-</tr>
-<tr>
-<td>本番のサーバーを動かす</td>
-<td><code>gunicorn hozen_another.wsgi:application</code></td>
-<td>Azure がこの形で起動</td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>ログの最後を見る</td>
-<td><code>Get-Content web_console.log -Tail 50</code></td>
-<td></td>
-<td>＋ 合わせて覚える</td>
-</tr>
-<tr>
-<td>資料の PDF・Web 版を作り直す</td>
-<td><code>python _build_pdfs.py kosu kosu/README.md</code></td>
-<td>資料の置き場所で</td>
-<td>09 17. 定期メンテナンスとドキュメントのPDF・Web版の…</td>
+<td><code>'member_backup': generate_member_backup,</code></td>
+<td>住所の名前が <code>member_backup</code> なら、<code>tasks.py</code> の <code>generate_member_backup</code> を動かす</td>
 </tr>
 </tbody>
 </table>
+</div>
+<p><strong>すること</strong>　「〇〇」という種類を足す時の順です。</p>
+<div class="steps">
+<ol>
+<li><code>kosu/tasks.py</code> に、作る方 <code>generate_〇〇_backup()</code>（ロードもするなら、読み込む方 <code>load_〇〇_file(file_path)</code> も）を書きます。今ある <code>generate_setting_backup</code> などをまねます。</li>
+<li><code>kosu/views/asynchronous_views.py</code> の上の方の、<code>from ..tasks import (</code>（58 行目から）の並びに、その名前を足します。</li>
+<li><code>kosu/urls.py</code> に、<code>path('〇〇_backup/', asynchronous_views.backup, name='〇〇_backup'),</code> を足します（196〜222 行目の並び）。<code>name='…'</code> が、表を引く名前です。</li>
+<li><code>asynchronous_views.py</code> の表に 1 行足します。期間を選ぶなら <code>PERIOD_TASKS</code>、全部なら <code>BACKUP_TASKS</code>、読み込みなら <code>LOAD_TASKS</code> です。読み込みの住所の名前は、最後を <code>_load</code> にします（ファイルが付いていない時に断る確かめが、<code>_load</code> で終わる名前で動くため）。</li>
+<li><code>AdministratorLoading.tsx</code> に、ボタンと、動いている間の状態と、頼む先を足します。同じ形の種類（例: 設定）をまねます。</li>
+</ol>
+</div>
+<p>表に無い名前で来ると、「無効なタスクタイプです。」（400）で断ります。前（12 月 9 日の版まで）は、住所の名前ごとの場合分けが 19 個並んでいましたが、12 月 15 日の版で 3 つの表になりました。</p>
+<p><strong>確かめ方</strong>　手元で、足したボタンを押して Excel が渡されること、非同期タスクデータ管理の画面にその仕事が出ることを見ます。裏側の自動の確かめを流します。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="83-動いた記録を見る書き足す">8.3 動いた記録を見る・書き足す</h3>
+<p><strong>開く</strong>　見る所が 2 つ、書き足す所が 1 つあります。</p>
+<ul>
+<li>画面で見る: 管理者MENU →「設定変更」→「バックエンドログ表示」を ON にすると、画面の下に動いた記録が出て、5 秒ごとに読み直します（<code>Components/LogConsole.tsx</code>）。ON／OFF は、そのブラウザのメモ帳（<code>localStorage</code>）に覚えるので、ブラウザごとの設定です。</li>
+<li>ファイル: 保管庫のいちばん上の <code>web_console.log</code>。1MB を超えると、古い物を <code>web_console.log.1</code> に 1 つだけ残します（<code>hozen_another/settings.py</code> 334〜341 行目）。</li>
+<li>書き足す: 裏側のコードに <code>views_logger.info( … )</code> と書きます（記録係は <code>main_views.py</code> 84 行目で作っています）。</li>
+</ul>
+<p><strong>すること</strong>　今書かれるのは、ロードの時の警告など、少しだけです。裏側のエラー（500）の中身や、<code>print</code> で出した物は書かれません。調べたい所があれば、<code>views_logger.info( … )</code> を足します。</p>
+<p><strong>確かめ方</strong>　手元で、足した所を通る操作をしてから、<code>web_console.log</code> を開きます。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="84-操作履歴を見る残す表を変える">8.4 操作履歴を見る・残す表を変える</h3>
+<p><strong>開く</strong>　画面: 管理者MENU →「データ操作履歴管理」。裏側: <code>kosu/signals.py</code>（保存と削除の後に自動で動く仕掛け）と、それを有効にする <code>kosu/apps.py</code> の <code>ready</code>（43〜45 行目）</p>
+<p><strong>すること</strong>　次の 3 つです。</p>
+<ul>
+<li>操作履歴が残るのは、人員・工数・班員・工数区分定義・作業詳細選択肢・設定・問い合わせ の 7 つの表です。表を足すなら、<code>signals.py</code> の今の組（<code>@receiver(post_save, sender=…)</code> と <code>@receiver(post_delete, sender=…)</code>）をまねて足します。</li>
+<li>操作履歴は 50 万件（<code>models.py</code> 624 行目）、裏で動いた仕事の記録は 1,000 件（572 行目）を超えると、古い物から自動で消えます。</li>
+<li>数を変える時は、<code>MAX_RECORDS = …</code> の数を変えます。</li>
+</ul>
+<p><strong>確かめ方</strong>　手元で人員を 1 人直してから、データ操作履歴管理の画面に、その操作が出ることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h3 id="85-ヘルプで初めのデータに戻す">8.5 ヘルプで初めのデータに戻す</h3>
+<p><strong>開く</strong>　ログインの画面の右下の「?」（画面を開いて 30 秒たつと出る）→ ヘルプ（<code>/help</code>。<code>MainPage/Help.tsx</code>）。裏側: <code>main_views.py</code> の <code>HelpPass</code>（353 行目から）と <code>Help</code>（260 行目から）</p>
+<p><strong>すること</strong>　次の 3 つの手順です。</p>
+<div class="steps">
+<ol>
+<li>「認証」の画面で、秘密の設定 <code>HELP_PATH</code> の値を入れて「認証」を押します。</li>
+<li>ヘルプの画面で、「人員データリセット」「工数区分定義データリセット」「設定データリセット」から選んで「書き込み」を押します。</li>
+<li>人員は、従業員番号 12345・氏名 admin（「権限」「管理者権限」が ON）の 1 人だけになります。工数区分定義は Ver 名 default（区分 A・B・C）だけ、設定は一覧表示項目数 20 だけになります。</li>
+</ol>
+</div>
+<div class="box danger">
+<p>選んだ種類のデータを、全部消してから作り直します。まっさらな手元のデータの置き場で、最初にログインできるようにするための物です。本番で使う時は、必ず先にバックアップを取ってください。</p>
+</div>
+<p>同じ所から 1 時間に 5 回までしか使えません（<code>settings.py</code> 148〜150 行目。6 回目からは返事の番号 429）。</p>
+<p><strong>確かめ方</strong>　従業員番号 12345 でログインできることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a>・<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h2 id="9-ログイン安全手元本番">9. ログイン・安全・手元・本番</h2>
+<h3 id="91-ログインのしかたを変える">9.1 ログインのしかたを変える</h3>
+<p><strong>開く</strong>　裏側: <code>kosu/views/main_views.py</code> の <code>Login</code>（146〜191 行目）。画面: <code>frontend/src/MainPage/Login.tsx</code></p>
+<p><strong>すること</strong>　今は、人員の表にある従業員番号を入れるだけでログインできます。パスワードはありません。ログインすると、ログインの覚え書きに、従業員番号（<code>login_No</code>）と、使う工数区分定義の Ver 名（<code>input_def</code>）をしまいます。パスワードを足す直し方は、<a href="15_直すべき所と直し方.html#41-s-6-ログインにパスワードが無い従業員番号だけ">15 巻の S-6</a> にあります。</p>
+<p><strong>確かめ方</strong>　ログイン・ログアウトの自動の確かめ（<code>test_backend.py</code> の <code>TestLoginLogout</code>）を流します。</p>
+<p><strong>くわしく</strong>　<a href="15_直すべき所と直し方.html#41-s-6-ログインにパスワードが無い従業員番号だけ">15 巻の S-6</a>・<a href="07_Django_バックエンド.html">07 巻『裏側のしくみ（Django）』</a></p>
+<h3 id="92-ログインが続く長さを変える">9.2 ログインが続く長さを変える</h3>
+<p><strong>開く</strong>　<code>hozen_another/settings.py</code> の <code>SESSION_COOKIE_AGE</code>（162 行目）</p>
+<div class="code-title">hozen_another/settings.py（160〜162 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># セッションCookieの有効期間（秒）</span>
+<span class="c1">#   315,360,000秒 = 3,650日（約10年）。実質的に「ログアウトするまでログイン状態を保つ」設定</span>
+<span class="n">SESSION_COOKIE_AGE</span> <span class="o">=</span> <span class="mi">315360000</span>
+</code></pre></div></div>
+
+<p><strong>すること</strong>　秒の数で書きます。12 時間にするなら <code>60 * 60 * 12</code> です。今は約 10 年なので、共用のパソコンでは、ほかの人に使われやすいです（<a href="15_直すべき所と直し方.html#41-s-6-ログインにパスワードが無い従業員番号だけ">15 巻の S-6</a>）。</p>
+<p><strong>確かめ方</strong>　手元で一度ログインし、ブラウザの開発者ツール（<kbd>F12</kbd>）の「アプリケーション」で、ブラウザの覚え書き <code>sessionid</code> の期限を見ます。</p>
+<p><strong>くわしく</strong>　<a href="15_直すべき所と直し方.html#41-s-6-ログインにパスワードが無い従業員番号だけ">15 巻の S-6</a></p>
+<h3 id="93-書き込みが-403-になる">9.3 書き込みが 403 になる</h3>
+<p><strong>開く</strong>　<code>hozen_another/settings.py</code> の <code>CSRF_TRUSTED_ORIGINS</code>（290〜294 行目）と、秘密の設定 <code>.env</code></p>
+<div class="code-title">hozen_another/settings.py（290〜294 行目）</div>
+
+<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">CSRF_TRUSTED_ORIGINS</span> <span class="o">=</span> <span class="n">env</span><span class="o">.</span><span class="n">list</span><span class="p">(</span><span class="s1">&#39;CSRF_TRUSTED_ORIGINS&#39;</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="p">[</span>
+  <span class="s1">&#39;https://&lt;本番のホスト名&gt;&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;http://localhost:8000&#39;</span><span class="p">,</span>
+  <span class="s1">&#39;http://127.0.0.1:8000&#39;</span><span class="p">,</span>
+<span class="p">])</span>
+</code></pre></div></div>
+
+<p><strong>すること</strong>　403 になるわけは、合言葉か、頼みの出どころです。</p>
+<ul>
+<li>書き込みの頼み（登録・ログアウトなど）には、裏側が渡した合言葉（周りの人は「CSRF トークン」と呼びます）を付けて送ります。合言葉は、画面の骨組みを返す時（<code>main_views.py</code> の <code>react_view</code>、109〜111 行目）とログインの時に、ブラウザの覚え書き <code>csrftoken</code> で渡し、画面側は <code>frontend/src/api/axios.ts</code> の決まりで、毎回付けて送ります。そのうえで裏側は、頼みがどこから来たかを見て、頼まれた住所と同じか、上の並びにある所からの頼みだけを通します。</li>
+<li><strong>手元で <code>http://localhost:5173</code> から開いた時</strong>は、5173 が並びに無く、Vite の中継が宛先を 8000 に書きかえるので同じ住所とも見られず、ログインの後の書き込みが全部 403 になります。手元の <code>.env</code> に、次の 1 行を足すと直ります（3 つとも書く。<code>.env</code> に書くと、上の初めの並びは使われなくなるため）。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CSRF_TRUSTED_ORIGINS=http://localhost:5173,http://localhost:8000,http://127.0.0.1:8000
+</code></pre></div></div>
+
+<ul>
+<li>初めの並びの 1 つ目には、本当の住所ではなく伏せ字（<code>&lt;本番のホスト名&gt;</code>）が入っています。今すぐは困りません。本番の画面と窓口は同じ住所なので、Django は「同じ宛先からの頼み」として書き込みを通します。直し方は 15 巻の D-16 にあります。</li>
+</ul>
+<p><strong>確かめ方</strong>　ログアウトなど、書き込みの操作をして、開発者ツールの「ネットワーク」で返事の番号が 200 になることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="15_直すべき所と直し方.html#64-d-15-手元の画面localhost5173から書き込むと403-になる">15 巻の D-15</a>・<a href="15_直すべき所と直し方.html#65-d-16-信頼できる送信元の初めの値に伏せ字がそのまま入っている">15 巻の D-16</a>・<a href="01_環境構築.html">01 巻『自分のパソコンで動かす』</a></p>
+<h3 id="94-秘密の設定envを足す変える">9.4 秘密の設定（.env）を足す・変える</h3>
+<p><strong>開く</strong>　手元は、保管庫のいちばん上の <code>.env</code>。本番は、Azure の App Service の設定（09 巻）。読む所は <code>hozen_another/settings.py</code>（<code>SECRET_KEY</code> 47 行目・<code>DEBUG</code> 50 行目・<code>ALLOWED_HOSTS</code> 57 行目・データの置き場 226〜229 行目・<code>CSRF_TRUSTED_ORIGINS</code> 290 行目）</p>
+<p><strong>すること</strong>　書ける名前は、<code>SECRET_KEY</code>・<code>DEBUG</code>・<code>DB_NAME</code>・<code>DB_USER</code>・<code>DB_PASSWORD</code>・<code>DB_HOST</code>・<code>HELP_PATH</code> の 7 つと、省いてもよい <code>ALLOWED_HOSTS</code>・<code>CSRF_TRUSTED_ORIGINS</code>（どちらもカンマで区切って並べる）です。書く時の注意です。</p>
+<ul>
+<li>値の後ろに <code># 説明</code> を書くと、空白から後ろまで値に入ってしまいます。説明は別の行に書きます。</li>
+<li><code>#</code> を含む値は <code>'…'</code> で囲みます（<code>"…"</code> ではだめ）。</li>
+<li>ファイルの先頭に BOM（目に見えない印）があると読めません。保存する時の文字の形は、BOM の無い UTF-8 にします。</li>
+</ul>
+<div class="box danger">
+<p><code>.env</code> は保管庫に入れません（<code>.gitignore</code> の 1 行目）。中の値を、資料・チャット・取り込みのお願いに書かないでください。</p>
+</div>
+<p><strong>確かめ方</strong>　手元で <code>python manage.py runserver</code> を立ち上げ直し、止まらずに立ち上がることを見ます。</p>
+<p><strong>くわしく</strong>　<a href="01_環境構築.html">01 巻『自分のパソコンで動かす』</a>・<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="95-手元で動かす">9.5 手元で動かす</h3>
+<p><strong>開く</strong>　保管庫のいちばん上の <code>README.md</code>（前任者が 2026 年 12 月 15 日に書いた、手元で動かす手順）と、01 巻</p>
+<p><strong>すること</strong>　PowerShell（文字で命令する画面）を 2 つ開きます。1 つ目は保管庫のいちばん上で、Python の部品の箱（<code>..\venv</code>）を使える状態にして、裏側を立ち上げます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">runserver</span>
+</code></pre></div></div>
+
+<p>2 つ目で、画面側を立ち上げます。<code>npm.cmd</code> と書くと、PowerShell の「スクリプトの実行が無効」の止め方に当たりません。</p>
+<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">cd </span><span class="n">frontend</span>
+<span class="n">npm</span><span class="p">.</span><span class="n">cmd</span> <span class="n">run</span> <span class="n">dev</span>
+</code></pre></div></div>
+
+<p>ブラウザで <code>http://localhost:5173</code> を開きます。<code>/api</code> で始まる頼みは、画面側の道具（Vite）が、裏側の <code>http://localhost:8000</code> へ中継します。書き込みが 403 になる時は 9.3 を見てください。</p>
+<p><strong>確かめ方</strong>　ログインの画面が出て、ログインできることを見ます。まっさらなデータの置き場なら、先にヘルプ（8.5）で人員と工数区分定義を作ります。</p>
+<p><strong>くわしく</strong>　<a href="01_環境構築.html">01 巻『自分のパソコンで動かす』</a></p>
+<h3 id="96-自動の確かめを流す">9.6 自動の確かめを流す</h3>
+<p><strong>開く</strong>　裏側は <code>kosu/tests/</code>（<code>test_backend.py</code> 334 個・<code>test_security.py</code> 16 個の、合わせて 350 個）、画面側は <code>frontend/src/tests/</code>（65 ファイル・534 個）</p>
+<p><strong>すること</strong>　裏側は、保管庫のいちばん上で、確かめ用の値を決めてから流します（<code>..\venv</code> を使える状態で）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:SECRET_KEY</span> <span class="p">=</span> <span class="s1">&#39;test-only-not-a-secret&#39;</span>
+<span class="nv">$env:DEBUG</span> <span class="p">=</span> <span class="s1">&#39;False&#39;</span>
+<span class="nv">$env:HELP_PATH</span> <span class="p">=</span> <span class="s1">&#39;test-only&#39;</span>
+<span class="n">python</span> <span class="n">manage</span><span class="p">.</span><span class="n">py</span> <span class="n">test</span> <span class="n">kosu</span> <span class="p">-</span><span class="n">-settings</span><span class="p">=</span><span class="n">hozen_another</span><span class="p">.</span><span class="n">test_settings</span>
+</code></pre></div></div>
+
+<p>1 つのまとまりだけを流す時は、<code>kosu</code> の所を <code>kosu.tests.test_backend.TestLoginLogout</code> のように書きます。</p>
+<p>画面側は、<code>frontend</code> フォルダで流します。2 行目は、1 つのファイルだけを流す形です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">npm</span><span class="p">.</span><span class="n">cmd</span> <span class="n">run</span> <span class="n">test</span><span class="p">:</span><span class="n">run</span>
+<span class="n">npm</span><span class="p">.</span><span class="n">cmd</span> <span class="n">run</span> <span class="n">test</span><span class="p">:</span><span class="n">run</span> <span class="p">--</span> <span class="n">src</span><span class="p">/</span><span class="n">tests</span><span class="p">/</span><span class="n">MainPage</span><span class="p">/</span><span class="n">Login</span><span class="p">.</span><span class="n">test</span><span class="p">.</span><span class="n">tsx</span>
+</code></pre></div></div>
+
+<div class="box warn">
+<p>Node.js（画面側の道具を動かす物）の 25 を使うと、画面側の 51 個が、ブラウザのメモ帳のせいで落ちます。Node.js 22 を使うか、12 巻の回り道をしてください。</p>
+</div>
+<p><strong>確かめ方</strong>　裏側は最後に <code>OK</code>、画面側は <code>Tests  534 passed (534)</code> のように、落ちた数が無いことを見ます。</p>
+<p><strong>くわしく</strong>　<a href="12_テストの書き方と実行.html">12 巻『自動の確かめ（テスト）』</a></p>
+<h3 id="97-本番に出す">9.7 本番に出す</h3>
+<p><strong>開く</strong>　<code>.github/workflows/master_hozen-kosu-react.yml</code>（GitHub Actions の手順書）</p>
+<p><strong>すること</strong>　次の流れで本番に出ます。</p>
+<ul>
+<li><code>master</code> に送ると、1 つ目の仕事 <code>test</code>（裏側・画面側の自動の確かめと組み立て）が流れ、全部通った時だけ、2 つ目の仕事 <code>build-and-deploy</code> が Azure の App Service に出します。</li>
+<li>取り込みのお願いを出した時は、<code>test</code> だけが流れ、本番には出ません。</li>
+<li>GitHub の「Actions」の画面から、手で動かすこともできます（「Run workflow」）。</li>
+<li>表の形を変えた時の <code>migrate</code> は、自動ではしません（7.2）。</li>
+</ul>
+<p><strong>確かめ方</strong>　GitHub の「Actions」の画面で、2 つの仕事が緑の印になったことを見てから、本番の画面を開きます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h3 id="98-本番を前の版に戻す">9.8 本番を前の版に戻す</h3>
+<p><strong>開く</strong>　09 巻の「前の版に戻す」</p>
+<p><strong>すること</strong>　出した直後に本番がおかしくなった時は、直すより先に、前の版に戻すのが早いことが多いです。戻す記録を作って <code>master</code> に送ると、ふつうと同じ流れで本番に出ます。手順は 09 巻にあります。表の形を変えた版を戻す時は、データの置き場の形との食い違いに気を付けます（09 巻）。</p>
+<p><strong>確かめ方</strong>　本番の画面で、おかしかった所が前の動きに戻ったことを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<h2 id="10-この資料を直す">10. この資料を直す</h2>
+<h3 id="101-資料の巻を直して確かめる">10.1 資料の巻を直して確かめる</h3>
+<p><strong>開く</strong>　資料のフォルダ <code>kosu/</code>（巻の <code>.md</code>）・<code>kosu/_tools/</code>（道具）・<code>kosu/_tools/figs/fig_&lt;巻の番号&gt;.py</code>（図を作る物）</p>
+<p><strong>すること</strong>　巻の <code>.md</code> を直したら、資料のいちばん上のフォルダで、次の 3 つを流します（<code>&lt;巻&gt;</code> は直した巻のファイル名）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">python</span> <span class="n">kosu</span><span class="p">/</span><span class="n">_tools</span><span class="p">/</span><span class="n">toc</span><span class="p">.</span><span class="n">py</span> <span class="n">kosu</span><span class="p">/&lt;</span><span class="n">巻</span><span class="p">&gt;.</span><span class="nb">md</span>
+<span class="n">python</span> <span class="n">kosu</span><span class="p">/</span><span class="n">_tools</span><span class="p">/</span><span class="n">check</span><span class="p">.</span><span class="n">py</span> <span class="p">-</span><span class="n">-app</span> <span class="p">&lt;</span><span class="n">アプリの写しのフォルダ</span><span class="p">&gt;</span> <span class="n">kosu</span><span class="p">/&lt;</span><span class="n">巻</span><span class="p">&gt;.</span><span class="nb">md</span>
+<span class="n">python</span> <span class="n">_build_pdfs</span><span class="p">.</span><span class="n">py</span> <span class="n">kosu</span><span class="p">/&lt;</span><span class="n">巻</span><span class="p">&gt;.</span><span class="nb">md</span>
+</code></pre></div></div>
+
+<p>1 つ目は目次を作り直し、2 つ目は形・リンク・引いたコードがアプリと同じか・専門の言葉を確かめ、3 つ目は HTML と PDF を作ります。図を直した時は、先に <code>python kosu/_tools/figs/fig_&lt;巻の番号&gt;.py</code> を流します。</p>
+<p><strong>確かめ方</strong>　<code>check.py</code> の最後の行で、問題が 0 であることを見ます。PDF を開いて、崩れが無いことを見ます。</p>
+<p><strong>くわしく</strong>　<a href="09_運用_保守_デプロイ.html">09 巻『毎日の運用・本番に出す・困った時』</a></p>
+<div class="summary">
+<p>この巻のまとめ</p>
+<ul>
+<li>画面からコードへは、住所 → <code>index.tsx</code> → 画面の <code>.tsx</code> → 頼む先の <code>/api/…/</code> → <code>kosu/urls.py</code> → <code>kosu/views/</code> の順にたどります</li>
+<li>VS Code の <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>F</kbd> で、画面の文字や手順のまとまりの名前を探すのが早道です。直すのは <code>frontend/src/</code> の中で、<code>frontend/build/</code> は直しません</li>
+<li>ショップの名前・組立系のショップ・入力 OK／NG の基準・グラフの色は、いくつもの所に書いてあります。全部を探してから、そろえて直します</li>
+<li>入れた値の確かめは、画面側と裏側の両方にあることが多いので、両方をそろえます</li>
+<li>表の形を変えたら手順書を作り、本番のデータの置き場にも <code>migrate</code> をします。自動ではしません</li>
+<li>バックアップの種類を足す時は、<code>kosu/urls.py</code>・<code>asynchronous_views.py</code> の 3 つの表・<code>tasks.py</code>・データ管理の画面の 4 か所を直します</li>
+<li>直した後は、手元で画面を見て、裏側と画面側の自動の確かめを流してから送ります。<code>master</code> に入ると本番に出ます</li>
+</ul>
+</div>
+<div class="nextnav">
+<p><a href="13_付録_出てくるコードとコマンドの一覧.html">← 13 巻 出てくるコードと命令の一覧</a></p>
+<p><a href="15_直すべき所と直し方.html">15 巻 直すべき所と直し方 →</a></p>
+</div>
 
 <script>
 (function () {

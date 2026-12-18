@@ -1,1621 +1,1913 @@
-# 第2章: Git と GitHub ― コードを安全に管理する（完全版）
+<div class="kosu-style" hidden><link rel="stylesheet" href="assets/kosu.css"></div>
 
-> この章では、本アプリ「業務工数システム」のソースコードを **壊さず・失わず・安全に** 育てていくための道具、**Git（ギット）** と **GitHub（ギットハブ）** を、プログラミング完全初心者の目線で、**実際にこのプロジェクトで打つコマンドと、その実行結果の見え方** をひとつ残らず追いながら学びます。
->
-> プログラミングの世界で最も怖いのは「動いていたものが、いつのまにか動かなくなり、しかも元に戻せない」状態です。Git はこの恐怖から後任者を守る **タイムマシン** であり、**作業記録ノート** であり、**やり直しボタン** です。この章を読み終えると、あなたは「いつでも昨日の状態に戻せる」「自分が何を変えたか説明できる」「他人の変更と自分の変更を安全に合流させられる」ようになります。
->
-> ⚠️ この章には **絶対に守ってほしい運用ルール** があります。それは「**`commit`（コミット）・`push`（プッシュ）は、引き継ぎ担当者から明示的な指示があるまで実行しない**」というものです。理由は本文§16で詳しく説明します。まずは「見るだけのコマンド（`status`/`diff`/`log`）」で Git に慣れてください。
->
-> この章は長いですが、**辞書のように使えること** を目指しています。実務で「あのコマンド何だっけ」と思ったら、ここに戻って該当箇所を引いてください。
+<div class="cover" markdown="1">
 
-### この章で学ぶこと
+<p class="vol">02 巻</p>
 
-- **バージョン管理とは何か** — なぜ「保存」だけでは足りないのか、Git が解決する具体的な困りごと
-- **Git と GitHub の違い** — 「手元の道具」と「ネット上の倉庫」、混同しやすい2つをはっきり区別する
-- **3つの場所（作業ツリー／ステージング／リポジトリ）** — Git の心臓部を図で完全に理解する
-- **見るコマンド** — `git status` / `git diff` / `git log` を実行結果つきで読む
-- **記録するコマンド** — `git add` / `git commit`（※指示があるまで実行しない、しくみだけ学ぶ）
-- **同期するコマンド** — `git push` / `git pull` / `git fetch`（※同上）
-- **ブランチと merge（マージ）** — 並行作業を安全にする枝分かれと合流
-- **コンフリクト（衝突）の解決** — 実際の画面表示を1行ずつ追って手で直す
-- **プルリクエスト（Pull Request）の流れ** — GitHub 上でのレビュー文化
-- **`.gitignore`** — 本アプリの実ファイルを読み、`.env` を除外する重大な理由を理解する
-- **トークン認証** — パスワードではなくトークンで GitHub に繋ぐ現代の作法
-- **復旧コマンド** — `git restore` / `git reset` で「やってしまった」を元に戻す
-- **1日の作業テンプレート** — 毎朝・作業中・帰る前にやることのチェックリスト
+# 変更の記録と共有（Git と GitHub）
 
-## 目次
+<p class="lead">プログラムを直した跡を残し、ほかの人と分け合うための道具、Git と GitHub の使い方を、練習用の保管庫で実際に打ちながら覚えます。このアプリは master に入った物が本番に出るので、安全な進め方も一緒に見ます。</p>
 
-0. [前提知識：なぜバージョン管理が必要なのか](#0-前提知識なぜバージョン管理が必要なのか)
-1. [Git と GitHub の違い](#1-git-と-github-の違い)
-2. [Git の3つの場所（最重要概念）](#2-git-の3つの場所最重要概念)
-3. [このプロジェクトの Git の状態を見てみる](#3-このプロジェクトの-git-の状態を見てみる)
-4. [git status ― 今どうなっているか](#4-git-status--今どうなっているか)
-5. [git diff ― 何をどう変えたか](#5-git-diff--何をどう変えたか)
-6. [git add ― 記録の準備（ステージング）](#6-git-add--記録の準備ステージング)
-7. [git commit ― 記録を確定する](#7-git-commit--記録を確定する)
-8. [git log ― 過去の記録を読む](#8-git-log--過去の記録を読む)
-9. [リモートとの同期：push / pull / fetch](#9-リモートとの同期push--pull--fetch)
-10. [ブランチ ― 作業の枝分かれ](#10-ブランチ--作業の枝分かれ)
-11. [merge（マージ）― 枝を合流させる](#11-mergeマージ-枝を合流させる)
-12. [コンフリクト（衝突）の解決](#12-コンフリクト衝突の解決)
-13. [プルリクエスト（Pull Request）の流れ](#13-プルリクエストpull-requestの流れ)
-14. [.gitignore ― 追跡しないファイルの指定](#14-gitignore--追跡しないファイルの指定)
-15. [トークン認証 ― GitHub への安全なログイン](#15-トークン認証--github-への安全なログイン)
-16. [復旧コマンドと「やってしまった」対処集](#16-復旧コマンドとやってしまった対処集)
-17. [1日の作業テンプレート](#17-1日の作業テンプレート)
-18. [トラブルシューティング](#18-トラブルシューティング)
-19. [演習問題](#19-演習問題)
-20. [この章のまとめ](#20-この章のまとめ)
+<p class="meta">読む時間の目安: 80 分（手を動かしながらなら 150 分） ／ 対象のアプリ: 2026 年 12 月 15 日の版（0f85f3c）</p>
 
----
+</div>
 
-## 0. 前提知識：なぜバージョン管理が必要なのか
+<div class="goals" markdown="1">
 
-> **バージョン管理（version control）とは？**
-> ソフトウェアの「いつ・誰が・どこを・どう変えたか」を **記録し、いつでも好きな時点に戻せる** ように管理するしくみのこと。「バージョン」は「版」、つまり「ある時点のソースコードの姿」のことです。
+この巻で分かること
 
-### 0.1 「保存」だけでは足りない
+- Git と GitHub の違いと、手元の保管庫と GitHub の保管庫の関係が分かる
+- 今の様子を見て（`git status`・`git diff`・`git log`）、変更を記録できる
+- 作業用の枝を作り、GitHub に送り、取り込みのお願いから合流までの流れが分かる
+- このアプリでは `master` に入った物が本番に出ることと、そのための安全な進め方が分かる
+- 食い違いを直す・変更を捨てる・記録を打ち消すことができる
+- `.gitignore` と `.gitattributes` が何をしているかが分かる
 
-ワープロや表計算なら、こまめに「上書き保存」していれば、たいてい安心です。ところがプログラムは、たった1文字の打ち間違いで全体が動かなくなり、しかも **どこを直したか自分でも分からなくなる** という事故が日常的に起きます。
+</div>
 
-初心者がよくやってしまう自己流の「バージョン管理」を見てみましょう。
+<div class="toc" markdown="1">
 
-```
-業務工数システム_最新.zip
-業務工数システム_最新_本物.zip
-業務工数システム_最新_本物_これが正解.zip
-業務工数システム_バックアップ_20260530.zip
-業務工数システム_動いてたやつ.zip
-```
+目次
 
-> ⚠️ これは **アンチパターン**（やってはいけない典型例）です。次のような困りごとがすべて起きます。
-> - どれが本当に最新か、ファイル名からは分からない
-> - 2つのzipの「どこが違うか」を人間の目で探すのは事実上不可能
-> - ディスクが zip だらけになる
-> - 「3日前のあの状態だけ戻したい」が叶わない（全部か無か）
+- [1. Git と GitHub](#1-git-と-github)
+    - [1.1 なぜ変更の記録をとるのか](#11-なぜ変更の記録をとるのか)
+    - [1.2 Git と GitHub は別の物](#12-git-と-github-は別の物)
+    - [1.3 手元の保管庫と GitHub の保管庫](#13-手元の保管庫と-github-の保管庫)
+    - [1.4 このアプリの保管庫と master](#14-このアプリの保管庫と-master)
+    - [1.5 この巻で使う言葉と命令](#15-この巻で使う言葉と命令)
+- [2. 練習の準備](#2-練習の準備)
+    - [2.1 練習は、アプリとは別のフォルダで](#21-練習はアプリとは別のフォルダで)
+    - [2.2 Git が入っているかを見る](#22-git-が入っているかを見る)
+    - [2.3 名前とメールを決める](#23-名前とメールを決める)
+    - [2.4 練習用の保管庫を作る](#24-練習用の保管庫を作る)
+- [3. 記録の基本](#3-記録の基本)
+    - [3.1 今の様子を見る ― git status](#31-今の様子を見る--git-status)
+    - [3.2 ファイルを作って、様子を見る](#32-ファイルを作って様子を見る)
+    - [3.3 記録に入れる物を選ぶ ― git add](#33-記録に入れる物を選ぶ--git-add)
+    - [3.4 記録する ― git commit](#34-記録する--git-commit)
+    - [3.5 変えた所を見る ― git diff](#35-変えた所を見る--git-diff)
+    - [3.6 記録を見る ― git log](#36-記録を見る--git-log)
+- [4. 作業用の枝](#4-作業用の枝)
+    - [4.1 枝とは](#41-枝とは)
+    - [4.2 枝を作って移る ― git switch -c](#42-枝を作って移る--git-switch--c)
+    - [4.3 枝で記録する](#43-枝で記録する)
+    - [4.4 枝を行き来する ― git switch](#44-枝を行き来する--git-switch)
+    - [4.5 手元で合流する ― git merge](#45-手元で合流する--git-merge)
+    - [4.6 終わった枝を消す ― git branch -d](#46-終わった枝を消す--git-branch--d)
+- [5. GitHub とやり取りする](#5-github-とやり取りする)
+    - [5.1 練習用の「GitHub の代わり」を作る](#51-練習用のgithub-の代わりを作る)
+    - [5.2 送る ― git push](#52-送る--git-push)
+    - [5.3 写しを作る ― git clone](#53-写しを作る--git-clone)
+    - [5.4 取ってくる ― git pull](#54-取ってくる--git-pull)
+    - [5.5 GitHub の保管庫に入れてもらう・ログインする](#55-github-の保管庫に入れてもらうログインする)
+- [6. 毎日の流れ](#6-毎日の流れ)
+    - [6.1 全体の流れ](#61-全体の流れ)
+    - [6.2 作業を始める前](#62-作業を始める前)
+    - [6.3 直している間](#63-直している間)
+    - [6.4 記録して送る](#64-記録して送る)
+    - [6.5 取り込みのお願いを出す](#65-取り込みのお願いを出す)
+    - [6.6 合流させる](#66-合流させる)
+    - [6.7 master に直接送らない](#67-master-に直接送らない)
+- [7. 食い違いを直す](#7-食い違いを直す)
+    - [7.1 食い違いが起きるわけ](#71-食い違いが起きるわけ)
+    - [7.2 起こしてみる](#72-起こしてみる)
+    - [7.3 印を読む](#73-印を読む)
+    - [7.4 いったん取りやめる ― git merge --abort](#74-いったん取りやめる--git-merge---abort)
+    - [7.5 直して記録する](#75-直して記録する)
+    - [7.6 取り込みのお願いで食い違いが出た時](#76-取り込みのお願いで食い違いが出た時)
+- [8. 戻す](#8-戻す)
+    - [8.1 どの戻し方を使うか](#81-どの戻し方を使うか)
+    - [8.2 記録していない変更を捨てる ― git restore](#82-記録していない変更を捨てる--git-restore)
+    - [8.3 選んだのを取りやめる ― git restore --staged](#83-選んだのを取りやめる--git-restore---staged)
+    - [8.4 直前の記録の説明を直す ― git commit --amend](#84-直前の記録の説明を直す--git-commit---amend)
+    - [8.5 記録した変更を打ち消す ― git revert](#85-記録した変更を打ち消す--git-revert)
+    - [8.6 使わない命令](#86-使わない命令)
+- [9. 保管庫に入れない物](#9-保管庫に入れない物)
+    - [9.1 .gitignore を読む](#91-gitignore-を読む)
+    - [9.2 .gitignore の効き方を試す](#92-gitignore-の効き方を試す)
+    - [9.3 もう記録された物には効かない](#93-もう記録された物には効かない)
+    - [9.4 Python の部品の箱（venv）は保管庫の外に](#94-python-の部品の箱venvは保管庫の外に)
+    - [9.5 入れなくてよい物・入れてはいけない物](#95-入れなくてよい物入れてはいけない物)
+    - [9.6 .gitattributes ― 行の終わりの印](#96-gitattributes--行の終わりの印)
+- [10. VS Code で Git を使う](#10-vs-code-で-git-を使う)
+    - [10.1 ソース管理の画面](#101-ソース管理の画面)
+    - [10.2 命令とどちらを使うか](#102-命令とどちらを使うか)
+- [11. 困った時](#11-困った時)
+    - [11.1 まず見ること](#111-まず見ること)
+    - [11.2 fatal: not a git repository](#112-fatal-not-a-git-repository)
+    - [11.3 Your local changes … would be overwritten by checkout](#113-your-local-changes--would-be-overwritten-by-checkout)
+    - [11.4 Author identity unknown](#114-author-identity-unknown)
+    - [11.5 ! [rejected] … (fetch first)](#115--rejected--fetch-first)
+    - [11.6 Need to specify how to reconcile divergent branches](#116-need-to-specify-how-to-reconcile-divergent-branches)
+    - [11.7 説明の文を書く画面が開いた](#117-説明の文を書く画面が開いた)
+    - [11.8 日本語の名前のファイルが記号で出る](#118-日本語の名前のファイルが記号で出る)
 
-### 0.2 Git が解決してくれること
+</div>
 
-Git を使うと、上の悩みがすべて消えます。Git はあなたの代わりに、次のことを自動でやってくれます。
+## 1. Git と GitHub
 
-| 困りごと | Git なしの世界 | Git ありの世界 |
-|---|---|---|
-| 元に戻したい | zip を漁る | `git log` で時点を選んで一発で戻す |
-| どこを変えたか知りたい | 目で比較 | `git diff` が変更行だけ色付き表示 |
-| 誰が変えたか知りたい | 分からない | `git log` に名前と日時が残る |
-| 複数人で同時に作業 | zip の取り合い | ブランチで並行作業し、後で合流 |
-| なぜ変えたか思い出したい | 記憶頼み | コミットメッセージに理由が残る |
+### 1.1 なぜ変更の記録をとるのか
 
-> **なぜ？ なぜ Git は変更を「行単位」で覚えられるのか**
-> Git は、保存のたびにファイル全体をコピーするのではなく、「前回と比べてどの行がどう変わったか（差分）」を計算して効率よく記録します。だから何百回コミットしても容量が爆発せず、しかも「3日前のこの1行だけ」を取り出せるのです。
+プログラムは、少しずつ直しながら育てていく物です。ファイルを上書きで保存するだけだと、次のことで困ります。
 
-### 0.3 本アプリでの実例 ― コミットメッセージが語る歴史
+- 直した後で動かなくなった時に、**前の形に戻せない**
+- **いつ、だれが、何のために** 変えたのかが分からない
+- 2 人が同じファイルを直すと、**片方の直しが消える**
+- 本番（現場の人が実際に使っている所）で動いているのが、**どの形なのか** が分からない
 
-本アプリ（業務工数システム）の実際の作業履歴を見てみましょう。これは作り話ではなく、このリポジトリに本当に残っている記録です。
+この困りごとを片付ける道具が **Git**（ギット。ファイルの変更の記録をとる道具の名前）と **GitHub**（ギットハブ。Git の記録を、インターネットの上で預かって分け合う場所の名前）です。
 
-```
-30d45e7 人員一覧で異動・退社を後ろに変更
-3de6e62 人員データ取り扱い修正
-9156f15 休憩変更時の工数消去バグ修正
-4d2469a 通知誤削除修正
-43d02de 履歴に氏名追加
-e414b68 工数合計追加
-2816d8d 翌日チェック廃止
-b5495cc 新アプリ移行に伴う大改修
-```
+<div class="box example" markdown="1">
 
-左の `30d45e7` のような英数字は **コミットID（ハッシュ）**、右の日本語は **コミットメッセージ**（その変更の説明）です。これを読むだけで「このアプリがどう育ってきたか」が物語のように分かります。たとえば `9156f15 休憩変更時の工数消去バグ修正` は「休憩時間を変更したときに工数が消えてしまうバグを直した」回です。もし将来また同じあたりで不具合が出たら、この時点のコードを見れば「前回どう直したか」が分かります。
+Git の記録は、ゲームの **セーブ** に似ています。
 
-> **これが Git の真価です。** コードそのものだけでなく、「**なぜそう変えたのか**」という意図が後任者に引き継がれます。だから本章では「良いコミットメッセージの書き方」も後で扱います。
+- 区切りのよい所でセーブしておけば、失敗しても、そこからやり直せます
+- セーブには、「ボスの前」のような **説明** を付けておきます
+- セーブは消えずに並んで残るので、前のどのセーブにも戻れます
 
----
+Git では、このセーブのことを「記録する」（周りの人は「コミット」と呼びます）と言います。
 
-## 1. Git と GitHub の違い
+</div>
 
-初心者が最初につまずくのが、**Git** と **GitHub** の混同です。名前が似ていますが、まったくの別物です。
+### 1.2 Git と GitHub は別の物
 
-### 1.1 ひとことで言うと
+名前が似ていますが、2 つは別の物です。
 
 | | Git | GitHub |
 |---|---|---|
-| 正体 | あなたのPCで動く **ソフト（道具）** | インターネット上の **サービス（倉庫）** |
-| 場所 | 手元（ローカル） | ネットの向こう（リモート） |
-| 作った人 | Linus Torvalds（リーナス・トーバルズ） | GitHub社（現Microsoft） |
-| 必要か | **必須**（これがないと始まらない） | あると便利（共有・バックアップ用） |
-| たとえ | 手元のノートとペン | みんなで使う図書館・貸金庫 |
+| 何か | 変更の記録をとる **道具** | 記録を預かる、インターネットの上の **場所** |
+| どこにあるか | 自分のパソコンに入れる（01 巻） | ブラウザで開く。アカウントが要る |
+| すること | 記録する・作業用の枝を作る・戻す | 預かる・ほかの人と分け合う・取り込みのお願い・自動の確かめと本番出し |
+| ネットにつながっていないと | 使える | 使えない |
 
-> **用語: ローカル（local）とリモート（remote）**
-> 「ローカル」はあなたの目の前のPCの中。「リモート」はネットワークの向こう側にあるサーバー。本アプリのリモートは GitHub 上の `https://github.com/nomura-shokki/hozen-kosu-React.git` です（§9で確認します）。
+記録をしまっておく入れ物のことを **保管庫**（周りの人は「リポジトリ」と呼びます）と言います。保管庫は、GitHub の上に 1 つあり、それを写した物が、使う人それぞれのパソコンにあります。GitHub の保管庫を自分のパソコンに丸ごと写すことを **写しを作る**（周りの人は「クローン」と呼びます）と言います。
 
-### 1.2 たとえ話：研究ノートと図書館
+### 1.3 手元の保管庫と GitHub の保管庫
 
-イメージしやすいように、研究者にたとえます。
+<figure class="fig"><img src="assets/fig/02-1.svg" alt="手元の保管庫と GitHub の関係。手元には、作業中のファイル、記録に入れる物の置き場、手元の記録の 3 つの場所がある。git add で 1 から 2 へ、git commit で 2 から 3 へ進む。手元の記録は git push で GitHub に送り、git pull で GitHub から取ってくる。最初の 1 回は git clone で写しを作る"><figcaption><b>図 2-1</b>手元の保管庫の 3 つの場所と、GitHub とのやり取り</figcaption></figure>
 
-- **Git** は、あなたの机の上の「研究ノート」です。実験のたびに「いつ・何をやって・どうなったか」を書き込みます。これは **あなたのPCの中だけ** で完結します。ネットがなくても使えます。
-- **GitHub** は、そのノートのコピーを預けておく「中央図書館」です。机が火事になってもノートは図書館に残ります。また、同僚も図書館に行けばあなたの最新ノートを読めますし、自分のノートを預けられます。
+手元の保管庫の中には、3 つの場所があります。
 
-
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 190" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-02-1-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="30" y="30" width="220" height="110" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="140" y="70" font-size="14" fill="#1e40af" text-anchor="middle" font-weight="800">あなたのパソコン</text>
-<text x="140" y="92" font-size="12" fill="#0f172a" text-anchor="middle">（ローカル）</text>
-<text x="140" y="111" font-size="12" fill="#0f172a" text-anchor="middle">Git で記録する</text>
-<rect x="470" y="30" width="220" height="110" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
-<text x="580" y="70" font-size="14" fill="#6d28d9" text-anchor="middle" font-weight="800">GitHub</text>
-<text x="580" y="92" font-size="12" fill="#0f172a" text-anchor="middle">（リモート＝みんなの倉庫）</text>
-<text x="580" y="111" font-size="12" fill="#0f172a" text-anchor="middle">みんなで共有する</text>
-<line x1="254" y1="66" x2="466" y2="66" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-1-475569)"/>
-<text x="360" y="59" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">push（預ける）</text>
-<line x1="466" y1="106" x2="254" y2="106" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-1-475569)"/>
-<text x="360" y="126" font-size="11" fill="#475569" text-anchor="middle" font-weight="700">pull（取り寄せる）</text>
-<text x="360" y="176" font-size="12" fill="#475569" text-anchor="middle">毎日の作業は、パソコンで記録 ⇒ まとめて GitHub に push、の順</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図2-1: あなたのパソコンと GitHub。記録を GitHub に預ける（push）・GitHub から取り寄せる（pull）</div>
-</div>
-
-
-> **なぜ？ GitHub がなくても Git は使える**
-> Git は完全に手元で完結する道具です。極端な話、一度もネットに繋がず、自分一人で Git のメリット（タイムマシン・差分記録）を全部享受できます。GitHub は「そのノートを安全な場所にも置き、他人と共有するため」の追加のしくみにすぎません。ただし本アプリはチーム開発でありバックアップも兼ねているので、GitHub と同期して使います。
-
-### 1.3 GitHub の代わりになるサービス
-
-GitHub は最も有名ですが、同種のサービスは他にもあります（GitLab、Bitbucket など）。どれも「Git のリモート倉庫」という役割は同じです。本アプリは **GitHub** を使っているので、本章では GitHub を前提に説明します。
-
----
-
-## 2. Git の3つの場所（最重要概念）
-
-ここが本章で **いちばん大事** な節です。Git を理解できるかどうかは、この「3つの場所」を腹落ちさせられるかにかかっています。ゆっくり読んでください。
-
-### 2.1 全体像の図
-
-Git では、あなたのファイルは次の **3つの場所** を移動しながら記録されていきます。
-
-
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-02-2-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="16" y="30" width="200" height="140" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="116" y="75" font-size="14" fill="#1e40af" text-anchor="middle" font-weight="800">① 作業ツリー</text>
-<text x="116" y="97" font-size="12" fill="#0f172a" text-anchor="middle">Working Tree</text>
-<text x="116" y="116" font-size="12" fill="#0f172a" text-anchor="middle">実際に編集する</text>
-<text x="116" y="135" font-size="12" fill="#0f172a" text-anchor="middle">ファイル（Help.tsx など）</text>
-<rect x="260" y="30" width="200" height="140" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-<text x="360" y="75" font-size="14" fill="#a16207" text-anchor="middle" font-weight="800">② ステージング</text>
-<text x="360" y="97" font-size="12" fill="#0f172a" text-anchor="middle">Staging Area</text>
-<text x="360" y="116" font-size="12" fill="#0f172a" text-anchor="middle">次のコミットに入れる物を</text>
-<text x="360" y="135" font-size="12" fill="#0f172a" text-anchor="middle">選んで置く台（仮置き場）</text>
-<rect x="504" y="30" width="200" height="140" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="604" y="75" font-size="14" fill="#047857" text-anchor="middle" font-weight="800">③ リポジトリ</text>
-<text x="604" y="97" font-size="12" fill="#0f172a" text-anchor="middle" font-family="Consolas, DefCode, monospace">.git</text>
-<text x="604" y="116" font-size="12" fill="#0f172a" text-anchor="middle">確定した記録の保管庫</text>
-<text x="604" y="135" font-size="12" fill="#0f172a" text-anchor="middle">ここに入ると歴史に残る</text>
-<line x1="220" y1="100" x2="256" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-2-475569)"/>
-<line x1="464" y1="100" x2="500" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-2-475569)"/>
-<text x="238" y="196" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="700" font-family="Consolas, DefCode, monospace">git add</text>
-<text x="238" y="214" font-size="11" fill="#475569" text-anchor="middle">（台に載せる）</text>
-<text x="482" y="196" font-size="12" fill="#0f172a" text-anchor="middle" font-weight="700" font-family="Consolas, DefCode, monospace">git commit</text>
-<text x="482" y="214" font-size="11" fill="#475569" text-anchor="middle">（封をして保管）</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図2-2: Git の 3 つの場所。編集したファイルを git add で台に載せ、git commit で記録に封をする</div>
-</div>
-
-
-ひとつずつ、たとえ話で説明します。
-
-### 2.2 ① 作業ツリー（Working Tree）
-
-> **作業ツリー（working tree：作業ツリー）とは？**
-> あなたが実際にエディタで開いて **編集している、今この瞬間のファイルたち** が置かれている場所。本アプリでいえば、`frontend/src/MainPage/Help.tsx` を開いて文字を打ち替えたら、その変更はまず「作業ツリー」に存在します。
-
-**たとえ:** 料理でいう「まな板の上」。今まさに切ったり混ぜたりしている状態です。
-
-この時点では、Git はまだ「変更を記録した」とは考えていません。「あなたが何かいじっているな」と気づいているだけです。
-
-### 2.3 ② ステージング（Staging Area / Index）
-
-> **ステージング（staging area：ステージングエリア、別名 index）とは？**
-> 「次の記録（コミット）に **含める変更** はこれですよ」と Git に教えるための **仮置き場（中継台）**。`git add` というコマンドで、作業ツリーの変更をこの台に載せます。
-
-**たとえ:** 料理でいう「お皿に盛りつける直前の、トレーの上」。まな板の上のもの全部ではなく、「今回の一皿に使うものだけ」を選んでトレーに載せます。
-
-> **なぜ？ なぜわざわざ「仮置き場」を経由するのか**
-> 一度にたくさんのファイルを編集したとき、「この3ファイルは "バグ修正" として記録、残り2ファイルは "別の作業" として後で記録」のように、**変更を意味のあるまとまりに分けて記録できる** ようにするためです。トレー（ステージング）があるおかげで、「今回の記録に入れるもの」を自由に選べます。最初は難しく感じますが、「記録の下書き台」だと思えばOKです。
-
-### 2.4 ③ リポジトリ（Repository）
-
-> **リポジトリ（repository：レポジトリ、意味は「貯蔵庫」）とは？**
-> 確定した変更の記録（コミット）が **歴史として永久に積み重なっていく保管庫**。あなたのPCの、プロジェクトフォルダ内にある **`.git`** という隠しフォルダの中身がこれです。`git commit` というコマンドで、ステージングのトレーに載せたものを「一皿」として封印し、ここに収めます。
-
-**たとえ:** 料理でいう「完成して出した皿の写真アルバム」。一度アルバムに貼った写真（コミット）は、後から「あの時の料理どうだったかな」と何度でも見返せますし、その時点に戻ることもできます。
-
-> **用語: コミット（commit：意味は「確定する・約束する」）**
-> ステージングに載せた変更を「ひとつの記録単位」として確定する操作、またはその記録1個そのもの。コミット1個には「変更内容」「日時」「作者」「メッセージ（理由）」が含まれます。§0.3で見た `30d45e7 人員一覧で異動・退社を後ろに変更` の1行が、コミット1個に対応します。
-
-### 2.5 3つの場所と6つのコマンドの関係（まとめ図）
-
-
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 320" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-02-3-475569" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
-<rect x="16" y="30" width="170" height="80" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="101" y="64" font-size="14" fill="#1e40af" text-anchor="middle" font-weight="800">作業ツリー</text>
-<text x="101" y="86" font-size="12" fill="#0f172a" text-anchor="middle">編集する</text>
-<rect x="275" y="30" width="170" height="80" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="2"/>
-<text x="360" y="64" font-size="14" fill="#a16207" text-anchor="middle" font-weight="800">ステージング</text>
-<text x="360" y="86" font-size="12" fill="#0f172a" text-anchor="middle">載せる</text>
-<rect x="534" y="30" width="170" height="80" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="619" y="64" font-size="13" fill="#047857" text-anchor="middle" font-weight="800">ローカルのリポジトリ</text>
-<text x="619" y="86" font-size="12" fill="#0f172a" text-anchor="middle">確定して歴史に残す</text>
-<rect x="534" y="200" width="170" height="80" rx="8" fill="#f5f3ff" stroke="#8b5cf6" stroke-width="2"/>
-<text x="619" y="234" font-size="13" fill="#6d28d9" text-anchor="middle" font-weight="800">GitHub のリポジトリ</text>
-<text x="619" y="256" font-size="12" fill="#0f172a" text-anchor="middle">リモート＝みんなの倉庫</text>
-<line x1="190" y1="70" x2="271" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-3-475569)"/>
-<text x="230" y="63" font-size="11" fill="#475569" text-anchor="middle" font-weight="700" font-family="Consolas, DefCode, monospace">git add</text>
-<line x1="449" y1="70" x2="530" y2="70" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-3-475569)"/>
-<text x="490" y="63" font-size="11" fill="#475569" text-anchor="middle" font-weight="700" font-family="Consolas, DefCode, monospace">git commit</text>
-<line x1="619" y1="114" x2="619" y2="196" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-3-475569)"/>
-<text x="631" y="155" font-size="11" fill="#475569" text-anchor="start" font-weight="700" font-family="Consolas, DefCode, monospace">git push</text>
-<text x="631" y="172" font-size="11" fill="#475569" text-anchor="start">（預ける）</text>
-<path d="M530,240 L101,240 L101,114" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar-kosu-02-3-475569)"/>
-<text x="316" y="232" font-size="12" fill="#475569" text-anchor="middle" font-weight="700">git pull（取り寄せる）⇒ 作業ツリーに反映</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図2-3: 毎日の流れ。編集 → git add → git commit → git push で GitHub に預け、git pull で取り寄せて作業ツリーに反映する</div>
-</div>
-
-
-この図を頭に焼き付けてください。本章のコマンドはすべて、この図のどこかの矢印に対応しています。
-
-| コマンド | 図のどの矢印か | ひとことで |
+| 場所 | 何か | 進める命令 |
 |---|---|---|
-| `git add` | 作業ツリー → ステージング | 「次の記録に含める」と選ぶ |
-| `git commit` | ステージング → ローカルリポジトリ | 記録を確定する |
-| `git push` | ローカル → GitHub | GitHub に預ける |
-| `git pull` | GitHub → 作業ツリー | GitHub から取り寄せる |
-| `git status` | （全体を見る） | 今どの場所に何があるか確認 |
-| `git diff` | （作業ツリーを見る） | 何をどう変えたか確認 |
+| 1 作業中のファイル | VS Code で開いて直している、ふつうのファイル | ― |
+| 2 記録に入れる物の置き場 | 「次の記録に入れる」と選んだ変更が並ぶ所 | `git add` |
+| 3 手元の記録 | 説明を付けて残した記録。保管庫のいちばん上の `.git` フォルダにしまわれる | `git commit` |
 
----
+2 の置き場があるのは、直したファイルのうち **一部だけを選んで記録できる** ようにするためです。たとえば、試しに書き換えた設定のファイルは記録に入れず、直したプログラムだけを記録する、ということができます。
 
-## 3. このプロジェクトの Git の状態を見てみる
+手元の記録は、そのままでは自分のパソコンの中だけにあります。GitHub に **送る**（周りの人は「プッシュ」と呼びます）と、ほかの人も見られるようになります。反対に、ほかの人が GitHub に送った記録を、自分のパソコンに **取ってくる**（周りの人は「プル」と呼びます）こともできます。
 
-ここからは、本アプリのフォルダで実際にコマンドを打ちます。**安全のため、まずは「見るだけ」のコマンドから始めます。** 見るだけのコマンドは、何も壊しません。何度打っても安全です。
+### 1.4 このアプリの保管庫と master
 
-> **前提:** ターミナル（コマンドを打つ黒い画面）の開き方は `01` 章で扱いました。本アプリのフォルダ `hozen-kosu-React` を開いた状態で進めます。Windows では PowerShell、VS Code なら統合ターミナルです。
+このアプリの保管庫は、GitHub の上にある `hozen-kosu-React` です。住所は、前任者から受け取ります。形は、次のような物です（`<持ち主>` の所は、前任者から聞いた名前に変わります）。
 
-### 3.1 ここが Git 管理下かを確認する
+```text
+https://github.com/<持ち主>/hozen-kosu-React.git
+```
 
-> **▼ このコードがやること（先に日本語で）:** 今いるフォルダが Git で管理されているか（`.git` フォルダがあるか）をざっくり確認します。`git status` がエラーなく動けば管理下です。
+保管庫をだれが見られるか（公開の範囲）は、前任者と確かめてください。
 
-```bash
-# 今の状態を表示する。エラーが出なければ、ここは Git 管理下
+保管庫の中の記録は、枝のように分かれて伸びていきます。その中で、**`master`** という名前の枝が、このアプリの **本番の流れ** です。この資料の表紙にある「0f85f3c」は、2026 年 12 月 15 日に `master` に入った記録の番号です。
+
+`master` に記録が入った時に何が起きるかは、保管庫の `.github/workflows/master_hozen-kosu-react.yml` に書いてあります。これは、**自動の確かめと本番出し**（周りの人は「GitHub Actions」と呼びます）の手順書です。
+
+<div class="code-title">.github/workflows/master_hozen-kosu-react.yml（1〜12 行目）</div>
+
+```yaml
+name: Deploy Django + React to Azure
+on:
+  push:
+    branches:
+      - master
+  pull_request:            # PR を出した時は、テストだけ流す（本番には出さない）
+    branches:
+      - master
+  workflow_dispatch:
+jobs:
+  # ---- 1. テスト（失敗したら、ここで止まり、本番には出ない）
+  test:
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `on:` | この手順書が動く **きっかけ** を、下に並べる |
+| `push:` ＋ `- master` | `master` に記録が送られた時（合流させた時も含む）に動く |
+| `pull_request:` ＋ `- master` | `master` への取り込みのお願いを出した時・送り足した時に動く |
+| `workflow_dispatch:` | GitHub の画面から、手で動かせる（09 巻） |
+| `test:` | 1 つ目の仕事。裏側と画面側の自動の確かめ（12 巻）を流し、画面を組み立てる |
+
+</div>
+
+<div class="code-title">.github/workflows/master_hozen-kosu-react.yml（39〜42 行目）</div>
+
+```yaml
+  # ---- 2. 本番へ出す（テストが全部通った時だけ。PR の時は出さない）
+  build-and-deploy:
+    needs: test
+    if: github.event_name != 'pull_request'
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `build-and-deploy:` | 2 つ目の仕事。本番（Azure の App Service）に出す |
+| `needs: test` | `test` が全部通った時だけ動く。1 つでも落ちたら、本番には出ない |
+| `if: github.event_name != 'pull_request'` | きっかけが取り込みのお願いの時は動かない（確かめだけで終わる） |
+
+</div>
+
+まとめると、次の図のようになります。
+
+<figure class="fig"><img src="assets/fig/02-2.svg" alt="master に入ると本番に出る流れ。作業用の枝で記録して GitHub に送り、取り込みのお願いを出すと、自動の確かめだけが動く。合流させると master に入り、もう一度自動の確かめが動き、全部通ったら Azure の App Service に出る。master に直接送るのはしない"><figcaption><b>図 2-2</b>取り込みのお願いの時は確かめだけ。master に入ると、確かめが通った時に本番に出る</figcaption></figure>
+
+<div class="box danger" markdown="1">
+
+**`master` に入った物は、だれもボタンを押さなくても、確かめが通れば本番に出ます。** 練習のつもりでも、`master` に送ると本番が変わります。
+
+だから、このアプリを直す時は、必ず次の順にします。
+
+1. **作業用の枝** で直して記録する（この巻の 4.）
+2. GitHub に送り、**取り込みのお願い** を出す。確かめが通るのを見て、ほかの人に見てもらう（この巻の 6.）
+3. **合流** させる。ここで本番に出る
+
+直す前の準備（本番のデータのバックアップなど）は、[15 巻の「3. 直す前の準備」](./15_直すべき所と直し方.md#3-直す前の準備) にまとめてあります。表の形を変える手順書（`migrate`）は、自動では本番に当たりません。くわしくは 09 巻『毎日の運用・本番に出す・困った時』にあります。
+
+</div>
+
+### 1.5 この巻で使う言葉と命令
+
+この巻では、次の言い方を使います。右の列の命令は、この巻で 1 つずつ打ってみます。
+
+| この資料での言い方 | 周りで聞く言葉 | 打つ命令（この巻で見る所） |
+|---|---|---|
+| 保管庫 | 「リポジトリ」 | `git init`（2.4） |
+| 記録する | 「コミット」 | `git add`・`git commit`（3.） |
+| 作業用の枝 | 「ブランチ」 | `git switch -c`（4.） |
+| 合流 | 「マージ」 | `git merge`（4.5） |
+| 送る | 「プッシュ」 | `git push`（5.2） |
+| 写しを作る | 「クローン」 | `git clone`（5.3） |
+| 取ってくる | 「プル」 | `git pull`（5.4） |
+| 取り込みのお願い | 「プルリクエスト」 | GitHub の画面（6.5） |
+| 食い違い | 「コンフリクト」 | ―（7.） |
+
+## 2. 練習の準備
+
+### 2.1 練習は、アプリとは別のフォルダで
+
+この巻の命令は、**アプリの保管庫では練習しません**。アプリの保管庫で間違えて送ると、本番に出てしまうことがあるからです。
+
+代わりに、自分のパソコンの `ドキュメント` フォルダの中に、練習用の保管庫を作ります。GitHub の代わりも、パソコンの中に作ります（この巻の 5.1）。だから、この巻の練習で何を打っても、GitHub にも本番にも、何も起きません。
+
+<div class="box point" markdown="1">
+
+- 練習用の保管庫は `C:\Users\<自分の名前>\Documents\renshu` に作ります。壊れたら、フォルダごと消して作り直せば大丈夫です。
+- この巻に出てくる結果は、2026 年 12 月 19 日に、Git 2.53.0（Git for Windows）で、この巻のとおりに打って出た物です。置き場所の所は、例の名前（`yamada`）に変えています。記録の番号（`13bffb8` のような英数字）と日時は、打つたびに変わります。
+- Git が出す文は、英語です（この巻を書いたパソコンの Git では、英語で出ました）。この巻では、出た文を 1 つずつ、ふつうの言葉で読みます。
+
+</div>
+
+文字で命令する画面（周りの人は「ターミナル」と呼びます）の開き方と、`cd`・`ls` の打ち方は、00a 巻『はじめての方へ ― パソコンの基本』にあります。この巻の命令は、どれも Windows の PowerShell で打ちます。VS Code の中の文字で命令する画面でも、同じです。
+
+### 2.2 Git が入っているかを見る
+
+Git は、01 巻『自分のパソコンで動かす』で入れています。入っているかは、次の命令で分かります。
+
+```powershell
+git --version
+```
+
+```text
+git version 2.53.0.windows.2
+```
+
+`git version` の後ろに数字が出れば、入っています。数字は、入れた時期で変わります。`git` が見つからないという赤い文が出た時は、01 巻に戻って Git を入れます。
+
+### 2.3 名前とメールを決める
+
+記録には、「だれが記録したか」として、名前とメールアドレスが付きます。初めて記録する前に、1 回だけ決めておきます。
+
+```powershell
+git config --global user.name "山田 太郎"
+git config --global user.email "taro.yamada@example.com"
+git config --global core.quotepath false
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `git config` | Git の決まりを書く・読む |
+| `--global` | このパソコンの自分の分、全部の保管庫で使う決まりにする |
+| `user.name "山田 太郎"` | 記録に付く名前。自分の名前に変えて打つ |
+| `user.email "taro.yamada@example.com"` | 記録に付くメールアドレス。自分の物に変えて打つ |
+| `core.quotepath false` | 日本語の名前のファイルを、そのまま日本語で見せる（この巻の 11.8） |
+
+</div>
+
+何も出なければ、決まりが書けています。決めた値は、名前だけを打つと見られます。
+
+```powershell
+git config --global user.name
+git config --global user.email
+```
+
+```text
+山田 太郎
+taro.yamada@example.com
+```
+
+<div class="box tip" markdown="1">
+
+- メールアドレスは、GitHub に登録した物と同じにしておくと、GitHub の画面で、記録とあなたのアカウントが結び付きます。会社で決まった物があれば、それに従います。
+- 01 巻で、もう決めてあれば、ここは確かめるだけで大丈夫です。
+- この 3 行は、このパソコンの自分の分の決まりを書き換えます。決まりは `C:\Users\<自分の名前>\.gitconfig` というファイルにしまわれます。
+
+</div>
+
+### 2.4 練習用の保管庫を作る
+
+<div class="steps" markdown="1">
+
+<div class="step" markdown="1">
+
+**ドキュメントのフォルダに移り、`renshu` フォルダを作って、その中に移ります。**
+
+```powershell
+cd "$HOME\Documents"
+mkdir renshu
+cd renshu
+```
+
+`$HOME` は、自分のフォルダ（`C:\Users\<自分の名前>`）を表す PowerShell の書き方です。`mkdir` はフォルダを作る命令です。
+
+</div>
+
+<div class="step" markdown="1">
+
+**このフォルダを、保管庫にします。**
+
+```powershell
+git init
+```
+
+</div>
+
+</div>
+
+```text
+Initialized empty Git repository in C:/Users/yamada/Documents/renshu/.git/
+```
+
+「空の保管庫を作った」という意味です。`renshu` フォルダの中に、隠れた `.git` フォルダができました。ここに記録がしまわれます。`.git` フォルダの中は、手で触りません（見え方は 00a 巻）。
+
+<div class="box memo" markdown="1">
+
+アプリの保管庫は、`git init` では作りません。GitHub の保管庫の写しを作ります（`git clone`。01 巻と、この巻の 5.3）。写しにも、同じように `.git` フォルダがあります。
+
+</div>
+
+## 3. 記録の基本
+
+ここからは、`renshu` フォルダで打ちます。練習では、アプリのメインメニューのボタンの名前を書いた `menu.txt` を育てていきます。
+
+### 3.1 今の様子を見る ― `git status`
+
+いちばんよく使う命令です。迷ったら、まずこれを打ちます。
+
+```powershell
 git status
 ```
 
-<!-- first-use -->
+```text
+On branch master
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git status`**（Git）: 今の状態（変わったファイル・記録に入れる予定のファイル・Git がまだ知らないファイル）を表示します。迷ったら、まずこれを打ちます。
-> - **`#`**（WSL・bash）: bash では、`#` から行の終わりまでがコメントです（1 行目の `#!` だけは特別です）。
+No commits yet
 
-<!-- /first-use -->
-
-> **▼ こう表示されれば成功:**
-> ```
-> On branch master
-> ...（変更ファイルの一覧など）
-> ```
-> 冒頭に `On branch master`（master ブランチにいます）と出れば、ここは正しく Git 管理下です。
-
-> ⚠️ もし `fatal: not a git repository`（致命的：ここは Git リポジトリではない）と出たら、フォルダを間違えています。`hozen-kosu-React` フォルダの中にいるか確認してください。
-
-### 3.2 リモート（GitHub の場所）を確認する
-
-> **▼ このコードがやること（先に日本語で）:** このプロジェクトが「どの GitHub の倉庫」と繋がっているかを表示します。`-v`（verbose：詳しく）を付けると URL まで見えます。
-
-```bash
-# remote=リモート倉庫の一覧、-v=URLも表示
-git remote -v
+nothing to commit (create/copy files and use "git add" to track)
 ```
 
-<!-- first-use -->
+<div class="explain" markdown="1">
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git remote`**（Git）: つながっている GitHub など（リモート）の名前を表示します。ふつうは `origin` だけです。
-> - **`git remote -v`**（Git）: リモートの名前と、その URL を表示します（`-v` は「くわしく」）。取ってくる先（fetch）と送る先（push）の 2 行が出ます。
+| 出た文 | 意味（ふつうの言葉で） |
+|---|---|
+| `On branch master` | 今いる枝は `master` |
+| `No commits yet` | まだ 1 つも記録が無い |
+| `nothing to commit` | 記録する物が無い。「ファイルを作って、`git add` で選んでください」という案内が付いている |
 
-<!-- /first-use -->
+</div>
 
-> **▼ こう表示されれば成功（本アプリの実際の出力）:**
-> ```
-> origin  https://github.com/nomura-shokki/hozen-kosu-React.git (fetch)
-> origin  https://github.com/nomura-shokki/hozen-kosu-React.git (push)
-> ```
+### 3.2 ファイルを作って、様子を見る
 
-読み解きます。
+VS Code で `renshu` フォルダを開き、`menu.txt` というファイルを作って、次の 2 行を書いて保存します。
 
-- `origin`（オリジン）… リモート倉庫に付けられた **あだ名**。Git の慣習で、メインのリモートは `origin` と呼びます。「`origin` ＝ GitHub の本アプリ倉庫」と覚えればOK。
-- `https://github.com/nomura-shokki/hozen-kosu-React.git` … 実際の倉庫の住所（URL）。`nomura-shokki` というアカウントの `hozen-kosu-React` というリポジトリです。
-- `(fetch)` … 取り寄せ用の住所。`(push)` … 預け入れ用の住所。今回は同じです。
-
-### 3.3 今いるブランチを確認する
-
-> **▼ このコードがやること（先に日本語で）:** 自分が今どの「ブランチ（作業の枝）」にいるか、どんなブランチが存在するかを一覧します。`-a`（all）でリモートの枝も含めて全部表示します。ブランチの詳しい説明は§10です。
-
-```bash
-# branch=枝の一覧、-a=リモートも含めて全部
-git branch -a
+```text
+工数MENU
+人員MENU
 ```
 
-<!-- first-use -->
+もう一度、様子を見ます。
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git branch`**（Git）: ブランチ（作業の枝）の一覧を出します。今いるブランチには `*` が付きます。`git branch 名前` で新しいブランチを作ります。
-> - **`git branch -a`**（Git）: 自分のパソコンのブランチに加えて、GitHub 側のブランチ（`remotes/origin/…`）も全部表示します（`-a` は all）。
-
-<!-- /first-use -->
-
-> **▼ こう表示されれば成功（本アプリの実際の出力）:**
-> ```
-> * master
->   remotes/origin/HEAD -> origin/master
->   remotes/origin/master
-> ```
-
-読み解きます。
-
-- `* master` … 先頭の `*`（アスタリスク）が「**今ここにいます**」の印。本アプリのメインブランチは **`master`**（マスター）です。
-- `remotes/origin/master` … GitHub 側にある `master` ブランチ。
-- `remotes/origin/HEAD -> origin/master` … リモートの既定の枝が `master` であることを示します。
-
-> **用語: master（マスター）と main（メイン）**
-> Git のメインの枝は、歴史的に **`master`** と名付けられてきました。近年の GitHub では新規リポジトリの既定名が `main` に変わりましたが、**本アプリは `master`** です。本章では一貫して `master` と書きます。あなたが将来別のプロジェクトを触ると `main` のこともあるので、「メインの枝の名前」だと理解しておけば大丈夫です。
-
----
-
-## 4. git status ― 今どうなっているか
-
-`git status`（ギット・ステータス）は、本章で **最も頻繁に打つコマンド** です。「今、3つの場所がどうなっているか」をいつでも教えてくれる、Git の健康診断です。困ったらまず `git status`。これが鉄則です。
-
-### 4.1 基本
-
-> **▼ このコードがやること（先に日本語で）:** 今いるブランチ名、変更したけれどまだステージングしていないファイル、ステージング済みのファイル、Git がまだ追跡していない新規ファイルを、色分けして一覧します。
-
-```bash
-# status=状態。今の3つの場所の状態をまとめて表示
+```powershell
 git status
 ```
 
-### 4.2 本アプリでの実際の出力を読む
+```text
+On branch master
 
-本アプリで `git status` を打つと、たとえば次のように出ます（実際の状態から抜粋・簡略化したもの）。
+No commits yet
 
-> **▼ こう表示されます:**
-> ```
-> On branch master
-> Changes not staged for commit:
->   (use "git add <file>..." to update what will be committed)
->   (use "git restore <file>..." to discard changes in working directory)
->         modified:   frontend/src/MainPage/Help.tsx
->         modified:   hozen_another/settings.py
->
-> no changes added to commit (use "git add" and/or "git commit -a")
-> ```
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        menu.txt
 
-1行ずつ読み解きます。
-
-- `On branch master` … 今 `master` ブランチにいます（§3.3で見たとおり）。
-- `Changes not staged for commit:` … 「**コミット用にステージングされていない変更**」の見出し。つまり「**作業ツリー** で変更したが、まだ **ステージング** に載せていない」ファイルたち。
-- `(use "git add <file>..." to update ...)` … Git が親切に教えてくれるヒント。「これらをコミットに含めたいなら `git add ファイル名` してね」。
-- `(use "git restore <file>..." to discard ...)` … 「変更を **捨てたい** なら `git restore ファイル名` してね」。`restore` は§16で詳しく扱う「やり直しボタン」です。
-- `modified:   frontend/src/MainPage/Help.tsx` … `Help.tsx`（ヘルプ画面のファイル）を **変更（modified）した** という意味。
-- `modified:   hozen_another/settings.py` … Django の設定ファイル `settings.py` も変更した。
-- `no changes added to commit` … 「コミットに追加された変更はまだない」＝ステージングは空っぽ。
-
-> **用語の早見表（status に出てくる英単語）:**
-> | 英語 | 意味 | どの場所の話か |
-> |---|---|---|
-> | `modified` | 既存ファイルを変更した | 作業ツリー or ステージング |
-> | `new file` | 新しく作って add 済み | ステージング |
-> | `deleted` | ファイルを削除した | 作業ツリー or ステージング |
-> | `Untracked files` | Git がまだ追跡していない新規ファイル | 作業ツリーのみ |
-> | `Changes to be committed` | コミットに含まれる予定（add 済み） | ステージング |
-> | `Changes not staged for commit` | 変更したがまだ add していない | 作業ツリー |
-
-### 4.3 色の意味（VS Code やターミナル）
-
-多くの環境では色が付きます。
-
-- **赤** … 作業ツリーにあるが、まだステージングされていない変更。
-- **緑** … ステージング済み（`git add` した）変更。次の `git commit` で記録される。
-
-> **なぜ？ 赤と緑を見れば「あとどれを add すればいいか」が一目で分かる**
-> 「全部緑になった＝コミットに含めたいものが全部ステージングに載った」状態です。コミット前に `git status` で緑を確認するのが安全な習慣です。
-
-### 4.4 短縮表示
-
-たくさんファイルがある時は、`-s`（short：短く）が便利です。
-
-> **▼ このコードがやること（先に日本語で）:** 状態を1ファイル1行のコンパクトな形式で表示します。
-
-```bash
-# -s=short。記号で簡潔に表示
-git status -s
+nothing added to commit but untracked files present (use "git add" to track)
 ```
 
-<!-- first-use -->
+`Untracked files` は「Git がまだ見張っていないファイル」です。`menu.txt` は、作っただけでは、まだ記録の外にあります。
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git status -s`**（Git）: `git status` を短く（short）表示します。1 行に 1 つのファイルで、頭の `M` は変更、`??` はまだ Git が知らないファイル、`A` は追加の予約済みです。
+### 3.3 記録に入れる物を選ぶ ― `git add`
 
-<!-- /first-use -->
+```powershell
+git add menu.txt
+git status
+```
 
-> **▼ こう表示されます（本アプリの章冒頭の状態に近い実例）:**
-> ```
->  M frontend/src/MainPage/Help.tsx
->  M hozen_another/settings.py
->  M frontend/.env.production
-> ?? newfile.txt
-> ```
-> 行頭の記号: `M`=変更（modified）、`A`=追加（added）、`D`=削除（deleted）、`??`=未追跡（untracked）。左の桁がステージング、右の桁が作業ツリーの状態を表します。
+```text
+On branch master
 
----
+No commits yet
 
-## 5. git diff ― 何をどう変えたか
+Changes to be committed:
+  (use "git rm --cached <file>..." to unstage)
+        new file:   menu.txt
 
-`git status` は「どのファイルを変えたか」を教えてくれますが、「**そのファイルの中身を、具体的にどう変えたか**」までは教えてくれません。それを見せてくれるのが `git diff`（ギット・ディフ、diff＝difference＝差分）です。
+```
 
-### 5.1 作業ツリーの変更を見る（最頻出）
+`Changes to be committed` は「次の記録に入る変更」、`new file` は「新しいファイル」です。`menu.txt` が、図 2-1 の 2「記録に入れる物の置き場」に移りました。
 
-> **▼ このコードがやること（先に日本語で）:** まだステージングしていない（赤い）変更について、「変更前のどの行が、変更後どうなったか」を行単位で色付き表示します。
+<div class="box warn" markdown="1">
 
-```bash
-# ステージング前の変更を、行単位で表示
+`git add .`（点は「このフォルダの中の全部」）と打つと、変えたファイルが全部選ばれます。楽ですが、記録してはいけない物（試しに書き換えた設定・Excel など）まで入りやすくなります。慣れるまでは、**ファイルの名前を 1 つずつ書く** か、`git add .` の後に必ず `git status` で中身を見てください。
+
+</div>
+
+### 3.4 記録する ― `git commit`
+
+選んだ変更を、説明を付けて記録します。`-m` の後ろの `"…"` が説明の文です。
+
+```powershell
+git commit -m "メインメニューの一覧を作る"
+```
+
+```text
+[master (root-commit) 13bffb8] メインメニューの一覧を作る
+ 1 file changed, 2 insertions(+)
+ create mode 100644 menu.txt
+```
+
+<div class="explain" markdown="1">
+
+| 出た文 | 意味（ふつうの言葉で） |
+|---|---|
+| `[master (root-commit) 13bffb8]` | `master` の枝に、最初の記録ができた。`13bffb8` が、この記録の番号 |
+| `1 file changed, 2 insertions(+)` | 1 つのファイルが変わり、2 行増えた |
+| `create mode 100644 menu.txt` | `menu.txt` が新しく記録に入った（`100644` はふつうのファイルという印） |
+
+</div>
+
+記録の番号は、本当は 40 文字の長い英数字です。ふだんは、前の 7 文字ほどで呼びます。
+
+もう一度 `git status` を打つと、記録する物が無くなったことが分かります。
+
+```text
+On branch master
+nothing to commit, working tree clean
+```
+
+`working tree clean` は「作業中のファイルは、最後の記録と同じ」という意味です。これが、いちばん落ち着いた状態です。
+
+<div class="box point" markdown="1">
+
+**説明の文の書き方**
+
+- **何をしたか** を、短く書きます（「〜を足す」「〜を直す」）。日本語で大丈夫です。
+- 1 つの記録には、1 つのことだけを入れます。2 つ直したら、2 回に分けて記録します。
+- このアプリを直す時は、15 巻の番号を頭に付けます（例: `B-16: 月間・年間の集計を、工数データごとの定義 Ver で数える`）。15 巻によると、今の保管庫の記録の説明は、ほとんどが「バグ修正」で、後から何を直したのかを探せません。
+
+</div>
+
+### 3.5 変えた所を見る ― `git diff`
+
+`menu.txt` の最後に `班員MENU` の行を足して保存し、様子を見ます。
+
+```powershell
+git status
+```
+
+```text
+On branch master
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+`modified` は「変えた」、`Changes not staged for commit` は「変えたが、まだ記録に入れる物として選んでいない」です。**どこを** 変えたかは、`git diff` で見ます。
+
+```powershell
 git diff
 ```
 
-<!-- first-use -->
+```text
+diff --git a/menu.txt b/menu.txt
+index bbca395..6b2e6a3 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -1,2 +1,3 @@
+ 工数MENU
+ 人員MENU
++班員MENU
+```
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git diff`**（Git）: まだ記録していない変更の中身を見るコマンド。`-` で始まる行が前の内容、`+` で始まる行が新しい内容です。
+<div class="explain" markdown="1">
 
-<!-- /first-use -->
+| 出た文 | 意味（ふつうの言葉で） |
+|---|---|
+| `--- a/menu.txt` と `+++ b/menu.txt` | 変える前（a）と、変えた後（b）の `menu.txt` を比べている |
+| `@@ -1,2 +1,3 @@` | 前の 1 行目から 2 行分が、後では 1 行目から 3 行分になった |
+| 頭が空白の行 | 変わっていない行（前後の様子が分かるように出る） |
+| 頭が `+` の行 | 足した行（文字で命令する画面では緑） |
+| 頭が `-` の行 | 消した行（赤）。書き換えた行は、`-` の古い行と `+` の新しい行の 2 行で出る |
 
-> **▼ こう表示されます（例：Help.tsx の一部を変えた場合。※表示形式を示すための説明用の例）:**
-> ```diff
-> diff --git a/frontend/src/MainPage/Help.tsx b/frontend/src/MainPage/Help.tsx
-> index 1a2b3c4..5d6e7f8 100644
-> --- a/frontend/src/MainPage/Help.tsx
-> +++ b/frontend/src/MainPage/Help.tsx
-> @@ -42,7 +42,7 @@
->          <h2>ヘルプ</h2>
-> -        <p>このページでは使い方を説明します。</p>
-> +        <p>このページでは工数システムの使い方を説明します。</p>
->          <ul>
-> ```
+</div>
 
-1行ずつ読み解きます。これは初心者がいちばん戸惑う表示なので、丁寧にいきます。
+選んだ後の変更は、`git diff` では出なくなります。選んだ物は、`--staged` を付けて見ます。
 
-- `diff --git a/... b/...` … 「`a`（変更前）と `b`（変更後）を比べます」の宣言行。
-- `index 1a2b3c4..5d6e7f8 100644` … Git 内部のID。気にしなくてOK。
-- `--- a/frontend/src/MainPage/Help.tsx` … `---` で始まる行は **変更前** の側。
-- `+++ b/frontend/src/MainPage/Help.tsx` … `+++` で始まる行は **変更後** の側。
-- `@@ -42,7 +42,7 @@` … 「**42行目から7行分** を表示しています」という位置案内（ハンク・ヘッダと呼びます）。
-- `<h2>ヘルプ</h2>` … 行頭に記号なし＝**変わっていない行**（前後の状況を見せるために表示）。
-- `- <p>このページでは使い方を説明します。</p>` … 行頭が **`-`（マイナス、赤）** ＝ **削除された行**（変更前の姿）。
-- `+ <p>このページでは工数システムの使い方を説明します。</p>` … 行頭が **`+`（プラス、緑）** ＝ **追加された行**（変更後の姿）。
-
-> **覚え方:** **`-` は引いた（消した）行、`+` は足した（書いた）行。** 行を「書き換えた」場合は、古い行が `-` で消え、新しい行が `+` で足された、という2行ペアで表示されます。
-
-### 5.2 ステージング済みの変更を見る
-
-`git add` 済み（緑）の変更を見たいときは `--staged`（または `--cached`）を付けます。
-
-> **▼ このコードがやること（先に日本語で）:** ステージングに載せた変更だけを差分表示します。コミット直前に「これから記録される内容」を最終確認するのに使います。
-
-```bash
-# ステージング済み（add 後）の差分を表示
+```powershell
+git add menu.txt
 git diff --staged
 ```
 
-<!-- first-use -->
+出る文は、上の `git diff` と同じです。見終わったら、記録します。
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git diff --staged`**（Git）: `git add` で「次のコミットに入れる」と予約した変更の中身を表示します。コミットする前の最後の確かめに使います。
-
-<!-- /first-use -->
-
-> **なぜ？ コミット前に `git diff --staged` を打つと事故が減る**
-> 「記録するつもりのなかったデバッグ用の1行」や「うっかり消してしまった行」を、確定（commit）する前に発見できます。本章の運用では commit 自体を勝手に行いませんが、しくみとして知っておくと、後でレビューが速くなります。
-
-### 5.3 特定ファイルだけ見る
-
-> **▼ このコードがやること（先に日本語で）:** ファイル名を後ろに付けると、そのファイルの差分だけを表示します。変更ファイルが多いときに便利です。
-
-```bash
-# このファイルの差分だけ見る
-git diff frontend/src/MainPage/Help.tsx
+```powershell
+git commit -m "班員MENU を足す"
 ```
 
-### 5.4 diff の終了方法（初心者がハマる罠）
-
-`git diff` や `git log` の出力が長いと、画面が **ページャ**（少しずつ表示するモード）に切り替わり、`(END)` や `:` が出てキーが効かなくなることがあります。
-
-> ⚠️ **`(END)` や `:` が出て固まったように見えたら、`q`（quit の q）キーを押してください。** これでプロンプト（コマンド待ち）に戻れます。`Ctrl+C` でも抜けられます。これは故障ではなく「閲覧モード」です。慌てないでください。
-
----
-
-## 6. git add ― 記録の準備（ステージング）
-
-ここから先（`add` / `commit` / `push`）は **実際に状態を変えるコマンド** です。
-
-> ⚠️ **本プロジェクトの運用ルール（再掲・最重要）:** `git add` までは比較的安全ですが、**`commit` と `push` は、引き継ぎ担当者から明示の指示があるまで実行しないでください**（理由は§16.6）。この節と次節は「しくみを理解する」ことが目的です。手順は読んで頭に入れつつ、実行は指示が出てからにしましょう。
-
-### 6.1 基本
-
-> **▼ このコードがやること（先に日本語で）:** 指定したファイルの「作業ツリーの変更」を、ステージング（次のコミットに含める仮置き場）に載せます。§2の図でいう「作業ツリー → ステージング」の矢印です。
-
-```bash
-# このファイルの変更をステージングに載せる
-git add frontend/src/MainPage/Help.tsx
+```text
+[master 7967a99] 班員MENU を足す
+ 1 file changed, 1 insertion(+)
 ```
 
-<!-- first-use -->
+<div class="box tip" markdown="1">
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git add`**（Git）: 次の記録（コミット）に入れるファイルを選ぶコマンド。`git add ファイル名`、全部なら `git add .` です。選んだだけで、まだ記録はされていません。
+記録する前に、毎回 `git diff`（または `git diff --staged`）で中身を見る癖を付けると、関係ない変更や、消し忘れた試しの行が入るのを防げます。
 
-<!-- /first-use -->
+</div>
 
-実行しても、画面には **何も表示されません**（成功時は無言）。確認は `git status` で行います。
+### 3.6 記録を見る ― `git log`
 
-> **▼ add 後に `git status` を打つとこう変わります:**
-> ```
-> On branch master
-> Changes to be committed:
->   (use "git restore --staged <file>..." to unstage)
->         modified:   frontend/src/MainPage/Help.tsx
-> ```
-> `Changes not staged for commit`（赤）の見出しが `Changes to be committed`（緑）に変わりました。これが「ステージングに載った」証拠です。
+これまでの記録は、`git log` で見ます。`--oneline` を付けると、1 つの記録が 1 行になります。
 
-### 6.2 複数ファイル・全部をまとめて
-
-> **▼ このコードがやること（先に日本語で）:** ファイルを並べれば複数をまとめて、`.`（ドット）なら「変更した全ファイル」をステージングに載せます。
-
-```bash
-# 2つまとめて
-git add frontend/src/MainPage/Help.tsx hozen_another/settings.py
-# 変更した全部をまとめて
-git add .
-```
-
-> ⚠️ **`git add .` は便利ですが、要注意。** 「意図せず変えてしまったファイル」や「コミットすべきでない一時ファイル」まで巻き込みます。`git add .` の **前に必ず `git status` を打って**、緑になる予定のファイルを確認する癖をつけてください。本アプリでは特に `frontend/build/` 配下の自動生成ファイルなどが紛れ込みやすいので注意します。
-
-### 6.3 間違えて add したら（unstage）
-
-ステージングから降ろしたい（作業ツリーには残したいが、今回の記録には含めたくない）場合：
-
-> **▼ このコードがやること（先に日本語で）:** ステージングに載せたファイルを「載せる前の状態（作業ツリーのみ）」に戻します。ファイルの中身は変わりません。
-
-```bash
-# ステージングから降ろす（中身は無傷）
-git restore --staged frontend/src/MainPage/Help.tsx
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git restore`**（Git）: 保存したけれど記録（コミット）していない変更を捨てて、最後の記録の状態に戻すコマンド。`git restore frontend/src/MainPage/Help.tsx`。捨てた変更は戻せないので、`git diff` で確かめてから使います。
-> - **`git restore --staged`**（Git）: `git add` の予約を取り消します（ファイルの中身は変わりません）。間違えて `add` したファイルを外す時に使います。
-
-<!-- /first-use -->
-
-> **なぜ？ `--staged` を付けると安全**
-> `git restore` は付ける引数で動きがガラッと変わります。`--staged` を **付ける** と「ステージングから降ろすだけ（中身そのまま）」で安全。`--staged` を **付けない** と「ファイルの中身を最後のコミット時点まで戻す（編集が消える）」破壊的操作になります。§16で詳述します。混同しないでください。
-
----
-
-## 7. git commit ― 記録を確定する
-
-ステージングに載せた変更を「ひとつの記録（コミット）」として封印するのが `git commit` です。§2の図でいう「ステージング → ローカルリポジトリ」の矢印です。
-
-> ⚠️ **再掲:** commit は **指示があるまで実行しない** 運用です。ここはしくみと「良いメッセージの書き方」を学びます。
-
-### 7.1 基本
-
-> **▼ このコードがやること（先に日本語で）:** ステージング済みの変更を1つの記録にまとめ、`-m` の後ろの文字列を「コミットメッセージ（変更理由）」として添えて確定します。
-
-```bash
-# -m=メッセージ。""の中が変更の説明
-git commit -m "人員一覧で異動・退社を後ろに変更"
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git commit`**（Git）: 選んだ変更を、1 つの記録（コミット）として残すコマンド。`git commit -m "何をしたか"` の `-m` の後ろに、変更の説明を書きます。
-> - **`git commit -m`**（Git）: `git commit -m "説明"` の `-m` は、コミットの説明文を、その場で書く指定です。付けないと、説明を書くための画面（エディター）が開きます。
-
-<!-- /first-use -->
-
-- `git commit` … 確定する命令。
-- `-m` … message（メッセージ）の `m`。直後の `"..."` をコミットメッセージにします。
-- `"人員一覧で異動・退社を後ろに変更"` … 何をしたかの説明。**これは本アプリに実在するコミットメッセージ**（§0.3）です。
-
-> **▼ こう表示されれば成功:**
-> ```
-> [master 30d45e7] 人員一覧で異動・退社を後ろに変更
->  2 files changed, 14 insertions(+), 3 deletions(-)
-> ```
-> - `[master 30d45e7]` … `master` ブランチに、ID `30d45e7` のコミットができた。
-> - `2 files changed, 14 insertions(+), 3 deletions(-)` … 2ファイル変更、14行追加、3行削除。
-
-> ⚠️ **`-m` を付け忘れると、テキストエディタ（vim など）が開いて固まったように見えます。** Vim が開いてしまったら、慌てず `Esc` キー → `:q!` と打って `Enter` で何もせず終了できます。初心者は必ず `-m "メッセージ"` を付けて、エディタが開かないようにしましょう。
-
-### 7.2 良いコミットメッセージの書き方
-
-コミットメッセージは「未来の自分と後任者への手紙」です。本アプリの実例から学びましょう。
-
-**良い例（本アプリの実際のメッセージ）:**
-
-```
-人員一覧で異動・退社を後ろに変更   ← 何を変えたか具体的
-休憩変更時の工数消去バグ修正       ← どんなバグを直したか分かる
-履歴に氏名追加                     ← 機能追加の内容が明確
-翌日チェック廃止                   ← 何を削除したか明確
-```
-
-これらは短いですが、「どの画面・機能を・どうしたか」が伝わります。本アプリは日本語のメッセージで統一されているので、後任者も日本語で書けばOKです。
-
-> ⚠️ **悪い例（やってはいけない）:**
-> ```
-> 修正            ← 何を？どこを？が一切不明
-> aaa            ← 意味なし
-> いろいろ        ← 後で検索しても見つからない
-> とりあえず保存   ← Git は「保存」ではない。意味のまとまりで記録する
-> ```
-> 半年後の自分が `git log` を見て「これは何の修正だっけ？」とならないメッセージを心がけます。
-
-> **なぜ？ メッセージが歴史検索の鍵になる**
-> 「休憩まわりの不具合、前にも直したような…」というとき、コミット一覧から「休憩」という語を探すと、`9156f15 休憩変更時の工数消去バグ修正` が見つかります。メッセージが具体的だからこそ、過去の修正にたどり着けます。
-
-### 7.3 コミットの粒度（どのくらいで1コミット？）
-
-> **目安:** 「ひとつの意味のまとまり」で1コミット。たとえば「ヘルプ画面の文言修正」と「設定ファイルの変更」は **別々のコミット** にした方が、後で片方だけ戻せて便利です。本アプリの履歴も `履歴に氏名追加` `工数合計追加` のように、機能単位でコミットが分かれています。
-
----
-
-## 8. git log ― 過去の記録を読む
-
-`git log`（ギット・ログ）は、これまでのコミット（歴史）を一覧するコマンドです。タイムマシンの「行き先一覧」です。これは **見るだけ** のコマンドなので、安心して何度でも打てます。
-
-### 8.1 基本
-
-> **▼ このコードがやること（先に日本語で）:** コミットを新しい順に、ID・作者・日時・メッセージ付きで詳しく表示します。
-
-```bash
-# 全コミットを新しい順に詳しく表示
-git log
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git log`**（Git）: これまでの記録（コミット）の一覧を、新しい順に出すコマンド。`--oneline` で 1 行ずつ短く、`--format="…"` で表示の形を自分で決められます。
-
-<!-- /first-use -->
-
-> **▼ こう表示されます（本アプリの実際の履歴。ただし `Author:` の名前とメールアドレスは、例の「Taro Yamada」に置き換えてあります）:**
-> ```
-> commit 30d45e7c... (HEAD -> master, origin/master)
-> Author: Taro Yamada <taro.yamada@example.com>
-> Date:   Sat May 30 ...
->
->     人員一覧で異動・退社を後ろに変更
->
-> commit 3de6e62...
-> Author: Taro Yamada <taro.yamada@example.com>
-> Date:   ...
->
->     人員データ取り扱い修正
-> ```
-
-読み解きます。
-
-- `commit 30d45e7c...` … コミットID（ハッシュ）。最初の7文字 `30d45e7` だけで指定できます。
-- `(HEAD -> master, origin/master)` … `HEAD`（ヘッド）＝「今いる位置」。それが `master` を指し、`origin/master`（GitHub側）とも同じ位置、という意味。
-- `Author: Taro Yamada <taro.yamada@example.com>` … このコミットを作った人（名前 ＜メールアドレス＞）。ここには、`git config --global user.name` と `git config --global user.email`（`01_環境構築` の §3）で登録した名前とメールアドレスが出ます。GitHub に公開したリポジトリでは、だれでも見られる所に出るので、会社のルールに合ったアドレスを登録します。
-- `Date:` … 作成日時。
-- インデントされた `人員一覧で異動・退社を後ろに変更` … コミットメッセージ。
-
-> **用語: HEAD（ヘッド）**
-> 「今、自分が見ている／立っているコミット位置」を指す矢印のようなもの。普段は最新コミットを指しています。タイムマシンでいう「現在地」。
-
-### 8.2 1行表示（最頻出・おすすめ）
-
-`git log` は1コミットが何行も使うので長くなりがち。普段は1行表示が便利です。
-
-> **▼ このコードがやること（先に日本語で）:** 各コミットを「短いID＋メッセージ」の1行に圧縮して一覧します。
-
-```bash
-# oneline=1行表示。ID＋メッセージだけ
+```powershell
 git log --oneline
 ```
 
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git log --oneline`**（Git）: `--oneline` は、1 件のコミットを 1 行（短い番号と、説明の 1 行目）で表示します。
-
-<!-- /first-use -->
-
-> **▼ こう表示されます（本アプリの実際の履歴）:**
-> ```
-> 30d45e7 人員一覧で異動・退社を後ろに変更
-> 3de6e62 人員データ取り扱い修正
-> 9156f15 休憩変更時の工数消去バグ修正
-> 4d2469a 通知誤削除修正
-> 43d02de 履歴に氏名追加
-> e414b68 工数合計追加
-> ```
-> これは§0.3で見た一覧そのものです。普段の確認はこれで十分です。
-
-### 8.3 件数を絞る・グラフ表示
-
-> **▼ このコードがやること（先に日本語で）:** 最新の数件だけ見たり、ブランチの枝分かれをアスキーアートのグラフで見たりします。
-
-```bash
-# 最新5件だけ
-git log --oneline -5
-# ブランチの枝分かれをグラフで表示
-git log --oneline --graph --all
+```text
+7967a99 (HEAD -> master) 班員MENU を足す
+13bffb8 メインメニューの一覧を作る
 ```
 
-<!-- first-use -->
+新しい記録が上です。`(HEAD -> master)` は「今いるのは `master` の枝で、その先頭がこの記録」という印です。
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git log --graph`**（Git）: コミットの歴史を、ブランチの枝分かれと合流が分かる線の絵で表示します。
-> - **`git log --all`**（Git）: 今いるブランチだけでなく、全部のブランチのコミットを表示します。`git log --oneline --graph --all` と組み合わせると、全体の枝の様子が分かります。
+`--oneline` を付けないと、だれが、いつ記録したかも出ます。
 
-<!-- /first-use -->
-
-`--graph` を付けると、ブランチがどこで分かれてどこで合流したかが、線（`*`・`|`・`/`・`\`）で描かれます。§10〜§11のブランチを学んだ後に見ると理解が深まります。
-
-### 8.4 特定の時点の中身を見る
-
-> **▼ このコードがやること（先に日本語で）:** コミットIDを指定すると、その回で具体的に何行変わったか（diff）まで見られます。
-
-```bash
-# ID 9156f15（休憩バグ修正）の回の変更内容を表示
-git show 9156f15
+```powershell
+git log
 ```
 
-<!-- first-use -->
+```text
+commit 7967a999036a010610d72ed864e095905cfd59cb
+Author: 山田 太郎 <taro.yamada@example.com>
+Date:   Sat Dec 19 02:08:42 2026 +0900
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git show`**（Git）: 1 つの記録（コミット）の中身を見るコマンド。`git show 9156f15` で、そのコミットの説明と、変わった所（`-` が前、`+` が後）を表示します。`git show コミット:ファイル` で、その時のファイルの中身も見られます（一度記録した秘密のファイルも、こうして見えてしまいます）。
+    班員MENU を足す
 
-<!-- /first-use -->
+commit 13bffb8e3ffbe602c80617dba7575683fcfa6b7b
+Author: 山田 太郎 <taro.yamada@example.com>
+Date:   Sat Dec 19 02:08:41 2026 +0900
 
-> **なぜ？ これが「タイムマシン」の威力**
-> たとえば「休憩まわりがまた怪しい」となったとき、`git show 9156f15` で「前回どう直したか」を行単位で確認できます。コードの考古学（過去の意図を掘り起こす）に必須のコマンドです。
-
----
-
-## 9. リモートとの同期：push / pull / fetch
-
-ここまでは「手元（ローカル）」の話でした。ここからは GitHub（リモート）とのやり取りです。
-
-> ⚠️ **再掲:** `push` は **指示があるまで実行しない** 運用です（§16.6）。`pull`/`fetch` は「取り寄せ」なので比較的安全ですが、後述の注意を守ってください。
-
-### 9.1 push ― 手元の記録を GitHub に預ける
-
-> **▼ このコードがやること（先に日本語で）:** ローカルで確定したコミットを、GitHub（`origin`）の `master` ブランチに送って同期します。§2の図の「ローカル → GitHub」の矢印です。
-
-```bash
-# origin（GitHub）の master へ、手元のコミットを送る
-git push origin master
+    メインメニューの一覧を作る
 ```
 
-<!-- first-use -->
+`Author` が記録した人（2.3 で決めた名前とメール）、`Date` が記録した日時です。
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git push`**（Git）: 自分のパソコンのコミットを、GitHub（リモート）へ送ります。`git push origin master` は「`origin` の `master` へ送る」。
+<div class="box tip" markdown="1">
 
-<!-- /first-use -->
+アプリの保管庫のように記録が多いと、`git log` は 1 画面に収まらず、いちばん下に `:` が出て止まります。<kbd>Space</kbd> で次の画面、<kbd>q</kbd> で終わります。最近の物だけを見たい時は、`git log --oneline -10`（最近の 10 個）のように数を付けます。
 
-> **▼ こう表示されれば成功:**
-> ```
-> Enumerating objects: 9, done.
-> ...
-> To https://github.com/nomura-shokki/hozen-kosu-React.git
->    3de6e62..30d45e7  master -> master
-> ```
-> 最後の `3de6e62..30d45e7 master -> master` が「この範囲のコミットを master に送った」の意味です。
-
-> ⚠️ **push は「公開・共有」の行為です。** 一度 push すると、他の人がそれを取り込みます。後から「やっぱり無しで」と取り消すのは大ごとです。だから本アプリでは **指示があるまで push しない** のです。
-
-### 9.2 pull ― GitHub の最新を手元に取り寄せる
-
-> **▼ このコードがやること（先に日本語で）:** GitHub 側にある最新のコミットを取得し、手元の作業ツリーに反映（合流）します。「取得（fetch）＋合流（merge）」を一度に行います。
-
-```bash
-# GitHub の master の最新を取り寄せて合流
-git pull origin master
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git pull`**（Git）: GitHub の新しいコミットを取ってきて、今のブランチに取り込みます（`git fetch` と `git merge` を続けてやるのと同じ）。作業を始める前に、まず `git pull` します。
-
-<!-- /first-use -->
-
-> **▼ こう表示されます:**
-> ```
-> Updating 3de6e62..30d45e7
-> Fast-forward
->  frontend/src/MainPage/Help.tsx | 5 +++--
->  1 file changed, 3 insertions(+), 2 deletions(-)
-> ```
-> `Fast-forward`（早送り）は「手元に変更がなかったので、すんなり最新に追いつけた」という幸せな状態です。
-
-> ⚠️ **作業を始める前に必ず `git pull`。** 古い状態のまま編集すると、他人の変更とぶつかって§12のコンフリクトが起きやすくなります。§17の「朝の儀式」に組み込みます。
-
-### 9.3 fetch ― 取得だけして、合流はしない
-
-> **▼ このコードがやること（先に日本語で）:** GitHub の最新を「取得するだけ」で、手元の作業ツリーにはまだ反映しません。中身を確認してから合流したい慎重派向け。
-
-```bash
-# 取得のみ。手元には自動で混ざらない
-git fetch origin
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git fetch`**（Git）: GitHub の新しいコミットを取ってくるだけで、自分の作業中のファイルには混ぜません。何が増えたかを先に見たい時に使います。
-
-<!-- /first-use -->
-
-> **pull と fetch の違い（重要）:**
-> | コマンド | 取得 | 自動で合流 | 安全度 |
-> |---|---|---|---|
-> | `git fetch` | する | **しない**（自分で確認できる） | 高い |
-> | `git pull` | する | **する**（取得＋merge） | やや注意 |
->
-> `git pull` ＝ `git fetch` ＋ `git merge` です。慎重にいくなら `fetch` → `git log origin/master` で中身確認 → `git merge` の3手順に分けられます。
-
----
-
-## 10. ブランチ ― 作業の枝分かれ
-
-ここから Git の真骨頂、**ブランチ（branch：枝）** です。
-
-### 10.1 ブランチとは何か
-
-> **ブランチ（branch：意味は「枝」）とは？**
-> メインの歴史（`master`）から **枝分かれ** して、独立した作業を進められるようにするしくみ。枝の上で好きなだけ実験し、うまくいったら本流（`master`）に **合流（merge）** します。失敗したら枝ごと捨てればよく、本流は無傷です。
-
-**たとえ:** 1冊のノート（`master`）に直接いきなり清書すると、失敗したとき台無しです。そこで「下書き用のコピー（ブランチ）」を作り、そこで試行錯誤し、完成したら本ノートに清書（merge）する。失敗しても本ノートは綺麗なまま。
-
-
-<div style="max-width:720px;margin:18px auto;text-align:center;">
-<svg viewBox="0 0 720 210" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
-<defs><marker id="ar-kosu-02-6-10b981" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#10b981"/></marker></defs>
-<text x="20" y="74" font-size="13" fill="#1e40af" text-anchor="start" font-weight="800" font-family="Consolas, DefCode, monospace">master</text>
-<text x="20" y="154" font-size="13" fill="#047857" text-anchor="start" font-weight="800" font-family="Consolas, DefCode, monospace">feature</text>
-<line x1="110" y1="70" x2="600" y2="70" stroke="#3b82f6" stroke-width="3"/>
-<path d="M270,70 L340,150 L450,150 L536,82" fill="none" stroke="#10b981" stroke-width="3" marker-end="url(#ar-kosu-02-6-10b981)"/>
-<circle cx="130" cy="70" r="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="130" y="75" font-size="13" fill="#1e40af" text-anchor="middle" font-weight="800">A</text>
-<circle cx="200" cy="70" r="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="200" y="75" font-size="13" fill="#1e40af" text-anchor="middle" font-weight="800">B</text>
-<circle cx="270" cy="70" r="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="270" y="75" font-size="13" fill="#1e40af" text-anchor="middle" font-weight="800">C</text>
-<circle cx="360" cy="150" r="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="360" y="155" font-size="13" fill="#047857" text-anchor="middle" font-weight="800">D</text>
-<circle cx="440" cy="150" r="16" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="440" y="155" font-size="13" fill="#047857" text-anchor="middle" font-weight="800">E</text>
-<circle cx="560" cy="70" r="16" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="560" y="75" font-size="13" fill="#1e40af" text-anchor="middle" font-weight="800">F</text>
-<text x="330" y="40" font-size="12" fill="#1e40af" text-anchor="middle">本流（いつでも動く状態を保つ）</text>
-<text x="400" y="186" font-size="12" fill="#047857" text-anchor="middle">枝（ここで試す。できたら合流）</text>
-<text x="620" y="76" font-size="12" fill="#475569" text-anchor="start">← 合流（merge）</text>
-</svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図2-4: ブランチ（枝）。master はいつでも動く状態に保ち、feature で試した変更を、できあがったら合流させる</div>
 </div>
 
+## 4. 作業用の枝
 
-> **なぜ？ なぜわざわざ枝を分けるのか**
-> ① 本流（`master`）を常に「動く状態」に保てる。② 複数人が同時に別々の作業をしてもぶつからない。③ 「この機能だけやっぱり無し」が枝の削除で簡単にできる。本アプリのような業務システムでは、「本番で動いている `master` を壊さないこと」が最重要なので、ブランチを切って作業するのが安全です。
+### 4.1 枝とは
 
-### 10.2 ブランチを作る・移動する
+**作業用の枝**（周りの人は「ブランチ」と呼びます）は、記録の流れを途中から分けて、本筋とは別に記録を重ねていく物です。
 
-> **▼ このコードがやること（先に日本語で）:** `help-fix` という名前の新しい枝を作り、そこへ移動します。`-c`（create）付きの `switch` は「作って移動」を一度にやります。
+<figure class="fig"><img src="assets/fig/02-3.svg" alt="作業用の枝と合流。master に記録 1 と 2 がある。2 から作業用の枝 toiawase を分けて、記録 3 を足す。その間 master は変わらない。最後に git merge で、master にも 3 が入る"><figcaption><b>図 2-3</b>枝を分けて記録し、終わったら合流させる</figcaption></figure>
 
-```bash
-# -c=create。help-fix という枝を作って移動
-git switch -c help-fix
+- 枝の上で何を記録しても、`master` は変わりません。だから、本番の流れを汚さずに、安心して直せます。
+- 直し終わって確かめたら、枝の記録を `master` に取り込みます。これを **合流**（周りの人は「マージ」と呼びます）と言います。
+- 使い終わった枝は、消します。
+
+### 4.2 枝を作って移る ― `git switch -c`
+
+今ある枝は、`git branch` で見ます。
+
+```powershell
+git branch
 ```
 
-<!-- first-use -->
+```text
+* master
+```
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git switch`**（Git）: ブランチを切り替えます。`git switch master` で `master` へ移ります。
-> - **`git switch -c`**（Git）: 新しいブランチを作って、そこへ切り替えます（`-c` は create＝作る）。`git switch -c help-fix`。
+`*` が付いているのが、今いる枝です。新しい枝 `toiawase` を作って、そこに移ります。
 
-<!-- /first-use -->
+```powershell
+git switch -c toiawase
+git branch
+```
 
-> **▼ こう表示されれば成功:**
-> ```
-> Switched to a new branch 'help-fix'
-> ```
-> 「新しいブランチ help-fix に切り替えました」。これ以降の編集・コミットは、`master` ではなく `help-fix` 上に積まれます。`master` は無傷のままです。
+```text
+Switched to a new branch 'toiawase'
+  master
+* toiawase
+```
 
-> **用語: `switch` と `checkout`**
-> 昔は `git checkout -b 名前` でブランチを作って移動していました。今は役割を分かりやすくした `git switch`（ブランチ移動専用）が推奨です。どちらも動きますが、本章では新しい `switch` を使います。
+`Switched to a new branch` は「新しい枝に移った」です。`-c` は「作ってから移る」という印です。
 
-ブランチ名の付け方の例（本アプリ向け）:
+<div class="box tip" markdown="1">
 
-| 作業内容 | おすすめのブランチ名 |
-|---|---|
-| ヘルプ画面の文言修正 | `help-text-fix` |
-| 工数合計機能の追加 | `add-kosu-total` |
-| 休憩バグの修正 | `fix-break-bug` |
+**枝の名前の付け方**
 
-### 10.3 ブランチ間を行き来する
+- 半角の英小文字・数字・`-`・`/` を使います（空白と日本語は避けます）。
+- 何のための枝かが分かる名前にします。このアプリでは、15 巻の番号を入れると分かりやすいです（例: `fix/b16`）。
 
-> **▼ このコードがやること（先に日本語で）:** 既存のブランチへ移動します（`-c` なしの `switch`）。`master` に戻りたいときに使います。
+</div>
 
-```bash
-# master に戻る
+### 4.3 枝で記録する
+
+`menu.txt` の最後に `問い合わせMENU` の行を足して保存し、記録します。
+
+```powershell
+git add menu.txt
+git commit -m "問い合わせMENU を足す"
+git log --oneline
+```
+
+```text
+[toiawase a09482e] 問い合わせMENU を足す
+ 1 file changed, 1 insertion(+)
+a09482e (HEAD -> toiawase) 問い合わせMENU を足す
+7967a99 (master) 班員MENU を足す
+13bffb8 メインメニューの一覧を作る
+```
+
+`toiawase` の先頭は新しい記録 `a09482e` に進みましたが、`master` は `7967a99` のままです。
+
+### 4.4 枝を行き来する ― `git switch`
+
+`master` に戻ります。
+
+```powershell
 git switch master
-# help-fix に移動
-git switch help-fix
+git log --oneline
 ```
 
-> **▼ こう表示されます:**
-> ```
-> Switched to branch 'master'
-> ```
-
-> ⚠️ **ブランチを移動すると、作業ツリーのファイルの中身も切り替わります。** `help-fix` で編集した内容は `master` に移ると見えなくなり（消えたわけではない）、`help-fix` に戻ると再び現れます。「ファイルが消えた！」と慌てないこと。今どの枝にいるかは `git status` か `git branch` で確認できます。
-
----
-
-## 11. merge（マージ）― 枝を合流させる
-
-枝で完成した作業を本流（`master`）に取り込むのが **merge（マージ：合流）** です。
-
-### 11.1 基本の流れ
-
-merge は「**取り込みたい側（master）に移動してから、取り込む枝（help-fix）を指定する**」のが鉄則です。
-
-> **▼ このコードがやること（先に日本語で）:** まず本流 `master` に移動し、`help-fix` の変更を `master` に合流させます。
-
-```bash
-# ① 取り込み先（本流）に移動
-git switch master
-# ② help-fix の変更を master に取り込む
-git merge help-fix
+```text
+Switched to branch 'master'
+7967a99 (HEAD -> master) 班員MENU を足す
+13bffb8 メインメニューの一覧を作る
 ```
 
-<!-- first-use -->
+このとき VS Code で `menu.txt` を見ると、`問い合わせMENU` の行が消えています。枝を移ると、**作業中のファイルが、その枝の最後の記録の形に入れ替わる** からです。消えたのではなく、`toiawase` の枝にしまわれています。`git switch toiawase` で戻れば、また出てきます。
 
-> **▶ ここで初めて出てくるコード**
->
-> - **`git merge`**（Git）: ほかのブランチの変更を、今いるブランチに取り込みます。`master` にいる時に `git merge help-fix` で、`help-fix` の変更が `master` に入ります。
+<div class="box warn" markdown="1">
 
-<!-- /first-use -->
+- 枝を移る前に、変えたファイルは **記録してから** 移ります。記録していない変更があると、移れずに止まることがあります（この巻の 11.3）。
+- VS Code で開いたままのファイルも、枝を移ると中身が入れ替わります。保存していない変更がある時は、先に保存してください。
 
-> **▼ こう表示されれば成功（Fast-forward の場合）:**
-> ```
-> Updating 3de6e62..a1b2c3d
-> Fast-forward
->  frontend/src/MainPage/Help.tsx | 8 ++++----
->  1 file changed, 4 insertions(+), 4 deletions(-)
-> ```
+</div>
 
-> **用語: Fast-forward（ファストフォワード：早送り）マージ**
-> `master` が枝分かれ後に一切変わっていなかった場合、Git は「枝の先まで `master` のしおりを早送りするだけ」で済ませます。これが Fast-forward。最もシンプルで安全な merge です。
+### 4.5 手元で合流する ― `git merge`
 
-### 11.2 マージコミットができる場合
+`master` にいる状態で、`toiawase` の記録を取り込みます。
 
-`master` 側も、枝を切った後に別の変更が進んでいた場合は、Git が両方を織り交ぜた「**マージコミット**」を自動で作ります。
-
-> **▼ こう表示されます:**
-> ```
-> Merge made by the 'ort' strategy.
->  frontend/src/MainPage/Help.tsx | 6 +++---
->  1 file changed, 3 insertions(+), 3 deletions(-)
-> ```
-> `Merge made by the 'ort' strategy` は「ort という方式で自動合流しました」の意味。**両方の変更が別々の場所なら、Git が自動でうまく混ぜてくれます。** 同じ場所を両方がいじっていると、次の§12「コンフリクト」になります。
-
-### 11.3 終わった枝を片付ける
-
-> **▼ このコードがやること（先に日本語で）:** master に取り込み終えた `help-fix` 枝を削除します。`-d`（delete）は「ちゃんと merge 済みなら消す」安全版です。
-
-```bash
-# -d=delete。merge済みの枝を安全に削除
-git branch -d help-fix
+```powershell
+git merge toiawase
 ```
 
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git branch -d`**（Git）: ブランチを消します。取り込み（マージ）が済んでいないブランチは、消さずに止まって教えてくれます。
-
-<!-- /first-use -->
-
-> ⚠️ `-d`（小文字）は「merge 済みでないと消さない」安全装置付き。`-D`（大文字）は「未マージでも強制削除」で、未保存の作業が消えます。基本は **小文字の `-d`** を使ってください。
-
----
-
-## 12. コンフリクト（衝突）の解決
-
-> **コンフリクト（conflict：衝突）とは？**
-> 2つのブランチ（または自分と他人）が **同じファイルの同じ行** を別々に書き換えたまま合流しようとして、Git が「どっちを正解にすればいいか分からない」と判断保留すること。Git は勝手に決めず、**人間に判断を委ねます**。
-
-初心者はコンフリクトを怖がりますが、**正体さえ知れば必ず手で直せます**。ここで実際の画面を1行ずつ追います。
-
-### 12.1 コンフリクトが起きた瞬間
-
-`git merge` や `git pull` のときに、こう出ます。
-
-> **▼ こう表示されたらコンフリクト発生:**
-> ```
-> Auto-merging frontend/src/MainPage/Help.tsx
-> CONFLICT (content): Merge conflict in frontend/src/MainPage/Help.tsx
-> Automatic merge failed; fix conflicts and then commit the result.
-> ```
-> - `CONFLICT (content): Merge conflict in ...Help.tsx` … `Help.tsx` の中身で衝突したよ。
-> - `Automatic merge failed; fix conflicts and then commit the result.` … 自動合流は失敗。**コンフリクトを直して、結果をコミットしてね。**
-
-### 12.2 どのファイルが衝突したか確認
-
-> **▼ このコードがやること（先に日本語で）:** 衝突して未解決のファイル一覧を確認します。
-
-```bash
-# 「both modified:」がコンフリクト中のファイル
-git status
+```text
+Updating 7967a99..a09482e
+Fast-forward
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
 ```
 
-> **▼ こう表示されます:**
-> ```
-> Unmerged paths:
->   (use "git add <file>..." to mark resolution)
->         both modified:   frontend/src/MainPage/Help.tsx
-> ```
-> `both modified:`（両方が変更した）が、コンフリクト中のファイルです。
+`Fast-forward` は「`master` の先頭を、`toiawase` の先頭まで進めるだけで済んだ」という意味です。`master` が分かれた所から進んでいなかったので、新しい記録を作らずに合流できました。
 
-### 12.3 衝突マーカーを読む（ここが核心）
-
-衝突したファイルを開くと、Git が次のような **目印（マーカー）** を埋め込んでいます。これは実際にファイルの中に書き込まれます。
-
-> **▼ コンフリクト中の Help.tsx の中身（※形式を示すための説明用の例）:**
-> ```
-> <h2>ヘルプ</h2>
-> <<<<<<< HEAD
->         <p>このページでは使い方を説明します。</p>
-> =======
->         <p>工数システムの操作方法はこちらです。</p>
-> >>>>>>> help-fix
->         <ul>
-> ```
-
-1行ずつ意味を読み解きます。**ここを理解できれば、もうコンフリクトは怖くありません。**
-
-- `<<<<<<< HEAD` … ここから下が「**今いるブランチ（master側、HEAD）の主張**」の始まり。
-- `<p>このページでは使い方を説明します。</p>` … master 側が書いた内容。
-- `=======` … 境界線。ここから下が「**取り込もうとした側（help-fix）の主張**」。
-- `<p>工数システムの操作方法はこちらです。</p>` … help-fix 側が書いた内容。
-- `>>>>>>> help-fix` … help-fix 側の主張の終わり。
-
-### 12.4 手で解決する（3つの選択肢）
-
-あなたがやることは、「**マーカーを全部消して、正しい最終形だけを残す**」ことです。選択肢は3つ。
-
-**(A) master 側を採用する場合 → こう書き換える:**
-```
-<h2>ヘルプ</h2>
-        <p>このページでは使い方を説明します。</p>
-        <ul>
+```powershell
+git log --oneline
 ```
 
-**(B) help-fix 側を採用する場合 → こう書き換える:**
-```
-<h2>ヘルプ</h2>
-        <p>工数システムの操作方法はこちらです。</p>
-        <ul>
-```
-
-**(C) 両方を活かして自分で書き直す場合 → こう書き換える:**
-```
-<h2>ヘルプ</h2>
-        <p>工数システムの操作方法（使い方）はこちらです。</p>
-        <ul>
+```text
+a09482e (HEAD -> master, toiawase) 問い合わせMENU を足す
+7967a99 班員MENU を足す
+13bffb8 メインメニューの一覧を作る
 ```
 
-> ⚠️ **`<<<<<<<`, `=======`, `>>>>>>>` の3種類のマーカー行は、1つ残らず削除してください。** これらが1文字でも残っていると、コードが文法エラーになり、画面が真っ白になります。解決後に `git diff` で「マーカーが残っていないか」を必ず目視確認しましょう。
+<div class="box warn" markdown="1">
 
-> **VS Code を使うと楽:** VS Code はコンフリクト箇所に「Accept Current Change（master側を採用）」「Accept Incoming Change（help-fix側を採用）」「Accept Both Changes（両方）」というボタンを表示します。クリックするだけでマーカーごと処理してくれます。初心者にはこちらを強くおすすめします。
+これは手元の練習です。**アプリの保管庫では、手元の `master` に合流させてから送ることはしません**。それは `master` に直接送るのと同じで、そのまま本番に出るからです。アプリでは、合流は GitHub の取り込みのお願いの画面でします（この巻の 6.6）。手元で `git merge` を使うのは、`master` の新しい記録を、自分の作業用の枝に取り込む時です（この巻の 7.）。
 
-### 12.5 解決を確定する
+</div>
 
-直したら、Git に「解決したよ」と教え、合流を完了します。
+### 4.6 終わった枝を消す ― `git branch -d`
 
-> **▼ このコードがやること（先に日本語で）:** 解決したファイルを `add` で「解決済み」と記録し、`commit` で合流を完了します（merge 中の commit はメッセージ省略でもOK）。
-
-```bash
-# ① 「このファイルは解決した」と記録
-git add frontend/src/MainPage/Help.tsx
-# ② Unmerged が消えたか確認
-git status
-# ③ 合流を完了（※指示があれば実行）
-git commit
+```powershell
+git branch -d toiawase
 ```
 
-> **▼ 解決後 `git status` でこう出れば成功:**
-> ```
-> All conflicts fixed but you are still merging.
->   (use "git commit" to conclude merge)
-> ```
-> 「すべての衝突は解決済み。`git commit` で merge を締めくくってね」。
-
-> **途中でやめたくなったら:** `git merge --abort` と打てば、**merge を始める前の状態に完全に巻き戻せます**。「やっぱり今は merge しない」が安全にできる脱出ボタンです。コンフリクトで混乱したら、無理せず `--abort` で一旦戻り、落ち着いてから再挑戦しましょう。
-
----
-
-## 13. プルリクエスト（Pull Request）の流れ
-
-> **プルリクエスト（Pull Request、略して PR：プルリク）とは？**
-> 「自分のブランチの変更を、本流（`master`）に取り込んでください」と GitHub 上で **お願い（リクエスト）する** しくみ。取り込む前に、他のメンバーが **レビュー（コードの確認）** できるのが最大の利点です。
-
-ローカルの `git merge` と違い、PR は「**GitHub 上で、人の目を通してから合流する**」公式の手続きです。
-
-### 13.1 PR の全体の流れ
-
-```
-① ブランチを作る（git switch -c add-kosu-total）
-② そのブランチで作業し、commit する
-③ git push origin add-kosu-total で GitHub に枝を送る
-④ GitHub の画面で「Pull Request」を作成（add-kosu-total → master）
-⑤ レビュアーが変更を確認し、コメント・承認（Approve）
-⑥ 「Merge」ボタンで master に合流
-⑦ 枝を削除（GitHub の Delete branch ボタン）
-⑧ 手元で git switch master && git pull で最新に追いつく
+```text
+Deleted branch toiawase (was a09482e).
 ```
 
-> ⚠️ ③ の `push` は **指示があるまで実行しない** 運用です。PR は「複数人で安全に合流する」ための仕組みなので、運用方針を引き継ぎ担当者に確認してから使います。
+`-d` は、もう合流させた枝だけを消します。合流させていない枝を消そうとすると、止まって知らせてくれます。記録は `master` に入っているので、枝を消しても記録は消えません。
 
-### 13.2 PR 画面で見る要素
+## 5. GitHub とやり取りする
 
-GitHub の PR 画面には次の情報が並びます。
+### 5.1 練習用の「GitHub の代わり」を作る
 
-| 要素 | 意味 |
+本物の GitHub に送る練習はしません。代わりに、パソコンの中に「送り先だけの保管庫」を作り、それを GitHub に見立てます。送る・取ってくるの命令と出る文は、本物の GitHub とほとんど同じです。
+
+<div class="steps" markdown="1">
+
+<div class="step" markdown="1">
+
+**ドキュメントのフォルダに、GitHub の代わりの保管庫を作ります。**
+
+```powershell
+cd "$HOME\Documents"
+git init --bare github-no-kawari\renshu.git
+```
+
+`--bare` は「作業中のファイルを持たない、預かるだけの保管庫」という印です。GitHub の上の保管庫も、この形です。
+
+</div>
+
+<div class="step" markdown="1">
+
+**練習用の保管庫に戻り、送り先として登録します。**
+
+```powershell
+cd renshu
+git remote add origin "$HOME\Documents\github-no-kawari\renshu.git"
+git remote -v
+```
+
+</div>
+
+</div>
+
+```text
+origin  C:\Users\yamada\Documents\github-no-kawari\renshu.git (fetch)
+origin  C:\Users\yamada\Documents\github-no-kawari\renshu.git (push)
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
 |---|---|
-| タイトル | 何の変更か（例: `工数合計機能を追加`） |
-| Description（説明） | なぜ・どう変えたか・確認方法 |
-| Commits タブ | 含まれるコミット一覧 |
-| Files changed タブ | 変更されたファイルの diff（§5の表示と同じ） |
-| Conversation | レビューコメントのやり取り |
-| Approve / Request changes | 承認 / 修正依頼 |
-| Merge ボタン | 押すと master に合流 |
+| `git remote add origin 住所` | 送り先・取ってくる先を、`origin` という名前で登録する |
+| `git remote -v` | 登録した送り先を見る。`(fetch)` は取ってくる先、`(push)` は送り先 |
 
-> **なぜ？ なぜローカル merge ではなく PR を使うのか**
-> ① 第三者の目で **バグや危険なコード** を合流前に発見できる。② 「なぜこの変更をしたか」の議論が GitHub に記録として残る。③ master への直接の変更を防ぎ、本番システムの安全を守る。本アプリのような業務システムでは、この「合流前レビュー」が品質の生命線です。
+</div>
 
-### 13.3 PR の説明文の書き方（テンプレート例）
+アプリの保管庫は、GitHub から写しを作っているので、`origin` に GitHub の住所（1.4）が最初から登録されています。自分で `git remote add` を打つことはありません。
 
-> **▼ PR 説明文のテンプレート（※説明用の例。本アプリ向けに調整可）:**
-> ```
-> ## 何を変えたか
-> 工数一覧に「合計」行を追加した。
->
-> ## なぜ変えたか
-> 利用者から「1日の合計をいちいち電卓で足している」との要望があったため。
->
-> ## 確認方法
-> 1. 工数ページを開く
-> 2. 一覧最下部に「合計」が表示されることを確認
-> 3. 値が各行の手計算と一致することを確認
-> ```
-> 本アプリのコミット `e414b68 工数合計追加` のような変更を PR にするなら、この粒度で書くと、レビュアーが確認しやすくなります。
+### 5.2 送る ― `git push`
 
----
+手元の `master` の記録を、GitHub の代わりに送ります。
 
-## 14. .gitignore ― 追跡しないファイルの指定
+```powershell
+git push -u origin master
+```
 
-> **`.gitignore`（ギット・イグノア、ignore＝無視する）とは？**
-> 「Git に **記録させたくない／追跡させたくない** ファイルやフォルダ」を列挙する設定ファイル。ここに書いたものは、`git status` にも出てこなくなり、`git add .` でも巻き込まれません。
+```text
+Enumerating objects: 9, done.
+Counting objects: 100% (9/9), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (4/4), done.
+Writing objects: 100% (9/9), 860 bytes | 860.00 KiB/s, done.
+Total 9 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To C:\Users\yamada\Documents\github-no-kawari\renshu.git
+ * [new branch]      master -> master
+branch 'master' set up to track 'origin/master'.
+```
 
-### 14.1 なぜ無視が必要なのか
+<div class="explain" markdown="1">
 
-世の中のファイルには「Git で管理すべきもの」と「すべきでないもの」があります。
-
-| 管理すべき | 管理すべきでない（無視する） |
+| 書いてあること・出た文 | 意味（ふつうの言葉で） |
 |---|---|
-| 自分で書いたソースコード（`.tsx`/`.py`） | 自動生成される `node_modules/`（巨大） |
-| 設定の **ひな形** | **秘密情報** を含む `.env` |
-| ドキュメント（`.md`） | ビルド成果物・キャッシュ（`__pycache__/`） |
+| `git push -u origin master` | 手元の `master` を、`origin` に送る |
+| `-u` | 「この枝の送り先は `origin` の同じ名前の枝」と覚えさせる。初めて送る時だけ付ける。次からは `git push` だけで送れる |
+| `Enumerating objects` から `Total` まで | 送る物を数えて、まとめて、送った様子。数字は送る物で変わる |
+| `* [new branch]      master -> master` | 送り先に、新しく `master` の枝ができた |
+| `set up to track 'origin/master'` | この枝と、送り先の `master` を結び付けた |
 
-### 14.2 本アプリのルート `.gitignore` を1行ずつ読む
+</div>
 
-これは本アプリに実在するファイル `/.gitignore` の **全文** です。1行ずつ意味を解説します。
+この練習では、ここで初めて送ったので、`master` を送っています。**アプリの保管庫では、`master` を送ることはしません**。送るのは、自分の作業用の枝だけです（この巻の 6.4）。
 
-> **▼ このファイルがやること（先に日本語で）:** 秘密情報ファイル `.env`、Python の自動生成キャッシュ、エディタ設定、巨大な依存フォルダ `node_modules` を、Git の追跡対象から外します。
+<div class="box memo" markdown="1">
 
-```gitignore
-.env                    # ① 秘密情報（DBパスワード等）を含む環境設定ファイル。絶対に追跡しない
-**/__pycache__/         # ② Pythonが自動生成するキャッシュフォルダ（全階層）。中身は再生成される
-*.py[cod]               # ③ コンパイル済みPython（.pyc/.pyo/.pyd）。自動生成物なので不要
-*$py.class              # ④ Jython等が作る .class ファイル。自動生成物
-.vscode/                # ⑤ VS Codeの個人設定フォルダ。人によって違うので共有しない
-.claude                 # ⑥ Claude（AI支援ツール）の設定。個人環境用
+本物の GitHub に送る時は、次のことが違います（この巻を書く時には、本物の GitHub への送り受けは試していません）。
 
-node_modules/           # ⑦ npmが入れる大量の依存ライブラリ。巨大すぎ＆再生成可能
-frontend/node_modules/  # ⑧ frontend配下の依存ライブラリも同様に無視
+- 初めて送る時・写しを作る時に、GitHub へのログインを求める窓が出ることがあります（この巻の 5.5）。
+- 出る文に、`remote:` で始まる行が足されることがあります。
+
+</div>
+
+### 5.3 写しを作る ― `git clone`
+
+もう 1 人の人（佐藤さん）が、GitHub の代わりから写しを作った、という練習をします。
+
+```powershell
+cd "$HOME\Documents"
+git clone "$HOME\Documents\github-no-kawari\renshu.git" renshu-sato
 ```
 
-各行の補足:
-
-- ① **`.env`（ドットイーエヌブイ）** … 環境変数（environment variables）を書くファイル。`CLAUDE.md` にあるとおり、本アプリの `.env` には `SECRET_KEY`・`DB_PASSWORD`（データベースのパスワード）・`DB_HOST` などの **絶対に外に出してはいけない秘密** が入っています。詳細は§14.4。
-- ② **`**/__pycache__/`** … `**` は「どの階層でも」を意味するワイルドカード。Python が高速化のために自動生成するキャッシュ。消えても自動で再生成されるので記録不要。
-- ③ **`*.py[cod]`** … `*` は「任意の文字列」、`[cod]` は「c か o か d のどれか1文字」。つまり `.pyc`・`.pyo`・`.pyd` をまとめて指定。すべて自動生成物。
-- ⑤ **`.vscode/`** … エディタの個人設定。人によって好みが違うので共有しない（共有すると他人の設定を上書きして喧嘩になる）。
-- ⑦⑧ **`node_modules/`** … `npm install` で入る何万ファイルもの依存ライブラリ。`package.json` さえあれば誰でも再生成できるので、Git には入れない（入れるとリポジトリが数百MBに膨れる）。
-
-### 14.3 本アプリの frontend `.gitignore` も読む
-
-本アプリには `frontend/.gitignore` もあります。フロント専用の無視設定です。これも実在ファイルの全文です。
-
-> **▼ このファイルがやること（先に日本語で）:** フロント専用に、依存フォルダ・テスト結果・OSやログの一時ファイル・本番用の環境設定を無視します。
-
-```gitignore
-# dependencies          # （コメント）依存ライブラリの見出し
-/node_modules           # ① このフォルダ直下の node_modules を無視
-# testing               # （コメント）テスト関連の見出し
-/coverage               # ② テストのカバレッジ結果（自動生成）
-
-# misc                  # （コメント）その他
-.DS_Store               # ③ macOSが勝手に作る隠しファイル
-npm-debug.log*          # ④ npmのデバッグログ（エラー時に出る）
-yarn-debug.log*         # ⑤ yarnのデバッグログ
-yarn-error.log*         # ⑥ yarnのエラーログ
-
-.env.production         # ⑦ 本番用の環境設定（秘密を含みうる）。無視
-
-# npm install           # （コメント）メモ。動作に影響なし
-# npm run build         # （コメント）メモ
+```text
+Cloning into 'renshu-sato'...
+done.
 ```
 
-- `#` で始まる行は **コメント**（人間向けの注釈。Git は無視）。
-- ⑦ `.env.production` … 本番（production）用の環境設定。秘密情報を含むため無視します。`git status`（章冒頭）で `M frontend/.env.production` のように出ることがありますが、これは過去に一度追跡対象になっていた経緯がある特殊ケースです。原則として `.env` 系は追跡しないのが鉄則です（§14.5の「すでに追跡してしまった場合」を参照）。
+`renshu-sato` フォルダに、記録ごと全部が写されました。佐藤さんの名前は、この保管庫の中だけで決めます（`--global` を付けないと、その保管庫だけの決まりになります）。
 
-### 14.4 ⚠️ 最重要警告：`.env` を絶対に commit しない
-
-> ⚠️⚠️⚠️ **これは本章で最も重要な安全ルールです。** `.env` には **データベースのパスワード**・`SECRET_KEY`（Django がセッションや暗号に使う秘密の鍵）が書かれています。これを GitHub に push してしまうと、**世界中の誰でもパスワードを読めてしまい**、データベースが乗っ取られたり、データが盗まれたりします。
-
-> **なぜ？ 一度 push した秘密は「消しても手遅れ」**
-> GitHub は履歴をすべて残します。後から `.env` を削除してコミットしても、「過去のコミットを遡れば中身が見える」状態が残ります。さらに、誰かが既に clone（複製）していたら回収不能です。だから **「最初から1度も push しない」** ことだけが唯一の防御です。`.gitignore` に `.env` が入っているのは、この事故を物理的に防ぐためです。
-
-> **もし誤って `.env` を add してしまったら:**
-> ```bash
-> git restore --staged .env   # ステージングから降ろす（中身は無傷。§6.3）
-> git status                  # .env が緑から消えたか確認
-> ```
-> そして **絶対に commit/push せず**、引き継ぎ担当者に即報告してください。
-
-### 14.5 すでに追跡してしまったファイルを無視に変える
-
-`.gitignore` に書いても、**既に Git が追跡を始めてしまったファイル** には効きません。追跡を止めるには:
-
-> **▼ このコードがやること（先に日本語で）:** ファイルを「Git の追跡対象から外す」が、手元のファイル自体は消さない（`--cached`）。これで `.gitignore` が効くようになります。
-
-```bash
-# 追跡だけ外す。手元の .env ファイルは残る
-git rm --cached .env
+```powershell
+cd renshu-sato
+git config user.name "佐藤 花子"
+git config user.email "hanako.sato@example.com"
+git log --oneline
 ```
 
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git rm`**（Git）: ファイルを、Git の記録から外すコマンド。`git rm --cached .env` は、ファイルそのものは残したまま、記録からだけ外します（間違えて記録した秘密のファイルを外す時に使います）。
-> - **`git rm --cached`**（Git）: `git rm --cached .env` は、ファイルは消さずに、Git の管理からだけ外します。うっかり入れてしまった秘密のファイルを、次のコミットから外す時に使います。
-
-<!-- /first-use -->
-
-> ⚠️ `--cached` を **付け忘れる** と、手元の `.env` ファイル **自体が削除** されます。必ず `--cached` を付けてください。これも commit を伴うので、本運用では実行前に指示を仰ぎましょう。
-
----
-
-## 15. トークン認証 ― GitHub への安全なログイン
-
-`git push` や、プライベートリポジトリの `git pull` をすると、GitHub は「本当にあなたですか？」と認証を求めます。
-
-### 15.1 なぜパスワードではなくトークンなのか
-
-> **重要:** GitHub は **2021年以降、HTTPS でのパスワード認証を廃止** しました。`git push` のときにパスワードを入れても通りません。代わりに **トークン** を使います。
-
-> **トークン（token：意味は「引換券・合言葉」）とは？**
-> パスワードの代わりに使う、ランダムな長い文字列。正式には **Personal Access Token（パーソナル・アクセス・トークン、略して PAT）**。「この合言葉を持っている人＝本人」とみなして GitHub が認証します。
-
-> **なぜ？ なぜトークンの方が安全なのか**
-> ① パスワードと違い **権限を細かく絞れる**（「読み取りだけ」「このリポジトリだけ」等）。② **有効期限を設定でき**、漏れても期限切れで無効になる。③ 漏れたら **そのトークンだけ即無効化** でき、パスワード（他サービスでも使い回しがち）を変える必要がない。
-
-### 15.2 トークンの作り方（手順）
-
-GitHub の Web 画面で作ります。
-
-1. GitHub にログインします。
-2. 右上のアイコン → **Settings**（設定）を開きます。
-3. 左のメニューのいちばん下 → **Developer settings** を開きます。
-4. **Personal access tokens** → **Tokens (classic)** → **Generate new token** を選びます。
-5. **Note**（メモの名前）に、例えば「kosu-react 用」と入れます。
-6. **Expiration**（有効期限）を選びます（例: 90 days）。
-7. **Select scopes**（権限）で、`repo` にチェックを入れます（リポジトリの操作に必要です）。
-8. **Generate token** ボタンを押します。
-9. 表示された `ghp_xxxxxxxx...` を、**必ずその場でコピー**します（この画面を閉じると、二度と見られません）。
-
-> ⚠️ **トークンは生成直後の一度しか表示されません。** 必ずその場でコピーし、パスワード管理ソフトなど安全な場所に保管してください。万一控え忘れたら、作り直す（古いものは削除）だけなので慌てなくて大丈夫です。
-
-### 15.3 トークンの使い方
-
-`git push` 時にユーザー名とパスワードを聞かれたら:
-
-```
-Username: あなたのGitHubユーザー名
-Password: ここに「トークン」を貼り付ける（パスワードではない！）
+```text
+a09482e (HEAD -> master, origin/master, origin/HEAD) 問い合わせMENU を足す
+7967a99 班員MENU を足す
+13bffb8 メインメニューの一覧を作る
 ```
 
-> **覚え方:** Password の欄に入れるのは **トークン** です。本物の GitHub ログインパスワードを入れても通りません。
+`origin/master` は「最後に取ってきた時の、送り先の `master` の先頭」という印です。
 
-### 15.4 毎回聞かれないようにする（資格情報の保存）
+<div class="box memo" markdown="1">
 
-Windows では、一度入れたトークンを OS が安全に覚えてくれる設定があります。
+アプリの保管庫の写しを作る手順（フォルダの置き方・住所）は、01 巻にあります。本物の GitHub から写す時は、`Cloning into …` の後に、受け取った量を表す行が何行か出ます。
 
-> **▼ このコードがやること（先に日本語で）:** Git に「認証情報を Windows の資格情報マネージャーに保存して」と設定し、次回から自動でトークンを使わせます。
+</div>
 
-```bash
-# Windowsの資格情報マネージャーに保存
-git config --global credential.helper manager
+### 5.4 取ってくる ― `git pull`
+
+ほかの人が送った記録は、`git pull` で取ってきます。何も新しい物が無い時は、こう出ます。
+
+```text
+Already up to date.
 ```
 
-> **用語: `--global`（グローバル）**
-> 「このPC全体の設定として」の意味。`--global` なしだと「このリポジトリだけ」の設定になります。認証ヘルパーは全リポジトリ共通でよいので `--global` を付けます。
+新しい記録があった時の出る文は、この巻の 6.6 で見ます。
 
-> ⚠️ **トークンが漏れたら即無効化。** GitHub の Settings → トークン一覧から、該当トークンの「Delete（削除）」を押せば、そのトークンは即座に使えなくなります。漏洩が疑われたら迷わず削除→新規作成してください。
+<div class="box memo" markdown="1">
 
----
+`git fetch` という命令もあります。これは、送り先の新しい記録を取ってくるだけで、自分の枝には混ぜません。`git pull` は、取ってきて、今の枝に合流させるところまで、まとめてします。この巻では `git pull` だけを使います。
 
-## 16. 復旧コマンドと「やってしまった」対処集
+</div>
 
-Git の最大の安心は「**たいていの失敗は元に戻せる**」ことです。ここでは「やってしまった！」を救う復旧コマンドを、危険度順に整理します。
+### 5.5 GitHub の保管庫に入れてもらう・ログインする
 
-### 16.1 編集を捨てて、最後のコミットの状態に戻す（restore）
+本物の GitHub の保管庫で作業するには、次のことが要ります。どれも、この巻を書く時には試していません。
 
-> **▼ このコードがやること（先に日本語で）:** 指定ファイルの **作業ツリーの編集を破棄** し、最後にコミットした時点の中身に戻します。「さっきの編集、なかったことにしたい」とき。
+- **GitHub のアカウント:** ブラウザで GitHub を開いて作ります。会社で決まったアカウントの作り方があれば、それに従います。
+- **保管庫に入れてもらう:** 送る・取り込みのお願いを出すには、前任者（または保管庫を管理している人）に、自分のアカウントを保管庫に足してもらいます。GitHub から知らせのメールが届いたら、受け入れます。
+- **パソコンからのログイン:** Windows 用の Git には、GitHub へのログインを預かる道具が入っています（この巻を書いたパソコンの Git の決まりでは `credential.helper=manager`）。初めて写しを作る時や送る時に、ブラウザなどでログインする窓が出ることがあります。一度ログインすると、Windows が覚えておきます。
 
-```bash
-# このファイルの編集を捨てて元に戻す
-git restore frontend/src/MainPage/Help.tsx
-```
+GitHub の画面の見た目や、窓に出る文字は、変わることがあります。分からない時は、前任者と一緒に、最初の 1 回をやってみてください。
 
-> ⚠️ **これは破壊的操作です。** 捨てた編集は **基本的に戻りません**（まだコミットしていない変更なので、Git も覚えていない）。実行前に「本当に捨てていいか」を `git diff` で確認しましょう。
+## 6. 毎日の流れ
 
-### 16.2 ステージングから降ろす（restore --staged）
+### 6.1 全体の流れ
 
-§6.3 で見たもの。`add` を取り消すだけで、中身は無傷の **安全な操作** です。
+アプリを直す時の、いつもの流れです。
 
-```bash
-# add を取り消す（中身そのまま）
-git restore --staged Help.tsx
-```
+<figure class="fig"><img src="assets/fig/02-4.svg" alt="毎日の流れ。手元で、1 取ってくる、2 作業用の枝を作る、3 直して確かめる、4 記録する。GitHub で、5 送る、6 取り込みのお願い、7 合流。合流すると本番に出る。次の作業は 1 から"><figcaption><b>図 2-4</b>毎日の流れ。7 の合流で本番に出る</figcaption></figure>
 
-### 16.3 直前のコミットメッセージを直す（amend）
-
-> **▼ このコードがやること（先に日本語で）:** 直前のコミットの **メッセージを書き直す**（まだ push していない場合に限る）。
-
-```bash
-# 直前コミットのメッセージを上書き
-git commit --amend -m "正しいメッセージ"
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git commit --amend`**（Git）: 直前のコミットを作り直します。`git commit --amend -m "正しいメッセージ"` でメッセージを直せます。もう `push` したコミットには使いません（GitHub 側とずれます）。
-
-<!-- /first-use -->
-
-> ⚠️ **`--amend` は「直前コミットを作り直す」操作。** すでに push したコミットに対して使うと、リモートと食い違って厄介になります。**push 前のローカルでのみ** 使ってください。本運用では commit/push を勝手にしないので、出番は限定的です。
-
-### 16.4 コミットを取り消す（reset）― 危険度別
-
-`git reset`（リセット）は、コミットを巻き戻す強力なコマンドです。3つのモードがあり、危険度が違います。
-
-> **▼ このコードがやること（先に日本語で）:** 直前のコミットを取り消す。`--soft` は変更を残し、`--mixed`（既定）はステージングだけ解除し、`--hard` は **変更ごと完全に消す**。
-
-```bash
-# ① コミットだけ取消。変更はステージングに残る（安全）
-git reset --soft HEAD~1
-# ② コミット&add取消。変更は作業ツリーに残る（既定・安全）
-git reset --mixed HEAD~1
-# ③ コミットも変更も全部消す（超危険！）
-git reset --hard HEAD~1
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git reset`**（Git）: 今いるブランチの位置を、前のコミットへ戻します。`HEAD~1` は「1 つ前のコミット」です。
-> - **`git reset --soft`**（Git）: コミットだけを取り消し、変更は `add` 済みのまま残します。「コミットをやり直したい」時に使います。
-> - **`git reset --mixed`**（Git）: コミットと `add` を取り消し、変更はファイルに残します（何も付けない `git reset` と同じ）。
-> - **`git reset --hard`**（Git）: コミットも、ファイルの変更も、全部消して戻します。消した変更は元に戻せないことがあるので、使う前に必ず `git status` で確かめます。
-
-<!-- /first-use -->
-
-- `HEAD~1`（ヘッド・チルダ・いち）… 「今の位置（HEAD）の1つ前」の意味。`~2` なら2つ前。
-- ① `--soft` … コミットは消すが、編集内容はステージングに残る。「コミットの粒度をやり直したい」とき。
-- ② `--mixed` … コミットも add も取り消すが、編集は作業ツリーに残る。比較的安全。
-- ③ `--hard` … **コミットも編集も跡形もなく消える。** 取り返しがつかないことが多い。
-
-> ⚠️⚠️ **`git reset --hard` は本章で最も危険なコマンドです。** 作業ツリーの未保存の変更も、対象コミットも完全に消えます。使う前に必ず立ち止まり、可能なら引き継ぎ担当者に相談してください。初心者のうちは `--hard` は封印しておくのが安全です。
-
-### 16.5 「コミット済みなら」だいたい救える（reflog）
-
-> **救いの神 `git reflog`（レフログ）:** Git は、HEAD が動いたすべての履歴（reset も含む）を裏でこっそり記録しています。`git reflog` を打つと、「reset で消したつもりのコミット」のIDが見つかり、`git reset --hard そのID` で **復活** できることが多いです。「やらかした！」と思っても、**一度コミットしてさえいれば** 諦めるのはまだ早い。`git reflog` を思い出してください。
-
-```bash
-# HEADが動いた全履歴を表示。消したつもりのコミットIDが見つかる
-git reflog
-```
-
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`git reflog`**（Git）: `HEAD`（今いる位置）が動いた記録の一覧。`git reset --hard` で消してしまったコミットも、ここに出る番号から取り戻せることがあります。
-
-<!-- /first-use -->
-
-### 16.6 ⚠️ 本プロジェクトの運用ルール（再々掲・最重要）
-
-> ⚠️ **`commit` と `push` は、引き継ぎ担当者から明示の指示があるまで実行しないでください。**
->
-> **なぜこのルールがあるのか:**
-> 1. **push は公開・共有の行為**（§9.1）。他のメンバーや本番環境に影響が及び、取り消しが困難。
-> 2. **本アプリは業務システム**。`master` が壊れると、実際の業務（工数入力）が止まる恐れがある。
-> 3. **`.env` 等の秘密情報の誤 push**（§14.4）は、取り返しのつかない情報漏洩につながる。
-> 4. 初心者のうちは「何が安全で何が危険か」の判断が難しい。だから「見るだけ（status/diff/log）」で Git に慣れ、記録系（add/commit/push）は **指示が出てから** が安全。
->
-> **やってよいこと:** `git status` / `git diff` / `git log` / `git branch`（一覧）/ `git switch`（移動）など、**見る・移動するだけ** のコマンドは自由に練習してOK。
-> **指示を待つこと:** `git commit` / `git push` / `git reset --hard` / `git rm` など、**歴史や中身を確定・破壊する** コマンド。
-
----
-
-## 17. 1日の作業テンプレート
-
-最後に、毎日の Git の使い方を「儀式」としてテンプレ化します。これをルーティンにすれば、事故が激減します。
-
-### 17.1 朝の儀式（作業を始める前）
-
-```bash
-# ① まず本流にいることを確認
-git switch master
-# ② 手元に変なゴミが残っていないか確認（クリーンが理想）
-git status
-# ③ GitHubの最新を取り寄せる（古い状態で始めない）
-git pull origin master
-# ④ 最近の変更をざっと把握
-git log --oneline -5
-```
-
-> **なぜ朝に `pull`？** 昨日の自分や他の人の変更を取り込んでから始めることで、コンフリクト（§12）を未然に防げます。
-
-### 17.2 作業中の儀式（こまめに）
-
-```bash
-# 今どのファイルを触ったか、いつでも確認
-git status
-# 何をどう変えたか、こまめに眺める
-git diff
-```
-
-> **コツ:** 「キリのいいところで `git status` と `git diff`」を口癖に。自分が何をしているか見失わなくなります。
-
-### 17.3 帰る前の儀式（作業の区切り）
-
-```bash
-# 今日の変更を一覧で確認
-git status
-# 中身を最終確認
-git diff
-# ここから先（add/commit/push）は指示があれば実行：
-# git add <意図したファイルだけ>
-# git commit -m "わかりやすい日本語メッセージ"
-# git push origin <ブランチ>
-```
-
-> ⚠️ **add/commit/push の3行はコメントアウト（先頭に `#`）してあります。** §16.6 のルールどおり、これらは **指示が出てから** 実行します。それまでは `status` と `diff` で「今日やったこと」を自分の目で確認するところまでが日課です。
-
-### 17.4 困ったときの合言葉
-
-> **迷ったら、まず `git status`。**
-> Git は不安になったら必ず `git status` を打ちます。「今どの場所に何があるか」「次に何をすればいいか」のヒントが、必ずそこに書いてあります。本章のコマンドの9割は、`git status` を起点に組み立てられます。
-
----
-
-## 18. トラブルシューティング
-
-| 症状 | 原因 | 対処 |
+| 順 | すること | 命令・画面 |
 |---|---|---|
-| `fatal: not a git repository` | Git 管理外のフォルダにいる | `hozen-kosu-React` フォルダに移動する |
-| `git diff` で画面が固まり `(END)` が出る | ページャ表示モード | `q` キーで抜ける（故障ではない） |
-| `git commit` でVimが開いて操作不能 | `-m` を付け忘れた | `Esc` → `:q!` → `Enter` で抜ける。次回は `-m "..."` を付ける |
-| push でパスワードを入れても弾かれる | パスワード認証は廃止 | Password 欄に **トークン** を入れる（§15） |
-| `CONFLICT` が出た | 同じ行を双方が変更 | §12の手順でマーカーを消して解決。混乱したら `git merge --abort` |
-| merge 後、画面が真っ白／文法エラー | `<<<<<<<` 等のマーカーが残っている | ファイル内を検索し、3種のマーカー行を全削除 |
-| `git switch` したらファイルが消えた | 別ブランチに移動しただけ | 元のブランチに `git switch` で戻れば再表示される |
-| `.env` をうっかり add した | `git add .` で巻き込んだ | `git restore --staged .env`、commit/push せず報告（§14.4） |
-| `git reset --hard` で作業が消えた | 破壊的操作 | `git reflog` で消えたコミットIDを探し復活を試みる（§16.5） |
-| `git pull` でコンフリクト | リモートと手元が同じ行を変更 | §12の手順で解決。朝の `pull`（§17.1）で予防 |
-| `Your branch is ahead of 'origin/master' by N commits` | 手元にあるが未 push のコミット | 状態説明にすぎない。push は指示があるまで保留 |
-| 変更したのに `git status` に出ない | `.gitignore` で無視されている | §14で無視対象か確認。意図と違えば `.gitignore` を見直す |
+| 1 | `master` に戻り、GitHub の新しい記録を取ってくる | `git switch master`・`git pull` |
+| 2 | 作業用の枝を作る | `git switch -c 枝の名前` |
+| 3 | 直して、手元で動かし、自動の確かめを流す | VS Code・12 巻 |
+| 4 | 様子と中身を見て、記録する | `git status`・`git diff`・`git add`・`git commit` |
+| 5 | 作業用の枝を GitHub に送る | `git push -u origin 枝の名前` |
+| 6 | 取り込みのお願いを出し、確かめの結果を見て、見てもらう | GitHub の画面 |
+| 7 | 合流させる。**ここで本番に出る** | GitHub の画面 |
 
----
+この節では、アプリの保管庫で打つ命令と、練習用の保管庫で同じことをした時の結果を並べて見ます。
 
-## 19. 演習問題
+### 6.2 作業を始める前
 
-手を動かすと定着します。**§16.6 のルールを守り、`commit`/`push`/`reset --hard` は行わないこと。** 「見る・移動する」練習だけで十分に力が付きます。
+アプリの保管庫の写しのフォルダに移ります。フォルダは、01 巻で写しを作った所です（違う所に作った時は、読みかえてください）。
 
-1. **状態を見る:** 本アプリのフォルダで `git status` を打ち、今 `On branch master` と出ること、変更ファイルがあれば一覧されることを確認せよ。
-2. **リモートを確認:** `git remote -v` を打ち、`origin` の URL が `https://github.com/nomura-shokki/hozen-kosu-React.git` であることを確認せよ。
-3. **歴史を読む:** `git log --oneline -10` を打ち、`30d45e7 人員一覧で異動・退社を後ろに変更` などのメッセージが並ぶことを確認せよ。気になるコミットを1つ選び、`git show <ID>` でその回の変更内容を眺めよ。
-4. **差分を見る:** `Help.tsx` をエディタで1文字だけ書き換え（例: 文末に空白を足す）、`git diff` で `-`（赤）と `+`（緑）の行が出ることを確認せよ。確認したら `git restore frontend/src/MainPage/Help.tsx` で編集を捨てて元に戻せ。
-5. **ブランチを練習:** `git switch -c practice-branch` で枝を作って移動し、`git branch` で `* practice-branch` と出ることを確認。`git switch master` で戻り、`git branch -d practice-branch` で練習枝を片付けよ。
-6. **.gitignore を読む:** `/.gitignore` を開き、`.env` が無視対象であることを確認。なぜ `.env` を絶対に push してはいけないのか、§14.4 を読まずに自分の言葉で説明できるか試せ。
-7. **検索の練習:** `git log --oneline` の結果から「休憩」に関するコミット（`9156f15 休憩変更時の工数消去バグ修正`）を目で探し、そのIDで `git show` を打って、当時どこを直したか確認せよ。
+```powershell
+cd "$HOME\Documents\kosu_react\hozen-kosu-React"
+git switch master
+git pull
+git switch -c fix/b16
+```
 
----
+<div class="explain" markdown="1">
 
-## 20. この章のまとめ
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `git switch master` | 本番の流れの枝に戻る |
+| `git pull` | GitHub の `master` の新しい記録を取ってくる。**古い `master` から枝を作ると、後で食い違いやすい** |
+| `git switch -c fix/b16` | 最新の `master` から、作業用の枝を作って移る。名前は直す物に合わせる |
 
-- **バージョン管理**は「保存」の上位互換。Git は変更を **行単位** で記録し、**いつでも過去に戻せる** タイムマシン。`9156f15 休憩変更時の工数消去バグ修正` のようなメッセージが、コードの意図を後任者へ引き継ぐ。
-- **Git は手元の道具（ローカル）**、**GitHub はネットの倉庫（リモート）**。本アプリのリモートは `origin = https://github.com/nomura-shokki/hozen-kosu-React.git`、メインブランチは **`master`**。
-- Git の心臓は **3つの場所**：①作業ツリー（編集中）→ `git add` → ②ステージング（記録の下書き台）→ `git commit` → ③リポジトリ（歴史の保管庫）→ `git push` → GitHub。
-- **見るコマンド**（安全）：`git status`（今の状態）/`git diff`（`-`削除・`+`追加の差分）/`git log --oneline`（歴史一覧）。**困ったらまず `git status`。**
-- **ブランチ**で本流を壊さず並行作業し、**merge** で合流。同じ行を双方が変えると **コンフリクト**。`<<<<<<< / ======= / >>>>>>>` のマーカーを **全部消して** 正解だけ残し、`add`→`commit` で解決。混乱したら `git merge --abort`。
-- **PR（プルリクエスト）** は GitHub 上で「レビューしてから合流」する安全な手続き。業務システムの品質を守る要。
-- **`.gitignore`** で `node_modules`・`__pycache__`・そして何より **`.env`（秘密情報）** を追跡から外す。**`.env` を1度でも push したら情報漏洩。最初から push しないことだけが防御。**
-- GitHub 認証はパスワードではなく **トークン（PAT）**。Password 欄にトークンを貼る。漏れたら即無効化。
-- 失敗しても **コミット済みなら `git reflog` でだいたい救える**。ただし `git reset --hard` は破壊的、初心者は封印推奨。
-- ⚠️ **本プロジェクトの鉄則：`commit`/`push` は指示があるまで実行しない。** 見る・移動するコマンドで Git に慣れることから始める。
-- **1日の儀式**：朝 `pull` で最新化 → 作業中こまめに `status`/`diff` → 帰る前に変更を `status`/`diff` で確認（add 以降は指示待ち）。
+</div>
 
-次は、画面の骨組みと見た目を作る言語、「[03_Web基礎_HTML_CSS.md](./03_Web基礎_HTML_CSS.md)」へ進みます。
+練習用の保管庫（`renshu`）で、`kanri-menu` という枝を作った時の結果です。
+
+```text
+Already on 'master'
+Your branch is up to date with 'origin/master'.
+Already up to date.
+Switched to a new branch 'kanri-menu'
+```
+
+`Already on 'master'` は「もう `master` にいた」、`up to date` は「送り先と同じ」という意味です。
+
+### 6.3 直している間
+
+- ときどき `git status` と `git diff` で、何を変えたかを見ます。
+- 1 つの区切りごとに記録します。記録は手元にあるだけなので、何回記録しても本番には出ません。
+- 直したら、手元で画面を動かし（01 巻）、自動の確かめを流します（12 巻）。
+- 記録に入れてはいけない物（秘密の設定の `.env`・バックアップの Excel など）が `git status` に出ていないかを見ます（この巻の 9.）。
+
+### 6.4 記録して送る
+
+練習用の保管庫で、`menu.txt` の最後に `管理者MENU` を足しました。
+
+```powershell
+git status
+git add menu.txt
+git commit -m "管理者MENU を足す"
+git push -u origin kanri-menu
+```
+
+```text
+On branch kanri-menu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+[kanri-menu 3168f3f] 管理者MENU を足す
+ 1 file changed, 1 insertion(+)
+Enumerating objects: 5, done.
+Counting objects: 100% (5/5), done.
+Delta compression using up to 12 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 340 bytes | 340.00 KiB/s, done.
+Total 3 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+To C:\Users\yamada\Documents\github-no-kawari\renshu.git
+ * [new branch]      kanri-menu -> kanri-menu
+branch 'kanri-menu' set up to track 'origin/kanri-menu'.
+```
+
+`* [new branch]      kanri-menu -> kanri-menu` は「送り先に、`kanri-menu` の枝ができた」という意味です。**送ったのは作業用の枝なので、`master` は変わらず、本番にも出ません。**
+
+アプリの保管庫では、枝の名前を変えて、同じように送ります。
+
+```powershell
+git push -u origin fix/b16
+```
+
+### 6.5 取り込みのお願いを出す
+
+ここからは、ブラウザで GitHub の画面を使います。
+
+<div class="box warn" markdown="1">
+
+この節の GitHub の画面の文字（ボタンの名前など）は、この巻を書く時に、実物を見て確かめた物ではありません。GitHub の画面の見た目や文字は、変わることがあります。見つからない時は、前任者に聞いてください。
+
+</div>
+
+<div class="steps" markdown="1">
+
+1. ブラウザで、GitHub の保管庫（1.4 の住所から `.git` を除いた物）を開きます。
+2. 上の「Pull requests」を押し、「New pull request」を押します。送った直後は、保管庫の上の方に、送った枝の名前と「Compare & pull request」のボタンが出ることがあります。その時は、それを押しても同じです。
+3. 取り込む先（「base」）が `master`、取り込む物（「compare」）が自分の作業用の枝になっていることを見ます。
+4. 題と説明を書きます（下の見本）。
+5. 「Create pull request」を押します。
+
+</div>
+
+説明には、次のことを書いておくと、見る人が助かります。
+
+```text
+## 何を直したか
+B-16: 月間・年間の集計を、工数データごとの定義 Ver で数える
+
+## どう確かめたか
+- 手元で裏側の自動の確かめを流し、全部通った
+- 手元の画面で、月間の集計を開いて、数が合うことを見た
+
+## 本番に出す時の注意
+- 表の形は変えていない（migrate は要らない）
+```
+
+取り込みのお願いを出すと、自動の確かめ（`test`）が動き始めます。取り込みのお願いの画面で、次のことを見ます。
+
+- **確かめの結果:** 動いている間は黄色の丸、通ると緑のチェック、落ちると赤のバツの印が付きます。取り込みのお願いの時は `build-and-deploy` は動かず、本番には出ません。印の見方と、落ちた時の読み方は、09 巻にあります。
+- **変更の中身:** 「Files changed」を押すと、`git diff` と同じような形で、変えた所が出ます。関係ないファイル・`.env`・Excel が入っていないかを見ます。
+- **見てもらう:** 前任者など、ほかの人に見てもらいます。直してほしいと言われたら、同じ枝で直して記録し、`git push` で送り足します。取り込みのお願いの中身も、自動で新しくなり、確かめがもう一度動きます。
+
+### 6.6 合流させる
+
+確かめが緑のチェックになり、見てもらえたら、合流させます。
+
+<div class="box danger" markdown="1">
+
+**合流させた時が、本番に出る時です。** 合流させると `master` に記録が入り、自動の確かめがもう一度動いて、通ったら本番に出ます。合流させる前に、09 巻の「出す前の確かめ」をしてください。業務の少ない時間を選び、出した後は Actions の画面で最後まで見守ります（09 巻）。
+
+</div>
+
+<div class="steps" markdown="1">
+
+1. 取り込みのお願いの画面の下の方にある「Merge pull request」を押し、続けて「Confirm merge」を押します。
+2. 合流が済むと、作業用の枝を消すボタン（「Delete branch」）が出ることがあります。押して、GitHub の上の枝を消します。
+3. 手元に戻り、`master` を新しくして、手元の枝も消します（下）。
+
+</div>
+
+この練習では、GitHub の画面の代わりに、佐藤さんの写しで合流させて送りました（`--no-ff` は、GitHub の画面で合流させた時と同じように、合流の記録を必ず作る印です）。
+
+```powershell
+cd "$HOME\Documents\renshu-sato"
+git pull
+git merge --no-ff origin/kanri-menu -m "kanri-menu を合流する"
+git push
+```
+
+その後、山田さんの手元（`renshu`）で `master` に戻り、新しい記録を取ってきます。
+
+```powershell
+cd "$HOME\Documents\renshu"
+git switch master
+git pull
+```
+
+```text
+Switched to branch 'master'
+Your branch is up to date with 'origin/master'.
+remote: Enumerating objects: 1, done.
+remote: Counting objects: 100% (1/1), done.
+remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0 (from 0)
+From C:\Users\yamada\Documents\github-no-kawari\renshu
+   a09482e..b0e5597  master     -> origin/master
+Updating a09482e..b0e5597
+Fast-forward
+ menu.txt | 1 +
+ 1 file changed, 1 insertion(+)
+```
+
+<div class="explain" markdown="1">
+
+| 出た文 | 意味（ふつうの言葉で） |
+|---|---|
+| `Your branch is up to date with 'origin/master'.` | 「最後に取ってきた時の送り先と同じ」。まだ取ってきていないので、こう出る。**今の送り先と同じという意味ではない** |
+| `remote:` で始まる行 | 送り先の側で、送る物をまとめた様子 |
+| `a09482e..b0e5597  master     -> origin/master` | 送り先の `master` が、`a09482e` から `b0e5597` に進んでいた |
+| `Fast-forward` | 手元の `master` を、そこまで進めた |
+
+</div>
+
+記録の流れを、枝の形のまま見るには、`--graph` を付けます。
+
+```powershell
+git log --oneline --graph
+```
+
+```text
+*   b0e5597 (HEAD -> master, origin/master, origin/HEAD) kanri-menu を合流する
+|\
+| * 3168f3f (origin/kanri-menu, kanri-menu) 管理者MENU を足す
+|/
+* a09482e 問い合わせMENU を足す
+* 7967a99 班員MENU を足す
+* 13bffb8 メインメニューの一覧を作る
+```
+
+左の線が枝の形です。`kanri-menu` の枝で記録した `3168f3f` が、合流の記録 `b0e5597` で `master` に入ったことが分かります。最後に、手元の枝を消します。
+
+```powershell
+git branch -d kanri-menu
+```
+
+```text
+Deleted branch kanri-menu (was 3168f3f).
+```
+
+### 6.7 master に直接送らない
+
+<div class="box point" markdown="1">
+
+- 手元の `master` では、記録しません。`master` にいる時は、`git pull` で GitHub と同じにするだけにします。
+- 手元の `master` から `git push` しません。送るのは、いつも作業用の枝です。
+- 前の版に戻す時も、取り込みのお願いを通します（この巻の 8.5）。
+
+</div>
+
+<div class="box memo" markdown="1">
+
+**前任者に確かめること**
+
+- GitHub の保管庫に、`master` へ直接送れないようにする決まりがあるか（09 巻にも同じ問いがあります）
+- 取り込みのお願いを、だれに見てもらい、だれが合流させるか
+- 保管庫の公開の範囲（だれが見られるか）
+
+</div>
+
+## 7. 食い違いを直す
+
+### 7.1 食い違いが起きるわけ
+
+2 人が **同じファイルの同じ行** を、別々の枝で別々に直して合流させると、Git はどちらを残せばよいか決められません。これを **食い違い**（周りの人は「コンフリクト」と呼びます）と言います。
+
+違う行を直した時や、違うファイルを直した時は、Git が自動でまとめてくれます。食い違いは、こわれたわけではありません。「どちらにするか、人が決めてください」という知らせです。
+
+### 7.2 起こしてみる
+
+練習用の保管庫で、わざと食い違いを起こします。
+
+<div class="steps" markdown="1">
+
+<div class="step" markdown="1">
+
+**山田さん（`renshu`）が、作業用の枝で 2 行目を直して記録します。** `menu.txt` の 2 行目を `人員MENU（管理者だけ）` に書き換えて保存してから、打ちます。
+
+```powershell
+git switch -c jinin-setsumei
+git add menu.txt
+git commit -m "人員MENU に、使える人を書く"
+```
+
+</div>
+
+<div class="step" markdown="1">
+
+**その間に、佐藤さん（`renshu-sato`）が、同じ 2 行目を別の文に直して、`master` に入れます。** 取り込みのお願いが先に合流した時と同じ様子を、佐藤さんの写しで作ります。`git pull` の後に、`menu.txt` の 2 行目を `人員MENU（権限が要る）` に書き換えて保存してから、残りを打ちます。
+
+```powershell
+cd "$HOME\Documents\renshu-sato"
+git pull
+git add menu.txt
+git commit -m "人員MENU に、要る権限を書く"
+git push
+```
+
+</div>
+
+<div class="step" markdown="1">
+
+**山田さんが、新しい `master` を自分の枝に取り込みます。** 6.2 と同じように、`master` に戻って取ってきてから、自分の枝に戻って合流させます。
+
+```powershell
+cd "$HOME\Documents\renshu"
+git switch master
+git pull
+git switch jinin-setsumei
+git merge master
+```
+
+</div>
+
+</div>
+
+最後の `git merge master` で、こう出ました。
+
+```text
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+「`menu.txt` を自動でまとめようとしたが、食い違いがあった。直してから記録してください」という意味です。`git status` も見てみます。
+
+```text
+On branch jinin-setsumei
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+        both modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+`both modified` は「両方の側で変えられた」ファイルです。ここに出たファイルを、1 つずつ直します。
+
+### 7.3 印を読む
+
+VS Code で `menu.txt` を開くと、Git が書き込んだ印が入っています。
+
+```text
+工数MENU
+<<<<<<< HEAD
+人員MENU（管理者だけ）
+=======
+人員MENU（権限が要る）
+>>>>>>> master
+班員MENU
+問い合わせMENU
+管理者MENU
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `<<<<<<< HEAD` から `=======` まで | 今いる枝（`jinin-setsumei`。自分の直し）の形 |
+| `=======` から `>>>>>>> master` まで | 取り込もうとした側（`master`。佐藤さんの直し）の形 |
+| 印の外の行 | 食い違っていない行。そのまま |
+
+</div>
+
+VS Code では、印の上に「現在の変更を取り込む」「入力側の変更を取り込む」「両方の変更を取り込む」のような文字が出て、押すとその形になります（VS Code の版によって、見た目は変わります）。「現在」が自分の枝、「入力側」が取り込もうとした側です。
+
+### 7.4 いったん取りやめる ― `git merge --abort`
+
+食い違いの直し方が分からない時は、合流そのものを取りやめて、合流する前に戻せます。ここで一度、試してみます。
+
+```powershell
+git merge --abort
+git status
+```
+
+```text
+On branch jinin-setsumei
+nothing to commit, working tree clean
+```
+
+合流する前の、自分の枝の形に戻りました。`menu.txt` の印も消えています。もう一度 `git merge master` を打つと、同じ食い違いが出ます。
+
+```text
+Auto-merging menu.txt
+CONFLICT (content): Merge conflict in menu.txt
+Automatic merge failed; fix conflicts and then commit the result.
+```
+
+次は、これを直します。
+
+### 7.5 直して記録する
+
+どちらにするか、または両方を合わせるかを、**中身を見て決めます**。分からない時は、相手の人に聞きます。ここでは両方を合わせて、2 行目を `人員MENU（管理者だけ。権限が要る）` にし、`<<<<<<<`・`=======`・`>>>>>>>` の印の行を全部消して、保存しました。
+
+```text
+工数MENU
+人員MENU（管理者だけ。権限が要る）
+班員MENU
+問い合わせMENU
+管理者MENU
+```
+
+直したファイルを選び、様子を見ます。
+
+```powershell
+git add menu.txt
+git status
+```
+
+```text
+On branch jinin-setsumei
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+Changes to be committed:
+        modified:   menu.txt
+
+```
+
+「食い違いは全部直ったが、まだ合流の途中」です。記録して、合流を終えます。`--no-edit` は「説明の文は、Git が用意した物のままでよい」という印です。
+
+```powershell
+git commit --no-edit
+git log --oneline --graph -5
+```
+
+```text
+[jinin-setsumei c6844a2] Merge branch 'master' into jinin-setsumei
+*   c6844a2 (HEAD -> jinin-setsumei) Merge branch 'master' into jinin-setsumei
+|\
+| * efbf804 (origin/master, origin/HEAD, master) 人員MENU に、要る権限を書く
+* | 949ea0f 人員MENU に、使える人を書く
+|/
+*   b0e5597 kanri-menu を合流する
+|\
+| * 3168f3f (origin/kanri-menu) 管理者MENU を足す
+|/
+```
+
+自分の記録 `949ea0f` と、佐藤さんの記録 `efbf804` が、合流の記録 `c6844a2` でまとまりました。あとは、いつもどおり `git push -u origin jinin-setsumei` で送ります。
+
+<div class="box warn" markdown="1">
+
+- 印の行（`<<<<<<<`・`=======`・`>>>>>>>`）を 1 つでも消し忘れると、そのまま記録に入ります。プログラムのファイルなら、動かなくなります。`git add` の前に、ファイルの中を探して確かめてください。
+- 直した後は、記録する前に、手元で動かし、自動の確かめを流します。両方の直しを合わせた形は、まだだれも確かめていないからです。
+
+</div>
+
+### 7.6 取り込みのお願いで食い違いが出た時
+
+自分が取り込みのお願いを出している間に、ほかの人の取り込みのお願いが先に合流して、同じ所が変わることがあります。この時、GitHub の取り込みのお願いの画面に、食い違いがあって合流できない、という知らせが出ます（文字は変わることがあります）。
+
+直し方は、7.2 の手順 3 から 7.5 と同じです。
+
+1. 手元で `git switch master` → `git pull` で、`master` を新しくする
+2. `git switch 自分の枝` → `git merge master` で、食い違いを出す
+3. 印を読んで直し、`git add` → `git commit --no-edit`
+4. 手元で動かし、自動の確かめを流す
+5. `git push` で送り足す
+
+送り足すと、取り込みのお願いの中身が新しくなり、自動の確かめがもう一度動きます。
+
+## 8. 戻す
+
+### 8.1 どの戻し方を使うか
+
+| したいこと | 命令 | 見る所 |
+|---|---|---|
+| 記録していない変更を捨てて、最後の記録の形に戻す | `git restore ファイル` | 8.2 |
+| `git add` で選んだのを取りやめる（変更は残す） | `git restore --staged ファイル` | 8.3 |
+| 直前の記録の説明の文を直す（まだ送っていない時だけ） | `git commit --amend -m "…"` | 8.4 |
+| 記録した変更を打ち消す（送った後も使える） | `git revert 記録の番号` | 8.5 |
+
+### 8.2 記録していない変更を捨てる ― `git restore`
+
+練習用の保管庫で、新しい枝 `logout-menu` を作り、`menu.txt` の最後に `まちがえて書いた行` を足して保存しました。
+
+```powershell
+git status
+```
+
+```text
+On branch logout-menu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+`git status` の案内にあるとおり、`git restore` で捨てられます。
+
+```powershell
+git restore menu.txt
+git status
+```
+
+```text
+On branch logout-menu
+nothing to commit, working tree clean
+```
+
+`menu.txt` が、最後の記録の形に戻りました。
+
+<div class="box danger" markdown="1">
+
+`git restore` で捨てた変更は、**元に戻せません**（記録していないので、Git も持っていません）。捨ててよいかを、`git diff` で見てから打ってください。
+
+</div>
+
+### 8.3 選んだのを取りやめる ― `git restore --staged`
+
+もう一度 `まちがえて書いた行` を足して、`git add` で選んでしまった時です。
+
+```powershell
+git add menu.txt
+git restore --staged menu.txt
+git status
+```
+
+```text
+On branch logout-menu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   menu.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+選んだのは取りやめになりましたが、ファイルの変更は残っています（`modified`）。変更も要らなければ、続けて `git restore menu.txt` を打ちます。
+
+### 8.4 直前の記録の説明を直す ― `git commit --amend`
+
+`menu.txt` の最後に `ログアウト` を足して記録したところ、説明の文を「ログアウトをたす」と打ち間違えました。直前の記録の説明は、`--amend` で直せます。
+
+```powershell
+git commit --amend -m "ログアウトを足す"
+```
+
+```text
+[logout-menu de93411] ログアウトを足す
+ Date: Sat Dec 19 02:08:48 2026 +0900
+ 1 file changed, 1 insertion(+)
+```
+
+<div class="box warn" markdown="1">
+
+`--amend` は、直前の記録を、新しい番号の記録に **作り直し** ます（ここでも、番号が変わりました）。もう GitHub に送った記録に使うと、手元と GitHub の記録が合わなくなり、ふつうの `git push` では送れなくなります。**送った後の記録には使いません。**
+
+</div>
+
+### 8.5 記録した変更を打ち消す ― `git revert`
+
+記録した変更をやめたい時は、「その変更を打ち消す、新しい記録」を作ります（周りの人は「リバート」と呼びます）。前の記録を消すわけではないので、後から何が起きたかをたどれます。GitHub に送った後でも使えます。
+
+```powershell
+git revert --no-edit HEAD
+git log --oneline -3
+```
+
+```text
+[logout-menu 98e7bad] Revert "ログアウトを足す"
+ Date: Sat Dec 19 02:08:49 2026 +0900
+ 1 file changed, 1 deletion(-)
+98e7bad (HEAD -> logout-menu) Revert "ログアウトを足す"
+de93411 ログアウトを足す
+efbf804 (origin/master, origin/HEAD, master) 人員MENU に、要る権限を書く
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること・出た文 | 意味（ふつうの言葉で） |
+|---|---|
+| `git revert 記録の番号` | その記録の変更を打ち消す、新しい記録を作る。`HEAD` は「今の枝の先頭の記録」 |
+| `--no-edit` | 説明の文を、Git が用意した文（`Revert "…"`）のままにする |
+| `1 deletion(-)` | 足した `ログアウト` の行を消す記録になった |
+
+</div>
+
+`git show HEAD` で中身を見ると、打ち消す記録だということが分かります。
+
+```text
+commit 98e7badfc4e4542ec2ee75ad79ff470222c2d605
+Author: 山田 太郎 <taro.yamada@example.com>
+Date:   Sat Dec 19 02:08:49 2026 +0900
+
+    Revert "ログアウトを足す"
+
+    This reverts commit de934118cea773f1358595e8e47e85d5ee099565.
+
+diff --git a/menu.txt b/menu.txt
+index 204c4fc..b496aa0 100644
+--- a/menu.txt
++++ b/menu.txt
+@@ -3,4 +3,3 @@
+ 班員MENU
+ 問い合わせMENU
+ 管理者MENU
+-ログアウト
+```
+
+本番に出した変更を前の形に戻す時も、この `git revert` を作業用の枝で使い、取り込みのお願いを通して合流させます。手順と、合流の記録を打ち消す時の注意は、09 巻の「前の版に戻す」にあります。
+
+### 8.6 使わない命令
+
+<div class="box danger" markdown="1">
+
+次の命令は、記録や変更を **消してしまう** 物です。この資料の手順では使いません。調べ物をしていて見かけても、自分の判断では打たないでください。
+
+| 命令 | 何が起きるか |
+|---|---|
+| `git reset --hard` | 記録していない変更を全部捨て、枝の先頭を前の記録に動かす |
+| `git push --force`（`git push -f`） | GitHub の上の記録を、手元の記録で上書きする。ほかの人の記録が消えることがある |
+| `git clean` | まだ記録していない新しいファイルを消す。付け方によっては `.env` も消える |
+
+困った時は、何も打たずに、まず `git status` を見て、前任者に相談してください。
+
+</div>
+
+<div class="box warn" markdown="1">
+
+**保管庫に入れた物は、後から消しても、記録の中に残ります。** 秘密の値やパスワード、氏名の入った Excel を記録してしまった時は、`git revert` で消しても、前の記録から取り出せます。このアプリの保管庫には、すでにそういう Excel が残っています（[15 巻の S-9](./15_直すべき所と直し方.md#42-s-9-リポジトリの履歴に残っている-excel)）。入れてしまった時は、すぐに前任者に知らせてください。
+
+</div>
+
+## 9. 保管庫に入れない物
+
+### 9.1 .gitignore を読む
+
+保管庫のいちばん上の `.gitignore` は、「Git に見張らせない物」の一覧です。ここに書いた物は、`git status` に出ず、`git add .` でも選ばれません。
+
+<div class="code-title">.gitignore（1〜11 行目）</div>
+
+```text
+.env
+**/__pycache__/
+*.py[cod]
+*$py.class
+.vscode/
+.claude
+docs
+/CLAUDE.md
+
+node_modules/
+frontend/node_modules/
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `.env` | 秘密の設定のファイル（01 巻）。**ぜったいに保管庫に入れない** |
+| `**/__pycache__/` | Python が自動で作る、読み込みを速くするための控えのフォルダ。`**/` は「どの深さのフォルダの中でも」 |
+| `*.py[cod]` | `.pyc`・`.pyo`・`.pyd` で終わるファイル。Python が作る、機械向けのファイル。`*` は「どんな名前でも」、`[cod]` は「c・o・d のどれか 1 字」 |
+| `*$py.class` | Python 用の、よく使われる一覧の見本から写した行。このアプリでは、この形のファイルはできない |
+| `.vscode/` | VS Code の決まりのフォルダ（ただし、中の 2 つのファイルは記録されている。9.3） |
+| `.claude` | 前任者が使っていた、プログラムを書くのを手伝う道具（Claude Code）の設定のフォルダ |
+| `docs` | 以前の引き継ぎ資料の置き場（アプリの `README.md` の表にも、記録しないと書いてある） |
+| `/CLAUDE.md` | いちばん上の `CLAUDE.md`（上の道具に読ませる説明書き）。頭の `/` は「いちばん上の物だけ」 |
+| `node_modules/` | 画面側の借りてきた部品の置き場（`npm ci` で入る。01 巻） |
+| `frontend/node_modules/` | 同じ物。1 つ上の行だけで足りている |
+
+</div>
+
+10・11 行目の後ろには、見えない空白が 2 つずつ付いています。Git は行の後ろの空白を無視するので、害はありません。
+
+画面側のフォルダには、もう 1 つ `frontend/.gitignore` があり、`frontend/` の中だけに効きます。
+
+<div class="code-title">frontend/.gitignore（1〜15 行目）</div>
+
+```text
+# dependencies
+/node_modules
+# testing
+/coverage
+
+# misc
+.DS_Store
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+.env.production
+
+# npm install
+# npm run build
+```
+
+`#` で始まる行は、人のための説明書きです。`/coverage` は、自動の確かめで「どこまで確かめたか」を測った結果、`.DS_Store` は Mac が作るファイル、`npm-debug.log*` などは部品を入れる道具が失敗した時の記録です。
+
+### 9.2 .gitignore の効き方を試す
+
+練習用の保管庫で、新しい枝 `gitignore-renshu` を作り、`.env` というファイルを作って、`SECRET_KEY=renshu-only` と 1 行書きました（練習用の、意味の無い値です）。
+
+```text
+On branch gitignore-renshu
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .env
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+このままだと、`git add .` で `.env` が選ばれてしまいます。次に、`.gitignore` というファイルを作って、`.env` と 1 行書きました。
+
+```text
+On branch gitignore-renshu
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        .gitignore
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+`.env` が出なくなり、代わりに `.gitignore` が出ました。`.gitignore` 自体は、記録に入れます（みんなで同じ一覧を使うため）。
+
+あるファイルが、なぜ見張られていないのかは、`git check-ignore -v` で分かります。
+
+```powershell
+git check-ignore -v .env
+```
+
+```text
+.gitignore:1:.env       .env
+```
+
+「`.gitignore` の 1 行目の `.env` に当たったので、`.env` を見張っていない」という意味です。
+
+### 9.3 もう記録された物には効かない
+
+<div class="box point" markdown="1">
+
+`.gitignore` は、**まだ記録していないファイルにだけ** 効きます。一度記録したファイルは、後から `.gitignore` に書いても、見張られ続けます。
+
+</div>
+
+練習用の保管庫で、`memo.md` を作って記録し、その後で `.gitignore` に `/memo.md` を足して記録しました。それから `memo.md` に 1 行足すと、こう出ました。
+
+```text
+On branch gitignore-renshu
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+        modified:   memo.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+```
+
+`.gitignore` に書いたのに、変えたことが出ています。`git check-ignore -v memo.md` を打っても、何も出ません（もう記録されているので、一覧は使われない）。
+
+このアプリの保管庫でも、同じことが起きています。12 月 15 日の版の写しで見ると、次の物は `.gitignore` に書いてあるのに、記録されています。
+
+| 記録されている物 | 当たる `.gitignore` の行 |
+|---|---|
+| `.vscode/settings.json`・`.vscode/tasks.json` | `.vscode/` |
+| `CLAUDE.md` | `/CLAUDE.md` |
+| `docs/工数データ保存方式と本番移行手順.pdf` | `docs` |
+| いちばん上の `node_modules/` の中（171 ファイル） | `node_modules/` |
+
+だから、これらのファイルを変えると、`git status` に出て、記録に入ります。記録から外すやり方（`git rm --cached`）は、[15 巻の D-3](./15_直すべき所と直し方.md#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある) にあります。外す時は、そのための作業用の枝と取り込みのお願いで行います。
+
+### 9.4 Python の部品の箱（venv）は保管庫の外に
+
+裏側を動かすための Python の部品の箱（`venv`）は、保管庫の **1 つ上** の `..\venv` に作ります。01 巻のフォルダの置き方では、次のように並びます。
+
+```text
+kosu_react\
+├── hozen-kosu-React\   ← 保管庫（GitHub の写し）
+└── venv\               ← Python の部品の箱（保管庫の外）
+```
+
+`.gitignore` には `venv` の行がありません。それでも、部品の箱は保管庫のフォルダの **外** にあるので、Git は見ません。
+
+間違えて保管庫の **中** に作ると、どうなるかを、練習用の保管庫で試しました（`python -m venv venv` は、今いるフォルダに `venv` という部品の箱を作る命令です）。
+
+```text
+On branch gitignore-renshu
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+        venv/
+
+nothing added to commit but untracked files present (use "git add" to track)
+```
+
+作った直後の `venv` には 1,010 のファイルがあり、このアプリの部品（`requirements.txt` の物）を入れた部品の箱を数えると、約 8,700 ファイルありました。`git add .` を打つと、これが全部記録に入ってしまいます。もし保管庫の中に作ってしまったら、`venv` フォルダを消して、01 巻のとおりに 1 つ上に作り直してください。
+
+<div class="box memo" markdown="1">
+
+アプリの `README.md` は、部品の箱を `..\.venv-hozen-kosu` に作る手順になっています。この資料では、VS Code の決まり（`.vscode/settings.json` の `${workspaceFolder}/../venv`）に合わせて、`..\venv` に作ります。どちらも保管庫の外なので、記録に入らないことは同じです。
+
+</div>
+
+### 9.5 入れなくてよい物・入れてはいけない物
+
+| 物 | どうするか |
+|---|---|
+| `.env`（秘密の設定） | ぜったいに入れない。`.gitignore` の 1 行目にある |
+| 管理者の画面でダウンロードしたバックアップの Excel | 保管庫のフォルダの中に保存しない。氏名などが入っている（[15 巻の S-9](./15_直すべき所と直し方.md#42-s-9-リポジトリの履歴に残っている-excel)） |
+| Python の部品の箱（`venv`） | 保管庫の外（`..\venv`）に作る（9.4） |
+| 組み立ての結果・作業用のファイル（`staticfiles/`・`frontend/build/`・`.vs/` など） | 今は記録されているが、入れなくてよい。整理のしかたは [15 巻の D-3](./15_直すべき所と直し方.md#61-d-3-リポジトリに入れなくてよい物が-1257-ファイル175-mbある) |
+
+### 9.6 .gitattributes ― 行の終わりの印
+
+文字のファイルの 1 行の終わりには、目に見えない「行の終わりの印」が入っています。Windows は 2 文字（周りの人は「CRLF」と呼びます）、Mac や Linux などは 1 文字（「LF」）を使います。印が混ざると、`git diff` で、変えていない行まで全部変わったように見えることがあります。
+
+これをそろえるのが、保管庫のいちばん上の `.gitattributes` です。
+
+<div class="code-title">.gitattributes（1〜6 行目）</div>
+
+```text
+# 行末記号: 文字のファイル（テキスト）は Git が判定し、作業フォルダでは Windows の CRLF にそろえる
+#   （「* text」で全部をテキスト扱いにすると、Excel・PDF・画像・フォントなどの中身が書き換わって壊れる）
+* text=auto eol=crlf
+# 中身をそのまま保存するファイル（行末記号を変えない・差分を文字で出さない）
+*.png binary
+*.jpg binary
+```
+
+<div class="explain" markdown="1">
+
+| 書いてあること | 意味（ふつうの言葉で） |
+|---|---|
+| `* text=auto` | 全部のファイルについて、文字のファイルかどうかを Git に見分けさせる |
+| `eol=crlf` | 文字のファイルは、手元のファイルを Windows の印（CRLF）にそろえる |
+| `*.png binary` | 画像などは、中身を 1 文字も変えずにしまい、`git diff` でも文字で比べない |
+
+</div>
+
+`binary` の行は、20 行目まで続きます（`.png`・`.jpg`・`.ico`・`.gif`・`.svg`・`.pdf`・`.xlsx`・`.xls`・`.gz`・`.zip`・`.woff`・`.woff2`・`.ttf`・`.eot`・`.sqlite`・`.sqlite3` の 16 種類）。
+
+このため、LF の印のファイルを `git add` すると、次の知らせが出ることがあります。「次に Git がこのファイルを触った時に、LF を CRLF に直します」という意味で、**害はありません**（練習用の保管庫で、同じ 1 行を `.gitattributes` に書いて試しました）。
+
+```text
+warning: in the working copy of 'lf.txt', LF will be replaced by CRLF the next time Git touches it
+```
+
+## 10. VS Code で Git を使う
+
+### 10.1 ソース管理の画面
+
+VS Code にも、Git を使う画面があります。左の縦の並びにある、枝分かれの形の印（「ソース管理」。<kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>G</kbd>）を押すと開きます。いちばん下の帯の左には、今いる枝の名前が出ます（00a 巻）。
+
+<div class="box warn" markdown="1">
+
+VS Code の画面の文字と並びは、版によって変わります。ここに書いたのは、だいたいの形です。
+
+</div>
+
+| ソース管理の画面でできること | 命令で言うと |
+|---|---|
+| 変えたファイルの一覧を見る（「変更」） | `git status` |
+| ファイルを押して、前と後を左右に並べて見る | `git diff` |
+| ファイルの「＋」（「変更をステージ」）を押す | `git add` |
+| ファイルの戻る矢印（「変更を破棄」）を押す | `git restore`（**元に戻せない**） |
+| 上の欄に説明を書いて「コミット」を押す | `git commit -m "…"` |
+| いちばん下の帯の枝の名前を押して、枝を選ぶ・作る | `git switch`・`git switch -c` |
+
+### 10.2 命令とどちらを使うか
+
+- 慣れるまでは、**文字で命令する画面で打つ** ことをすすめます。出た文が残るので、困った時に前任者に見せられます。
+- 変えた所を見る（前と後を並べて見る）のは、VS Code の方が見やすいです。両方を使い分けて大丈夫です。どちらでしても、同じ保管庫の同じ記録になります。
+
+<div class="box danger" markdown="1">
+
+VS Code の「変更の同期」のボタン（記録した後に出ることがある）は、取ってくると送るを、まとめてします。**`master` にいる時に押すと、`master` に送ることになります。** 押す前に、いちばん下の帯で、今いる枝が作業用の枝であることを見てください。
+
+</div>
+
+## 11. 困った時
+
+### 11.1 まず見ること
+
+困ったら、何かを打つ前に、次の 2 つを見ます。
+
+- `git status` … 今いる枝と、様子。出た文の中に、次に打つ命令の案内（`use "git …"`）が書いてあることが多いです。
+- `git log --oneline -5` … 最近の記録。
+
+それでも分からない時は、**それ以上何も打たずに**、出た文をそのまま写して、前任者に相談します。下に、この巻の練習で実際に出た文と、することを並べます。
+
+### 11.2 fatal: not a git repository
+
+```text
+fatal: not a git repository (or any of the parent directories): .git
+```
+
+**保管庫の外で、Git の命令を打った** という意味です。`cd` で、保管庫のフォルダ（`.git` フォルダがある所、またはその中）に移ってから打ちます。今いる場所は、PowerShell の行の頭か、`pwd` で分かります（00a 巻）。
+
+### 11.3 Your local changes … would be overwritten by checkout
+
+```text
+error: Your local changes to the following files would be overwritten by checkout:
+        menu.txt
+Please commit your changes or stash them before you switch branches.
+Aborting
+```
+
+`git switch` で枝を移ろうとしたら、**記録していない変更が、移った先のファイルで上書きされて消えてしまう** ので止めた、という意味です。移るのは取りやめになっています。変更が要るなら記録してから、要らないなら `git restore` で捨ててから、もう一度移ります（文の中の `stash` は、変更を一時しまう別のやり方です。この資料では使いません）。
+
+### 11.4 Author identity unknown
+
+```text
+Author identity unknown
+
+*** Please tell me who you are.
+
+Run
+
+  git config --global user.email "you@example.com"
+  git config --global user.name "Your Name"
+
+to set your account's default identity.
+Omit --global to set the identity only in this repository.
+
+fatal: unable to auto-detect email address (got 'yamada@PC-YAMADA.(none)')
+```
+
+記録に付ける名前とメールアドレスが決まっていない、という意味です。2.3 のとおりに決めてから、もう一度 `git commit` を打ちます。最後の行のかっこの中は、パソコンの名前などで変わります（ここでは例の名前に変えています）。
+
+### 11.5 ! [rejected] … (fetch first)
+
+```text
+To C:\Users\yamada\Documents\github-no-kawari\renshu.git
+ ! [rejected]        master -> master (fetch first)
+error: failed to push some refs to 'C:\Users\yamada\Documents\github-no-kawari\renshu.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+```
+
+送ろうとしたら断られた、という意味です。**送り先に、手元に無い新しい記録がある**（ほかの人が先に送った）ためです。`git pull` で取ってきて、自分の記録と合流させてから、もう一度 `git push` を打ちます（食い違いが出たら、この巻の 7.）。
+
+この練習では、`master` で記録して送ろうとして出ました。アプリの保管庫では `master` から送らないので（6.7）、出るのは、同じ作業用の枝に 2 人で送った時などです。`--force` を付けて送り直すことはしません（8.6）。
+
+### 11.6 Need to specify how to reconcile divergent branches
+
+```text
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+```
+
+`git pull` で、手元と送り先の両方に新しい記録があった時に、「どうまとめるかが決まっていない」と止まった、という意味です。この巻を書いたパソコンの Git では、Git を入れた時の決まりに「合流でまとめる」が入っていたので、ふつうは出ませんでした（この文は、その決まりを外して打った時の物です）。出た時は、次の 1 行を 1 回だけ打ってから、もう一度 `git pull` を打ちます。この巻と同じ、合流でまとめるやり方になります。
+
+```powershell
+git config --global pull.rebase false
+```
+
+### 11.7 説明の文を書く画面が開いた
+
+`git pull` や `git merge` で合流の記録ができる時や、`git commit` で `-m` を付けなかった時に、説明の文を書くための画面が開くことがあります。どの道具が開くかは、Git を入れた時の選び方で決まります。
+
+- **文字で命令する画面いっぱいに、`~` の並んだ画面が出た時（Vim という道具）:** Git が用意した説明の文で良ければ、<kbd>Esc</kbd> を押してから、`:wq` と打って <kbd>Enter</kbd> を押します。保存して閉じると、Git が続きをします。
+- **VS Code に `MERGE_MSG` や `COMMIT_EDITMSG` というタブが開いた時:** 説明の文を見て、保存してからタブを閉じます。
+
+この巻の練習では、合流を終える時に `--no-edit` を付けて、この画面を出さないようにしました（7.5）。
+
+### 11.8 日本語の名前のファイルが記号で出る
+
+2.3 の `core.quotepath false` を決める前は、日本語の名前のファイルが、次のように数字と記号で出ます（練習用の保管庫に `工数のメモ.txt` を作った時の物です）。
+
+```text
+A  menu.txt
+?? "\345\267\245\346\225\260\343\201\256\343\203\241\343\203\242.txt"
+```
+
+決めた後は、そのまま出ます。
+
+```text
+A  menu.txt
+?? 工数のメモ.txt
+```
+
+（`git status --short` で出した物です。`A` は選んだ新しいファイル、`??` は見張っていないファイルの印です。）
+
+<div class="box memo" markdown="1">
+
+記録の説明の日本語が、`<E3><81>…` のような形に崩れて出ることがある、という話を聞きます。この巻を書いたパソコンでは起きなかったので、直し方は試していません。出た時は、前任者に相談してください。
+
+</div>
+
+<div class="summary" markdown="1">
+
+この巻のまとめ
+
+- Git は変更の記録をとる道具、GitHub は記録を預かって分け合う場所。手元の保管庫と GitHub の保管庫は、送る（`git push`）と取ってくる（`git pull`）でつながる
+- 記録は「`git status` で様子を見る → `git diff` で中身を見る → `git add` で選ぶ → `git commit -m "…"` で記録する」の順。説明の文には、何をしたかと 15 巻の番号を書く
+- このアプリは、`master` に入った物が、自動の確かめを通ると本番に出る。取り込みのお願いの時は確かめだけで、本番には出ない
+- だから、必ず「`master` を新しくする → 作業用の枝 → 記録 → 送る → 取り込みのお願い → 合流」の順にする。手元の `master` で記録したり、`master` を送ったりしない
+- 食い違いは、印（`<<<<<<<`・`=======`・`>>>>>>>`）の間を読んで直し、`git add` → `git commit` で終える。分からなければ `git merge --abort`
+- 捨てるのは `git restore`、選ぶのを取りやめるのは `git restore --staged`、送った記録を打ち消すのは `git revert`。`git reset --hard`・`git push --force` は使わない
+- `.gitignore` は、まだ記録していない物にだけ効く。`.env` とバックアップの Excel は保管庫に入れず、Python の部品の箱は保管庫の外（`..\venv`）に作る
+
+</div>
+
+<div class="nextnav" markdown="1">
+
+[← 01 巻 自分のパソコンで動かす](./01_環境構築.md)
+
+[03 巻 画面の骨組みと見た目（HTML と CSS） →](./03_Web基礎_HTML_CSS.md)
+
+</div>
