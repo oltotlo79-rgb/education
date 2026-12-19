@@ -142,9 +142,9 @@
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（`aarch64-pc-windows-msvc`） |
+| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（`aarch64-pc-windows-msvc`） |
 | RustNote | 教材の `Rust/rustnote/`（`rustnote` 0.1.0）。この巻では `src/` を変えずに、`tests/` と `examples/` に確かめ用のファイルを足す |
-| topcoat | 0.11.0（`#[page]`・`#[component]`・`view!`・`href!`） |
+| topcoat | 0.12.1（`#[page]`・`#[component]`・`view!`・`href!`） |
 | libsql | 0.10.0（ローカルの DB ファイル） |
 
 ### 練習用のフォルダを用意する
@@ -155,7 +155,7 @@
 # 教材の rustnote フォルダを、中身ごと（-Recurse）作業用のフォルダへコピーする
 Copy-Item -Recurse "教材のフォルダ\Rust\rustnote" .\rustnote
 cd rustnote
-# このフォルダで使われる Rust の版を確かめる（1.99.1 になる）
+# このフォルダで使われる Rust の版を確かめる（1.100.1 になる）
 rustup show active-toolchain
 ```
 
@@ -678,7 +678,7 @@ pub async fn index(cx: &Cx) -> Result<impl View> {
                 #[key(note.id.get())]
                 for note in page.notes.clone() {
                     <li class=(class!("note-item", "done" if note.done))>
-                        <a href=(href!(id::show, id::Id(note.id)))>(note.title)</a>
+                        <a href=(href!(id::show, id: note.id))>(note.title)</a>
                         if note.done {
                             <span class="badge">"完了"</span>
                         }
@@ -694,7 +694,7 @@ pub async fn index(cx: &Cx) -> Result<impl View> {
 
 - `view!` の中には、Rust の `if` と `for` を、そのまま書けます。`#[key(note.id.get())]` は、1行ずつに「このノートの番号」という目印を付ける指定です。
 - `class!("note-item", "done" if note.done)` は、完了したノートだけに `done` のクラスを足します（問1）。
-- リンク先は `href!(id::show, id::Id(note.id))` で作ります。URL を文字列で `"/notes/" + id` と組み立てるのではなく、詳細のページの関数（`id::show`）と、その ID の型を指定するので、ページを消したり名前を変えたりすると、コンパイルエラーで気づけます（第9巻 UNIT 04）。
+- リンク先は `href!(id::show, id: note.id)` で作ります。URL を文字列で `"/notes/" + id` と組み立てるのではなく、詳細のページの関数（`id::show`）と、URL の部品の名前（`id:`）を指定するので、ページを消したり名前を変えたりすると、コンパイルエラーで気づけます（第9巻 UNIT 04）。
 
 DB を検索するところは、図の③で見た SQL です（`src/repository/notes.rs` から抜き出しています）。
 
@@ -1554,7 +1554,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
                 .map_err(AppError::from)?;
             flash::set(cx, Flash::NoteCreated);
             // PRG: 作成できたら 303 で詳細ページ（GET）へ
-            return Err(see_other(href!(id::show, id::Id(note.id)).resolve(cx)).into());
+            return Err(see_other(href!(id::show, id: note.id).resolve(cx)).into());
         }
         Err(errors) => errors,
     };
@@ -1927,7 +1927,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <text x="240" y="64" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">① require_user</text>
 <text x="240" y="84" font-size="11" fill="#475569" text-anchor="middle">ログインしているか</text>
 <rect x="350" y="40" width="160" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
-<text x="430" y="64" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">② path_param::&lt;Id&gt;</text>
+<text x="430" y="64" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">② id(cx)</text>
 <text x="430" y="84" font-size="11" fill="#475569" text-anchor="middle">{id} を NoteId に変える</text>
 <rect x="540" y="40" width="170" height="60" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="625" y="64" font-size="12" font-weight="700" fill="#1e40af" text-anchor="middle">③ find_own_note</text>
@@ -1996,9 +1996,9 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 詳細の画面は、`src/routes/notes/id.rs` です。関門の部分だけを抜き出します。
 
 ```rust
-// URL の {id} を NoteId に変換する。`Id` という型ができ、path_param::<Id>(cx) で読める。
+// URL の {id} を NoteId に変換する。同じ名前の関数 `id` ができ、id(cx) で読める。
 // 変換に失敗したら NotFoundError（404）になる。
-module_param!(pub id: NoteId, error = not_found);
+module_param!(pub id: NoteId else not_found);
 
 /// 自分のノートを探す。無い・他人のノートなら AppError::NotFound（404）
 pub async fn find_own_note(cx: &Cx, owner: UserId, id: NoteId) -> Result<Note, AppError> {
@@ -2012,7 +2012,7 @@ pub async fn find_own_note(cx: &Cx, owner: UserId, id: NoteId) -> Result<Note, A
 #[page]
 pub async fn show(cx: &Cx) -> Result<impl View> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     let note = find_own_note(cx, user.id, id).await?;
     // …（画面を組み立てる。例3-2）
 }
@@ -2132,7 +2132,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ##### 解説1: 200 になるのは、alice が自分のノートを開いたときだけ
 
 - 表の中で `200 OK` は1行だけです。bob の `/notes/1`（alice のノート）も、誰の `/notes/999`（無いノート）も、`404 Not Found` でした。
-- `abc`・`0`・`-1`・`9223372036854775808`（`i64` に入らない大きな数）も 404 です。`NoteId` の `FromStr`（`src/domain.rs`）が、数字でなければ `NotANumber`、0 以下なら `NotPositive` を返し、`module_param!` の `error = not_found` が、それを 404 にします。DB には問い合わせていません。
+- `abc`・`0`・`-1`・`9223372036854775808`（`i64` に入らない大きな数）も 404 です。`NoteId` の `FromStr`（`src/domain.rs`）が、数字でなければ `NotANumber`、0 以下なら `NotPositive` を返し、`module_param!` の `else not_found` が、それを 404 にします。DB には問い合わせていません。
 - ログインしていない guest は、`303 See Other → /login` でした。①の `require_user` が、②や③より先に動くからです。
 
 ##### 解説2: bob から見ると、2つの 404 は1バイトも違わない
@@ -3362,7 +3362,7 @@ cargo test --test u04_q -- --nocapture --test-threads=1
 #[page(POST)]
 pub async fn toggle(cx: &Cx) -> Result<()> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     // 見つからなければ RepoError::NotFound → AppError::NotFound（404）
     app_state(cx)
         .notes
@@ -3370,7 +3370,7 @@ pub async fn toggle(cx: &Cx) -> Result<()> {
         .await
         .map_err(AppError::from)?;
     flash::set(cx, Flash::NoteToggled);
-    Err(see_other(href!(super::show, Id(id)).resolve(cx)).into())
+    Err(see_other(href!(super::show, id: id).resolve(cx)).into())
 }
 ```
 
@@ -3952,7 +3952,7 @@ cargo test --test u05_q -- --nocapture --test-threads=1
 #[page(POST)]
 pub async fn delete(cx: &Cx) -> Result<()> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     app_state(cx)
         .notes
         .delete(user.id, id)
@@ -5919,13 +5919,13 @@ cargo test --test u08_q -- --nocapture --test-threads=1
 ```rust
 /// 次の画面で出すメッセージを予約する
 pub fn set(cx: &Cx, flash: Flash) {
-    cookies(cx).add(cookie! {
-        "flash" = flash.code();
-        Path = "/";
-        HttpOnly;
-        SameSite = Lax;
-        MaxAge = Duration::minutes(5)
-    });
+    cookies(cx).add(
+        Cookie::build((COOKIE_NAME, flash.code()))
+            .path("/")
+            .http_only(true)
+            .same_site(SameSite::Lax)
+            .max_age(Duration::minutes(5)),
+    );
 }
 
 /// 予約されたメッセージを取り出し、クッキーを消す（一度だけ表示するため）
@@ -5942,14 +5942,17 @@ pub fn take(cx: &Cx) -> Option<Flash> {
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`cookie!`**（クッキー）: Topcoat のマクロ。クッキーを、名前・値・決まり（`HttpOnly`・`SameSite`・`MaxAge` など）を並べて作ります（第10巻 UNIT 09）。
+> - **`COOKIE_NAME`**（RustNote で作る物）: お知らせのクッキーの名前（`"flash"`）を入れた定数。`set` と `take` で同じ名前を使うように、1か所に書いています。
+> - **`.path("/")`**（クッキー）: `Cookie::build(…)` に続けて書き、ブラウザがクッキーを送る範囲（URL の道）を決めるメソッド。`"/"` は、サイトのすべてのページです。
+> - **`.http_only(true)`**（クッキー）: クッキーに、`HttpOnly` の決まり（下）を付けるメソッド。
+> - **`.max_age()`**（クッキー）: クッキーを、ブラウザが覚えておく長さ（`Max-Age`）を決めるメソッド。`.max_age(Duration::minutes(5))` で 5 分です。
 > - **`.code()`**（RustNote で作る物）: `Flash` の値を、クッキーに入れる短い文字に変えるメソッド。全体のコードは第13巻に載っています。
 > - **`Duration::minutes()`**（時間）: 分から、時間の長さを作る関数（`time` の部品の `Duration`）。`Duration::minutes(5)` は 5 分。
 > - **`Flash::from_code()`**（RustNote で作る物）: クッキーに入れておいた短い文字（コード）から、`Flash` の値を作り直す関数。全体のコードは第13巻に載っています。
 > - **`HttpOnly`**（クッキー）: クッキーの決まりの 1 つ。付けると、ページの JavaScript からそのクッキーを読めなくなり、盗まれにくくなります。
 > - **`SameSite`**（クッキー）: クッキーの決まりの 1 つ。ほかのサイトから来た頼みに、このクッキーを付けるかを決めます。`Lax` は、ほかのサイトからのリンクでの移動には付けるが、フォームの送信などには付けない設定です。
-> - **`Lax`**（クッキー）: `SameSite = Lax` は、ほかのサイトからのリンクで来た時（ふつうの移動）にはクッキーを送り、ほかのサイトからのフォームの送信には送らない設定です。
-> - **`MaxAge`**（クッキー）: クッキーを、ブラウザーが覚えておく長さを決める決まり。過ぎると消えます。
+> - **`Lax`**（クッキー）: `SameSite::Lax` は、ほかのサイトからのリンクで来た時（ふつうの移動）にはクッキーを送り、ほかのサイトからのフォームの送信には送らない設定です。
+> - **`Max-Age`**（クッキー）: クッキーを、ブラウザーが覚えておく長さを決める決まり（秒で書きます。5 分なら `Max-Age=300`）。過ぎると消えます。
 
 <!-- /first-use -->
 
@@ -5957,7 +5960,7 @@ pub fn take(cx: &Cx) -> Option<Flash> {
 
 ```rust
 #[component]
-pub async fn flash_banner(flash: Option<Flash>) -> Result<impl View> {
+pub async fn flash_banner(cx: &Cx, flash: Option<Flash>) -> Result<impl View> {
     Ok(view! {
         if let Some(flash) = flash {
             <p class=(class!("flash", flash.kind())) role="status">(flash.message())</p>

@@ -221,16 +221,16 @@ cargo test
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（`aarch64-pc-windows-msvc`） |
+| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（`aarch64-pc-windows-msvc`） |
 | edition | 2024 |
 | RustNote | 教材の `Rust/rustnote/`（`rustnote` 0.1.0）。直接使うクレートの版は、すべて `Cargo.toml` で `=` を付けて固定してある |
-| topcoat | 0.11.0（Web フレームワーク） |
+| topcoat | 0.12.1（Web フレームワーク） |
 | libsql | 0.10.0（Turso / libSQL のクライアント。ARM64 版の Windows では、ビルドに clang が必要） |
-| tokio | 1.54.1（`rt-multi-thread` と `macros` の機能だけ） |
-| argon2 / thiserror / anyhow | 0.6.0 / 2.0.21 / 1.0.104 |
-| async-trait / serde / dotenvy | 0.1.92 / 1.0.229 / 0.15.7 |
+| tokio | 1.54.2（`rt-multi-thread` と `macros` の機能だけ） |
+| argon2 / thiserror / anyhow | 0.6.0 / 2.0.21 / 1.0.105 |
+| async-trait / serde / dotenvy | 0.1.92 / 1.0.230 / 0.15.7 |
 | tempfile | 3.27.0（テスト用。テストごとに使い捨ての一時フォルダを作る） |
-| topcoat-cli | 0.11.0（`topcoat dev` などのコマンド。アプリをブラウザで動かす単元で使います。UNIT 01〜04 では使いません） |
+| topcoat-cli | 0.12.1（`topcoat dev` などのコマンド。アプリをブラウザで動かす単元で使います。UNIT 01〜04 では使いません） |
 
 UNIT 01〜04 では、新しいクレートを足しません。RustNote にもともと入っているクレートだけで、テストと小さな確かめ用のプログラムを書きます。
 
@@ -249,14 +249,14 @@ rustup show active-toolchain
 ```
 
 ```text
-1.99.1-aarch64-pc-windows-msvc (overridden by '...\rustnote\rust-toolchain.toml')
+1.100.1-aarch64-pc-windows-msvc (overridden by '...\rustnote\rust-toolchain.toml')
 ```
 
-- RustNote のフォルダには `rust-toolchain.toml` というファイルがあり、中に `channel = "1.99.1"` と書いてあります。このフォルダの中で `cargo` を実行すると、PC の既定の版に関係なく、Rust 1.99.1 が使われます。`overridden by ...`（…で上書きされています）の表示が、そのことを示しています。
-- 1.99.1 がまだ入っていない PC では、次のコマンドで追加します。既定の版は変わりません。
+- RustNote のフォルダには `rust-toolchain.toml` というファイルがあり、中に `channel = "1.100.1"` と書いてあります。このフォルダの中で `cargo` を実行すると、PC の既定の版に関係なく、Rust 1.100.1 が使われます。`overridden by ...`（…で上書きされています）の表示が、そのことを示しています。
+- 1.100.1 がまだ入っていない PC では、次のコマンドで追加します。既定の版は変わりません。
 
 ```powershell
-rustup toolchain install 1.99.1 --profile minimal --component rustfmt,clippy
+rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy
 ```
 
 <!-- first-use -->
@@ -540,13 +540,13 @@ cargo test --test acceptance
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.05s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.31s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 1 test
 test ac08_logged_in_user_skips_login_and_signup ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 ```
 
 `ok` が出ました。完成した RustNote は、AC-08 を満たしています。
@@ -619,8 +619,8 @@ cargo test --test http -- --list
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.33s
-     Running tests\http.rs (target\debug\deps\http-9c37f549b35c0170.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.82s
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
 create_note_follows_prg_and_escapes_html: test
 cross_site_post_is_403: test
 edit_with_stale_version_is_409: test
@@ -742,14 +742,14 @@ cargo test --test acceptance
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.25s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.41s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 2 tests
 test ac08_logged_in_user_skips_login_and_signup ... ok
 test ac02_logged_out_user_is_sent_to_login ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
 ```
 
 2つとも `ok` です。テストは同時に動くので、表示の順番はファイルに書いた順と違うことがあります。
@@ -1136,13 +1136,13 @@ cargo test --test acceptance ac10
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.17s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.18s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 1 test
 test ac10_old_cookie_cannot_open_note_after_logout ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.53s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.85s
 ```
 
 - `1 passed`・`3 filtered out` なので、AC-10 のテストが1件だけ実行されて成功したと分かります（エラー5の見方です）。
@@ -1473,31 +1473,31 @@ cargo test --test screens -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.67s
-     Running tests\screens.rs (target\debug\deps\screens-a0a0ab1b6a58860c.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.70s
+     Running tests\screens.rs (target\debug\build\rustnote/4a635e45f4b5da8b\out\screens-4a635e45f4b5da8b.exe)
 
 running 1 test
-GET / -> 200 OK (1.377ms)
+GET / -> 200 OK (1.5819ms)
 [トップ] GET / -> 200 見出し「RustNote」
-GET /signup -> 200 OK (432.8µs)
+GET /signup -> 200 OK (288.3µs)
 [登録] GET /signup -> 200 見出し「新規登録」
-GET /login -> 200 OK (206µs)
+GET /login -> 200 OK (159µs)
 [ログイン] GET /login -> 200 見出し「ログイン」
-POST /signup -> 303 See Other (445.6532ms)
-GET /notes -> 200 OK (3.8955ms)
+POST /signup -> 303 See Other (405.6147ms)
+GET /notes -> 200 OK (2.1607ms)
 [一覧（空）] GET /notes -> 200 見出し「ノート」
-POST /notes -> 400 Bad Request (2.5227ms)
+POST /notes -> 400 Bad Request (1.8504ms)
 [作成（失敗）] POST /notes -> 400 見出し「ノート」
-POST /notes -> 303 See Other (4.1806ms)
-GET /notes/1 -> 200 OK (3.1275ms)
+POST /notes -> 303 See Other (5.2497ms)
+GET /notes/1 -> 200 OK (2.5091ms)
 [詳細] GET /notes/1 -> 200 見出し「牛乳を買う」
-GET /notes/1/edit -> 200 OK (1.8396ms)
+GET /notes/1/edit -> 200 OK (2.0644ms)
 [編集] GET /notes/1/edit -> 200 見出し「ノートを編集」
-GET /nope -> 404 Not Found (1.2528ms)
+GET /nope -> 404 Not Found (1.2442ms)
 [エラー] GET /nope -> 404 見出し「404 Not Found」
 test walk_all_screens ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 ```
 
 `[ ]` で始まる行が、このテストの表示です。その1行上の `GET / -> 200 OK (1.377ms)` のような行は、RustNote 自身のアクセスログです。
@@ -1613,25 +1613,25 @@ cargo test --test flow -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.05s
-     Running tests\flow.rs (target\debug\deps\flow-4a51733f40431b48.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.99s
+     Running tests\flow.rs (target\debug\build\rustnote/ad33a803a5a9ae63\out\flow-ad33a803a5a9ae63.exe)
 
 running 1 test
-POST /signup -> 303 See Other (576.4574ms)
-POST /notes -> 303 See Other (5.8182ms)
+POST /signup -> 303 See Other (416.4534ms)
+POST /notes -> 303 See Other (5.6394ms)
 1) POST /notes -> 303 See Other
    Location: /notes/1
    Set-Cookie: flash=note_created; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-GET /notes/1 -> 200 OK (3.6119ms)
+GET /notes/1 -> 200 OK (2.9819ms)
 2) GET /notes/1 -> 200 OK
-   Set-Cookie: flash=; Path=/; Max-Age=0; Expires=Fri, 24 Oct 2025 04:28:10 GMT
+   Set-Cookie: flash=; Path=/; Max-Age=0; Expires=Fri, 19 Dec 2025 04:12:41 GMT
    「ノートを作成しました」が出た: はい
-GET /notes/1 -> 200 OK (2.8042ms)
+GET /notes/1 -> 200 OK (2.0907ms)
 3) GET /notes/1 -> 200 OK
    「ノートを作成しました」が出た: いいえ
 test create_note_with_prg ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 ```
 
 PRG の図の ①〜④ と、再読み込みの場面が、そのまま表示されています。
@@ -1771,28 +1771,28 @@ cargo test --test states -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.33s
-     Running tests\states.rs (target\debug\deps\states-a9e2e08f16d176d0.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.29s
+     Running tests\states.rs (target\debug\build\rustnote/a364cf263564b63c\out\states-a364cf263564b63c.exe)
 
 running 1 test
-POST /signup -> 303 See Other (418.421ms)
-GET /notes -> 200 OK (2.5087ms)
+POST /signup -> 303 See Other (435.7641ms)
+GET /notes -> 200 OK (2.5049ms)
 [空] 200
     あり: まだノートがありません。
-POST /notes -> 400 Bad Request (2.5551ms)
+POST /notes -> 400 Bad Request (2.3891ms)
 [入力エラー] 400
     あり: タイトルを入力してください
     あり: >memo</textarea>
-GET /notes -> 200 OK (2.8296ms)
+GET /notes -> 200 OK (5.4075ms)
 [2ページある] 200
     あり: 1 / 2 ページ（全21件）
     あり: 次へ →
-GET /notes -> 200 OK (1.9618ms)
+GET /notes -> 200 OK (4.351ms)
 [検索0件] 200
     あり: 条件に合うノートはありません。
 test list_page_states ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
 ```
 
 4つの状態のすべてで、表に書いた文が「あり」になりました。
@@ -1921,18 +1921,18 @@ cargo test --test mistakes toggle_by_link -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.38s
-     Running tests\mistakes.rs (target\debug\deps\mistakes-4b9f6b7878cdffc1.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.81s
+     Running tests\mistakes.rs (target\debug\build\rustnote/14616db8325ccf94\out\mistakes-14616db8325ccf94.exe)
 
 running 1 test
-POST /signup -> 303 See Other (424.5596ms)
-POST /notes -> 303 See Other (5.5717ms)
+POST /signup -> 303 See Other (480.8313ms)
+POST /notes -> 303 See Other (5.5584ms)
 GET /notes/1/toggle -> 405 Method Not Allowed
     allow: POST
     本文: 0 バイト
 test toggle_by_link ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.45s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.51s
 ```
 
 - **何が起きたか:** 405 Method Not Allowed は「その URL は、そのメソッドでは受け付けません」という返事です。`allow: POST` が「この URL は POST だけです」と教えています。本文は 0 バイトなので、ブラウザには真っ白な画面が出ます。RustNote のアクセスログ（`GET /notes/1/toggle -> ...` の行）も出ていません。RustNote のページの処理まで届く前に、Topcoat が断っているからです。
@@ -1948,19 +1948,19 @@ cargo test --test mistakes wrong_action -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
-     Running tests\mistakes.rs (target\debug\deps\mistakes-4b9f6b7878cdffc1.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.99s
+     Running tests\mistakes.rs (target\debug\build\rustnote/14616db8325ccf94\out\mistakes-14616db8325ccf94.exe)
 
 running 1 test
-POST /signup -> 303 See Other (396.6173ms)
-POST /note -> 404 Not Found (2.0998ms)
+POST /signup -> 303 See Other (412.9876ms)
+POST /note -> 404 Not Found (1.4084ms)
 POST /note -> 404 Not Found
     本文: 692 バイト
     見出し: 404 Not Found
     説明: ページが見つかりません
 test wrong_action ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.41s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.44s
 ```
 
 - **何が起きたか:** `/note` という URL は、どの画面にもありません。RustNote は、どこにも当てはまらない URL を、GET でも POST でも 404 のエラー画面にします（`src/routes.rs` の `not_found!();`）。こちらはアクセスログも出ていて、エラー画面にはヘッダー・見出し・説明・「トップページへ戻る」が入っています（本文 692 バイト）。
@@ -1975,24 +1975,24 @@ cargo test --test mistakes unreadable_input -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
-     Running tests\mistakes.rs (target\debug\deps\mistakes-4b9f6b7878cdffc1.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.61s
+     Running tests\mistakes.rs (target\debug\build\rustnote/14616db8325ccf94\out\mistakes-14616db8325ccf94.exe)
 
 running 1 test
-POST /signup -> 303 See Other (481.16ms)
-POST /notes -> 400 Bad Request (2.411ms)
+POST /signup -> 303 See Other (429.6168ms)
+POST /notes -> 400 Bad Request (4.9967ms)
 POST /notes（body なし） -> 400 Bad Request
     本文: 715 バイト
     見出し: 400 Bad Request
     説明: 送信された内容を読み取れませんでした
-GET /notes -> 400 Bad Request (2.0836ms)
+GET /notes -> 400 Bad Request (3.8227ms)
 GET /notes?page=abc -> 400 Bad Request
     本文: 715 バイト
     見出し: 400 Bad Request
     説明: 送信された内容を読み取れませんでした
 test unreadable_input ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.53s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.48s
 ```
 
 - **何が起きたか:** どちらも、「送られてきた形が、決めた形と違う」ので、RustNote は入力を受け取る段階で 400 で断り、「送信された内容を読み取れませんでした」というエラー画面を出しています。空のタイトル（入力の誤り）のときの 400 とは違い、フォームを出し直していません。正しい画面から送ればまず起きない、**作りの間違い**だからです。
@@ -2034,7 +2034,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
                 .map_err(AppError::from)?;
             flash::set(cx, Flash::NoteCreated);
             // PRG: 作成できたら 303 で詳細ページ（GET）へ
-            return Err(see_other(href!(id::show, id::Id(note.id)).resolve(cx)).into());
+            return Err(see_other(href!(id::show, id: note.id).resolve(cx)).into());
         }
         Err(errors) => errors,
     };
@@ -2059,7 +2059,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
 <!-- /first-use -->
 
 - 最初の `require_user(cx)` が、ログインしていなければ 303 でログイン画面へ送ります（UNIT 01 の AC-02）。
-- 検査に合格したら保存し、`flash::set` でお知らせを予約して、`see_other(...)` で 303 を返します。移動先の URL は、`href!(id::show, id::Id(note.id))` のように、**詳細の画面の処理（`show`）の名前**から作っています。URL を文字列で手書きしないので、エラー2のような書き間違いが起きにくく、URL を変えたときもリンクがずれません。
+- 検査に合格したら保存し、`flash::set` でお知らせを予約して、`see_other(...)` で 303 を返します。移動先の URL は、`href!(id::show, id: note.id)` のように、**詳細の画面の処理（`show`）の名前**から作っています。URL を文字列で手書きしないので、エラー2のような書き間違いが起きにくく、URL を変えたときもリンクがずれません。
 - 検査に失敗したら、`NoteFormState::from_input` で入力した内容を残し、`(StatusCode::BAD_REQUEST)` を付けて、一覧の画面を出し直しています。
 - Topcoat のページの処理は、成功の値（`Ok`）が「画面」なので、リダイレクトは `Err(...)` の側から返します。少し不思議に見えますが、「画面を返さずに、ここで処理を打ち切って移動させる」という意味だと読むと分かりやすいでしょう。
 
@@ -2067,8 +2067,8 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
 
 ```rust
         <div class="note-actions">
-            <a class="button" href=(href!(edit::edit_page, Id(id)))>"編集"</a>
-            <form method="post" action=(href!(toggle::toggle, Id(id)))>
+            <a class="button" href=(href!(edit::edit_page, id: id))>"編集"</a>
+            <form method="post" action=(href!(toggle::toggle, id: id))>
                 <button type="submit" class="secondary">
                     if note.done {
                         "未完了に戻す"
@@ -2077,7 +2077,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
                     }
                 </button>
             </form>
-            <form method="post" action=(href!(delete::delete, Id(id)))>
+            <form method="post" action=(href!(delete::delete, id: id))>
                 <button type="submit" class="danger">"削除"</button>
             </form>
         </div>
@@ -2173,23 +2173,23 @@ cargo test --test flow delete_note_with_prg -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.34s
-     Running tests\flow.rs (target\debug\deps\flow-4a51733f40431b48.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.11s
+     Running tests\flow.rs (target\debug\build\rustnote/ad33a803a5a9ae63\out\flow-ad33a803a5a9ae63.exe)
 
 running 1 test
-POST /signup -> 303 See Other (468.4094ms)
-POST /notes -> 303 See Other (8.3214ms)
-POST /notes/1/delete -> 303 See Other (6.691ms)
+POST /signup -> 303 See Other (742.0479ms)
+POST /notes -> 303 See Other (6.1599ms)
+POST /notes/1/delete -> 303 See Other (4.8719ms)
 1) POST /notes/1/delete -> 303 See Other
    Location: /notes
    Set-Cookie: flash=note_deleted; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-GET /notes -> 200 OK (5.2852ms)
+GET /notes -> 200 OK (3.4522ms)
 2) GET /notes -> 200 OK
    「ノートを削除しました」が出た: はい
    「牛乳を買う」が残っている: いいえ
 test delete_note_with_prg ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.50s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.79s
 ```
 
 - 削除の移動先は、詳細ではなく一覧（`Location: /notes`）です。消したノートの詳細へ移っても、404 になるだけだからです。画面遷移図の「…/delete → 303」の矢印のとおりです。
@@ -3825,17 +3825,17 @@ cargo test --test architecture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.75s
-     Running tests\architecture.rs (target\debug\deps\architecture-9dc89633c9b57438.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.42s
+     Running tests\architecture.rs (target\debug\build\rustnote/aaedd690f6191f7e\out\architecture-aaedd690f6191f7e.exe)
 
 running 5 tests
-test r1_domain_stands_alone ... ok
-test r2_only_the_db_side_uses_libsql ... ok
 test r3_repository_does_not_know_screens ... ok
+test r1_domain_stands_alone ... ok
 test r4_routes_go_through_repositories ... ok
+test r2_only_the_db_side_uses_libsql ... ok
 test r5_only_auth_hashes_passwords ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 ```
 
 - 5つとも `ok` です。今の RustNote は、表に書いた決まりを守っています。
@@ -4202,7 +4202,7 @@ cargo build
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 27.36s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 34s
 ```
 
 エラーも警告も出ません。持ち主の条件（`user_id = ?1`）も、bind（`?1` に値を別に渡す）も、ちゃんと書いてあります。コンパイラから見れば、正しいプログラムです。次に、例4-2のテストを実行します。
@@ -4213,21 +4213,21 @@ cargo test --test architecture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
-     Running tests\architecture.rs (target\debug\deps\architecture-9dc89633c9b57438.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.06s
+     Running tests\architecture.rs (target\debug\build\rustnote/aaedd690f6191f7e\out\architecture-aaedd690f6191f7e.exe)
 
 running 5 tests
 test r1_domain_stands_alone ... ok
 test r3_repository_does_not_know_screens ... ok
+test r4_routes_go_through_repositories ... ok
 test r2_only_the_db_side_uses_libsql ... FAILED
 test r5_only_auth_hashes_passwords ... ok
-test r4_routes_go_through_repositories ... ok
 
 failures:
 
 ---- r2_only_the_db_side_uses_libsql stdout ----
 
-thread 'r2_only_the_db_side_uses_libsql' (80420) panicked at tests\architecture.rs:122:9:
+thread 'r2_only_the_db_side_uses_libsql' (31080) panicked at tests\architecture.rs:122:9:
 routes が libsql を使っています。SQL は repository に書きます
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
@@ -4235,7 +4235,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     r2_only_the_db_side_uses_libsql
 
-test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
 error: test failed, to rerun pass `--test architecture`
 ```
@@ -4336,7 +4336,7 @@ error: test failed, to rerun pass `--test architecture`
 | ⑥ 土台 | （なし） | 複製は、今ある `NewNote` と `NoteTitle`・`NoteBody` の決まりのままで作れる |
 | ⑤ 保存 | （なし） | 今ある `find` と `insert` を組み合わせる |
 | ② URL | 新しく作る: `src/routes/notes/id/duplicate.rs` | `POST` のページ。自分のノートを探し、同じ内容で `insert` して、303 で新しいノートの詳細へ |
-| ② URL | 書き足す: `src/routes/notes/id.rs` | `pub mod duplicate;` と、詳細の画面の「複製」ボタン（`href!(duplicate::duplicate, Id(id))` へ送るフォーム） |
+| ② URL | 書き足す: `src/routes/notes/id.rs` | `pub mod duplicate;` と、詳細の画面の「複製」ボタン（`href!(duplicate::duplicate, id: id)` へ送るフォーム） |
 | テスト | 新しく作る: `tests/` のテスト | 自分のノートは複製できて 303、他人のノートは 404 |
 
 2. 要りません。複製は「自分のノートを1件探す（`find`）」と「ノートを1件足す（`insert`）」の組み合わせでできるからです。`find` は持ち主の条件付きなので、他人のノートは見つからず、404 になります。保存先の約束（trait）を増やさずに済むと、例4-3の `BrokenNotes` のようなテスト用の実装も、書き直さずに済みます。
@@ -4350,10 +4350,10 @@ error: test failed, to rerun pass `--test architecture`
 use topcoat::{
     Result,
     context::Cx,
-    router::{error::see_other, href, page, path_param},
+    router::{error::see_other, href, page},
 };
 
-use super::{Id, find_own_note};
+use super::{find_own_note, id};
 use crate::auth::require_user;
 use crate::domain::NewNote;
 use crate::error::AppError;
@@ -4363,7 +4363,7 @@ use crate::state::app_state;
 #[page(POST)]
 pub async fn duplicate(cx: &Cx) -> Result<()> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     // 他人のノートなら、ここで 404 になる
     let note = find_own_note(cx, user.id, id).await?;
     // DB から読んだタイトルと本文も、型の検査を通してから保存する。
@@ -4376,14 +4376,14 @@ pub async fn duplicate(cx: &Cx) -> Result<()> {
         .await
         .map_err(AppError::from)?;
     flash::set(cx, Flash::NoteCreated);
-    Err(see_other(href!(super::show, Id(created.id)).resolve(cx)).into())
+    Err(see_other(href!(super::show, id: created.id).resolve(cx)).into())
 }
 ```
 
 `src/routes/notes/id.rs` には、`pub mod delete;` の次の行に `pub mod duplicate;` を足し、詳細の画面の「削除」のフォームの前に、次のフォームを足しました。
 
 ```rust
-            <form method="post" action=(href!(duplicate::duplicate, Id(id)))>
+            <form method="post" action=(href!(duplicate::duplicate, id: id))>
                 <button type="submit" class="secondary">"複製"</button>
             </form>
 ```
@@ -4431,21 +4431,21 @@ cargo test --test u04_q1 -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.00s
-     Running tests\u04_q1.rs (target\debug\deps\u04_q1-ccef48e3c297e2c3.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 42s
+     Running tests\u04_q1.rs (target\debug\build\rustnote/85c4e166b6b5253f\out\u04_q1-85c4e166b6b5253f.exe)
 
 running 1 test
-POST /signup -> 303 See Other (1.1754532s)
-POST /signup -> 303 See Other (919.9202ms)
-POST /notes -> 303 See Other (10.9971ms)
-POST /notes/1/duplicate -> 303 See Other (11.0977ms)
+POST /signup -> 303 See Other (400.5534ms)
+POST /signup -> 303 See Other (452.2567ms)
+POST /notes -> 303 See Other (9.2863ms)
+POST /notes/1/duplicate -> 303 See Other (9.9552ms)
 /notes/1 を複製 → /notes/2
-GET /notes/2 -> 200 OK (4.8731ms)
-POST /notes/1/duplicate -> 404 Not Found (3.6771ms)
+GET /notes/2 -> 200 OK (7.1964ms)
+POST /notes/1/duplicate -> 404 Not Found (4.5389ms)
 bob が /notes/1 を複製 → 404 Not Found
 test duplicate_copies_own_note_only ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
 ```
 
 - `/notes/1` を複製すると `/notes/2` ができ、bob が同じ URL を送ると 404 になりました。`toggle.rs`・`delete.rs` と同じ形のファイルを1つ足しただけで、URL（`/notes/{id}/duplicate`）も決まりました。ファイルの並びが URL の並びになっているからです。
@@ -4477,13 +4477,13 @@ cargo test --test architecture r6
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.91s
-     Running tests\architecture.rs (target\debug\deps\architecture-9dc89633c9b57438.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.29s
+     Running tests\architecture.rs (target\debug\build\rustnote/aaedd690f6191f7e\out\architecture-aaedd690f6191f7e.exe)
 
 running 1 test
 test r6_views_only_show_given_values ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
 ```
 
 - 通ります。例4-1の一覧でも、`views` が使っているのは `domain`・`error`・`flash`・`routes` だけでした。
@@ -4593,17 +4593,17 @@ cargo test --test u04_q3 -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.02s
-     Running tests\u04_q3.rs (target\debug\deps\u04_q3-cff0dfd965faafec.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.40s
+     Running tests\u04_q3.rs (target\debug\build\rustnote/88c7ae7e091a07f7\out\u04_q3-88c7ae7e091a07f7.exe)
 
 running 1 test
-POST /signup -> 303 See Other (1.2898044s)
+POST /signup -> 303 See Other (402.5665ms)
 [error] サーバーの中でエラーが起きました <- DB の値を読み取れません: insert に失敗（テストのための失敗）
-POST /notes -> 500 Internal Server Error (2.4386ms)
+POST /notes -> 500 Internal Server Error (1.3556ms)
 呼ばれたメソッド: ["insert"]
 test creating_a_note_is_500_when_note_storage_is_broken ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.33s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
 ```
 
 - `POST /notes -> 500 Internal Server Error` になり、画面には決まった文だけが出ました。フォームの `title=` の後ろは、「秘密のメモ」を URL エンコードした文字です。入力した内容が、エラー画面にそのまま出てしまわないことも確かめています。
@@ -4651,7 +4651,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 - RustNote の `Cargo.toml` の、直接使うクレートの版を `=` で固定する理由と、`Cargo.lock` が間接のクレートの版まで記録する役目を説明できる
 - `cargo tree` で、依存の木・features（機能）・同じクレートの2つの版を確かめ、**features は依存の間でまとめられる**ことを、tokio の例で説明できる
-- 版を上げるときの手順（調べる → `Cargo.toml` を直す → `cargo update -p` → テスト）を、RustNote を Topcoat 0.10.0 から 0.11.0 に上げた実際の記録で説明できる
+- 版を上げるときの手順（調べる → `Cargo.toml` を直す → `cargo update -p` → テスト）を、RustNote を Topcoat 0.11.0 から 0.12.1 に上げた実際の記録で説明できる
 - 古い Rust で動かしたとき（`rust-version`）・版がぶつかったとき・`--locked` で止められたとき・取り下げられた版を指定したときのエラーを読める
 
 ### たとえ話でつかむ
@@ -4667,7 +4667,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 | 料理教室 | Cargo |
 |---|---|
-| 銘柄まで書いたレシピ | `Cargo.toml` の `topcoat = "=0.11.0"`（直接使うクレートの版を固定） |
+| 銘柄まで書いたレシピ | `Cargo.toml` の `topcoat = "=0.12.1"`（直接使うクレートの版を固定） |
 | 仕入れの記録 | `Cargo.lock`（間接のクレートも含めた、すべての版） |
 | 材料の使う部分 | features（`tokio` の `rt-multi-thread`・`macros` など） |
 | 鍋で両方まとまる | features のまとめ（ほかのクレートが頼んだ機能も入る） |
@@ -4695,8 +4695,8 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <rect x="20" y="20" width="300" height="230" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="170" y="44" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">Cargo.toml（人が書く）</text>
 <text x="40" y="72" font-size="12" fill="#0f172a" font-family="Consolas, monospace">rust-version = "1.99"</text>
-<text x="40" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">topcoat = "=0.11.0"</text>
-<text x="40" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">tokio = { version = "=1.54.1",</text>
+<text x="40" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">topcoat = "=0.12.1"</text>
+<text x="40" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">tokio = { version = "=1.54.2",</text>
 <text x="40" y="140" font-size="12" fill="#0f172a" font-family="Consolas, monospace">  features = ["rt-multi-thread",</text>
 <text x="40" y="160" font-size="12" fill="#0f172a" font-family="Consolas, monospace">              "macros"] }</text>
 <text x="40" y="190" font-size="11" fill="#475569">直接使う 9 個（と、テスト用の 1 個）の</text>
@@ -4704,7 +4704,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <rect x="400" y="20" width="300" height="230" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="550" y="44" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">Cargo.lock（Cargo が書く）</text>
 <text x="420" y="72" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "hyper"  version = "0.14.32"</text>
-<text x="420" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "hyper"  version = "1.12.0"</text>
+<text x="420" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "hyper"  version = "1.13.1"</text>
 <text x="420" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "generic-array"</text>
 <text x="420" y="140" font-size="12" fill="#0f172a" font-family="Consolas, monospace">  version = "0.14.7"</text>
 <text x="420" y="160" font-size="12" fill="#0f172a">… ほか全部</text>
@@ -4734,7 +4734,7 @@ features は、依存の間でまとめられます。
 <text x="120" y="178" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">libsql_replication</text>
 <text x="120" y="198" font-size="11" fill="#0f172a" text-anchor="middle">full（全部）</text>
 <rect x="420" y="70" width="280" height="96" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="560" y="96" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">ビルドされる tokio 1.54.1 は1つ</text>
+<text x="560" y="96" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">ビルドされる tokio 1.54.2 は1つ</text>
 <text x="560" y="120" font-size="11" fill="#0f172a" text-anchor="middle">機能は、頼まれたものを全部まとめた形</text>
 <text x="560" y="140" font-size="11" fill="#0f172a" text-anchor="middle">（full・macros・net・fs・time・signal …）</text>
 <line x1="220" y1="48" x2="416" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#ar-09-0502)"/>
@@ -4755,7 +4755,7 @@ RustNote の `Cargo.toml` です（UNIT 04 までと同じく、コピーした 
 name = "rustnote"
 version = "0.1.0"
 edition = "2024"
-# Topcoat 0.11 は Rust 1.99 以上が必要（動作確認は 1.99.1）
+# Topcoat 0.12 は Rust 1.99 以上が必要（動作確認は 1.100.1）
 rust-version = "1.99"
 description = "RustNote: Topcoat + libSQL で作るログイン付きメモアプリ（教材のサンプル）"
 publish = false
@@ -4765,7 +4765,7 @@ default-run = "rustnote"
 # 間接的に使われるクレートの版は Cargo.lock で固定される。
 [dependencies]
 # アプリの入口（main）でエラーに文脈を付けて表示する
-anyhow = "=1.0.104"
+anyhow = "=1.0.105"
 # パスワードのハッシュ化（Argon2id）
 argon2 = "=0.6.0"
 # trait に async fn を書き、dyn（Arc<dyn NoteRepository + Send + Sync>）で使えるようにする
@@ -4775,13 +4775,13 @@ dotenvy = "=0.15.7"
 # Turso / libSQL のクライアント（ローカルファイルとリモートの両方）
 libsql = "=0.10.0"
 # フォームや JSON を構造体に変換する
-serde = { version = "=1.0.229", features = ["derive"] }
+serde = { version = "=1.0.230", features = ["derive"] }
 # エラー型を短く書く
 thiserror = "=2.0.21"
 # 非同期ランタイム
-tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros"] }
+tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros"] }
 # Web フレームワーク
-topcoat = "=0.11.0"
+topcoat = "=0.12.1"
 
 [dev-dependencies]
 # テストごとに使い捨ての一時フォルダ（DB ファイル置き場）を作る
@@ -4820,15 +4820,15 @@ cargo tree --depth 1 --charset ascii
 ```text
 ### cargo tree --depth 1
 rustnote v0.1.0 (...\rustnote)
-|-- anyhow v1.0.104
+|-- anyhow v1.0.105
 |-- argon2 v0.6.0
 |-- async-trait v0.1.92 (proc-macro)
 |-- dotenvy v0.15.7
 |-- libsql v0.10.0
-|-- serde v1.0.229
+|-- serde v1.0.230
 |-- thiserror v2.0.21
-|-- tokio v1.54.1
-`-- topcoat v0.11.0
+|-- tokio v1.54.2
+`-- topcoat v0.12.1
 [dev-dependencies]
 `-- tempfile v3.27.0
 ```
@@ -4837,14 +4837,14 @@ rustnote v0.1.0 (...\rustnote)
 
 ##### 解説1: = は「この版だけ」という意味
 
-- `topcoat = "=0.11.0"` の `=` は、「0.11.0 だけを使う」という意味です。`=` を付けずに `topcoat = "0.11.0"` と書くと、Cargo は「0.11.0 以上、0.12.0 未満」のうち、いちばん新しい版を選びます（`^0.11.0` と同じ意味です）。
-- RustNote は教材なので、**読む人の PC でも、この本と同じ結果になる**ように、直接使うクレートを全部 `=` で固定しています。0.11 の間でも、小さな版（0.11.1 など）で表示や動きが変わることがあるからです。
+- `topcoat = "=0.12.1"` の `=` は、「0.12.1 だけを使う」という意味です。`=` を付けずに `topcoat = "0.12.1"` と書くと、Cargo は「0.12.1 以上、0.13.0 未満」のうち、いちばん新しい版を選びます（`^0.12.1` と同じ意味です）。
+- RustNote は教材なので、**読む人の PC でも、この本と同じ結果になる**ように、直接使うクレートを全部 `=` で固定しています。0.12 の間でも、小さな版（0.12.2 など）で表示や動きが変わることがあるからです。
 - `cargo tree --depth 1` の木は、`Cargo.toml` に書いた 9 個と、テストだけで使う `tempfile`（`[dev-dependencies]`）を、`Cargo.lock` で決まった版で表示しています。
 
 ##### 解説2: rust-version は、使える Rust の下限
 
-- `rust-version = "1.99"` は、「このクレートは Rust 1.99 以上で使ってください」という印です。Topcoat 0.11 が 1.99 以上を求めるので、RustNote も 1.99 にしています。古い Rust で動かすと、ビルドの前に止まります（エラー1）。
-- 実際に使う版は、`rust-toolchain.toml` の `channel = "1.99.1"` で決めています（第1巻・この巻の巻頭）。「下限」と「実際に使う版」は別のファイルです。
+- `rust-version = "1.99"` は、「このクレートは Rust 1.99 以上で使ってください」という印です。Topcoat 0.12 が 1.99 以上を求めるので、RustNote も 1.99 にしています。古い Rust で動かすと、ビルドの前に止まります（エラー1）。
+- 実際に使う版は、`rust-toolchain.toml` の `channel = "1.100.1"` で決めています（第1巻・この巻の巻頭）。「下限」と「実際に使う版」は別のファイルです。
 
 ##### 解説3: features で、使う機能を選ぶ
 
@@ -4853,9 +4853,36 @@ rustnote v0.1.0 (...\rustnote)
 
 ### もう一歩: 実務に近い形
 
-#### 例5-2: Topcoat を 0.10.0 から 0.11.0 に上げる
+#### 例5-2: Topcoat を 0.11.0 から 0.12.1 に上げる
 
-この教材は、2026 年 10 月に、RustNote を Topcoat 0.10.0 から 0.11.0 に上げました。そのときの手順を、0.10.0 のころの `Cargo.toml` と `Cargo.lock` に戻したコピーで、もう一度たどります。
+この教材は、2026 年 12 月に、RustNote を Topcoat 0.11.0 から 0.12.1 に上げました。そのときの手順を、0.11.0 のころの RustNote（`Cargo.toml`・`Cargo.lock`・`rust-toolchain.toml`・`src`・`tests` を、そのころのものに戻したコピー）で、もう一度たどります。
+
+0.11 に上げたとき（2026 年 10 月）は、コードを1行も直さずに済みました。0.12 は違います。**コードを直さないと動かない上げ方**です。手順の流れは同じで、「直す」の段が増えます。
+
+**⓪ 先に、Rust だけを上げる。** `rust-toolchain.toml` の `channel = "1.99.1"` を `"1.100.1"` に変えて、テストを全部動かします。Topcoat と一緒に上げると、壊れたときに「Rust のせいか、Topcoat のせいか」が分からないからです。版を上げるのも、**1つずつ**です。
+
+```powershell
+cargo test
+```
+
+```text
+### cargo test
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8m 25s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6551f2e217fe07ad\out\rustnote-6551f2e217fe07ad.exe)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (target\debug\build\rustnote/a39843e8eb2be7f4\out\rustnote-a39843e8eb2be7f4.exe)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\http.rs (target\debug\build\rustnote/084900f1a8993510\out\http-084900f1a8993510.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+     Running tests\repository.rs (target\debug\build\rustnote/58ef08d92f4a9ca0\out\repository-58ef08d92f4a9ca0.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+   Doc-tests rustnote
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+- 全部 `ok` でした。Rust を 1.100.1 にしても、0.11 のままの RustNote は困らないと分かりました。8 分 25 秒かかったのは、版が変わった Rust で、使う部品を全部作り直したからです（2回目からは速くなります）。
+- `Running` の行の括弧の中（テスト用の実行ファイルの置き場所）が `target\debug\build\…\out\` になっているのは、Rust 1.100 からの変更です（第1巻）。
 
 **① 新しい版を調べる。**
 
@@ -4875,16 +4902,16 @@ cargo search tokio --limit 1
 
 ```text
 ### cargo search topcoat --limit 1
-topcoat = "0.11.0"    # A modular, batteries-included Rust web framework for server-rendered apps.
-... and 84 crates more (use --limit N to see more)
+topcoat = "0.12.1"    # A modular, batteries-included Rust web framework for server-rendered apps.
+... and 92 crates more (use --limit N to see more)
 note: to learn more about a package, run `cargo info <name>`
 ### cargo search tokio --limit 1
-tokio = "1.54.1"    # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications. 
-... and 27402 crates more (use --limit N to see more)
+tokio = "1.54.2"    # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications. 
+... and 31883 crates more (use --limit N to see more)
 note: to learn more about a package, run `cargo info <name>`
 ```
 
-**② `Cargo.toml` を直す。** `topcoat = "=0.11.0"`・`tokio = { version = "=1.54.1", … }` に書き換え、Topcoat 0.11 が Rust 1.99 以上を求めるので、`rust-version = "1.99"` にします（変更点の説明は、Topcoat の `CHANGELOG.md` で読みます）。
+**② `Cargo.toml` を直す。** `topcoat = "=0.12.1"`・`tokio = { version = "=1.54.2", … }` に書き換えます。Topcoat 0.12 も Rust 1.99 以上を求めるので、`rust-version = "1.99"` は、そのままです（上のコメントの行だけ「Topcoat 0.12 は…（動作確認は 1.100.1）」に直します）。
 
 **③ その2つだけを上げる。** `-p` で、上げるクレートを選びます。
 
@@ -4904,41 +4931,54 @@ cargo update -p topcoat -p tokio
 ```text
 ### cargo update -p topcoat -p tokio
     Updating crates.io index
-     Locking 29 packages to highest Rust 1.99 compatible versions
-      Adding icu_locale v2.3.1 (available: v2.4.0)
-      Adding icu_locale_data v2.3.0 (available: v2.4.0)
-      Adding icu_locale_fallback v2.3.0 (available: v2.4.0)
-      Adding icu_locale_fallback_data v2.3.0 (available: v2.4.0)
-    Updating tokio v1.53.3 -> v1.54.1
-    Updating topcoat v0.10.0 -> v0.11.0
-    Updating topcoat-asset v0.10.0 -> v0.11.0
-    Updating topcoat-cookie v0.10.0 -> v0.11.0
-    Updating topcoat-core v0.10.0 -> v0.11.0
-    Updating topcoat-core-grammar v0.10.0 -> v0.11.0
-    Updating topcoat-core-macro v0.10.0 -> v0.11.0
-    Updating topcoat-font v0.10.0 -> v0.11.0
-    Updating topcoat-font-grammar v0.10.0 -> v0.11.0
-    Updating topcoat-font-macro v0.10.0 -> v0.11.0
-    Updating topcoat-icon v0.10.0 -> v0.11.0
-    Updating topcoat-icon-grammar v0.10.0 -> v0.11.0
-    Updating topcoat-icon-macro v0.10.0 -> v0.11.0
-      Adding topcoat-l10n v0.11.0
-    Updating topcoat-mail v0.10.0 -> v0.11.0
-    Updating topcoat-router v0.10.0 -> v0.11.0
-    Updating topcoat-router-grammar v0.10.0 -> v0.11.0
-    Updating topcoat-router-macro v0.10.0 -> v0.11.0
-    Updating topcoat-runtime v0.10.0 -> v0.11.0
-    Updating topcoat-runtime-grammar v0.10.0 -> v0.11.0
-    Updating topcoat-runtime-macro v0.10.0 -> v0.11.0
-    Updating topcoat-session v0.10.0 -> v0.11.0
-    Updating topcoat-view v0.10.0 -> v0.11.0
-    Updating topcoat-view-grammar v0.10.0 -> v0.11.0
-    Updating topcoat-view-macro v0.10.0 -> v0.11.0
-note: pass `--verbose` to see 31 unchanged dependencies behind latest
+     Locking 27 packages to highest Rust 1.99 compatible versions
+    Removing anymap3 v1.1.0
+    Removing base64 v0.23.1
+    Removing email-encoding v0.4.2
+    Removing email_address v0.2.9
+    Removing hostname v0.4.2
+    Removing icu_normalizer v2.4.0
+    Removing icu_normalizer_data v2.4.0
+    Removing icu_properties v2.4.0
+    Removing icu_properties_data v2.4.0
+    Removing idna v1.1.0
+    Removing idna_adapter v1.2.2
+    Removing lettre v0.11.23
+    Removing nom v8.0.0
+    Removing quoted_printable v0.5.2
+    Updating tokio v1.54.1 -> v1.54.2
+    Updating topcoat v0.11.0 -> v0.12.1
+    Updating topcoat-asset v0.11.0 -> v0.12.1
+      Adding topcoat-asset-grammar v0.12.1
+      Adding topcoat-asset-macro v0.12.1
+    Updating topcoat-cookie v0.11.0 -> v0.12.1
+    Updating topcoat-core v0.11.0 -> v0.12.1
+    Updating topcoat-core-grammar v0.11.0 -> v0.12.1
+    Updating topcoat-core-macro v0.11.0 -> v0.12.1
+    Updating topcoat-font v0.11.0 -> v0.12.1
+    Updating topcoat-font-grammar v0.11.0 -> v0.12.1
+    Updating topcoat-font-macro v0.11.0 -> v0.12.1
+    Updating topcoat-icon v0.11.0 -> v0.12.1
+    Updating topcoat-icon-grammar v0.11.0 -> v0.12.1
+    Updating topcoat-icon-macro v0.11.0 -> v0.12.1
+    Updating topcoat-l10n v0.11.0 -> v0.12.1
+    Removing topcoat-mail v0.11.0
+      Adding topcoat-metadata v0.12.1
+    Updating topcoat-router v0.11.0 -> v0.12.1
+    Updating topcoat-router-grammar v0.11.0 -> v0.12.1
+    Updating topcoat-router-macro v0.11.0 -> v0.12.1
+    Updating topcoat-runtime v0.11.0 -> v0.12.1
+    Updating topcoat-runtime-grammar v0.11.0 -> v0.12.1
+    Updating topcoat-runtime-macro v0.11.0 -> v0.12.1
+    Updating topcoat-session v0.11.0 -> v0.12.1
+    Updating topcoat-view v0.11.0 -> v0.12.1
+    Updating topcoat-view-grammar v0.11.0 -> v0.12.1
+    Updating topcoat-view-macro v0.11.0 -> v0.12.1
+note: pass `--verbose` to see 78 unchanged dependencies behind latest
 ```
 
-- `Updating topcoat v0.10.0 -> v0.11.0` のように、Topcoat の部品（`topcoat-router` など）がまとめて上がり、新しい部品 `topcoat-l10n` が足されました（0.11 で入った、言葉の切り替えの部品）。`-p` で選んだクレートと、それが使うものだけが変わり、ほかのクレートの版はそのままです。
-- 最後の `31 unchanged dependencies behind latest` は、「新しい版が出ているのに、上げていない間接のクレートが 31 個あります」という意味です。
+- `Updating topcoat v0.11.0 -> v0.12.1` のように、Topcoat の部品（`topcoat-router` など）がまとめて上がりました。`Adding` は新しく足された部品（`topcoat-metadata` など）、`Removing` は外れた部品です。0.12 で、メールの部品（`topcoat-mail`）と、それが使っていた部品（`lettre` など）が、RustNote の依存から外れました。
+- 最後の `78 unchanged dependencies behind latest` は、「新しい版が出ているのに、上げていない間接のクレートが 78 個あります」という意味です。
 
 **④ ほかの間接のクレートも上げるかを決める。** `--dry-run` で、何が変わるかを先に見ます。
 
@@ -4957,47 +4997,190 @@ cargo update --dry-run
 ```text
 ### cargo update --dry-run
     Updating crates.io index
-     Locking 35 packages to highest Rust 1.99 compatible versions
-    Updating async-compression v0.4.50 -> v0.4.51
-    Updating brotli v9.0.0 -> v9.1.1
-    Updating brotli-decompressor v6.0.1 -> v6.2.0
-    Updating cc v1.8.0 -> v1.10.0
-    Updating compression-codecs v0.4.45 -> v0.4.46
-    Updating compression-core v0.4.33 -> v0.4.34
-    Updating crc32fast v1.5.2 -> v1.5.3
-    Updating ctutils v0.4.3 -> v0.4.7
+error: failed to select a version for the requirement `serde = "=1.0.229"`
+  version 1.0.229 is yanked
+location searched: crates.io index
+required by package `rustnote v0.1.0 (...\rustnote)`
+```
+
+- 止まりました。「`serde = "=1.0.229"` の版を選べません。1.0.229 は**取り下げられています**（`yanked`）」という意味です。
+- **取り下げ**（yank）は、問題が見つかった版を、作った人が「新しくは選ばせない」ようにする仕組みです。すでに `Cargo.lock` に書いてある版は、そのまま使えます。だから、③の `-p topcoat -p tokio`（serde の版は `Cargo.lock` のまま）は通り、`Cargo.lock` を作り直す④で、初めて止まりました。
+- RustNote は serde を `=1.0.229` と**固定**しているので、ほかの版を選ぶこともできません。固定した版が取り下げられたら、`Cargo.toml` を直します。
+
+直接使う 9 個のクレートを、`cargo search` で1つずつ調べました。新しい版が出ていたのは、`serde` と `anyhow` の2つでした（残りの 7 個は、今の版がいちばん新しい版でした）。
+
+```text
+### cargo search serde --limit 1
+serde = "1.0.230"    # A generic serialization/deserialization framework
+... and 29011 crates more (use --limit N to see more)
+note: to learn more about a package, run `cargo info <name>`
+### cargo search anyhow --limit 1
+anyhow = "1.0.105"    # Flexible concrete Error type built on std::error::Error
+... and 5304 crates more (use --limit N to see more)
+note: to learn more about a package, run `cargo info <name>`
+```
+
+`Cargo.toml` を `serde = { version = "=1.0.230", … }`・`anyhow = "=1.0.105"` に直して、その2つを上げます。
+
+```powershell
+cargo update -p serde -p anyhow
+```
+
+```text
+### cargo update -p serde -p anyhow
+    Updating crates.io index
+     Locking 4 packages to highest Rust 1.99 compatible versions
+    Updating anyhow v1.0.104 -> v1.0.105
+    Updating serde v1.0.229 -> v1.0.230
+    Updating serde_core v1.0.229 -> v1.0.230
+    Updating serde_derive v1.0.229 -> v1.0.230
+note: pass `--verbose` to see 74 unchanged dependencies behind latest
+```
+
+- `serde` と一緒に、`serde_core`・`serde_derive`（serde の中で使う部品）も上がりました。
+
+もう一度、`--dry-run` で見ます。
+
+```text
+### cargo update --dry-run
+    Updating crates.io index
+     Locking 74 packages to highest Rust 1.99 compatible versions
+    Updating ahash v0.8.12 -> v0.8.17
+    Updating allocator-api2 v0.2.21 -> v0.2.22
+    Updating android_system_properties v0.1.6 -> v0.1.7
+    Updating async-compression v0.4.51 -> v0.4.54
+    Updating autocfg v1.5.1 -> v1.5.2
 ...
-    Updating zerovec-derive v0.11.6 -> v0.11.7
+    Updating zlib-rs v0.6.8 -> v0.6.10
 note: pass `--verbose` to see 1 unchanged dependencies behind latest
 warning: not updating lockfile due to dry run
 ```
 
-- 34 個の間接のクレートが少しずつ新しい版に上がり、1 個が足される予定です（どれも、それぞれの版の決まりの範囲の中の上げ方です）。`warning: not updating lockfile due to dry run` は「試しなので、`Cargo.lock` は書き換えていません」という意味です。
+- 今度は止まりません。74 個の間接のクレートが、少しずつ新しい版に上がる予定です（どれも、それぞれの版の決まりの範囲の中の上げ方です）。`warning: not updating lockfile due to dry run` は「試しなので、`Cargo.lock` は書き換えていません」という意味です。
 
-**⑤ 上げて、テストを全部動かす。**
+**⑤ 上げて、ビルドする。**
 
 ```powershell
 cargo update
+cargo build
+```
+
+```text
+### cargo update
+    Updating crates.io index
+     Locking 74 packages to highest Rust 1.99 compatible versions
+    Updating ahash v0.8.12 -> v0.8.17
+    Updating allocator-api2 v0.2.21 -> v0.2.22
+...
+    Updating zlib-rs v0.6.8 -> v0.6.10
+note: pass `--verbose` to see 1 unchanged dependencies behind latest
+```
+
+```text
+### cargo build（最初の 2 つのエラーと、最後の行）
+...
+   Compiling rustnote v0.1.0 (...\rustnote)
+error: expected `cx: &Cx` as the first parameter
+  --> src\routes\login.rs:30:21
+   |
+30 | async fn login_form(email: String, error: Option<String>) -> Result<impl View> {
+   |                     ^^^^^
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `::`
+  --> src\routes\notes\id\edit.rs:52:21
+   |
+52 |             action: href!(update, Id(id)).resolve(cx),
+   |                     ^^^^^^^^^^^^^^^^^^^^-
+   |                     |                   |
+   |                     |                   help: missing `,`
+   |                     expected one of `)`, `,`, `.`, `?`, or an operator
+   |
+   = note: this error originates in the macro `href` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+...
+warning: `rustnote` (lib) generated 8 warnings
+error: could not compile `rustnote` (lib) due to 47 previous errors; 8 warnings emitted
+```
+
+- **47 個のエラー**で止まりました。1つ目は「`cx: &Cx` が、最初の引数として要ります」（`login_form` という画面の部品）、2つ目は「`href!(update, Id(id))` の `::` の所で、`)` や `,` を期待していました」です。
+- エラーが多くても、慌てなくてかまいません。**種類ごとに数える**と、直す所は数種類しかありません。
+
+| エラー（数） | 書いてある場所の例 | 直し方（第6巻の付録の表） |
+|---|---|---|
+| ``expected `cx: &Cx` as the first parameter``（7） | `views.rs` の `site_header` など、`#[component]` の関数 | 最初の引数に `cx: &Cx` を足す |
+| `expected one of … found ::`・`expected an expression`・``cannot find crate `__href` ``（30） | `href!(update, Id(id))` | `href!(update, id: id)`（名前付きの引数） |
+| ``cannot find function `path_param` ``（4、E0423） | `*path_param::<Id>(cx)?` | `*id(cx)?`（`module_param!` が作る関数） |
+| `unexpected token`（1） | `module_param!(pub id: NoteId, error = not_found)` | `module_param!(pub id: NoteId else not_found)` |
+| `expected view node`（1） | `view! { cx => … }` | `cx =>` を消す |
+| ``unresolved import `topcoat::cookie::cookie` ``（1、E0432） | `flash.rs` の `cookie!` | `Cookie::build((名前, 値)).path("/")…` |
+| `RouterBuilderCookieExt`・`RouterBuilderSessionExt`・`SessionConfig` が無い（1、E0432）と、`cookies` というメソッドが無い（1、E0599） | `routes.rs` の `.cookies()`・`.sessions(SessionConfig::default())` | `.layer(CookieLayer::new())` にして、`.sessions(…)` は消す |
+| ``unresolved import `topcoat::context::app_context` ``（1、E0432） | `state.rs` | `context::<AppState>(cx)`、ルーターでは `.with(state)` |
+
+**⑥ 変更点を読んで、直す。** なぜ書き方が変わったのかは、Topcoat の `CHANGELOG.md`（変更の記録）に書いてあります。⑤の `cargo build` で取ってきた部品は、PC の中の `.cargo\registry\src\` の下に置かれているので、その中の `CHANGELOG.md` から、`breaking`（前の書き方が使えなくなる変更）の印の付いた行を探します。
+
+```powershell
+$log = Get-ChildItem "$env:USERPROFILE\.cargo\registry\src\*\topcoat-0.12.1\CHANGELOG.md"
+(Select-String -Path $log -Pattern "breaking" | Select-Object -First 15).Line
+```
+
+<!-- first-use -->
+
+> **▶ ここで初めて出てくるコード**
+>
+> - **`$env:USERPROFILE`**（PowerShell）: 今の利用者のフォルダ（`C:\Users\ユーザー名`）が入った環境変数です。`.cargo` のフォルダは、この中にあります。
+> - **`Select-String`**（PowerShell）: ファイルの中から、決めた文字を含む行を探すコマンドです。
+> - **`Select-String -Path`**（PowerShell）: `-Path ファイル` で、探すファイルを決めます。
+> - **`Select-String -Pattern`**（PowerShell）: `-Pattern "文字"` で、探す文字を決めます。
+> - **`(…).Line`**（PowerShell）: `Select-String` の結果から、見つかった行の文字だけを取り出します（ファイルの名前や行の番号は付けません）。
+
+<!-- /first-use -->
+
+```text
+- *(router)* [**breaking**] add named path parameter accessors and href arguments ([#594](https://github.com/tokio-rs/topcoat/pull/594))
+- [**breaking**] remove `mail!` and `cookie!` macros ([#585](https://github.com/tokio-rs/topcoat/pull/585))
+- [**breaking**] require leading `cx: &Cx` and capture context in view macros ([#581](https://github.com/tokio-rs/topcoat/pull/581))
+- [**breaking**] lenient macros ([#580](https://github.com/tokio-rs/topcoat/pull/580))
+- [**breaking**] add formatting with `topcoat fmt` for all topcoat macros ([#579](https://github.com/tokio-rs/topcoat/pull/579))
+- *(core)* [**breaking**] unify `app_context` and `request_context` into one `context` ([#562](https://github.com/tokio-rs/topcoat/pull/562))
+- [**breaking**] unify macro field parsing and use explicit mail views ([#583](https://github.com/tokio-rs/topcoat/pull/583))
+- [**breaking**] unify macro syntax ([#571](https://github.com/tokio-rs/topcoat/pull/571))
+- [**breaking**] simpler metadata builders ([#586](https://github.com/tokio-rs/topcoat/pull/586))
+- *(router)* [**breaking**] move more router features into the route context ([#588](https://github.com/tokio-rs/topcoat/pull/588))
+- *(view)* [**breaking**] remove `RouterSuspenseExt` ([#597](https://github.com/tokio-rs/topcoat/pull/597))
+- [**breaking**] move more things into request context ([#593](https://github.com/tokio-rs/topcoat/pull/593))
+- *(mail)* [**breaking**] simplify mail crate ([#592](https://github.com/tokio-rs/topcoat/pull/592))
+- [**breaking**] context-based origin policy ([#587](https://github.com/tokio-rs/topcoat/pull/587))
+- *(router)* [**breaking**] rename `Compression::off` to `Compression::disable` ([#598](https://github.com/tokio-rs/topcoat/pull/598))
+```
+
+- 新しい順に書いてあるので、最初の 15 行が 0.12.0 の分です（0.12.1 の変更は、新しい機能を足しただけで、`breaking` はありません）。
+- ⑤のエラーの多くは、この中の行で説明できます。`cx: &Cx` と `view!` は `require leading cx: &Cx and capture context in view macros`（#581）、`href!` と `path_param` は `add named path parameter accessors and href arguments`（#594）、`cookie!` は `remove mail! and cookie! macros`（#585）、`app_context` は `unify app_context and request_context into one context`（#562）です。`.cookies()` や `module_param!` の `error =` のように、どの行の変更かを1つに決めにくいものもあります。そのときは、第6巻の付録の表（「0.11 の書き方」と「0.12 の書き方」）で直し方を確かめます。
+- 直したのは、`src` の 11 個のファイル（足した行 50・消した行 52）です。`tests` のファイルは、直す必要がありませんでした。直したあとのコードが、教材の今の `Rust/rustnote/` です。
+
+**⑦ テストを全部動かす。**
+
+```powershell
 cargo test
 ```
 
 ```text
 ### cargo test
-     Running unittests src\lib.rs (target\debug\deps\rustnote-3362d64f31691c01.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 16s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-aab0d4cdcb7ba0dd.exe)
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-7e57b687bb4ce5c0.exe)
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
-     Running tests\architecture.rs (target\debug\deps\architecture-9e2c7c88949b2897.exe)
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-     Running tests\flow.rs (target\debug\deps\flow-d30b5ca8952d0870.exe)
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
-     Running tests\http.rs (target\debug\deps\http-06e4ca3bd7dea34b.exe)
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+   Doc-tests rustnote
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-- テストは全部通りました（一部だけを載せています）。RustNote のコードは、1行も直さずに 0.11 で動きました。こうして作った `Cargo.lock` は、教材の RustNote の `Cargo.lock` と、1文字も違わない同じものになりました。
-- 大事なのは、**版を上げる作業と、機能を足す作業を混ぜない**ことです。上げたあとで何かが壊れたとき、原因が「版」なのか「自分の変更」なのか、すぐに分かるからです。
+- テストは全部通りました。こうして作った `Cargo.toml` と `Cargo.lock` は、教材の RustNote のものと、1文字も違わない同じものになりました。
+- 大事なのは、**版を上げる作業と、機能を足す作業を混ぜない**ことです。上げたあとで何かが壊れたとき、原因が「版」なのか「自分の変更」なのか、すぐに分かるからです。0.12 のように直す所が多い上げ方では、なおさらです。
 
 ### よくあるエラーと読み方
 
@@ -5014,15 +5197,15 @@ cargo +1.90.0 check
 error: rustc 1.90.0 is not supported by the following packages:
   rustnote@0.1.0 requires rustc 1.99
   rustnote@0.1.0 requires rustc 1.99
-  topcoat@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
-  topcoat-cookie@0.11.0 requires rustc 1.99
+  topcoat@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
+  topcoat-asset-grammar@0.12.1 requires rustc 1.99
 ...
 ```
 
 - **何が起きたか:** 「rustc 1.90.0 は、次のパッケージに対応していません」というエラーで、`rustnote@0.1.0 requires rustc 1.99`（rustnote は rustc 1.99 を求めます）のあとに、Topcoat の部品が並びました。コンパイルを始める**前に**、`rust-version` を見て止めています。
-- **直し方:** `cargo +1.90.0` を付けずに、`rust-toolchain.toml` の版（1.99.1）で動かします。`rustup toolchain list` で、入っている版を確かめられます。
+- **直し方:** `cargo +1.90.0` を付けずに、`rust-toolchain.toml` の版（1.100.1）で動かします。`rustup toolchain list` で、入っている版を確かめられます。
 
 #### エラー2: 版が、ほかのクレートの求めとぶつかった
 
@@ -5035,7 +5218,7 @@ error: failed to select a version for `serde`.
     ... required by package `libsql_replication v0.10.0`
     ... which satisfies dependency `libsql_replication = "^0.10.0"` of package `libsql v0.10.0`
     ... which satisfies dependency `libsql = "=0.10.0"` of package `rustnote v0.1.0 (...\rustnote)`
-versions that meet the requirements `^1.0.189` are: 1.0.229, 1.0.228, 1.0.227, 1.0.226, 1.0.225, 1.0.224, 1.0.223, 1.0.222, 1.0.221, 1.0.220, 1.0.219, 1.0.218, 1.0.217, 1.0.216, 1.0.215, 1.0.214, 1.0.213, 1.0.212, 1.0.211, 1.0.210, 1.0.209, 1.0.208, 1.0.207, 1.0.206, 1.0.205, 1.0.204, 1.0.203, 1.0.202, 1.0.201, 1.0.200, 1.0.199, 1.0.198, 1.0.197, 1.0.196, 1.0.195, 1.0.194, 1.0.193, 1.0.192, 1.0.191, 1.0.190, 1.0.189
+versions that meet the requirements `^1.0.189` are: 1.0.230, 1.0.228, 1.0.227, 1.0.226, 1.0.225, 1.0.224, 1.0.223, 1.0.222, 1.0.221, 1.0.220, 1.0.219, 1.0.218, 1.0.217, 1.0.216, 1.0.215, 1.0.214, 1.0.213, 1.0.212, 1.0.211, 1.0.210, 1.0.209, 1.0.208, 1.0.207, 1.0.206, 1.0.205, 1.0.204, 1.0.203, 1.0.202, 1.0.201, 1.0.200, 1.0.199, 1.0.198, 1.0.197, 1.0.196, 1.0.195, 1.0.194, 1.0.193, 1.0.192, 1.0.191, 1.0.190, 1.0.189
 
 all possible versions conflict with previously selected packages
 
@@ -5046,7 +5229,7 @@ failed to select a version for `serde` which could resolve this conflict
 ```
 
 - **何が起きたか:** 「`serde` の版を選べません」というエラーです。`... required by package libsql_replication v0.10.0` から下は、「libsql_replication が、`^1.0.189`（1.0.189 以上）を求めています」という、求めのつながりです。RustNote が `=1.0.100` と固定したので、両方を満たす版がありません（`all possible versions conflict`）。
-- **直し方:** `=` で固定する版は、ほかのクレートの求めを満たす版にします。たいていは、`cargo update` で選ばれた版（RustNote なら 1.0.229）をそのまま固定します。
+- **直し方:** `=` で固定する版は、ほかのクレートの求めを満たす版にします。たいていは、`cargo update` で選ばれた版（RustNote なら 1.0.230）をそのまま固定します。
 
 #### エラー3: --locked で、Cargo.lock の書き換えを止められた
 
@@ -5069,7 +5252,7 @@ RustNote の `tokio` の features から、`"macros"` を消してしまった�
 
 ```text
 ### （tokio の features から "macros" を消して）cargo build
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.92s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.04s
 ```
 
 - **何が起きたか:** `#[tokio::main]` と `#[tokio::test]` を使っているのに、**ビルドは通りました**。`cargo tree` で、tokio の `macros` を誰が頼んでいるかを見ると、Topcoat が頼んでいました。
@@ -5077,7 +5260,7 @@ RustNote の `tokio` の features から、`"macros"` を消してしまった�
 ```text
 ### （"macros" を消したまま）cargo tree --charset ascii -e features -i tokio --depth 3 の一部
 |-- tokio feature "macros"
-|   `-- topcoat v0.11.0 (*)
+|   `-- topcoat v0.12.1 (*)
 |   |-- tokio feature "full" (*)
 |   `-- topcoat-router feature "serve" (*)
 ...
@@ -5092,12 +5275,13 @@ RustNote の `tokio` の features から、`"macros"` を消してしまった�
 
 ```toml
 [dependencies]
-tokio = { version = "=1.54.1", features = ["rt-multi-thread"] }
+tokio = { version = "=1.54.2", features = ["rt-multi-thread"] }
 ```
 
 ```text
 ### cargo build
-   Compiling tokio v1.54.1
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.54.2
    Compiling tokio_lab v0.1.0 (...\tokio_lab)
 error[E0433]: cannot find `main` in `tokio`
  --> src\main.rs:2:10
@@ -5142,22 +5326,22 @@ error: could not compile `tokio_lab` (bin "tokio_lab") due to 2 previous errors
 ### cargo tree -d --depth 0 の結果を、版が2つ以上あるクレートだけ、クレートごとにまとめたもの
 base64: v0.21.7 / v0.22.1
 bitflags: v1.3.2 / v2.13.2
-block-buffer: v0.10.4 / v0.12.1
-cpufeatures: v0.2.17 / v0.3.1
+block-buffer: v0.10.4 / v0.12.3
+cpufeatures: v0.2.17 / v0.3.2
 crypto-common: v0.1.7 / v0.2.2
 digest: v0.10.7 / v0.11.3
 fallible-iterator: v0.2.0 / v0.3.0
-getrandom: v0.2.17 / v0.3.4 / v0.4.3
-h2: v0.3.27 / v0.4.20
-hashbrown: v0.12.3 / v0.14.5 / v0.17.1
-http: v0.2.12 / v1.5.0
+getrandom: v0.2.17 / v0.3.4 / v0.4.4
+h2: v0.3.27 / v0.4.21
+hashbrown: v0.12.3 / v0.14.5 / v0.17.2
+http: v0.2.12 / v1.6.0
 http-body: v0.4.6 / v1.1.0
-hyper: v0.14.32 / v1.12.0
-indexmap: v1.9.3 / v2.14.2
+hyper: v0.14.32 / v1.13.1
+indexmap: v1.9.3 / v2.15.0
 …（版が2つ以上あるのは、合わせて 30 種類）
 ```
 
-- 版が2つ以上あるクレートが、30 種類ありました。`hyper` は 0.14.32 と 1.12.0 です。それぞれ、誰が使っているかを `-i`（逆向きの木）で見ます。
+- 版が2つ以上あるクレートが、30 種類ありました。`hyper` は 0.14.32 と 1.13.1 です。それぞれ、誰が使っているかを `-i`（逆向きの木）で見ます。
 
 ```text
 ### cargo tree -i hyper@0.14.32 --depth 3
@@ -5174,13 +5358,13 @@ hyper v0.14.32
 |-- libsql v0.10.0 (*)
 |-- tonic v0.11.0 (*)
 `-- tonic-web v0.11.0 (*)
-### cargo tree -i hyper@1.12.0 --depth 1
-hyper v1.12.0
-|-- hyper-util v0.1.21
-`-- topcoat-router v0.11.0
+### cargo tree -i hyper@1.13.1 --depth 1
+hyper v1.13.1
+|-- hyper-util v0.1.22
+`-- topcoat-router v0.12.1
 ```
 
-- 古い `hyper 0.14` は、`libsql` が使う `tonic 0.11`（通信の部品）が使っています。新しい `hyper 1.12` は、Topcoat（`topcoat-router`）が使っています。版の大きな番号（0.14 と 1）が違うと、Cargo は1つにまとめられないので、両方を入れます。
+- 古い `hyper 0.14` は、`libsql` が使う `tonic 0.11`（通信の部品）が使っています。新しい `hyper 1.13` は、Topcoat（`topcoat-router`）が使っています。版の大きな番号（0.14 と 1）が違うと、Cargo は1つにまとめられないので、両方を入れます。
 - 同じクレートが2つ入ると、ビルドの時間と実行ファイルの大きさが増えます。自分では直せないことが多いですが、`cargo tree -d` で、何が2つ入っているかを知っておくと、版を上げるときの判断に使えます。
 
 **問2の解答:**
@@ -5209,7 +5393,7 @@ required by package `rustnote v0.1.0 (...\rustnote)`
 ```
 
 - `version 1.54.0 is yanked`（1.54.0 は取り下げられています）で、選べませんでした。**取り下げ**（yank）は、問題が見つかった版を、作った人が「新しく使わないでください」と印を付けることです。すでにその版を記録している `Cargo.lock` はそのまま使えますが、新しく選ぶことはできません。
-- 版を固定するときは、`cargo search` や crates.io で、取り下げられていない新しい版（ここでは 1.54.1）を選びます。
+- 版を固定するときは、`cargo search` や crates.io で、取り下げられていない新しい版（ここでは 1.54.2）を選びます。
 
 ### まとめ
 
@@ -6327,7 +6511,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 ノートを、文字だけ（`text/plain`）で書き出す `GET /notes/{id}/export` を足します。作業用にもう1つコピーした RustNote（`u08work`）で進めます。
 
-**① 先に、表に3行を足す。** 持ち主は 200、ほかの人は 404、未ログインはログイン画面へ、という約束です。
+**① 先に、表に3行を足す。** 持ち主は 200、ほかの人は 404、未ログインはログイン画面へ、という約束です。足す場所は、表の最後の `POST /logout` の行の**前**です（ログアウトの行より後ろに足すと、bob がログアウトしたあとで確かめることになり、bob の行がログイン画面への 303 になります）。
 
 ```rust
         // 足した3行: ノートを文字だけで書き出す
@@ -6341,11 +6525,11 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 ```text
 ### （表に3行を足しただけで）cargo test --test u08_routes -- --nocapture
-NG GET    /notes/1/export    alice      → 404 
-ok GET    /notes/1/export    bob        → 404 
-NG GET    /notes/1/export    未ログイン      → 404 
+NG GET    /notes/1/export    alice      → 404
+ok GET    /notes/1/export    bob        → 404
+NG GET    /notes/1/export    未ログイン      → 404
 assertion `left == right` failed: 表と違う行が 2 行あります
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s
 ```
 
 - まだ作っていないので、赤です。alice と未ログインが `404`（その URL が無い）で `NG` になりました。bob の行が `ok` なのは、**たまたま**です（無い URL も 404 なので）。赤を見ておくと、「作ったから通った」のか「たまたま通った」のかを、区別できます。
@@ -6359,16 +6543,16 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 use topcoat::{
     Result,
     context::Cx,
-    router::{path_param, route},
+    router::route,
 };
 
-use super::{Id, find_own_note};
+use super::{find_own_note, id};
 use crate::auth::require_user;
 
 #[route(GET)]
 pub async fn export(cx: &Cx) -> Result<String> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     let note = find_own_note(cx, user.id, id).await?;
     Ok(format!("{}\n\n{}\n", note.title, note.body))
 }
@@ -6376,11 +6560,11 @@ pub async fn export(cx: &Cx) -> Result<String> {
 
 ```text
 ### （export.rs を書き、id.rs に pub mod export; を足して）cargo test --test u08_routes -- --nocapture
-ok GET    /notes/1/export    alice      → 200 
-NG GET    /notes/1/export    bob        → 500 
+ok GET    /notes/1/export    alice      → 200
+NG GET    /notes/1/export    bob        → 500
 ok GET    /notes/1/export    未ログイン      → 303 /login
 assertion `left == right` failed: 表と違う行が 1 行あります
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s
 ```
 
 - alice は 200、未ログインは 303 になりました。ところが、**bob が 500** です。`find_own_note` は、他人のノートで `AppError::NotFound` を返します。ページ（`#[page]`）なら、レイアウトの `error_page` がそれを 404 の画面にします（第6巻 UNIT 10）。ところが `#[route]` は、**レイアウトを通らない**ので、Topcoat は `AppError` を知らないエラーとして、500 にしたのです。
@@ -6395,17 +6579,17 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 use topcoat::{
     Result,
     context::Cx,
-    router::{error::not_found, path_param, route},
+    router::{error::not_found, route},
 };
 
-use super::{Id, find_own_note};
+use super::{find_own_note, id};
 use crate::auth::require_user;
 use crate::error::AppError;
 
 #[route(GET)]
 pub async fn export(cx: &Cx) -> Result<String> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     let note = match find_own_note(cx, user.id, id).await {
         Ok(note) => note,
         // #[route] はレイアウトの error_page を通らないので、404 は Topcoat の not_found() で返す
@@ -6418,10 +6602,10 @@ pub async fn export(cx: &Cx) -> Result<String> {
 
 ```text
 ### （404 を not_found() で返すように直して）cargo test --test u08_routes -- --nocapture
-ok GET    /notes/1/export    alice      → 200 
-ok GET    /notes/1/export    bob        → 404 
+ok GET    /notes/1/export    alice      → 200
+ok GET    /notes/1/export    bob        → 404
 ok GET    /notes/1/export    未ログイン      → 303 /login
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
 ```
 
 - 3行とも `ok` になり、緑です。ほかのテスト（全部のテストのファイル）も、通ることを確かめました。
@@ -6441,9 +6625,9 @@ pub async fn export_here(cx: &Cx) -> Result<impl View> {
 
 ```text
 ### （id.rs に、もう1つ #[page] を書いて）cargo test --test u08_routes
-thread 'route_table' (213484) panicked at src\routes.rs:60:10:
+thread 'route_table' (20176) panicked at src\routes.rs:58:10:
 duplicate route registered for `GET /notes/{id}`
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 error: test failed, to rerun pass `--test u08_routes`
 ```
 
@@ -6960,7 +7144,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 /notes/1       <title>RustNote</title>  ok
 /notes/1/edit  <title>RustNote</title>  ラベルの無い入力欄（name=title）
 見つかった問題: 3 個
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 ```
 
 - **何が起きたか:** 画面の見た目は、何も変わりません。ラベルの文字は、入力欄の上に、ちゃんと表示されています。それでも、テストは、一覧と編集の `name=title` の入力欄を「ラベルの無い入力欄」と報告しました。`for` と `id` がずれると、ラベルと入力欄は、**つながっていない**からです。
@@ -7032,7 +7216,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ### （検索の入力欄に aria-label を足して）cargo test --test u09_a11y -- --nocapture
 /notes         <title>RustNote</title>  ok
 見つかった問題: 0 個
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 ```
 
 - 一覧も `ok` になり、問題は 0 個になりました。検索の入力欄は、すぐ横の「検索」ボタンで意味が分かるので、見える `<label>` を足さずに、読み上げのための `aria-label` だけにしています。見える文字のラベルを置けるなら、`<label for="q">` と `id="q"` を使うほうが、目で見る人にも分かりやすくなります。
@@ -7256,8 +7440,9 @@ running 1 test
 ふつうの DB      → 200 OK {"status":"ok"}
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
 届かない DB      → 503 Service Unavailable {"status":"unavailable"}
-.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+test health_reports_the_database ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
 ```
 
 本物のサーバーでも確かめます。`cargo run` で RustNote を起動し、別の窓から送ります。
@@ -7535,7 +7720,7 @@ GET /login -> 200 OK (602.9µs)
 
 ```rust
 #[route(GET)]
-pub async fn health(_cx: &Cx) -> Result<(StatusCode, Json<Health>)> {
+pub async fn health(cx: &Cx) -> Result<(StatusCode, Json<Health>)> {
     // DB には問い合わせず、いつも ok と答える
     Ok((StatusCode::OK, Json(Health { status: "ok" })))
 }
@@ -7805,7 +7990,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 **UNIT 05: Cargo.toml・版の固定・features**
 
-- ☐ `=` で版を固定する理由と、`=` を付けないときに選ばれる版の範囲（`^0.11.0`）を説明できる
+- ☐ `=` で版を固定する理由と、`=` を付けないときに選ばれる版の範囲（`^0.12.1`）を説明できる
 - ☐ `Cargo.toml`（人が書く、直接使うクレート）と `Cargo.lock`（全部のクレートの正確な版）の役目の違いと、`Cargo.lock` を Git に入れる理由を言える
 - ☐ `cargo tree`（`--depth 1`・`-e features -i`・`-d`・`-i`）で、依存の木・機能・2つの版を確かめられる
 - ☐ features が依存の間でまとめられることと、自分が使う機能は自分の `Cargo.toml` に書く理由を、tokio の `macros` の例で説明できる
@@ -7924,8 +8109,8 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 |---|---|
 | features | クレートの中の、入れるかどうかを選べる機能。依存の間でまとめられる |
 | `Cargo.lock` | ビルドに使った全部のクレートの正確な版の記録。アプリでは Git に入れる |
-| `=` での固定 | `topcoat = "=0.11.0"` のように、その版だけを使わせる書き方 |
-| `^`（キャレット） | `=` を付けないときの決まり。`"0.11.0"` は 0.11.0 以上 0.12.0 未満 |
+| `=` での固定 | `topcoat = "=0.12.1"` のように、その版だけを使わせる書き方 |
+| `^`（キャレット） | `=` を付けないときの決まり。`"0.12.1"` は 0.12.1 以上 0.13.0 未満 |
 | MSRV / `rust-version` | そのクレートを使える、いちばん古い Rust の版 |
 | `cargo tree` | 依存の木を表示するコマンド。`-i` は逆向き、`-d` は2つ以上の版、`-e features` は機能 |
 | `cargo update -p` | 選んだクレート（と、それが使うもの）だけを、新しい版に上げる |
