@@ -666,14 +666,13 @@ ALLOWED_GROUP=&#39;CORP\RustNote-Users&#39;
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>icacls フォルダ /inheritance:r</code></strong>（Windows のコマンド）: 親のフォルダから引き継いでいる許可（<code>(I)</code> の付いた行）を、全部外します。</li>
-<li><strong><code>/grant:r 利用者:許可</code></strong>（<code>icacls</code> のオプション）: その利用者の許可を、書いた物に<strong>置き換えます</strong>（<code>:r</code> が無いと、今の許可に足します）。</li>
 <li><strong><code>RX</code>・<code>M</code></strong>（<code>icacls</code> の許可の書き方）: <code>RX</code> は読むと動かす（実行する）、<code>M</code> は変更（読む・書く・消す）。<code>F</code>（フル コントロール）は第18巻で出てきました。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
 <ul>
+<li><code>/inheritance:r</code>（親のフォルダから引き継いだ許可を外す）と <code>/grant:r</code>（許可を足すのではなく置き換える）は、第18巻 UNIT 09 で出てきました。</li>
 <li>1行目: <code>D:\RustNote</code> の中は、SYSTEM と管理者が全部、NETWORK SERVICE は読むと動かすだけにします。</li>
 <li>2行目: ログのフォルダだけは、NETWORK SERVICE が書けるようにします。</li>
 </ul>
@@ -693,13 +692,13 @@ DriveLetter FileSystemType          Size SizeRemaining
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Get-Volume -DriveLetter C,D</code></strong>（PowerShell）: ドライブの形（<code>FileSystemType</code>）・大きさ・空き（バイト）を出します。</li>
-<li><strong>NTFS・exFAT</strong>（ドライブの形）: NTFS は Windows のふつうの形で、ファイルごとの許可を持てます。exFAT は USB メモリなどに使う形で、<strong>許可を持てません</strong>。</li>
+<li><strong><code>Get-Volume -DriveLetter C,D</code></strong>（<code>Get-Volume</code> のオプション）: 決めたドライブ（ここでは C と D）だけを出します。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
 <ul>
+<li><code>Get-Volume</code> と、ドライブの形（NTFS は許可を持てる・exFAT は持てない）は、第17巻 UNIT 06 で出てきました。</li>
 <li>練習のパソコンの D: は exFAT でした。exFAT の <code>D:\RustNote</code> に <code>icacls</code> を打つと、「アクセス許可が設定されていません。すべてのユーザーがフル コントロールを保持しています。」と出て、何も変わりませんでした。</li>
 <li><strong>仮想サーバーのデータ用のドライブは、NTFS にしてもらいます</strong>（申請のときに確かめる。第17巻）。</li>
 </ul>
