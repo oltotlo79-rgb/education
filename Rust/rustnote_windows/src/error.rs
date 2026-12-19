@@ -135,9 +135,47 @@ impl AppError {
     }
 }
 
+/// エラーの文に、その原因（source）の文を「: 」でつなげて 1 行にする（ログ用）。
+/// 例: 「DB への接続を借りられません: Error occurred while creating a new object: error connecting to server」。
+/// 部品によっては、自分の文の中に原因の文も入れているので、もう入っている文はつなげない
+pub fn with_causes(error: &(dyn std::error::Error + 'static)) -> String {
+    let mut text = error.to_string();
+    let mut source = error.source();
+    while let Some(cause) = source {
+        let cause_text = cause.to_string();
+        if !text.contains(&cause_text) {
+            text.push_str(": ");
+            text.push_str(&cause_text);
+        }
+        source = cause.source();
+    }
+    text
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn with_causes_shows_the_reason_behind_the_message() {
+        let error = RepoError::Pool(deadpool_postgres::PoolError::Timeout(
+            deadpool_postgres::TimeoutType::Create,
+        ));
+        assert_eq!(
+            with_causes(&error),
+            "DB への接続を借りられません: Timeout occurred while creating a new object"
+        );
+    }
+
+    /// 自分の文の中に原因の文も入れる部品があるので、同じ文は 2 回つなげない
+    #[test]
+    fn with_causes_does_not_repeat_a_cause_already_in_the_text() {
+        #[derive(Debug, Error)]
+        #[error("つなげません: {0}")]
+        struct Outer(#[source] std::io::Error);
+        let error = Outer(std::io::Error::other("接続を拒否されました"));
+        assert_eq!(with_causes(&error), "つなげません: 接続を拒否されました");
+    }
 
     #[test]
     fn repo_errors_map_to_app_errors() {

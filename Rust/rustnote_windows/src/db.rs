@@ -83,12 +83,6 @@ impl Db {
         client.simple_query("SELECT 1").await?;
         Ok(())
     }
-
-    /// プールの今の様子（作った接続の数・空いている数）。GET /health でログに出す
-    pub fn pool_status(&self) -> (usize, usize) {
-        let status = self.pool.status();
-        (status.size, status.available)
-    }
 }
 
 // ---------------------------------------------------------------------------
