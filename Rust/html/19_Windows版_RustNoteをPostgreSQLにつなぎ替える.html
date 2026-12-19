@@ -1,0 +1,2179 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>19_Windows版_RustNoteをPostgreSQLにつなぎ替える</title>
+<style>
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-right {
+    content: counter(page);
+    font-size: 10px;
+    color: #64748b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans",
+               "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: #1e293b;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.4em 0 0.6em;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 22pt;
+  border-bottom: 3px solid #1e40af;
+  padding-bottom: 0.3em;
+  margin-top: 0.4em;
+  page-break-before: auto;
+}
+h2 {
+  font-size: 16pt;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 0.25em;
+  margin-top: 1.6em;
+}
+h3 { font-size: 13pt; color: #1e40af; }
+h4 { font-size: 12pt; color: #334155; }
+
+p { margin: 0.5em 0 0.8em; }
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { margin: 0.4em 0 0.9em; padding-left: 1.6em; }
+li { margin: 0.2em 0; }
+
+blockquote {
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  margin: 0.8em 0;
+  padding: 0.6em 1em;
+  color: #1e3a8a;
+  border-radius: 0 6px 6px 0;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.3em 0; }
+blockquote strong { color: #1e40af; }
+
+code {
+  /* DefCode (see _code_font.py) has ASCII and Japanese in ONE font, so a code
+     line is drawn as one text run and copies as one line in every PDF viewer. */
+  font-family: "Consolas", "Consolas", monospace;
+  font-size: 0.9em;
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  /* Long inline code (file paths / URLs) must break instead of overflowing. */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  /* In a PDF there is no horizontal scrolling, so long lines must wrap
+     instead of being clipped off the right edge of the page. */
+  overflow-x: hidden;
+  overflow-y: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 9.2pt;
+  line-height: 1.5;
+  margin: 0.8em 0;
+  page-break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+/* The codehilite extension wraps highlighted blocks in a scrolling div; make
+   that wrap too so nothing is clipped in the PDF. */
+.codehilite {
+  overflow-x: hidden;
+  /* overflow-x: hidden alone turns overflow-y into auto, and a glyph from a
+     fallback font that is a hair too tall then shows a vertical scrollbar. */
+  overflow-y: hidden;
+}
+.codehilite pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* No per-token colours: every coloured token became its own text run (and its
+   own tag) in the PDF, and some viewers then pasted each token on its own line.
+   Only whole comment lines get a colour, so each line is still one run. */
+pre .cmt { color: #94a3b8; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8em 0;
+  font-size: 9.6pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+
+img { max-width: 100%; height: auto; }
+
+hr {
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 1.6em 0;
+}
+
+/* Diagram blocks (the inline-styled <div>s in the source) */
+div[style] {
+  page-break-inside: avoid;
+}
+
+/* Tighten spacing right after headings */
+h1 + p, h2 + p, h3 + p, h4 + p { margin-top: 0.2em; }
+
+/* Avoid ugly page breaks inside list items / table rows */
+li, tr { page-break-inside: avoid; }
+
+@media screen {
+  body { max-width: 920px; margin: 0 auto; padding: 20px 20px 120px; font-size: 16px; }
+  pre { white-space: pre !important; word-break: normal !important; overflow-wrap: normal !important;
+        overflow-x: auto !important; font-size: 14px !important; }
+  img { max-width: 100%; height: auto; }
+}
+.web-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px;
+  padding: 8px 12px; margin-bottom: 16px; background: #eef2f7; border-radius: 8px; }
+.web-bar a { color: #1e3a5f; }
+.web-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 10; max-width: 90%;
+  font-size: 15px; font-weight: 700; background: #fff7ed; border: 2px solid #f2994a; border-radius: 8px;
+  padding: 10px 16px; margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.paste-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; width: 640px;
+  max-width: calc(100% - 32px); box-sizing: border-box; font-size: 15px; line-height: 1.7; background: #ecfdf5;
+  border: 2px solid #27ae60; border-radius: 8px; padding: 12px 40px 12px 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+.paste-note[hidden] { display: none; }
+.paste-note button { position: absolute; top: 4px; right: 6px; border: 0; background: transparent; font-size: 20px;
+  line-height: 1; cursor: pointer; color: #1f2937; padding: 4px 6px; }
+.code-wrap { position: relative; scroll-margin-top: 16px; }
+.code-wrap pre { padding-top: 40px !important; }
+.copy-btn { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 13px; font-weight: 700;
+  padding: 4px 12px; border: 0; border-radius: 6px; background: #2f80ed; color: #fff; cursor: pointer;
+  font-family: inherit; }
+.copy-btn:hover { background: #1c64c8; }
+.copy-btn.done { background: #27ae60; }
+.code-wrap:target pre { outline: 4px solid #f2994a; outline-offset: 2px; }
+.code-wrap:target .copy-btn { box-shadow: 0 0 0 4px #f2994a; }
+/* syntax colours on screen (the PDF uses one colour so that each line copies as one piece) */
+.codehilite .k, .codehilite .kd, .codehilite .kn, .codehilite .kr { color: #c084fc; }
+.codehilite .s, .codehilite .s1, .codehilite .s2, .codehilite .sb { color: #fcd34d; }
+.codehilite .c, .codehilite .c1, .codehilite .cm { color: #94a3b8; }
+.codehilite .nf, .codehilite .nx { color: #60a5fa; }
+.codehilite .nb { color: #34d399; }
+.codehilite .mi, .codehilite .mf { color: #f472b6; }
+.codehilite .nt { color: #f59e0b; }
+.codehilite .na { color: #93c5fd; }
+</style>
+</head>
+<body>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/19_Windows%E7%89%88_RustNote%E3%82%92PostgreSQL%E3%81%AB%E3%81%A4%E3%81%AA%E3%81%8E%E6%9B%BF%E3%81%88%E3%82%8B.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div style="page-break-after: always; text-align: center; margin: 0; padding: 0;">
+<img src="../assets/cover.jpg" alt="表紙" style="width: 100%; max-height: 175mm; object-fit: cover; border-radius: 10px;">
+<div style="margin-top: 14px; font-size: 11px; letter-spacing: 0.18em; color: #c2410c; font-weight: 700;">VOLUME 19 / RUST BACKEND MASTERY — WINDOWS SERVER EDITION</div>
+<div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">Windows 版③ RustNote を PostgreSQL につなぎ替える</div>
+<div style="font-size: 13px; color: #475569; margin-top: 8px;">Turso（libSQL）で動いていた RustNote の「データの出し入れ」を、第18巻で入れた PostgreSQL 用に書き直す</div>
+</div>
+
+<h1 id="19-windows-3-rustnote-postgresql">第19巻: Windows 版③ RustNote を PostgreSQL につなぎ替える</h1>
+<h2 id="_1">この巻で身に付けること</h2>
+<p>第13巻までで完成した RustNote は、データを Turso（libSQL）に置いていました。第18巻では、仮想サーバーの中に PostgreSQL を入れました。この巻では、RustNote の<strong>データを出し入れする部分</strong>を、PostgreSQL 用に書き直します。</p>
+<p>書き直すのは、アプリ全体のうちの一部です。第7巻 UNIT 09 で、SQL を「リポジトリ」（データのしまい方・取り出し方を引き受ける部品）に集めておいたおかげで、ページの処理（ルート）は、ほとんど変えずに済みます。</p>
+<p>この巻で変えるのは、次の所です。</p>
+<ul>
+<li>使う部品（クレート）: libsql → tokio-postgres と deadpool-postgres</li>
+<li>設定: DB の場所とパスワードを分けて持つ</li>
+<li>つなぎ方: 「プール」（つなぎを作り置きして貸し出す仕組み）</li>
+<li>表を作る SQL（マイグレーション）: PostgreSQL の型と書き方</li>
+<li>リポジトリの SQL: <code>?1</code> → <code>$1</code>、<code>LIKE</code> → <code>ILIKE</code>、日時の表し方</li>
+<li>自動テスト: テストごとに、PostgreSQL の中に別の「箱」（スキーマ）を作る</li>
+</ul>
+<h3 id="_2">到達目標</h3>
+<p>この巻を終えると、次のことができるようになります。</p>
+<ul>
+<li>Turso（libSQL）版と PostgreSQL 版で、何が同じで何が違うかを、表と図で説明できる</li>
+<li><code>cargo remove</code>・<code>cargo add</code> で部品を入れ替え、<code>Cargo.toml</code> を読める</li>
+<li>DB の場所（<code>DATABASE_URL</code>）とパスワード（<code>DATABASE_PASSWORD</code>）を分けて持つ理由と、<code>.env</code> の書き方の注意（<code>\</code> を含む値）を説明できる</li>
+<li>deadpool-postgres の「プール」の考え方と、借りる・返す・待つ・あきらめる時間を説明できる</li>
+<li>PostgreSQL のマイグレーションの SQL（<code>BIGINT GENERATED ALWAYS AS IDENTITY</code>・<code>TIMESTAMPTZ</code>・<code>BYTEA</code>）を読み、トランザクションの中で表を作る利点を説明できる</li>
+<li>tokio-postgres の <code>query_one</code>・<code>query_opt</code>・<code>query</code>・<code>execute</code> を使い分け、<code>$1</code> で値を渡せる</li>
+<li>PostgreSQL を使う自動テストを、テストどうしがぶつからないように書ける。テストが止まったときに、原因を調べられる</li>
+</ul>
+<h3 id="_3">学習地図</h3>
+<div style="max-width: 720px; margin: 18px auto; text-align: center;">
+<svg viewBox="0 0 720 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+<defs>
+<marker id="ar-19-001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect x="6" y="30" width="708" height="110" rx="12" fill="#eff6ff"/>
+<rect x="6" y="160" width="708" height="110" rx="12" fill="#ecfdf5"/>
+<text x="360" y="20" font-size="13" fill="#475569" text-anchor="middle">上の段から順に進みます（各段の中は左から右へ）</text>
+<text x="60" y="80" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">つなぐ</text>
+<text x="60" y="100" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">準備</text>
+<text x="60" y="210" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">出し入れ</text>
+<text x="60" y="230" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">と確かめ</text>
+<rect x="120" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="185" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 01</text>
+<text x="185" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">何が変わるか</text>
+<text x="185" y="110" font-size="11" fill="#475569" text-anchor="middle">変える所・変えない所</text>
+<rect x="268" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="333" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 02</text>
+<text x="333" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">部品の入れ替え</text>
+<text x="333" y="110" font-size="11" fill="#475569" text-anchor="middle">cargo remove / add</text>
+<rect x="416" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="481" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 03</text>
+<text x="481" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">設定と .env</text>
+<text x="481" y="110" font-size="11" fill="#475569" text-anchor="middle">場所と鍵を分ける</text>
+<rect x="564" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="629" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 04</text>
+<text x="629" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">つなぎのプール</text>
+<text x="629" y="110" font-size="11" fill="#475569" text-anchor="middle">借りる・返す・待つ</text>
+<line x1="250" y1="85" x2="264" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+<line x1="398" y1="85" x2="412" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+<line x1="546" y1="85" x2="560" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+<rect x="120" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="185" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 05</text>
+<text x="185" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">マイグレーション</text>
+<text x="185" y="240" font-size="11" fill="#475569" text-anchor="middle">PostgreSQL の型</text>
+<rect x="268" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="333" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 06</text>
+<text x="333" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">リポジトリ</text>
+<text x="333" y="240" font-size="11" fill="#475569" text-anchor="middle">$1・ILIKE・RETURNING</text>
+<rect x="416" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="481" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 07</text>
+<text x="481" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">自動テスト</text>
+<text x="481" y="240" font-size="11" fill="#475569" text-anchor="middle">スキーマで分ける</text>
+<rect x="564" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="629" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 08</text>
+<text x="629" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">動かして確かめる</text>
+<text x="629" y="240" font-size="11" fill="#475569" text-anchor="middle">起動のログと psql</text>
+<line x1="250" y1="215" x2="264" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+<line x1="398" y1="215" x2="412" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+<line x1="546" y1="215" x2="560" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+<path d="M629,125 L629,145 L185,145 L185,171" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-001)"/>
+</svg>
+<div style="font-size: 12px; color: #64748b; margin-top: 6px;">図19-1: この巻の学習地図</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>単元</th>
+<th>テーマ</th>
+<th>ひとことで言うと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIT 01</td>
+<td>何が変わるか</td>
+<td>変えるのは「データの出し入れ」の部分だけ。ページの処理はそのまま</td>
+</tr>
+<tr>
+<td>UNIT 02</td>
+<td>部品の入れ替え</td>
+<td>libsql を外し、tokio-postgres と deadpool-postgres を入れる</td>
+</tr>
+<tr>
+<td>UNIT 03</td>
+<td>設定と <code>.env</code></td>
+<td>DB の場所とパスワードを分けて持つ。<code>\</code> を含む値は <code>'</code> で囲む</td>
+</tr>
+<tr>
+<td>UNIT 04</td>
+<td>つなぎのプール</td>
+<td>つなぎを作り置きして、借りて、返す</td>
+</tr>
+<tr>
+<td>UNIT 05</td>
+<td>マイグレーション</td>
+<td>PostgreSQL の型で表を作る。失敗したら全部取り消す</td>
+</tr>
+<tr>
+<td>UNIT 06</td>
+<td>リポジトリ</td>
+<td><code>$1</code> で値を渡し、<code>RETURNING</code> で結果を受け取る</td>
+</tr>
+<tr>
+<td>UNIT 07</td>
+<td>自動テスト</td>
+<td>テストごとに別のスキーマ。止まったテストの原因を調べる</td>
+</tr>
+<tr>
+<td>UNIT 08</td>
+<td>動かして確かめる</td>
+<td>起動のログ・つながらないときのエラー・psql で中を見る</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">前提知識（先に読んでおく巻）</h3>
+<ul>
+<li><strong>第7巻（Turso・libSQL）:</strong> SQL の基本、マイグレーション、リポジトリ、楽観的ロック。この巻は、第7巻の PostgreSQL 版です。</li>
+<li><strong>第9巻〜第13巻（RustNote）:</strong> RustNote の全体の作り。この巻では、そのうち DB に関わる所だけを書き直します。</li>
+<li><strong>第18巻（Windows 版②）:</strong> PostgreSQL を入れ、ロール <code>rustnote</code> と、データベース <code>rustnote</code>・<code>rustnote_test</code> を作ったこと。</li>
+</ul>
+<blockquote>
+<p><strong>注意:</strong> Windows 版の RustNote は、この巻（DB）・第20巻（画像）・第21巻（Windows のログイン）の3つの巻で、まとめて書き直します。完成したコードは <code>Rust\rustnote_windows</code> フォルダにあります。この巻の説明は、その完成したコードのうち、DB に関わる部分を読みながら進めます。この巻だけを終えた時点では、DB のリポジトリのテスト（<code>cargo test --test repository</code>）が通ります。アプリ全体を動かすのは、第21巻の後です。</p>
+</blockquote>
+<h3 id="_5">使うツールと版</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>版・内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OS</td>
+<td>Windows 11（ARM64）の開発用のパソコン。仮想サーバーは Windows Server（x64）を想定</td>
+</tr>
+<tr>
+<td>Rust</td>
+<td>1.100.1（<code>rust-toolchain.toml</code> で指定）</td>
+</tr>
+<tr>
+<td>Topcoat</td>
+<td>0.12.1</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>19.0（第18巻で入れた物。練習のポートは 5433）</td>
+</tr>
+<tr>
+<td>tokio-postgres</td>
+<td>0.7.19（Rust から PostgreSQL を使う部品）</td>
+</tr>
+<tr>
+<td>deadpool-postgres</td>
+<td>0.15.0（tokio-postgres のつなぎのプール）</td>
+</tr>
+<tr>
+<td>tokio</td>
+<td>1.54.2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unit-01">UNIT 01: 何が変わるか</h2>
+<h3 id="_6">この単元のゴール</h3>
+<ul>
+<li>Turso（libSQL）版と PostgreSQL 版の RustNote で、変わる所と変わらない所を、ファイルの単位で言える</li>
+<li>変わらない所が多い理由（リポジトリと trait）を説明できる</li>
+</ul>
+<h3 id="_7">たとえ話でつかむ</h3>
+<div style="max-width: 720px; margin: 18px auto; text-align: center;">
+<svg viewBox="0 0 720 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+<rect x="20" y="20" width="330" height="160" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="185" y="46" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">今まで: 遠くの貸し倉庫（Turso）</text>
+<text x="185" y="96" font-size="34" text-anchor="middle">🏢🚚🌐</text>
+<text x="185" y="130" font-size="12" fill="#0f172a" text-anchor="middle">配送係（リポジトリ）が、ネットの向こうへ運ぶ</text>
+<text x="185" y="152" font-size="12" fill="#0f172a" text-anchor="middle">伝票の書き方は libSQL の決まり</text>
+<rect x="370" y="20" width="330" height="160" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text x="535" y="46" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">これから: 敷地の中の自分の倉庫（PostgreSQL）</text>
+<text x="535" y="96" font-size="34" text-anchor="middle">🏢🚚🏬</text>
+<text x="535" y="130" font-size="12" fill="#0f172a" text-anchor="middle">配送係だけを、新しい倉庫の決まりに慣れさせる</text>
+<text x="535" y="152" font-size="12" fill="#0f172a" text-anchor="middle">お店の人（ページの処理）は、今までどおり</text>
+</svg>
+<div style="font-size: 12px; color: #64748b; margin-top: 6px;">図19-2: たとえ話の絵。変えるのは配送係（リポジトリ）だけ</div>
+</div>
+
+<p>お店（RustNote）は、商品（ノート）を倉庫に預けています。今までは、遠くの貸し倉庫（Turso）でした。これからは、敷地の中に建てた自分の倉庫（PostgreSQL）を使います。</p>
+<p>お店の人（ページの処理）は、「この商品をしまって」「あの商品を出して」と<strong>配送係</strong>（リポジトリ）に頼むだけで、倉庫がどこにあるかを知りません。だから、倉庫を替えても、<strong>配送係に新しい倉庫の決まり（伝票の書き方＝SQL の方言）を覚えてもらうだけ</strong>で済みます。第7巻 UNIT 09 で、SQL をリポジトリに集めたのは、このためでした。</p>
+<h3 id="_8">図で理解する</h3>
+<table>
+<thead>
+<tr>
+<th>部分</th>
+<th>Turso（libSQL）版</th>
+<th>PostgreSQL 版</th>
+<th>変わるか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ページの処理（<code>src\routes\</code>）</td>
+<td>リポジトリの trait を呼ぶ</td>
+<td>同じ</td>
+<td>ほとんど変わらない</td>
+</tr>
+<tr>
+<td>画面（<code>src\views.rs</code>）</td>
+<td></td>
+<td>同じ</td>
+<td>変わらない</td>
+</tr>
+<tr>
+<td>型（<code>src\domain.rs</code>）</td>
+<td><code>NoteTitle</code> などの検証</td>
+<td>同じ（日時の文字列が、UTC から日本時間に変わる）</td>
+<td>少し</td>
+</tr>
+<tr>
+<td>使う部品（<code>Cargo.toml</code>）</td>
+<td>libsql</td>
+<td>tokio-postgres・deadpool-postgres</td>
+<td><strong>変わる</strong>（UNIT 02）</td>
+</tr>
+<tr>
+<td>設定（<code>src\config.rs</code>）</td>
+<td><code>DATABASE_URL</code>・<code>DATABASE_AUTH_TOKEN</code></td>
+<td><code>DATABASE_URL</code>・<code>DATABASE_PASSWORD</code></td>
+<td><strong>変わる</strong>（UNIT 03）</td>
+</tr>
+<tr>
+<td>つなぎ方（<code>src\db.rs</code>）</td>
+<td>1つのつなぎを共有</td>
+<td>プール（いくつか作り置き）</td>
+<td><strong>変わる</strong>（UNIT 04）</td>
+</tr>
+<tr>
+<td>表を作る SQL（<code>migrations\</code>）</td>
+<td>SQLite の型</td>
+<td>PostgreSQL の型</td>
+<td><strong>変わる</strong>（UNIT 05）</td>
+</tr>
+<tr>
+<td>リポジトリ（<code>src\repository\</code>）</td>
+<td><code>?1</code>・<code>LIKE</code></td>
+<td><code>$1</code>・<code>ILIKE</code>・<code>RETURNING</code></td>
+<td><strong>変わる</strong>（UNIT 06）</td>
+</tr>
+<tr>
+<td>自動テスト（<code>tests\</code>）</td>
+<td>一時ファイルの DB</td>
+<td>PostgreSQL の中の、テストごとのスキーマ</td>
+<td><strong>変わる</strong>（UNIT 07）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>ログイン（パスワードと Argon2）は、第21巻で Windows のログインに替えます。この巻では、利用者の表（<code>users</code>）とセッションの表（<code>sessions</code>）の、PostgreSQL での形だけを扱います。</li>
+</ul>
+<h3 id="rustnote">RustNote ではここで使う</h3>
+<ul>
+<li>この巻のコードは、完成したコード <code>Rust\rustnote_windows</code> の、<code>Cargo.toml</code>・<code>src\config.rs</code>・<code>src\db.rs</code>・<code>migrations\</code>・<code>src\repository\</code>・<code>tests\common\mod.rs</code>・<code>tests\repository.rs</code> です。</li>
+</ul>
+<h3 id="_9">練習問題</h3>
+<ol>
+<li>DB を Turso から PostgreSQL に替えても、ページの処理（<code>src\routes\</code>）をほとんど変えずに済むのはなぜですか。</li>
+<li>この巻で書き直すファイルを、3つ挙げてください。</li>
+</ol>
+<h3 id="_10">解答と解説</h3>
+<ol>
+<li>ページの処理は、リポジトリの trait（「ノートを探して」「しまって」という約束）だけを知っていて、その中で SQL がどう書かれているかを知らないからです。DB の違いは、リポジトリの中に閉じ込められています。</li>
+<li>例: <code>Cargo.toml</code>・<code>src\config.rs</code>・<code>src\db.rs</code>・<code>migrations\</code> の SQL・<code>src\repository\</code> の各ファイル・<code>tests\common\mod.rs</code>（このうち3つ）。</li>
+</ol>
+<h3 id="_11">まとめ</h3>
+<ul>
+<li>変えるのは「データの出し入れ」の部分（部品・設定・つなぎ方・表の SQL・リポジトリ・テスト）だけ。</li>
+<li>ページの処理がリポジトリの trait だけを知っているので、DB を替えても、ほとんど変わらない。</li>
+</ul>
+<h2 id="unit-02">UNIT 02: 部品の入れ替え</h2>
+<h3 id="_12">この単元のゴール</h3>
+<ul>
+<li><code>cargo remove</code> と <code>cargo add</code> で、使う部品（クレート）を入れ替えられる</li>
+<li>tokio-postgres と deadpool-postgres の役割の違いを説明できる</li>
+<li><code>cargo add</code> が書いた版を、<code>=</code> で固定する理由を説明できる</li>
+</ul>
+<h3 id="_13">たとえ話でつかむ</h3>
+<p>配送係（リポジトリ）が使う道具を替えます。遠くの貸し倉庫へは「libsql」というトラックで運んでいました。自分の倉庫へは「tokio-postgres」という台車で運びます。台車は何台か並べて置いておき（deadpool-postgres の「プール」）、配送係は空いている台車を借りて使い、終わったら戻します。</p>
+<table>
+<thead>
+<tr>
+<th>部品</th>
+<th>役割</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>tokio-postgres</td>
+<td>Rust から PostgreSQL に SQL を送り、結果を受け取る（台車そのもの）</td>
+</tr>
+<tr>
+<td>deadpool-postgres</td>
+<td>tokio-postgres のつなぎを、いくつか作り置きして貸し出す（台車置き場）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_14">まず動かす最小コード</h3>
+<p>第13巻の RustNote（Topcoat 0.12 版）のフォルダの写しで、次のコマンドを打ちました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">remove</span> <span class="n">libsql</span> <span class="n">argon2</span>
+<span class="n">cargo</span> <span class="n">add</span> <span class="n">tokio-postgres</span><span class="nv">@0</span><span class="p">.</span><span class="n">7</span><span class="p">.</span><span class="n">19</span> <span class="n">deadpool-postgres</span><span class="nv">@0</span><span class="p">.</span><span class="n">15</span><span class="p">.</span><span class="n">0</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>tokio-postgres</code></strong>（Rust のクレート）: Rust から PostgreSQL を使う部品。tokio の上で動き、<code>.await</code> で結果を待ちます。</li>
+<li><strong><code>deadpool-postgres</code></strong>（Rust のクレート）: tokio-postgres のつなぎを作り置きして貸し出す「プール」の部品。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>実際の出力です（<code>tokio-postgres</code> と <code>deadpool-postgres</code> の機能の一覧は、途中を省いています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Removing libsql from dependencies
+    Removing argon2 from dependencies
+    Updating crates.io index
+      Adding tokio-postgres v0.7.19 to dependencies
+             Features:
+             + runtime
+             - array-impls
+             - js
+             - with-bit-vec-0_6
+（中略）
+             - with-uuid-1
+      Adding deadpool-postgres v0.15.0 to dependencies
+             Features:
+             + rt_tokio_1
+             - array-impls
+             - js
+             - rt_async-std_1
+（中略）
+             - with-uuid-1
+    Updating crates.io index
+     Locking 36 packages to highest Rust 1.99 compatible versions
+      Adding base64 v0.23.1
+      Adding byteorder v1.5.1
+（中略）
+      Adding tokio-postgres v0.7.19
+（中略）
+      Adding whoami v2.1.3
+</code></pre></div></div>
+
+<ul>
+<li><code>Removing … from dependencies</code> は「<code>Cargo.toml</code> から外した」、<code>Adding … to dependencies</code> は「足した」という意味です。</li>
+<li><code>+ runtime</code> は、ON になった機能（feature）です。<code>- with-chrono-0_4</code> のような OFF の機能は、ほかの部品（日付の部品の chrono など）の型を、そのまま PostgreSQL とやり取りできるようにする物です。RustNote では使いません（日時は、PostgreSQL の中で日本時間の文字にしてから受け取ります。UNIT 06）。</li>
+<li><code>Locking 36 packages to highest Rust 1.99 compatible versions</code> は、tokio-postgres と deadpool-postgres が使う部品まで含めて、36 個の部品の版を <code>Cargo.lock</code> に記録した、という意味です。<code>Rust 1.99 compatible</code> は、<code>Cargo.toml</code> の <code>rust-version = "1.99"</code>（このプロジェクトは Rust 1.99 以上で使える、という宣言）に合う版を選んだ、ということです。</li>
+<li>libsql を外したので、第1巻で入れた LLVM（clang。libsql の中の暗号の部品をビルドするのに要った）は、Windows 版では要りません。</li>
+</ul>
+<h3 id="_15">もう一歩: 実務に近い形</h3>
+<p><code>cargo add</code> が書いた行は、<code>tokio-postgres = "0.7.19"</code> です。このシリーズでは、ほかの部品と同じく、版を <code>=</code> で固定します（第4巻 UNIT 07）。<code>"0.7.19"</code> のままだと、<code>cargo update</code> をしたときに 0.7.20 などに上がることがあり、「教材と同じ版で動かす」ことができなくなるからです。</p>
+<p>Windows 版の <code>Cargo.toml</code> の <code>[dependencies]</code> は、最終的に次のようになります（第20巻の画像・第21巻の Windows のログイン・第22巻のサービスで使う部品も入っています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="c1"># アプリの入口（main）でエラーに文脈を付けて表示する</span>
+<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=1.0.105&quot;</span>
+<span class="c1"># trait に async fn を書き、dyn（Arc&lt;dyn NoteRepository + Send + Sync&gt;）で使えるようにする</span>
+<span class="n">async-trait</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.1.92&quot;</span>
+<span class="c1"># Windows の認証のデータ（Authorization: Negotiate の値）を base64 で読み書きする</span>
+<span class="n">base64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.23.1&quot;</span>
+<span class="c1"># PostgreSQL のつなぎを作り置きして貸し出す「プール」</span>
+<span class="n">deadpool-postgres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.15.0&quot;</span>
+<span class="c1"># .env・rustnote.env ファイルを環境変数として読み込む</span>
+<span class="n">dotenvy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.15.7&quot;</span>
+<span class="c1"># 画像を読み、縮める（JPEG・PNG・GIF・WebP を読める）</span>
+<span class="n">image</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=0.25.10&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;jpeg&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;png&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;gif&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;webp&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="c1"># フォームや JSON を構造体に変換する</span>
+<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.0.230&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="c1"># エラー型を短く書く</span>
+<span class="n">thiserror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=2.0.21&quot;</span>
+<span class="c1"># 非同期ランタイム（signal: Ctrl+C を受け取る、sync・time: 待ち合わせと時間）</span>
+<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;signal&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;sync&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;time&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="c1"># HTTPS（Windows の SChannel を使う TLS）</span>
+<span class="n">tokio-native-tls</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.3.1&quot;</span>
+<span class="c1"># PostgreSQL のクライアント</span>
+<span class="n">tokio-postgres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.7.19&quot;</span>
+<span class="c1"># Web フレームワーク（multipart: ファイルを送るフォームを受け取る）</span>
+<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=0.12.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;multipart&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="c1"># 画像を WebP の形に圧縮する（中で Google の libwebp を使う）</span>
+<span class="n">webp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=0.3.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">default-features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="kc">false</span><span class="w"> </span><span class="p">}</span>
+<span class="c1"># Windows サービスとして動かす</span>
+<span class="n">windows-service</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.8.1&quot;</span>
+<span class="c1"># Windows の関数（SSPI など）を Rust から呼ぶ</span>
+<span class="n">windows-sys</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=0.101.0&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;Win32_Foundation&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Win32_Security&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Win32_Security_Authentication_Identity&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Win32_Security_Credentials&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Win32_System_Console&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;Win32_System_SystemInformation&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+<li>第13巻の版にあった <code>[dev-dependencies]</code> の <code>tempfile</code>（テストで一時フォルダを作る部品）は、外しました。PostgreSQL 版のテストは、一時ファイルではなく、PostgreSQL の中のスキーマを使うからです（UNIT 07）。</li>
+</ul>
+<h3 id="_16">よくあるエラーと読み方</h3>
+<h4 id="1">エラー1: 外した部品を、まだコードが使っている</h4>
+<p><code>cargo remove libsql</code> の後に、<code>use libsql::…</code> が残ったまま <code>cargo build</code> すると、<code>error[E0432]: unresolved import</code> や <code>error[E0433]: failed to resolve: use of unresolved module or unlinked crate</code> が出ます（「その名前の部品が見つからない」というコンパイルエラーです）。</p>
+<ul>
+<li><strong>直し方:</strong> エラーの場所のファイルを、この巻の UNIT 04〜06 のコードに書き直します。部品を入れ替えた直後は、エラーがたくさん出ますが、<code>src\db.rs</code>・<code>src\repository\</code> を直すと、ほとんどが消えます。</li>
+</ul>
+<blockquote>
+<p><strong>注意:</strong> このエラーの表示は、この教材では取っていません（Windows 版は、完成したコードを先に作り、そのコードで説明しているため）。</p>
+</blockquote>
+<h3 id="rustnote_1">RustNote ではここで使う</h3>
+<ul>
+<li>完成したコード <code>Rust\rustnote_windows\Cargo.toml</code> が、この単元の最後の形です。各部品の行の上に、日本語で役割を書いてあります。</li>
+</ul>
+<h3 id="_17">練習問題</h3>
+<ol>
+<li>tokio-postgres と deadpool-postgres の役割の違いを、たとえ話で説明してください。</li>
+<li><code>cargo add</code> が書いた <code>tokio-postgres = "0.7.19"</code> を、<code>"=0.7.19"</code> に書き直すのはなぜですか。</li>
+</ol>
+<h3 id="_18">解答と解説</h3>
+<ol>
+<li>tokio-postgres は、SQL を送って結果を受け取る「台車」そのもの。deadpool-postgres は、台車を何台か作り置きして貸し出す「台車置き場」です。</li>
+<li><code>"0.7.19"</code> のままだと、<code>cargo update</code> で 0.7.20 などに上がることがあり、教材と同じ版で動かせなくなるからです。<code>=</code> を付けると、その版ちょうどに固定されます。</li>
+</ol>
+<h3 id="_19">まとめ</h3>
+<ul>
+<li><code>cargo remove libsql argon2</code> で外し、<code>cargo add tokio-postgres@0.7.19 deadpool-postgres@0.15.0</code> で足す。</li>
+<li>tokio-postgres は SQL を送る部品、deadpool-postgres はそのつなぎのプール。</li>
+<li><code>cargo add</code> が書いた版は、<code>=</code> を付けて固定する。</li>
+</ul>
+<h2 id="unit-03-env">UNIT 03: 設定と <code>.env</code></h2>
+<h3 id="_20">この単元のゴール</h3>
+<ul>
+<li>DB の場所（<code>DATABASE_URL</code>）とパスワード（<code>DATABASE_PASSWORD</code>）を、別々に持つ理由を説明できる</li>
+<li>パスワードを <code>Secret</code> 型に包み、ログに出ないようにする仕組みを読める</li>
+<li><code>.env</code> に <code>\</code> を含む値（Windows のパスなど）を書くときの注意を、実際のエラーで説明できる</li>
+</ul>
+<h3 id="_21">たとえ話でつかむ</h3>
+<p>倉庫の住所（<code>DATABASE_URL</code>）と、倉庫の鍵（<code>DATABASE_PASSWORD</code>）を、<strong>同じ紙に書かない</strong>ようにします。住所は、ログや画面に出ても困りません（障害のとき「どこにつなごうとしたか」が分かると助かります）。鍵は、絶対に出してはいけません。別の紙に分けておけば、住所の紙をうっかり人に見せても、鍵は漏れません。</p>
+<h3 id="_22">まず動かす最小コード</h3>
+<p><code>.env</code>（開発用のパソコン。本番では <code>rustnote.env</code>。第22巻）:</p>
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HOST=127.0.0.1
+PORT=3000
+DATABASE_URL=postgres://rustnote@localhost:5433/rustnote
+DATABASE_PASSWORD=ここにrustnoteのパスワード
+TEST_DATABASE_URL=postgres://rustnote@localhost:5433/rustnote_test
+TEST_DATABASE_PASSWORD=ここにrustnoteのパスワード
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>postgres://ロール@ホスト:ポート/データベース</code></strong>（URL の書き方）: PostgreSQL の場所を1行で書く形。第18巻 UNIT 05 の4つの情報（<code>-U</code>・<code>-h</code>・<code>-p</code>・<code>-d</code>）を、1つにまとめた物です。</li>
+<li><strong><code>DATABASE_PASSWORD</code></strong>（RustNote の設定）: PostgreSQL のパスワード。<code>DATABASE_URL</code> とは別に書きます。</li>
+<li><strong><code>TEST_DATABASE_URL</code>・<code>TEST_DATABASE_PASSWORD</code></strong>（RustNote の設定）: 自動テスト（<code>cargo test</code>）が使う PostgreSQL。本物の <code>rustnote</code> とは別のデータベース（<code>rustnote_test</code>）にします。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>設定を読む <code>src\config.rs</code> の、秘密を包む型です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// 秘密の値（パスワードなど）。</span>
+<span class="sd">/// Debug は derive せずに手で書き、中身の代わりに `********` を表示する。</span>
+<span class="sd">/// Display は実装しないので、`{}` で表示しようとするとコンパイルエラーになる。</span>
+<span class="cp">#[derive(Clone, PartialEq, Eq)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Secret</span><span class="p">(</span><span class="nb">String</span><span class="p">);</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Secret</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">new</span><span class="p">(</span><span class="n">value</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Secret</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">Secret</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="sd">/// 中身が本当に必要な場所（DB に接続するとき・証明書を開くとき）だけで呼ぶ。</span>
+<span class="w">    </span><span class="sd">/// わざと目立つ名前にして、秘密を使っている場所をすぐ見つけられるようにしている</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">expose</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="o">&amp;</span><span class="bp">self</span><span class="p">.</span><span class="mi">0</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+
+<span class="c1">// {:?} で表示されても中身を出さない</span>
+<span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Debug</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Secret</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="o">&lt;&#39;</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="n">f</span><span class="p">.</span><span class="n">write_str</span><span class="p">(</span><span class="s">&quot;Secret(********)&quot;</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+<li>これは、第7巻 UNIT 08 で Turso のトークンを包んだ <code>Secret</code> と同じ考え方です。PostgreSQL 版では、パスワードと、HTTPS の証明書のパスワード（第22巻）を包みます。</li>
+</ul>
+<p><code>DATABASE_URL</code> にパスワードを書いてしまったときは、起動のときに止めます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// `postgres://ユーザー:パスワード@…` のように、URL にパスワードが入っているか</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">url_has_password</span><span class="p">(</span><span class="n">url</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kt">bool</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">rest</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">url</span><span class="p">.</span><span class="n">split_once</span><span class="p">(</span><span class="s">&quot;://&quot;</span><span class="p">).</span><span class="n">map_or</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="o">|</span><span class="p">(</span><span class="n">_</span><span class="p">,</span><span class="w"> </span><span class="n">rest</span><span class="p">)</span><span class="o">|</span><span class="w"> </span><span class="n">rest</span><span class="p">);</span>
+<span class="w">    </span><span class="c1">// 「@」より前（ユーザーの部分）に「:」があれば、パスワードが書かれている</span>
+<span class="w">    </span><span class="k">match</span><span class="w"> </span><span class="n">rest</span><span class="p">.</span><span class="n">split_once</span><span class="p">(</span><span class="sc">&#39;@&#39;</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Some</span><span class="p">((</span><span class="n">user_part</span><span class="p">,</span><span class="w"> </span><span class="n">_</span><span class="p">))</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">user_part</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="sc">&#39;:&#39;</span><span class="p">),</span>
+<span class="w">        </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="kc">false</span><span class="p">,</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>split_once</code></strong>（Rust の標準ライブラリ）: 文字列を、最初に見つかった区切りの所で2つに分けます。見つからなければ <code>None</code> です。</li>
+<li><strong><code>map_or(初めの値, |…| …)</code></strong>（Rust の標準ライブラリ）: <code>Option</code> が <code>Some</code> なら中身を関数で変え、<code>None</code> なら初めの値を使います。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>実際に、<code>DATABASE_URL=postgres://rustnote:himitsu@localhost:5433/rustnote</code> で起動したときの表示です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;.env&quot;)
+Error: 設定を読み込めませんでした
+
+Caused by:
+    DATABASE_URL にパスワードを書かないでください。パスワードは DATABASE_PASSWORD に書きます
+</code></pre></div></div>
+
+<ul>
+<li><code>Caused by:</code> の下が、止まった理由です（anyhow が、エラーの「原因のつながり」を表示しています。第4巻 UNIT 05）。</li>
+</ul>
+<h3 id="_23">もう一歩: 実務に近い形</h3>
+<h4 id="env"><code>.env</code> の中の <code>\</code> に注意</h4>
+<p><code>.env</code> を読む部品（dotenvy）は、<code>'</code> や <code>"</code> で囲んでいない値の中の <code>\</code> を、<strong>特別な文字の始まり</strong>として読みます。Windows のパス（<code>D:\RustNote\cert\rustnote.pfx</code>）や、グループの名前（<code>CORP\RustNote-Users</code>）をそのまま書くと、読めなかったり、<code>\</code> が消えた別の値になったりします。</p>
+<p>この教材を作るときに、実際に <code>TLS_PFX_PATH=D:\claude-tmp\rnwin\rustnote.pfx</code>（練習の場所）と書いてしまいました。初めの RustNote は、読めなかった行より後を黙って捨てていたため、HTTPS の設定が効かないまま起動してしまい、原因を探すのに時間がかかりました。そこで、読めない行があったら、起動のときに止めるように直しました（<code>src\app.rs</code> の <code>load_env_file</code>）。直した後の表示です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 設定ファイル .env の中の「D:\claude-tmp\rnwin\rustnote.pfx」を読めません（Windows のパスは &#39; で囲んでください）
+</code></pre></div></div>
+
+<ul>
+<li><strong>直し方:</strong> <code>\</code> を含む値は、<code>'</code> で囲みます。<code>'</code> で囲んだ中の <code>\</code> は、ただの文字として読まれます。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>TLS_PFX_PATH=&#39;D:\RustNote\cert\rustnote.pfx&#39;
+ALLOWED_GROUP=&#39;CORP\RustNote-Users&#39;
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>'…'</code>（.env の値）</strong>（設定ファイルの書き方）: <code>.env</code> で、値を <code>'</code> で囲むと、中の文字（<code>\</code> など）を、そのままの文字として読みます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<blockquote>
+<p><strong>ヒント:</strong> 設定の読み方の間違いは、「エラーにならずに、違う値で動いてしまう」のがいちばん怖いことです。読めない時は、黙って続けずに止める。これは、設定を読むプログラムを書くときの大切な考え方です。</p>
+</blockquote>
+<h3 id="_24">よくあるエラーと読み方</h3>
+<ul>
+<li>上の「パスワードを URL に書いた」と「<code>\</code> を囲んでいない」の2つが、この単元のよくあるエラーです。PostgreSQL につながらないときのエラーは、UNIT 08 で扱います。</li>
+</ul>
+<h3 id="rustnote_2">RustNote ではここで使う</h3>
+<ul>
+<li><code>Rust\rustnote_windows\.env.example</code> に、設定の見本があります。コピーして <code>.env</code> を作り、パスワードを書き込みます。<code>.env</code> は Git に入れません（<code>.gitignore</code> に書いてあります）。</li>
+</ul>
+<h3 id="_25">練習問題</h3>
+<ol>
+<li><code>DATABASE_URL</code> にパスワードを書かず、<code>DATABASE_PASSWORD</code> に分けるのはなぜですか。</li>
+<li><code>.env</code> に <code>ALLOWED_GROUP=CORP\RustNote-Users</code> と書くと、何が起きる心配がありますか。どう書けばよいですか。</li>
+</ol>
+<h3 id="_26">解答と解説</h3>
+<ol>
+<li>場所（URL）は、つながらないときのエラーなどでログに出したいが、パスワードはログに出してはいけないからです。分けておけば、URL を表示しても、パスワードは漏れません。</li>
+<li><code>'</code> で囲んでいない値の <code>\</code> は、特別な文字の始まりとして読まれるので、読めなかったり、<code>\</code> が消えた別の値になったりする心配があります。<code>ALLOWED_GROUP='CORP\RustNote-Users'</code> と <code>'</code> で囲みます。</li>
+</ol>
+<h3 id="_27">まとめ</h3>
+<ul>
+<li>DB の場所（<code>DATABASE_URL</code>）とパスワード（<code>DATABASE_PASSWORD</code>）は分けて書く。URL にパスワードを書いたら、起動のときに止める。</li>
+<li>パスワードは <code>Secret</code> 型に包み、<code>{:?}</code> でも中身が出ないようにする。</li>
+<li><code>.env</code> の中の <code>\</code> を含む値は <code>'</code> で囲む。読めない行があったら、黙って続けずに止める。</li>
+</ul>
+<h2 id="unit-04">UNIT 04: つなぎのプール</h2>
+<h3 id="_28">この単元のゴール</h3>
+<ul>
+<li>PostgreSQL への「つなぎ」を作り置きする理由（プール）を説明できる</li>
+<li><code>Db::open</code> が何をするかを、1行ずつ説明できる</li>
+<li>全部貸し出し中のとき、何秒待って、どうなるかを説明できる</li>
+</ul>
+<h3 id="_29">たとえ話でつかむ</h3>
+<div style="max-width: 720px; margin: 18px auto; text-align: center;">
+<svg viewBox="0 0 720 200" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+<defs>
+<marker id="ar-19-0401" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect x="20" y="30" width="200" height="140" rx="12" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="120" y="56" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">ページの処理</text>
+<text x="120" y="100" font-size="30" text-anchor="middle">🧑‍💼🧑‍💼🧑‍💼</text>
+<text x="120" y="140" font-size="11" fill="#0f172a" text-anchor="middle">db.client().await で借りる</text>
+<rect x="260" y="30" width="200" height="140" rx="12" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+<text x="360" y="56" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">台車置き場（プール）</text>
+<text x="360" y="100" font-size="30" text-anchor="middle">🛒🛒🛒</text>
+<text x="360" y="140" font-size="11" fill="#0f172a" text-anchor="middle">最大 16 台。空きが無ければ 5 秒待つ</text>
+<rect x="500" y="30" width="200" height="140" rx="12" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text x="600" y="56" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">PostgreSQL</text>
+<text x="600" y="100" font-size="30" text-anchor="middle">🏬</text>
+<text x="600" y="140" font-size="11" fill="#0f172a" text-anchor="middle">つなぎ1本ごとに、受付係が1人</text>
+<line x1="220" y1="100" x2="256" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-0401)"/>
+<line x1="460" y1="100" x2="496" y2="100" stroke="#475569" stroke-width="2" marker-end="url(#ar-19-0401)"/>
+</svg>
+<div style="font-size: 12px; color: #64748b; margin-top: 6px;">図19-3: たとえ話の絵。台車（つなぎ）を作り置きして、借りて、返す</div>
+</div>
+
+<p>PostgreSQL へのつなぎを1本作るには、時間がかかります（第18巻で見た、パスワードの確かめ（scram-sha-256）の往復などがあるため）。リクエストが来るたびに作って捨てていては、遅くなります。</p>
+<p>そこで、つなぎを<strong>何本か作り置き</strong>して、台車置き場（プール）に並べておきます。ページの処理は、空いている台車を借りて使い、終わったら返します。全部貸し出し中なら、返ってくるまで少し待ちます。</p>
+<blockquote>
+<p><strong>用語:</strong> プール（pool：何かを作り置きして、貸し出したり返してもらったりする仕組み。「つなぎのプール」は、DB へのつなぎを作り置きする仕組み）</p>
+</blockquote>
+<h3 id="_30">まず動かす最小コード</h3>
+<p><code>src\db.rs</code> の、プールを作る所です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// 一度に貸し出す接続の数の上限。</span>
+<span class="sd">/// PostgreSQL の既定の上限（max_connections = 100）よりずっと少なくしておく</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">const</span><span class="w"> </span><span class="n">POOL_SIZE</span><span class="p">:</span><span class="w"> </span><span class="kt">usize</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">16</span><span class="p">;</span>
+
+<span class="sd">/// DB への入口。中身は接続のプールで、clone しても同じプールを指す（安く複製できる）</span>
+<span class="cp">#[derive(Clone)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">Db</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">pool</span><span class="p">:</span><span class="w"> </span><span class="nc">Pool</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">impl</span><span class="w"> </span><span class="n">Db</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sd">/// 設定に従ってプールを作る。この時点ではまだ接続しない（最初に借りたときにつなぐ）</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">open</span><span class="p">(</span><span class="n">config</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Config</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Db</span><span class="p">,</span><span class="w"> </span><span class="n">OpenError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">pg</span><span class="p">:</span><span class="w"> </span><span class="nc">tokio_postgres</span><span class="p">::</span><span class="n">Config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">config</span><span class="p">.</span><span class="n">database_url</span><span class="p">.</span><span class="n">parse</span><span class="p">().</span><span class="n">map_err</span><span class="p">(</span><span class="n">OpenError</span><span class="p">::</span><span class="n">BadUrl</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// 秘密のパスワードは、接続の設定を作るこの場所でだけ取り出す</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">password</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">config</span><span class="p">.</span><span class="n">database_password</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">pg</span><span class="p">.</span><span class="n">password</span><span class="p">(</span><span class="n">password</span><span class="p">.</span><span class="n">expose</span><span class="p">());</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// pg_stat_activity（今の接続の一覧）に出る名前。だれの接続か見分けやすくなる</span>
+<span class="w">        </span><span class="n">pg</span><span class="p">.</span><span class="n">application_name</span><span class="p">(</span><span class="s">&quot;rustnote&quot;</span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// つながらないときに、いつまでも待たない</span>
+<span class="w">        </span><span class="n">pg</span><span class="p">.</span><span class="n">connect_timeout</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_secs</span><span class="p">(</span><span class="mi">5</span><span class="p">));</span>
+<span class="w">        </span><span class="n">Db</span><span class="p">::</span><span class="n">from_pg_config</span><span class="p">(</span><span class="n">pg</span><span class="p">).</span><span class="n">map_err</span><span class="p">(</span><span class="n">OpenError</span><span class="p">::</span><span class="n">Pool</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="sd">/// tokio_postgres の接続設定から作る（テストでも使う）</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">from_pg_config</span><span class="p">(</span><span class="n">pg</span><span class="p">:</span><span class="w"> </span><span class="nc">tokio_postgres</span><span class="p">::</span><span class="n">Config</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Db</span><span class="p">,</span><span class="w"> </span><span class="n">deadpool_postgres</span><span class="p">::</span><span class="n">BuildError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">manager</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Manager</span><span class="p">::</span><span class="n">from_config</span><span class="p">(</span>
+<span class="w">            </span><span class="n">pg</span><span class="p">,</span>
+<span class="w">            </span><span class="c1">// 同じサーバーの中の PostgreSQL につなぐので、通信の暗号化（TLS）は使わない</span>
+<span class="w">            </span><span class="n">NoTls</span><span class="p">,</span>
+<span class="w">            </span><span class="n">ManagerConfig</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="c1">// 返ってきた接続は、次に貸す前に「切れていないか」だけを確かめる</span>
+<span class="w">                </span><span class="n">recycling_method</span><span class="p">:</span><span class="w"> </span><span class="nc">RecyclingMethod</span><span class="p">::</span><span class="n">Fast</span><span class="p">,</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">pool</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Pool</span><span class="p">::</span><span class="n">builder</span><span class="p">(</span><span class="n">manager</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">max_size</span><span class="p">(</span><span class="n">POOL_SIZE</span><span class="p">)</span>
+<span class="w">            </span><span class="c1">// 全部貸し出し中のとき、返ってくるのを最大 5 秒待つ</span>
+<span class="w">            </span><span class="p">.</span><span class="n">wait_timeout</span><span class="p">(</span><span class="nb">Some</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_secs</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="w">            </span><span class="p">.</span><span class="n">create_timeout</span><span class="p">(</span><span class="nb">Some</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_secs</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="w">            </span><span class="p">.</span><span class="n">recycle_timeout</span><span class="p">(</span><span class="nb">Some</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">from_secs</span><span class="p">(</span><span class="mi">5</span><span class="p">)))</span>
+<span class="w">            </span><span class="c1">// 待ち時間を数えるのに tokio を使う</span>
+<span class="w">            </span><span class="p">.</span><span class="n">runtime</span><span class="p">(</span><span class="n">Runtime</span><span class="p">::</span><span class="n">Tokio1</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">build</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(</span><span class="n">Db</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">pool</span><span class="w"> </span><span class="p">})</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="sd">/// 接続を1つ借りる</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">client</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Client</span><span class="p">,</span><span class="w"> </span><span class="n">RepoError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(</span><span class="bp">self</span><span class="p">.</span><span class="n">pool</span><span class="p">.</span><span class="n">get</span><span class="p">().</span><span class="k">await</span><span class="o">?</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="sd">/// DB に問い合わせができるか確かめる（GET /health で使う）</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">ping</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(),</span><span class="w"> </span><span class="n">RepoError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">client</span><span class="p">().</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="n">client</span><span class="p">.</span><span class="n">simple_query</span><span class="p">(</span><span class="s">&quot;SELECT 1&quot;</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+<p><strong>▼ このコードがやること（日本語で）:</strong> <code>DATABASE_URL</code> を読んで、つなぎの設定を作ります。パスワードはここで初めて <code>Secret</code> から取り出して渡します。つなぎに <code>rustnote</code> という名前を付け、5 秒でつながらなければあきらめる、と決めます。それから、最大 16 本までつなぎを作り置きするプールを作ります。ページの処理は <code>db.client().await?</code> で1本借ります。</p>
+</blockquote>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>tokio_postgres::Config</code></strong>（tokio-postgres）: PostgreSQL へのつなぎの設定（ホスト・ポート・ロール・データベース・パスワードなど）。<code>"postgres://…".parse()</code> で URL から作れます。</li>
+<li><strong><code>.password(…)</code>・<code>.application_name(…)</code>・<code>.connect_timeout(…)</code></strong>（tokio-postgres）: 設定に、パスワード・つなぎの名前・つながるまで待つ時間を足します。</li>
+<li><strong><code>Duration::from_secs(5)</code></strong>（Rust の標準ライブラリ）: 5 秒という長さの時間を表す値です。</li>
+<li><strong><code>NoTls</code></strong>（tokio-postgres）: 通信を暗号化しない、という指定。同じコンピューターの中の PostgreSQL につなぐので、暗号化は要りません（第18巻 UNIT 07 の名簿で、自分自身からだけつなげるようにしています）。</li>
+<li><strong><code>Manager::from_config</code></strong>（deadpool-postgres）: 「つなぎの作り方」を決めた物（マネージャー）を作ります。</li>
+<li><strong><code>RecyclingMethod::Fast</code></strong>（deadpool-postgres）: 返ってきたつなぎを、次に貸す前に「切れていないか」だけを確かめる、という指定。</li>
+<li><strong><code>Pool::builder(…).max_size(…).wait_timeout(…).build()</code></strong>（deadpool-postgres）: プールを作ります。<code>max_size</code> が作り置きの最大の数、<code>wait_timeout</code> が「全部貸し出し中のとき、何秒待つか」です。</li>
+<li><strong><code>Runtime::Tokio1</code></strong>（deadpool-postgres）: 待ち時間を数えるのに tokio を使う、という指定。</li>
+<li><strong><code>pool.get().await</code></strong>（deadpool-postgres）: プールから、つなぎを1本借ります。借りた物（<code>Client</code>）が片付く（変数のスコープが終わる）と、自動でプールに返ります。</li>
+<li><strong><code>simple_query("SELECT 1")</code></strong>（tokio-postgres）: 値を渡さない、簡単な SQL を送ります。<code>SELECT 1</code> は「1 を返して」というだけの SQL で、DB が答えられるかを確かめるのに使います。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h3 id="_31">もう一歩: 実務に近い形</h3>
+<h4 id="16-5">16 本と 5 秒の決め方</h4>
+<ul>
+<li>PostgreSQL は、既定で同時に 100 本までのつなぎを受け付けます（第18巻 UNIT 03 の <code>max_connections</code>）。つなぎ1本ごとに、PostgreSQL の中で受付係のプログラムが1つ動き、メモリを使います。RustNote は社内の数十人で使う物なので、16 本あれば足ります。</li>
+<li>全部貸し出し中で 5 秒待っても空かなければ、エラー（500）にします。いつまでも待つと、利用者の画面が固まったままになり、それを見た人がもう一度ボタンを押して、さらに混む、ということが起きるからです。</li>
+</ul>
+<h4 id="_32">借りたつなぎは、早く返す</h4>
+<p><code>let client = db.client().await?;</code> で借りたつなぎは、<code>client</code> の変数が片付くまで返りません。だから、リポジトリのメソッドの中で借りて、メソッドが終わるときに返すようにしています。ページの処理の中で、長い間借りっぱなしにしないようにします。</p>
+<h3 id="_33">よくあるエラーと読み方</h3>
+<ul>
+<li>つながらないとき（パスワード・ポートの間違い）のエラーは、UNIT 08 で、実際の表示で読みます。</li>
+</ul>
+<h3 id="rustnote_3">RustNote ではここで使う</h3>
+<ul>
+<li><code>src\db.rs</code> の <code>Db</code> を、<code>src\state.rs</code> の <code>AppState</code> に入れて、各リポジトリに渡しています。<code>Db</code> は clone しても同じプールを指すので、いくつのリポジトリに渡しても、プールは1つです。</li>
+</ul>
+<h3 id="_34">練習問題</h3>
+<ol>
+<li>つなぎをリクエストのたびに作らずに、プールで作り置きするのはなぜですか。</li>
+<li>16 本全部が貸し出し中のとき、17 人目のリクエストはどうなりますか。</li>
+</ol>
+<h3 id="_35">解答と解説</h3>
+<ol>
+<li>つなぎを1本作るには、パスワードの確かめなどの往復があって時間がかかるからです。作り置きすれば、その時間がかかりません。</li>
+<li>返ってくるのを最大 5 秒待ちます（<code>wait_timeout</code>）。5 秒のうちに返ってくれば、それを借りて続けます。返ってこなければ、エラー（500）になります。</li>
+</ol>
+<h3 id="_36">まとめ</h3>
+<ul>
+<li>つなぎを作るのは時間がかかるので、プール（deadpool-postgres）で作り置きして貸し出す。</li>
+<li><code>Db::open</code> は、URL を読み、パスワードを渡し、名前と待つ時間を決めて、最大 16 本のプールを作る。</li>
+<li>全部貸し出し中なら 5 秒待ち、それでも空かなければエラーにする。借りたつなぎは早く返す。</li>
+</ul>
+<h2 id="unit-05">UNIT 05: マイグレーション</h2>
+<h3 id="_37">この単元のゴール</h3>
+<ul>
+<li>SQLite（Turso）の表の作り方と、PostgreSQL の表の作り方の違いを、型の表で説明できる</li>
+<li>マイグレーションを1つずつトランザクションの中で適用すると、失敗したときに何も残らないことを、実際の表示で説明できる</li>
+<li>アドバイザリロックで、マイグレーションが二重に走らないようにする仕組みを説明できる</li>
+</ul>
+<h3 id="_38">たとえ話でつかむ</h3>
+<p>新しい倉庫に、棚（表）を組み立てます。組み立ての説明書（マイグレーションの SQL）は、遠くの貸し倉庫用に書いた物を、新しい倉庫の部品（型）に合わせて書き直します。</p>
+<p>組み立ての途中で部品が合わなかったら、<strong>途中まで組んだ棚も全部ばらして、元の更地に戻します</strong>（トランザクション）。中途半端な棚が残ると、次に組み立てるとき「どこまでできているか」が分からなくなるからです。</p>
+<p>また、2人の作業員（アプリが2つ同時に起動したとき）が、同じ棚を同時に組み立て始めないように、「組み立て中」の札（アドバイザリロック）を1枚だけ用意して、札を持っている人だけが作業します。</p>
+<h3 id="_39">まず動かす最小コード</h3>
+<p>ノートの表（<code>migrations\0002_notes.sql</code>）を、Turso 版と比べます。</p>
+<p>Turso（SQLite）版:</p>
+<div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="w"> </span><span class="n">AUTOINCREMENT</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="k">length</span><span class="p">(</span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">80</span><span class="p">),</span>
+<span class="w">    </span><span class="n">body</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">done</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">done</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">)),</span>
+<span class="w">    </span><span class="k">version</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="s1">&#39;now&#39;</span><span class="p">)),</span>
+<span class="w">    </span><span class="n">updated_at</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="p">(</span><span class="n">datetime</span><span class="p">(</span><span class="s1">&#39;now&#39;</span><span class="p">))</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<p>PostgreSQL 版:</p>
+<div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">-- 0002: ノートのテーブル</span>
+<span class="c1">-- title は 1〜80 文字（char_length() は文字数を数える。Rust 側の chars().count() と同じ）。</span>
+<span class="c1">-- done は true（完了）か false（未完了）。</span>
+<span class="c1">-- version は楽観的ロック用の番号。更新のたびに 1 増える。</span>
+<span class="c1">-- 日時は TIMESTAMPTZ（時差の情報つきの日時）。表示するときに日本時間に直す。</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span>
+<span class="w">    </span><span class="n">id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span>
+<span class="w">    </span><span class="n">user_id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">REFERENCES</span><span class="w"> </span><span class="n">users</span><span class="p">(</span><span class="n">id</span><span class="p">)</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">DELETE</span><span class="w"> </span><span class="k">CASCADE</span><span class="p">,</span>
+<span class="w">    </span><span class="n">title</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="k">char_length</span><span class="p">(</span><span class="n">title</span><span class="p">)</span><span class="w"> </span><span class="k">BETWEEN</span><span class="w"> </span><span class="mi">1</span><span class="w"> </span><span class="k">AND</span><span class="w"> </span><span class="mi">80</span><span class="p">),</span>
+<span class="w">    </span><span class="n">body</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="s1">&#39;&#39;</span><span class="p">,</span>
+<span class="w">    </span><span class="n">done</span><span class="w"> </span><span class="nb">BOOLEAN</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="k">false</span><span class="p">,</span>
+<span class="w">    </span><span class="k">version</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">    </span><span class="n">created_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">(),</span>
+<span class="w">    </span><span class="n">updated_at</span><span class="w"> </span><span class="n">TIMESTAMPTZ</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="n">now</span><span class="p">()</span>
+<span class="p">);</span>
+
+<span class="c1">-- 「自分のノートを新しい順に」を速くするための索引</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">INDEX</span><span class="w"> </span><span class="n">idx_notes_user_updated</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="p">(</span><span class="n">user_id</span><span class="p">,</span><span class="w"> </span><span class="n">updated_at</span><span class="w"> </span><span class="k">DESC</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="k">DESC</span><span class="p">);</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>BIGINT</code></strong>（PostgreSQL の型）: 大きな整数（Rust の <code>i64</code> と同じ範囲）。</li>
+<li><strong><code>GENERATED ALWAYS AS IDENTITY</code></strong>（PostgreSQL の SQL）: 行を足すたびに、PostgreSQL が 1, 2, 3, … と番号を振る列にします。SQLite の <code>AUTOINCREMENT</code> に当たります。<code>ALWAYS</code> は「アプリが番号を指定するのを許さない」という意味です。</li>
+<li><strong><code>BOOLEAN</code></strong>（PostgreSQL の型）: <code>true</code> か <code>false</code> だけを入れる型。Rust の <code>bool</code> と同じです。</li>
+<li><strong><code>TIMESTAMPTZ</code></strong>（PostgreSQL の型）: 時差の情報つきの日時（timestamp with time zone の短い書き方）。PostgreSQL の中では世界の基準の時刻（UTC）でしまい、取り出すときに好きな地域の時刻に直せます。</li>
+<li><strong><code>now()</code></strong>（PostgreSQL の関数）: 今の日時（トランザクションが始まった時刻）。</li>
+<li><strong><code>char_length(…)</code></strong>（PostgreSQL の関数）: 文字列の文字数を数えます（バイト数ではありません）。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>違いを表にまとめます。</p>
+<table>
+<thead>
+<tr>
+<th>何を</th>
+<th>Turso（SQLite）版</th>
+<th>PostgreSQL 版</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>番号の列</td>
+<td><code>INTEGER PRIMARY KEY AUTOINCREMENT</code></td>
+<td><code>BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY</code></td>
+<td>PostgreSQL の決まった書き方</td>
+</tr>
+<tr>
+<td>ほかの表の番号</td>
+<td><code>INTEGER</code></td>
+<td><code>BIGINT</code></td>
+<td>番号の列と型をそろえる</td>
+</tr>
+<tr>
+<td>文字数</td>
+<td><code>length(…)</code></td>
+<td><code>char_length(…)</code></td>
+<td>PostgreSQL の <code>length</code> も文字数だが、名前で意味がはっきり分かる方にした</td>
+</tr>
+<tr>
+<td>完了か</td>
+<td><code>INTEGER</code>（0 か 1）＋ <code>CHECK</code></td>
+<td><code>BOOLEAN</code></td>
+<td>本物の真偽の型がある</td>
+</tr>
+<tr>
+<td>日時</td>
+<td><code>TEXT</code>（<code>datetime('now')</code> の文字列）</td>
+<td><code>TIMESTAMPTZ</code>（<code>now()</code>）</td>
+<td>日時の型がある。時差も扱える</td>
+</tr>
+<tr>
+<td>バイトの並び</td>
+<td><code>BLOB</code></td>
+<td><code>BYTEA</code></td>
+<td>PostgreSQL の名前</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Windows 版の <code>users</code> の表は、メールアドレスとパスワードの代わりに、Windows のアカウントの名前（<code>account_key</code>・<code>account_name</code>）を持ちます（第21巻）。</li>
+<li>画像の表 <code>note_images</code>（<code>0004_note_images.sql</code>）は、第20巻で読みます。</li>
+</ul>
+<p>実際に、できた表を psql の <code>\d notes</code> で見た結果です。</p>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>\d 表の名前</code></strong>（psql のコマンド）: 表の形（列・型・索引・制約）を見せます。<code>d</code> は describe（説明する）の頭文字です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>                                     テーブル&quot;public.notes&quot;
+     列     |          タイプ          | 照合順序 | Null 値を許容 |          デフォルト          
+------------+--------------------------+----------+---------------+------------------------------
+ id         | bigint                   |          | not null      | generated always as identity
+ user_id    | bigint                   |          | not null      | 
+ title      | text                     |          | not null      | 
+ body       | text                     |          | not null      | &#39;&#39;::text
+ done       | boolean                  |          | not null      | false
+ version    | bigint                   |          | not null      | 1
+ created_at | timestamp with time zone |          | not null      | now()
+ updated_at | timestamp with time zone |          | not null      | now()
+インデックス:
+    &quot;notes_pkey&quot; PRIMARY KEY, btree (id)
+    &quot;idx_notes_user_updated&quot; btree (user_id, updated_at DESC, id DESC)
+Check 制約:
+    &quot;notes_title_check&quot; CHECK (char_length(title) &gt;= 1 AND char_length(title) &lt;= 80)
+外部キー制約:
+    &quot;notes_user_id_fkey&quot; FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+参照元:
+    TABLE &quot;note_images&quot; CONSTRAINT &quot;note_images_note_id_fkey&quot; FOREIGN KEY (note_id) REFERENCES notes(id) ON DELETE CASCADE
+</code></pre></div></div>
+
+<ul>
+<li><code>timestamp with time zone</code> が <code>TIMESTAMPTZ</code> の正式な名前です。</li>
+<li><code>BETWEEN 1 AND 80</code> は、PostgreSQL の中で <code>&gt;= 1 AND &lt;= 80</code> に書き換えて覚えられています（意味は同じです）。</li>
+<li><code>参照元:</code> は、「この表を指している、ほかの表」です。画像の表（<code>note_images</code>）が、ノートを指しています。</li>
+</ul>
+<h3 id="_40">もう一歩: 実務に近い形</h3>
+<h4 id="_41">失敗したら、何も残らない</h4>
+<p>マイグレーションを適用する <code>src\db.rs</code> の <code>migrate_locked</code> です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">newly_applied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
+<span class="w">    </span><span class="k">for</span><span class="w"> </span><span class="n">migration</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">MIGRATIONS</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="n">applied</span><span class="p">.</span><span class="n">iter</span><span class="p">().</span><span class="n">any</span><span class="p">(</span><span class="o">|</span><span class="n">v</span><span class="o">|</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">migration</span><span class="p">.</span><span class="n">version</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">continue</span><span class="p">;</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">apply_error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">source</span><span class="o">|</span><span class="w"> </span><span class="n">MigrateError</span><span class="p">::</span><span class="n">Apply</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">version</span><span class="p">:</span><span class="w"> </span><span class="nc">migration</span><span class="p">.</span><span class="n">version</span><span class="p">,</span>
+<span class="w">            </span><span class="n">source</span><span class="p">,</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">tx</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">transaction</span><span class="p">().</span><span class="k">await</span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">apply_error</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// 途中で失敗したら、tx が片付くときに、その版の変更がすべて取り消される</span>
+<span class="w">        </span><span class="n">apply</span><span class="p">(</span><span class="o">&amp;</span><span class="n">tx</span><span class="p">,</span><span class="w"> </span><span class="n">migration</span><span class="p">).</span><span class="k">await</span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">apply_error</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="n">tx</span><span class="p">.</span><span class="n">commit</span><span class="p">().</span><span class="k">await</span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">apply_error</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="n">newly_applied</span><span class="p">.</span><span class="n">push</span><span class="p">(</span><span class="n">migration</span><span class="p">.</span><span class="n">version</span><span class="p">);</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">newly_applied</span><span class="p">)</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>client.transaction().await</code></strong>（tokio-postgres・deadpool-postgres）: トランザクションを始めます（第7巻 UNIT 05）。返ってくる <code>Transaction</code> を <code>commit()</code> せずに片付けると、そのトランザクションの変更はすべて取り消されます（ROLLBACK）。</li>
+<li><strong><code>batch_execute(…)</code></strong>（tokio-postgres）: <code>;</code> で区切った、いくつもの SQL を続けて実行します。マイグレーションのファイルには <code>CREATE TABLE</code> と <code>CREATE INDEX</code> などが並んでいるので、これを使います。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>Turso 版では、失敗したときに <code>tx.rollback()</code> を自分で呼んでいました。tokio-postgres では、<code>commit()</code> せずに <code>tx</code> が片付くと、自動で取り消されます。<code>?</code> でエラーを返すと <code>tx</code> が片付くので、<code>rollback()</code> を書かなくても取り消されます。</li>
+</ul>
+<p>PostgreSQL では、<code>CREATE TABLE</code> もトランザクションの中で取り消せます。実際に psql で確かめました。2つ目の表に、SQLite の書き方（<code>DATETIME</code>）をうっかり残した、という想定です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="err">\</span><span class="k">encoding</span><span class="w"> </span><span class="n">UTF8</span>
+<span class="k">BEGIN</span><span class="p">;</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">demo_a</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">GENERATED</span><span class="w"> </span><span class="n">ALWAYS</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="k">IDENTITY</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="nb">TEXT</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+<span class="k">CREATE</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">demo_b</span><span class="w"> </span><span class="p">(</span><span class="n">id</span><span class="w"> </span><span class="nb">BIGINT</span><span class="w"> </span><span class="k">PRIMARY</span><span class="w"> </span><span class="k">KEY</span><span class="p">,</span><span class="w"> </span><span class="n">created</span><span class="w"> </span><span class="n">DATETIME</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="p">);</span>
+<span class="k">INSERT</span><span class="w"> </span><span class="k">INTO</span><span class="w"> </span><span class="n">demo_a</span><span class="w"> </span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="w"> </span><span class="k">VALUES</span><span class="w"> </span><span class="p">(</span><span class="s1">&#39;test&#39;</span><span class="p">);</span>
+<span class="k">COMMIT</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="s1">&#39;demo_a&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">demo_a</span><span class="p">,</span><span class="w"> </span><span class="n">to_regclass</span><span class="p">(</span><span class="s1">&#39;demo_b&#39;</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">demo_b</span><span class="p">;</span>
+</code></pre></div></div>
+
+<p>これを <code>demo.sql</code> として保存し、<code>psql -h localhost -p 5433 -U rustnote -d rustnote_test -f demo.sql</code> で流した結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>BEGIN
+CREATE TABLE
+psql:demo.sql:4: ERROR:  type &quot;datetime&quot; does not exist
+行 1: ...EATE TABLE demo_b (id BIGINT PRIMARY KEY, created DATETIME N...
+                                                           ^
+psql:demo.sql:5: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
+ demo_a | demo_b 
+--------+--------
+        | 
+(1 行)
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>to_regclass('表の名前')</code></strong>（PostgreSQL の関数）: その名前の表があれば名前を、無ければ空（NULL）を返します。表があるかを確かめるのに使います。</li>
+<li><strong><code>psql -f ファイル</code></strong>（psql のオプション）: ファイルに書いた SQL を、上から順に流します。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>1行ずつ読みます。</p>
+<ul>
+<li><code>CREATE TABLE</code> … 1つ目の表 <code>demo_a</code> は、いったんできました。</li>
+<li><code>ERROR:  type "datetime" does not exist</code> … 「datetime という型はありません」。<code>DATETIME</code> は SQLite や MySQL の書き方で、PostgreSQL にはありません。<code>^</code> の印が、間違いの場所を指しています。</li>
+<li><code>ERROR:  current transaction is aborted, commands ignored until end of transaction block</code> … 「今のトランザクションは失敗したので、終わるまでの命令は無視します」。エラーの後の <code>INSERT</code> は実行されませんでした。</li>
+<li><code>ROLLBACK</code> … <code>COMMIT</code> と書いたのに、<code>ROLLBACK</code>（取り消し）と表示されています。失敗したトランザクションは、確定できないからです。</li>
+<li>最後の表で、<code>demo_a</code> も <code>demo_b</code> も空です。<strong>1つ目の表も、残っていません。</strong></li>
+</ul>
+<blockquote>
+<p><strong>ヒント:</strong> エラーが英語なのは、第18巻 UNIT 08 で、サーバーのメッセージを英語（<code>lc_messages = 'C'</code>）にしたからです。英語のエラーは、そのままインターネットで調べられます。</p>
+</blockquote>
+<h4 id="_42">アドバイザリロック</h4>
+<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="c1">// 2つのアプリが同時に起動しても、マイグレーションが二重に走らないように、</span>
+<span class="w">    </span><span class="c1">// 「アドバイザリロック」（番号で決める、アプリどうしの約束の鍵）を取る。</span>
+<span class="w">    </span><span class="c1">// 番号は何でもよいが、ほかの用途と重ならないものにする。</span>
+<span class="w">    </span><span class="n">client</span>
+<span class="w">        </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">&quot;SELECT pg_advisory_lock(7241001)&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[])</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="n">MigrateError</span><span class="p">::</span><span class="n">Prepare</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">into</span><span class="p">()))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">migrate_locked</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="n">client</span><span class="p">).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// 成功しても失敗しても、鍵は返す</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">unlock</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">execute</span><span class="p">(</span><span class="s">&quot;SELECT pg_advisory_unlock(7241001)&quot;</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[]).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">applied</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">result</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="n">unlock</span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="n">MigrateError</span><span class="p">::</span><span class="n">Prepare</span><span class="p">(</span><span class="n">e</span><span class="p">.</span><span class="n">into</span><span class="p">()))</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">applied</span><span class="p">)</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>pg_advisory_lock(番号)</code></strong>（PostgreSQL の関数）: その番号の「鍵」を取ります。ほかのつなぎが同じ番号の鍵を持っていれば、返されるまで待ちます。表やデータには何もせず、アプリどうしの約束にだけ使う鍵です（advisory は「助言の」という意味）。</li>
+<li><strong><code>pg_advisory_unlock(番号)</code></strong>（PostgreSQL の関数）: その番号の鍵を返します。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>本番で、サービスの再起動と、手で起動したアプリ（selftest など）が重なっても、マイグレーションは片方ずつ走ります。後から鍵を取った方は、<code>schema_migrations</code> を見て「もう適用済み」と分かり、何もしません。</li>
+<li><code>migrate_locked</code> が失敗しても、<code>?</code> で抜ける前に、鍵を返しています（<code>result?</code> を、鍵を返した後に書いている）。</li>
+</ul>
+<blockquote>
+<p><strong>注意:</strong> 2つのアプリを同時に起動して、片方が鍵を待つ様子は、この教材では試していません。</p>
+</blockquote>
+<h4 id="_43">適用済みの記録</h4>
+<p>起動した後に、<code>schema_migrations</code> の表を psql で見た結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     version      |          applied_at           
+------------------+-------------------------------
+ 0001_users       | 2026-12-19 08:25:15.029232+09
+ 0002_notes       | 2026-12-19 08:25:15.107086+09
+ 0003_sessions    | 2026-12-19 08:25:15.226565+09
+ 0004_note_images | 2026-12-19 08:25:15.307743+09
+(4 行)
+</code></pre></div></div>
+
+<ul>
+<li><code>+09</code> は「日本の時刻（世界の基準の時刻より 9 時間進んでいる）」という意味です。<code>TIMESTAMPTZ</code> の列を psql で見ると、psql の時刻の設定（このパソコンでは日本）に直して表示されます。</li>
+</ul>
+<h3 id="_44">よくあるエラーと読み方</h3>
+<h4 id="1-sqlite">エラー1: SQLite の書き方が残っている</h4>
+<p>上の <code>type "datetime" does not exist</code> がその例です。ほかにも、<code>AUTOINCREMENT</code> を残すと、PostgreSQL は <code>syntax error at or near "AUTOINCREMENT"</code>（その近くの書き方がおかしい）と言います（この表示は取っていません）。</p>
+<ul>
+<li><strong>直し方:</strong> UNIT 05 の型の表を見て、PostgreSQL の書き方に直します。</li>
+</ul>
+<h4 id="2">エラー2: 適用済みのマイグレーションのファイルを書き換えた</h4>
+<p>一度適用したマイグレーションのファイルを後から書き換えても、<code>schema_migrations</code> に版の名前があるので、もう一度は流れません（第7巻 UNIT 06 と同じです）。</p>
+<ul>
+<li><strong>直し方:</strong> 表を変えたいときは、新しい番号のファイル（<code>0005_…sql</code>）を足します。</li>
+</ul>
+<h3 id="rustnote_4">RustNote ではここで使う</h3>
+<ul>
+<li><code>migrations\</code> の4つのファイル（<code>0001_users.sql</code>〜<code>0004_note_images.sql</code>）を、<code>src\db.rs</code> の <code>MIGRATIONS</code> が <code>include_str!</code> で実行ファイルに埋め込んでいます。本番の仮想サーバーには、SQL のファイルを置かなくても、<code>rustnote.exe</code> だけでマイグレーションができます。</li>
+</ul>
+<h3 id="_45">練習問題</h3>
+<ol>
+<li>SQLite の <code>done INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1))</code> は、PostgreSQL ではどう書きますか。</li>
+<li>マイグレーションの途中で失敗したとき、その版で作りかけた表はどうなりますか。</li>
+<li>アドバイザリロックは、何を防ぐために取っていますか。</li>
+</ol>
+<h3 id="_46">解答と解説</h3>
+<ol>
+<li><code>done BOOLEAN NOT NULL DEFAULT false</code> です。PostgreSQL には本物の真偽の型（<code>BOOLEAN</code>）があるので、<code>CHECK</code> は要りません。</li>
+<li>トランザクションの中で流しているので、全部取り消されて、残りません（psql の例で、1つ目の表 <code>demo_a</code> も残らなかったのと同じです）。</li>
+<li>2つのアプリ（サービスと、手で動かしたアプリなど）が同時に起動したときに、同じマイグレーションが二重に流れることを防ぎます。</li>
+</ol>
+<h3 id="_47">まとめ</h3>
+<ul>
+<li>型は PostgreSQL の物に書き直す（<code>BIGINT GENERATED ALWAYS AS IDENTITY</code>・<code>BOOLEAN</code>・<code>TIMESTAMPTZ</code>・<code>BYTEA</code>）。</li>
+<li>マイグレーションは1つずつトランザクションの中で流す。失敗したら、その版で作りかけた表も残らない。</li>
+<li>アドバイザリロックで、マイグレーションが同時に二重に走らないようにする。</li>
+</ul>
+<h2 id="unit-06">UNIT 06: リポジトリ</h2>
+<h3 id="_48">この単元のゴール</h3>
+<ul>
+<li>tokio-postgres で、SQL の中の値の場所を <code>$1</code>・<code>$2</code> と書き、値を渡せる</li>
+<li><code>query_one</code>・<code>query_opt</code>・<code>query</code>・<code>execute</code> を、返ってくる行の数で使い分けられる</li>
+<li><code>RETURNING</code>・<code>ILIKE</code>・<code>ON CONFLICT</code> を読める</li>
+<li>Rust の型と PostgreSQL の型の対応を説明でき、型が合わないときのエラーを読める</li>
+</ul>
+<h3 id="_49">たとえ話でつかむ</h3>
+<p>配送係（リポジトリ）が、新しい倉庫の伝票（SQL）を書きます。伝票の決まりが少し違います。</p>
+<ul>
+<li>品物の欄は「<code>?1</code>」ではなく「<code>$1</code>」と書く</li>
+<li>「しまった後の品物の札（番号・日時）を、そのまま返して」と頼める（<code>RETURNING</code>）</li>
+<li>伝票に書く数の大きさ（型）を、倉庫の棚の大きさ（列の型）とぴったり合わせる。合わないと、倉庫の人が受け取らない</li>
+</ul>
+<h3 id="_50">まず動かす最小コード</h3>
+<p>ノートを追加する <code>src\repository\notes.rs</code> の <code>insert</code> です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">insert</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">:</span><span class="w"> </span><span class="nc">UserId</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">NewNote</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Note</span><span class="p">,</span><span class="w"> </span><span class="n">RepoError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">client</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">db</span><span class="p">.</span><span class="n">client</span><span class="p">().</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="c1">// PostgreSQL では、SQL の中の値の場所を $1, $2, … と書く</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">&quot;INSERT INTO notes (user_id, title, body) VALUES ($1, $2, $3) RETURNING {}&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">note_columns</span><span class="p">()</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">        </span><span class="c1">// query_one: 行がちょうど 1 つ返ってくるはずの SQL に使う</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span>
+<span class="w">            </span><span class="p">.</span><span class="n">query_one</span><span class="p">(</span><span class="o">&amp;</span><span class="n">sql</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="n">owner</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">note</span><span class="p">.</span><span class="n">title</span><span class="p">.</span><span class="n">as_str</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">note</span><span class="p">.</span><span class="n">body</span><span class="p">.</span><span class="n">as_str</span><span class="p">()])</span>
+<span class="w">            </span><span class="p">.</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="n">row_to_note</span><span class="p">(</span><span class="o">&amp;</span><span class="n">row</span><span class="p">)</span>
+<span class="w">    </span><span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>$1</code>・<code>$2</code>・<code>$3</code></strong>（PostgreSQL の SQL）: SQL の中の「値を後から入れる場所」。libSQL の <code>?1</code> に当たります。値は SQL の文字とは別に送られるので、利用者が入力した文字が SQL として動いてしまうこと（SQL インジェクション。第7巻 UNIT 07）は起きません。</li>
+<li><strong><code>&amp;[&amp;値1, &amp;値2, …]</code></strong>（tokio-postgres の値の渡し方）: <code>$1</code>・<code>$2</code> に入れる値を、順番に並べて渡します。どの値も <code>&amp;</code> を付けて渡します。</li>
+<li><strong><code>RETURNING 列, …</code></strong>（PostgreSQL の SQL）: <code>INSERT</code>・<code>UPDATE</code>・<code>DELETE</code> した行の、その後の値を返してもらいます。PostgreSQL が振った番号（<code>id</code>）や、<code>now()</code> で入った日時を、もう一度 <code>SELECT</code> しなくても受け取れます。</li>
+<li><strong><code>query_one</code></strong>（tokio-postgres）: 行がちょうど1つ返ってくる SQL に使います。0 行や 2 行以上ならエラーです。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>返ってくる行の数で、4つのメソッドを使い分けます。</p>
+<table>
+<thead>
+<tr>
+<th>メソッド</th>
+<th>返ってくる物</th>
+<th>RustNote で使う所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>query_one</code></td>
+<td>1行（<code>Row</code>）。0行や2行以上はエラー</td>
+<td>追加（<code>INSERT … RETURNING</code>）・件数（<code>COUNT(*)</code>）</td>
+</tr>
+<tr>
+<td><code>query_opt</code></td>
+<td>0行か1行（<code>Option&lt;Row&gt;</code>）</td>
+<td>1件を探す・更新（<code>UPDATE … RETURNING</code>。持ち主が違えば 0 行）</td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td>何行でも（<code>Vec&lt;Row&gt;</code>）</td>
+<td>一覧・検索</td>
+</tr>
+<tr>
+<td><code>execute</code></td>
+<td>変わった行の数（<code>u64</code>）</td>
+<td>削除（<code>DELETE</code>）。0 なら「見つからない」</td>
+</tr>
+</tbody>
+</table>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>query_opt</code></strong>（tokio-postgres）: 行が 0 か 1 つ返ってくる SQL に使います。0 行なら <code>None</code> です。</li>
+<li><strong><code>query</code></strong>（tokio-postgres）: 何行でも返ってくる SQL に使います。結果は <code>Vec&lt;Row&gt;</code>（行の並び）です。</li>
+<li><strong><code>execute</code></strong>（tokio-postgres）: 行を返さない SQL（<code>DELETE</code> など）に使い、変わった行の数を返します。</li>
+<li><strong><code>row.try_get::&lt;_, 型&gt;(列の番号)</code></strong>（tokio-postgres）: 行の、その番号の列を、指定した Rust の型で読みます。型が合わなければ <code>Err</code> になります。番号は 0 から数えます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h3 id="_51">もう一歩: 実務に近い形</h3>
+<h4 id="rust-postgresql">Rust の型と PostgreSQL の型</h4>
+<p>tokio-postgres は、Rust の型と PostgreSQL の型が<strong>ぴったり合うとき</strong>だけ、値をやり取りします。</p>
+<table>
+<thead>
+<tr>
+<th>PostgreSQL の型</th>
+<th>Rust の型</th>
+<th>RustNote の例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>BIGINT</code>（int8）</td>
+<td><code>i64</code></td>
+<td><code>id</code>・<code>user_id</code>・<code>version</code>・<code>COUNT(*)</code></td>
+</tr>
+<tr>
+<td><code>INTEGER</code>（int4）</td>
+<td><code>i32</code></td>
+<td>画像の <code>width</code>・<code>height</code>（第20巻）</td>
+</tr>
+<tr>
+<td><code>TEXT</code></td>
+<td><code>String</code>（読む）・<code>&amp;str</code>（渡す）</td>
+<td><code>title</code>・<code>body</code></td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td><code>bool</code></td>
+<td><code>done</code></td>
+</tr>
+<tr>
+<td><code>BYTEA</code></td>
+<td><code>Vec&lt;u8&gt;</code>（読む）・<code>&amp;[u8]</code>（渡す）</td>
+<td>セッションの <code>token_hash</code>・画像</td>
+</tr>
+<tr>
+<td><code>TIMESTAMPTZ</code></td>
+<td><code>std::time::SystemTime</code></td>
+<td>セッションの <code>expires_at</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>COUNT(*)</code> は、PostgreSQL では <code>BIGINT</code> を返します。だから <code>i64</code> で読みます。</li>
+<li><code>SystemTime</code> は、Rust の標準ライブラリの「ある瞬間の時刻」の型です。tokio-postgres は、<code>SystemTime</code> と <code>TIMESTAMPTZ</code> を、そのままやり取りできます。セッションの有効期限（<code>expires_at</code>）は、これで渡しています。</li>
+</ul>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>std::time::SystemTime</code></strong>（Rust の標準ライブラリ）: パソコンの時計で見た「ある瞬間」を表す型。<code>SystemTime::now()</code> で今の瞬間が取れます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h4 id="postgresql">画面に出す日時は、PostgreSQL の中で日本時間の文字にする</h4>
+<p>ノートの作成日時・更新日時は、画面に「2026-12-19 08:30:12」のように出すだけです。そこで、PostgreSQL の中で日本時間の文字列に直してから受け取ります（<code>src\repository.rs</code>）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// 日時を日本時間の「YYYY-MM-DD HH24:MI:SS」の文字列にして読む SQL の式。</span>
+<span class="sd">/// 例: `jst(&quot;created_at&quot;)` → `to_char(created_at AT TIME ZONE &#39;Asia/Tokyo&#39;, &#39;YYYY-MM-DD HH24:MI:SS&#39;)`</span>
+<span class="k">fn</span><span class="w"> </span><span class="nf">jst</span><span class="p">(</span><span class="n">column</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;to_char({column} AT TIME ZONE &#39;Asia/Tokyo&#39;, &#39;YYYY-MM-DD HH24:MI:SS&#39;)&quot;</span><span class="p">)</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>日時 AT TIME ZONE 'Asia/Tokyo'</code></strong>（PostgreSQL の SQL）: <code>TIMESTAMPTZ</code> の日時を、日本の時刻に直します。<code>Asia/Tokyo</code> は、日本の時刻の決まった名前です。</li>
+<li><strong><code>to_char(日時, '書式')</code></strong>（PostgreSQL の関数）: 日時を、決めた書式の文字列にします。<code>YYYY</code> は西暦4桁、<code>MM</code> は月、<code>DD</code> は日、<code>HH24</code> は 0〜23 時、<code>MI</code> は分、<code>SS</code> は秒です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>Turso 版は、日時を UTC（世界の基準の時刻）の文字列でしまい、その文字をそのまま画面に出していました（日本の時刻より 9 時間遅れて見えていました）。PostgreSQL 版は、日時の型（<code>TIMESTAMPTZ</code>）でしまい、読むときに日本時間の文字にします。<code>'Asia/Tokyo'</code> と決めて直しているので、仮想サーバーの Windows の時刻の設定が日本でなくても、表示は日本時間になります。</li>
+</ul>
+<h4 id="ilike-escape">キーワード検索: <code>ILIKE</code> と <code>ESCAPE</code></h4>
+<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="c1">// キーワードが無いときは「%」（何にでも一致する）で検索する</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">pattern</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="o">&amp;</span><span class="n">query</span><span class="p">.</span><span class="n">keyword</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">Some</span><span class="p">(</span><span class="n">keyword</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;%{}%&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">escape_like</span><span class="p">(</span><span class="n">keyword</span><span class="p">)),</span>
+<span class="w">            </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="s">&quot;%&quot;</span><span class="p">.</span><span class="n">to_string</span><span class="p">(),</span>
+<span class="w">        </span><span class="p">};</span>
+<span class="w">        </span><span class="c1">// LIKE の中の \ を「次の文字をそのまま扱う」という意味にする（ESCAPE &#39;\&#39;）</span>
+<span class="w">        </span><span class="c1">// ILIKE は、大文字と小文字を区別しない LIKE（PostgreSQL の機能）</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">condition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;user_id = $1 AND (title ILIKE $2 ESCAPE &#39;</span><span class="se">\\</span><span class="s">&#39; OR body ILIKE $2 ESCAPE &#39;</span><span class="se">\\</span><span class="s">&#39;)&quot;</span><span class="p">;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>ILIKE</code></strong>（PostgreSQL の SQL）: 大文字と小文字を区別しない <code>LIKE</code>（第7巻 UNIT 02）。<code>rust</code> で <code>Rust</code> も見つかります。SQLite の <code>LIKE</code> は、英字の大文字・小文字を、もともと区別しませんでした。PostgreSQL の <code>LIKE</code> は区別するので、Turso 版と同じ動きにするために <code>ILIKE</code> を使います。</li>
+<li><strong><code>ESCAPE '\'</code></strong>（SQL）: <code>LIKE</code>・<code>ILIKE</code> の中で、<code>\</code> を「次の文字を、特別な意味ではなく、ただの文字として扱う」印にします。<code>100%</code> で検索したときの <code>%</code> が「何にでも一致する」にならないように、<code>escape_like</code> で <code>100\%</code> にしてから渡します。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>Rust の文字列 <code>"…ESCAPE '\\'…"</code> の <code>\\</code> は、Rust の書き方で「<code>\</code> 1文字」です。PostgreSQL に届く SQL は <code>ESCAPE '\'</code> です。</li>
+</ul>
+<h4 id="update-where-version-5-returning">楽観的ロック: <code>UPDATE … WHERE version = $5 RETURNING …</code></h4>
+<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="c1">// version が一致したときだけ更新し、version を 1 増やす</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">sql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span>
+<span class="w">            </span><span class="s">&quot;UPDATE notes</span>
+<span class="s">                SET title = $1, body = $2, version = version + 1, updated_at = now()</span>
+<span class="s">              WHERE id = $3 AND user_id = $4 AND version = $5</span>
+<span class="s">              RETURNING {}&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="n">note_columns</span><span class="p">()</span>
+<span class="w">        </span><span class="p">);</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span>
+<span class="w">            </span><span class="p">.</span><span class="n">query_opt</span><span class="p">(</span>
+<span class="w">                </span><span class="o">&amp;</span><span class="n">sql</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&amp;</span><span class="p">[</span>
+<span class="w">                    </span><span class="o">&amp;</span><span class="n">note</span><span class="p">.</span><span class="n">title</span><span class="p">.</span><span class="n">as_str</span><span class="p">(),</span>
+<span class="w">                    </span><span class="o">&amp;</span><span class="n">note</span><span class="p">.</span><span class="n">body</span><span class="p">.</span><span class="n">as_str</span><span class="p">(),</span>
+<span class="w">                    </span><span class="o">&amp;</span><span class="n">id</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span>
+<span class="w">                    </span><span class="o">&amp;</span><span class="n">owner</span><span class="p">.</span><span class="n">get</span><span class="p">(),</span>
+<span class="w">                    </span><span class="o">&amp;</span><span class="n">expected_version</span><span class="p">,</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">row</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="n">row_to_note</span><span class="p">(</span><span class="o">&amp;</span><span class="n">row</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="c1">// 1行も更新されなかった: ノートが無いのか、version が違うのかを見分ける</span>
+<span class="w">        </span><span class="k">match</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="n">owner</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nb">Some</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">RepoError</span><span class="p">::</span><span class="n">VersionMismatch</span><span class="p">),</span>
+<span class="w">            </span><span class="nb">None</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">RepoError</span><span class="p">::</span><span class="n">NotFound</span><span class="p">),</span>
+<span class="w">        </span><span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+<li>考え方は第7巻 UNIT 05 の楽観的ロックと同じです。<code>RETURNING</code> があるので、更新できたときは、更新後のノートを、その場で受け取れます。</li>
+</ul>
+<h4 id="1-sql-on-conflict">「無ければ追加、あれば更新」を1つの SQL で: <code>ON CONFLICT</code></h4>
+<p>Windows のログインが通ったとき、その人の行が <code>users</code> に無ければ作り、あれば最後にログインした日時を更新します（<code>src\repository\users.rs</code>）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="c1">// ON CONFLICT … DO UPDATE: 同じ account_key の行が既にあれば、追加の代わりに更新する。</span>
+<span class="w">        </span><span class="c1">// 「探して、無ければ追加」を 1 つの SQL で行うので、同じ人が同時にログインしても二重にならない</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">row</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span>
+<span class="w">            </span><span class="p">.</span><span class="n">query_one</span><span class="p">(</span>
+<span class="w">                </span><span class="s">&quot;INSERT INTO users (account_key, account_name) VALUES ($1, $2)</span>
+<span class="s">                 ON CONFLICT (account_key)</span>
+<span class="s">                 DO UPDATE SET account_name = EXCLUDED.account_name, last_login_at = now()</span>
+<span class="s">                 RETURNING id, account_name&quot;</span><span class="p">,</span>
+<span class="w">                </span><span class="o">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="n">account</span><span class="p">.</span><span class="n">key</span><span class="p">(),</span><span class="w"> </span><span class="o">&amp;</span><span class="n">account</span><span class="p">.</span><span class="n">as_str</span><span class="p">()],</span>
+<span class="w">            </span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>ON CONFLICT (列) DO UPDATE SET …</code></strong>（PostgreSQL の SQL）: <code>INSERT</code> しようとした行が、その列の <code>UNIQUE</code>（重なってはいけない）に引っかかったら、追加の代わりに、既にある行を更新します。「追加か更新か」を1つの SQL で行うので、upsert（update と insert を合わせた言葉）と呼ばれます。</li>
+<li><strong><code>EXCLUDED.列</code></strong>（PostgreSQL の SQL）: <code>ON CONFLICT</code> の中で、「追加しようとして、はじかれた方の値」を指します。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h3 id="_52">よくあるエラーと読み方</h3>
+<h4 id="1_1">エラー1: 型が合わない（渡すとき・読むとき）</h4>
+<p>いちばんよくある間違いです。わざと間違えた小さなプログラムで、実際の表示を取りました。1) は、<code>BIGINT</code> の列（<code>notes.id</code>）に <code>i32</code> の値を渡したとき、2) は、<code>COUNT(*)</code>（<code>BIGINT</code>）を <code>i32</code> で読んだときです。</p>
+<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1) error serializing parameter 0
+   原因: cannot convert between the Rust type `i32` and the Postgres type `int8`
+2) error deserializing column 0
+   原因: cannot convert between the Rust type `i32` and the Postgres type `int8`
+3) i64 として読むと 1
+</code></pre></div></div>
+
+<ul>
+<li><code>error serializing parameter 0</code> … 「0 番目の値（<code>$1</code>）を、送る形にできません」。</li>
+<li><code>error deserializing column 0</code> … 「0 番目の列を、Rust の値にできません」。</li>
+<li><code>cannot convert between the Rust type</code>i32<code>and the Postgres type</code>int8<code>` … 「Rust の</code>i32<code>と、PostgreSQL の</code>int8<code>の間で変換できません」。</code>int8<code>は</code>BIGINT` の別名です（8 バイトの整数）。</li>
+<li><strong>直し方:</strong> 上の型の表を見て、<code>BIGINT</code> には <code>i64</code> を使います。3) のように <code>i64</code> で読めば成功します。</li>
+<li>このエラーは、コンパイルのときではなく、<strong>動かしたときに</strong>出ます。だから、リポジトリのメソッドは、自動テスト（UNIT 07）で一度は動かしておきます。</li>
+</ul>
+<blockquote>
+<p><strong>注意:</strong> このエラーは、表示を見るためだけの一時的なプログラム（<code>DATABASE_URL</code> の DB につないで、上の 3 つを試すだけの物）で取りました。そのプログラムは、完成したコードには入れていません。</p>
+</blockquote>
+<h4 id="2_1">エラー2: <code>$</code> の番号と、渡した値の数が合わない</h4>
+<p><code>$1</code>〜<code>$3</code> を書いたのに、値を2つしか渡さないと、エラーになります（この表示は取っていません）。</p>
+<ul>
+<li><strong>直し方:</strong> SQL の <code>$</code> の数と、<code>&amp;[…]</code> に並べた値の数・順番を、見比べます。</li>
+</ul>
+<h3 id="rustnote_5">RustNote ではここで使う</h3>
+<ul>
+<li><code>src\repository\notes.rs</code>（ノート）・<code>users.rs</code>（利用者）・<code>sessions.rs</code>（ログイン中の印）・<code>images.rs</code>（画像。第20巻）の4つのファイルが、この単元の書き方で書かれています。</li>
+</ul>
+<h3 id="_53">練習問題</h3>
+<ol>
+<li>「自分のノートを1件探す」SQL には、<code>query_one</code>・<code>query_opt</code>・<code>query</code> のどれを使いますか。理由も答えてください。</li>
+<li><code>SELECT COUNT(*) FROM notes</code> の結果を、<code>row.try_get::&lt;_, i32&gt;(0)</code> で読むと、どうなりますか。</li>
+<li>検索に <code>LIKE</code> ではなく <code>ILIKE</code> を使うのはなぜですか。</li>
+</ol>
+<h3 id="_54">解答と解説</h3>
+<ol>
+<li><code>query_opt</code> です。見つかれば1行、見つからない（無い・他人のノート）なら 0 行なので、<code>Option&lt;Row&gt;</code> で受け取ります。<code>query_one</code> だと、0 行のときにエラーになります。</li>
+<li>動かしたときに <code>error deserializing column 0</code>（原因: <code>cannot convert between the Rust type</code>i32<code>and the Postgres type</code>int8<code>`）のエラーになります。</code>COUNT(*)<code>は</code>BIGINT<code>を返すので、</code>i64` で読みます。</li>
+<li>PostgreSQL の <code>LIKE</code> は大文字と小文字を区別するので、<code>rust</code> で <code>Rust</code> が見つかりません。Turso 版（SQLite の <code>LIKE</code>）と同じように、区別せずに探すために <code>ILIKE</code> を使います。</li>
+</ol>
+<h3 id="_55">まとめ</h3>
+<ul>
+<li>値の場所は <code>$1</code>・<code>$2</code>。値は <code>&amp;[&amp;値, …]</code> で順番に渡す。</li>
+<li>返ってくる行の数で <code>query_one</code>・<code>query_opt</code>・<code>query</code>・<code>execute</code> を使い分ける。</li>
+<li><code>RETURNING</code> で、追加・更新した後の値をその場で受け取る。<code>ON CONFLICT</code> で「無ければ追加、あれば更新」。</li>
+<li>Rust の型と PostgreSQL の型は、ぴったり合わせる（<code>BIGINT</code> は <code>i64</code>）。合わないと、動かしたときにエラーになる。</li>
+</ul>
+<h2 id="unit-07">UNIT 07: 自動テスト</h2>
+<h3 id="_56">この単元のゴール</h3>
+<ul>
+<li>PostgreSQL を使う自動テストを、テストどうしがぶつからないように、スキーマで分けて書ける</li>
+<li><code>cargo test --test repository</code> の結果を読める</li>
+<li>テストが終わらなくなったときに、<code>pg_stat_activity</code>・<code>pg_locks</code> で原因を調べられる</li>
+</ul>
+<h3 id="_57">たとえ話でつかむ</h3>
+<p>Turso 版のテストは、テストごとに<strong>使い捨てのノート</strong>（一時フォルダの中の DB のファイル）を新しく1冊用意していました。</p>
+<p>PostgreSQL 版では、倉庫（PostgreSQL）は1つだけです。そこで、テストごとに、倉庫の中に<strong>名前の付いた別々の箱</strong>（スキーマ）を用意して、その箱の中にだけ棚（表）を組み立てます。テストが終わったら、箱ごと捨てます。テストは同時にいくつも動きますが、箱が別々なので、ぶつかりません。</p>
+<blockquote>
+<p><strong>用語:</strong> スキーマ（schema：1つのデータベースの中の、表を入れる「箱」。同じ名前の表でも、箱が違えば別の表になる。普段使っている表は <code>public</code> という箱に入っている）</p>
+</blockquote>
+<h3 id="_58">まず動かす最小コード</h3>
+<p>テストで使う道具（<code>tests\common\mod.rs</code>）の、DB を用意する所です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// テストごとのスキーマに付ける番号</span>
+<span class="k">static</span><span class="w"> </span><span class="n">NEXT</span><span class="p">:</span><span class="w"> </span><span class="nc">AtomicU32</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">AtomicU32</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+
+<span class="sd">/// テスト用の DB（テストごとのスキーマ）。片付くときにスキーマごと消す</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">struct</span><span class="w"> </span><span class="nc">TestDb</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">db</span><span class="p">:</span><span class="w"> </span><span class="nc">Db</span><span class="p">,</span>
+<span class="w">    </span><span class="k">pub</span><span class="w"> </span><span class="n">schema</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="sd">/// マイグレーション済みの空の DB を作る</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">test_db</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">TestDb</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;t_{}_{}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">process</span><span class="p">::</span><span class="n">id</span><span class="p">(),</span><span class="w"> </span><span class="n">NEXT</span><span class="p">.</span><span class="n">fetch_add</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="n">Ordering</span><span class="p">::</span><span class="n">SeqCst</span><span class="p">));</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">client</span><span class="p">,</span><span class="w"> </span><span class="n">connection</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base_config</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">connect</span><span class="p">(</span><span class="n">tokio_postgres</span><span class="p">::</span><span class="n">NoTls</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">&quot;テスト用の PostgreSQL に接続できません（TEST_DATABASE_URL・TEST_DATABASE_PASSWORD と、PostgreSQL が動いているかを確かめてください）&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">tokio</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
+<span class="w">    </span><span class="n">client</span>
+<span class="w">        </span><span class="p">.</span><span class="n">batch_execute</span><span class="p">(</span><span class="o">&amp;</span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;DROP SCHEMA IF EXISTS {schema} CASCADE; CREATE SCHEMA {schema};&quot;</span><span class="p">))</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">&quot;スキーマを作れません&quot;</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// このスキーマの中だけを見るように、接続ごとに search_path を決める。</span>
+<span class="w">    </span><span class="c1">// 接続には、スキーマと同じ名前（application_name）を付けておく（片付けで使う）</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">config</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base_config</span><span class="p">();</span>
+<span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">options</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;-c search_path={schema}&quot;</span><span class="p">));</span>
+<span class="w">    </span><span class="n">config</span><span class="p">.</span><span class="n">application_name</span><span class="p">(</span><span class="o">&amp;</span><span class="n">schema</span><span class="p">);</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Db</span><span class="p">::</span><span class="n">from_pg_config</span><span class="p">(</span><span class="n">config</span><span class="p">).</span><span class="n">expect</span><span class="p">(</span><span class="s">&quot;プールを作れません&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">db</span><span class="p">::</span><span class="n">migrate</span><span class="p">(</span><span class="o">&amp;</span><span class="n">db</span><span class="p">).</span><span class="k">await</span><span class="p">.</span><span class="n">expect</span><span class="p">(</span><span class="s">&quot;マイグレーションに失敗&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="n">TestDb</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">db</span><span class="p">,</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<blockquote>
+<p><strong>▼ このコードがやること（日本語で）:</strong> 「t_プロセスの番号_通し番号」という、ほかのテストと重ならない名前を作ります。テスト用の PostgreSQL に1本つないで、その名前のスキーマ（箱）を作ります。それから、「表を探すときは、この箱の中だけを見る」と決めたプールを作り、マイグレーションを流して、空の表をそろえます。</p>
+</blockquote>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>static NEXT: AtomicU32</code></strong>（Rust の標準ライブラリ）: プログラム全体で1つだけある、いくつものスレッドから同時に増やしても数がずれない整数（atomic は「分けられない」という意味）。</li>
+<li><strong><code>fetch_add(1, Ordering::SeqCst)</code></strong>（Rust の標準ライブラリ）: 今の値を返し、同時に 1 増やします。<code>Ordering::SeqCst</code> は「いちばん厳しい順番の守り方」の指定で、迷ったらこれを使います。</li>
+<li><strong><code>std::process::id()</code></strong>（Rust の標準ライブラリ）: 今動いているプログラム（プロセス）の番号。テストの実行ファイルが違えば番号も違うので、名前が重なりません。</li>
+<li><strong><code>config.connect(NoTls).await</code></strong>（tokio-postgres）: プールを通さずに、1本だけつなぎます。返ってくる2つのうち、<code>client</code> は SQL を送る物、<code>connection</code> は実際に通信をする係です。</li>
+<li><strong><code>tokio::spawn(connection)</code></strong>（tokio-postgres の決まった書き方）: 通信をする係（<code>connection</code>）を、別の仕事として動かし続けます。これを忘れると、<code>client</code> で SQL を送っても、返事が来ずに止まったままになります。</li>
+<li><strong><code>CREATE SCHEMA 名前</code>・<code>DROP SCHEMA IF EXISTS 名前 CASCADE</code></strong>（PostgreSQL の SQL）: スキーマ（箱）を作る・消す。<code>CASCADE</code> は「中の表なども全部まとめて消す」という意味です。</li>
+<li><strong><code>search_path</code></strong>（PostgreSQL の設定）: 表の名前だけを書いたとき（<code>notes</code> など）、どのスキーマから探すかの順番。テストでは、そのテストの箱だけにします。</li>
+<li><strong><code>config.options("-c 設定=値")</code></strong>（tokio-postgres）: つないだときに、そのつなぎだけで使う PostgreSQL の設定を決めます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h4 id="_59">テスト用のデータベースを決める</h4>
+<p>テストは、<code>.env</code> の <code>TEST_DATABASE_URL</code>・<code>TEST_DATABASE_PASSWORD</code> で決めた PostgreSQL を使います（UNIT 03）。本物のデータ（<code>rustnote</code>）とは別のデータベース（<code>rustnote_test</code>）にします。テストは表を作ったり消したりするので、間違えて本物のデータベースを指すと危険です。</p>
+<blockquote>
+<p><strong>注意:</strong> <code>rustnote_test</code> は、第18巻 UNIT 06 で、<code>rustnote</code> ロールを持ち主にして作りました。スキーマを作るには、そのデータベースで <code>CREATE</code> の権限が要ります。持ち主なら持っています。</p>
+</blockquote>
+<h4 id="_60">実際に動かす</h4>
+<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">repository</span>
+</code></pre></div></div>
+
+<p>実際の出力です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.43s
+     Running tests\repository.rs (target\debug\build\rustnote/b6341a4f4ba5c0e4\out\repository-b6341a4f4ba5c0e4.exe)
+
+running 13 tests
+test search_filters_by_keyword_and_paginates ... ok
+test sessions_expire ... ok
+test toggle_and_delete ... ok
+test notes_are_isolated_per_owner ... ok
+test images_belong_to_the_owner_of_the_note ... ok
+test too_many_images_are_refused ... ok
+test deleting_a_session_logs_out ... ok
+test same_account_in_different_case_is_one_user ... ok
+test note_dates_are_japan_time_strings ... ok
+test image_columns_are_not_compressed_again ... ok
+test deleting_a_note_deletes_its_images ... ok
+test migrations_are_applied_only_once ... ok
+test update_uses_optimistic_locking ... ok
+
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.99s
+</code></pre></div></div>
+
+<ul>
+<li><code>--test repository</code> は、<code>tests\repository.rs</code> のテストだけを動かす、という指定です（第8巻 UNIT 01）。</li>
+<li>13 個のテストが、同時に動いています（終わった順に表示されるので、順番は毎回変わります）。スキーマが別々なので、ぶつかりません。</li>
+<li>実行ファイルの場所（<code>target\debug\build\rustnote/…\out\…</code>）は、Rust 1.100 からの場所です（第4巻 UNIT 10）。</li>
+</ul>
+<p>テストの例を1つ読みます（楽観的ロック）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="cp">#[tokio::test]</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">update_uses_optimistic_locking</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">test</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">common</span><span class="p">::</span><span class="n">test_db</span><span class="p">().</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PgUserRepository</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">test</span><span class="p">.</span><span class="n">db</span><span class="p">.</span><span class="n">clone</span><span class="p">());</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">PgNoteRepository</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">test</span><span class="p">.</span><span class="n">db</span><span class="p">.</span><span class="n">clone</span><span class="p">());</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">alice</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">create_user</span><span class="p">(</span><span class="o">&amp;</span><span class="n">users</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;TEST</span><span class="se">\\</span><span class="s">alice&quot;</span><span class="p">).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notes</span><span class="p">.</span><span class="n">insert</span><span class="p">(</span><span class="n">alice</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">new_note</span><span class="p">(</span><span class="s">&quot;初版&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">)).</span><span class="k">await</span><span class="p">.</span><span class="n">unwrap</span><span class="p">();</span>
+
+<span class="w">    </span><span class="c1">// version 1 で更新 → 成功して version 2 になる</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">updated</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notes</span>
+<span class="w">        </span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="n">alice</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">new_note</span><span class="p">(</span><span class="s">&quot;第2版&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;本文&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span>
+<span class="w">        </span><span class="p">.</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">updated</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;第2版&quot;</span><span class="p">);</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">updated</span><span class="p">.</span><span class="n">version</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
+
+<span class="w">    </span><span class="c1">// 古い version 1 のまま更新しようとすると VersionMismatch</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">stale</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notes</span>
+<span class="w">        </span><span class="p">.</span><span class="n">update</span><span class="p">(</span><span class="n">alice</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="o">&amp;</span><span class="n">new_note</span><span class="p">(</span><span class="s">&quot;古い画面から&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;&quot;</span><span class="p">),</span><span class="w"> </span><span class="mi">1</span><span class="p">)</span>
+<span class="w">        </span><span class="p">.</span><span class="k">await</span><span class="p">;</span>
+<span class="w">    </span><span class="fm">assert!</span><span class="p">(</span><span class="fm">matches!</span><span class="p">(</span><span class="n">stale</span><span class="p">,</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">RepoError</span><span class="p">::</span><span class="n">VersionMismatch</span><span class="p">)));</span>
+
+<span class="w">    </span><span class="c1">// 中身は第2版のまま</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">current</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notes</span><span class="p">.</span><span class="n">find</span><span class="p">(</span><span class="n">alice</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="p">.</span><span class="n">unwrap</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">    </span><span class="fm">assert_eq!</span><span class="p">(</span><span class="n">current</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;第2版&quot;</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<ul>
+<li><code>TEST\alice</code> は、テストのための、Windows のアカウントの名前の形をした文字です（本物のアカウントではありません）。Rust の文字列の中では <code>\</code> を <code>\\</code> と書きます。</li>
+</ul>
+<h3 id="_61">もう一歩: 実務に近い形</h3>
+<h4 id="_62">テストが終わらなくなった話</h4>
+<p>この教材を作るときに、<code>cargo test --test repository</code> が、いつまでも終わらなくなりました。調べた手順と、直し方を残しておきます。テストが止まったときは、同じ手順で調べられます。</p>
+<p><strong>1. PostgreSQL の中で、何が起きているかを見る。</strong> テストが止まっている間に、別の PowerShell から、管理者のロール（postgres）で次の2つの SQL を流しました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event_type</span><span class="p">,</span><span class="w"> </span><span class="n">wait_event</span><span class="p">,</span><span class="w"> </span><span class="k">left</span><span class="p">(</span><span class="n">query</span><span class="p">,</span><span class="w"> </span><span class="mi">70</span><span class="p">)</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="n">q</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;rustnote_test&#39;</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+<span class="k">SELECT</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">locktype</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">mode</span><span class="p">,</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span><span class="p">,</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">relname</span>
+<span class="w">  </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_locks</span><span class="w"> </span><span class="n">l</span><span class="w"> </span><span class="k">LEFT</span><span class="w"> </span><span class="k">JOIN</span><span class="w"> </span><span class="n">pg_class</span><span class="w"> </span><span class="k">c</span><span class="w"> </span><span class="k">ON</span><span class="w"> </span><span class="k">c</span><span class="p">.</span><span class="n">oid</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="n">relation</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="n">l</span><span class="p">.</span><span class="k">granted</span><span class="p">;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>pg_stat_activity</code></strong>（PostgreSQL の見るための表）: 今つながっている、つなぎの一覧。<code>pid</code>（PostgreSQL の中の受付係の番号）・<code>state</code>（状態）・<code>wait_event_type</code>（何を待っているか）・<code>query</code>（今か最後に動かした SQL）などが見られます。</li>
+<li><strong><code>pg_locks</code></strong>（PostgreSQL の見るための表）: 今かかっている鍵（ロック）と、鍵を待っている物の一覧。<code>granted</code> が <code>f</code>（false）なら「まだ鍵をもらえずに待っている」です。</li>
+<li><strong><code>pg_class</code></strong>（PostgreSQL の見るための表）: 表や索引の一覧。<code>relname</code> が名前です。</li>
+<li><strong><code>left(文字, 数)</code></strong>（PostgreSQL の関数）: 文字の左から、その数の文字だけを取り出します。長い SQL を短く表示するのに使いました。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p><strong>2. 結果を読む。</strong> 実際の結果です（直す前）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  pid  |    datname    |        state        | wait_event_type | wait_event |                          q                          
+-------+---------------+---------------------+-----------------+------------+-----------------------------------------------------
+ 28316 | rustnote_test | active              | Lock            | relation   | DROP SCHEMA IF EXISTS t_25136_12 CASCADE
+ 35916 | rustnote_test | idle in transaction | Client          | ClientRead | SELECT COUNT(*) FROM note_images WHERE note_id = $1
+(2 行)
+
+  pid  | locktype |        mode         | granted | relname 
+-------+----------+---------------------+---------+---------
+ 28316 | relation | AccessExclusiveLock | f       | 
+(1 行)
+</code></pre></div></div>
+
+<ul>
+<li>1つ目のつなぎ（28316）は、テストの片付けで <code>DROP SCHEMA</code>（箱ごと消す）をしようとして、<strong>鍵を待っています</strong>（<code>wait_event_type</code> が <code>Lock</code>）。</li>
+<li>2つ目のつなぎ（35916）は、<code>idle in transaction</code>、つまり「<strong>トランザクションの途中のまま、何もしていない</strong>」状態です。最後の SQL は、画像の枚数を数える <code>SELECT COUNT(*) FROM note_images …</code> です。</li>
+<li>下の表で、28316 が <code>AccessExclusiveLock</code>（表を消すための、いちばん強い鍵）を、<code>granted = f</code>（もらえずに待っている）です。35916 がトランザクションの途中で <code>note_images</code> の表を読んだので、その表に弱い鍵を持ったままになっていて、表を消す強い鍵が渡せないのです。</li>
+</ul>
+<p><strong>3. なぜ、トランザクションの途中のまま残ったか。</strong> 画像の枚数が上限を超えたことを確かめるテスト（<code>too_many_images_are_refused</code>）が原因でした。</p>
+<ul>
+<li>画像を足すメソッドは、トランザクションの中で枚数を数え、上限を超えていたらエラーを返します。このとき、<code>commit()</code> していない <code>tx</code> が片付くので、tokio-postgres は「取り消し（ROLLBACK）」を送る予約をします（UNIT 05）。</li>
+<li>ところが、予約した取り消しを実際に送るのは、通信をする係（<code>connection</code>）で、それはテストのランタイム（tokio）の上で動いています。</li>
+<li>テストが終わると、<code>TestDb</code> の片付け（<code>Drop</code>）が動きます。片付けは、別のスレッドで <code>DROP SCHEMA</code> を送り、<strong>それが終わるまで、テストのランタイムを止めて待ちます</strong>。</li>
+<li>ランタイムが止まっているので、取り消しが送られません。取り消しが送られないので、鍵が返りません。鍵が返らないので、<code>DROP SCHEMA</code> が終わりません。お互いに待ち合って、止まったままになりました。</li>
+</ul>
+<p><strong>4. 直し方。</strong> 片付けのとき、<code>DROP SCHEMA</code> の前に、そのテストのつなぎを、PostgreSQL の側から終わらせるようにしました。テストのつなぎには、スキーマと同じ名前（<code>application_name</code>）を付けてあるので、見分けられます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-31"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">impl</span><span class="w"> </span><span class="nb">Drop</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">TestDb</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">drop</span><span class="p">(</span><span class="o">&amp;</span><span class="k">mut</span><span class="w"> </span><span class="bp">self</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="c1">// Drop の中では .await を使えないので、別のスレッドで小さなランタイムを動かして消す。</span>
+<span class="w">        </span><span class="c1">// 待っている間、テストのランタイムは止まる。そのため、エラーで終わったトランザクションの</span>
+<span class="w">        </span><span class="c1">// 取り消し（ROLLBACK）がまだ送られておらず、表の鍵を持ったままの接続が残ることがある。</span>
+<span class="w">        </span><span class="c1">// そこで、先にこのテストの接続（application_name がスキーマの名前）を終わらせてから消す</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">schema</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="bp">self</span><span class="p">.</span><span class="n">schema</span><span class="p">.</span><span class="n">clone</span><span class="p">();</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="kd">let</span><span class="w"> </span><span class="n">runtime</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">tokio</span><span class="p">::</span><span class="n">runtime</span><span class="p">::</span><span class="n">Builder</span><span class="p">::</span><span class="n">new_current_thread</span><span class="p">().</span><span class="n">enable_all</span><span class="p">().</span><span class="n">build</span><span class="p">().</span><span class="n">unwrap</span><span class="p">();</span>
+<span class="w">            </span><span class="n">runtime</span><span class="p">.</span><span class="n">block_on</span><span class="p">(</span><span class="k">async</span><span class="w"> </span><span class="k">move</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Ok</span><span class="p">((</span><span class="n">client</span><span class="p">,</span><span class="w"> </span><span class="n">connection</span><span class="p">))</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">base_config</span><span class="p">().</span><span class="n">connect</span><span class="p">(</span><span class="n">tokio_postgres</span><span class="p">::</span><span class="n">NoTls</span><span class="p">).</span><span class="k">await</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="n">tokio</span><span class="p">::</span><span class="n">spawn</span><span class="p">(</span><span class="n">connection</span><span class="p">);</span>
+<span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span>
+<span class="w">                        </span><span class="p">.</span><span class="n">execute</span><span class="p">(</span>
+<span class="w">                            </span><span class="s">&quot;SELECT pg_terminate_backend(pid) FROM pg_stat_activity \</span>
+<span class="s">                             WHERE application_name = $1 AND pid &lt;&gt; pg_backend_pid()&quot;</span><span class="p">,</span>
+<span class="w">                            </span><span class="o">&amp;</span><span class="p">[</span><span class="o">&amp;</span><span class="n">schema</span><span class="p">],</span>
+<span class="w">                        </span><span class="p">)</span>
+<span class="w">                        </span><span class="p">.</span><span class="k">await</span><span class="p">;</span>
+<span class="w">                    </span><span class="kd">let</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">client</span><span class="p">.</span><span class="n">batch_execute</span><span class="p">(</span><span class="o">&amp;</span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;DROP SCHEMA IF EXISTS {schema} CASCADE&quot;</span><span class="p">)).</span><span class="k">await</span><span class="p">;</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">});</span>
+<span class="w">        </span><span class="p">})</span>
+<span class="w">        </span><span class="p">.</span><span class="n">join</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>pg_terminate_backend(pid)</code></strong>（PostgreSQL の関数）: その番号のつなぎを、PostgreSQL の側から終わらせます。終わったつなぎのトランザクションは取り消され、持っていた鍵も返ります。自分と同じロールのつなぎなら、管理者でなくても終わらせられます。</li>
+<li><strong><code>pg_backend_pid()</code></strong>（PostgreSQL の関数）: 今この SQL を送っている、自分のつなぎの番号。<code>pid &lt;&gt; pg_backend_pid()</code> で「自分以外」にしています。</li>
+<li><strong><code>std::thread::spawn(move || …).join()</code></strong>（Rust の標準ライブラリ）: 新しいスレッドで仕事をさせ、<code>join()</code> でその終わりを待ちます。</li>
+<li><strong><code>tokio::runtime::Builder::new_current_thread().enable_all().build()</code></strong>（tokio）: 1つのスレッドだけで動く、小さな tokio のランタイムを作ります。<code>enable_all()</code> は、時間や通信の機能を全部使えるようにする指定です。</li>
+<li><strong><code>runtime.block_on(async { … })</code></strong>（tokio）: そのランタイムで <code>async</code> の処理を動かし、終わるまで待ちます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>直した後は、上の「実際に動かす」のとおり、13 個のテストが 11 秒ほどで終わります。</li>
+<li>止まったときに残ってしまったスキーマ（<code>t_25136_12</code> など）は、psql で <code>DROP SCHEMA t_25136_12 CASCADE;</code> を流して消しました。</li>
+</ul>
+<blockquote>
+<p><strong>ヒント:</strong> 「止まったまま終わらない」ときは、まず <code>pg_stat_activity</code> を見ます。<code>idle in transaction</code> のつなぎが長く残っていたら、どこかでトランザクションを確定も取り消しもしないまま放っている、という合図です。本番でも同じ見方が使えます。</p>
+</blockquote>
+<h3 id="_63">よくあるエラーと読み方</h3>
+<h4 id="1-postgresql">エラー1: テスト用の PostgreSQL につながらない</h4>
+<p>PostgreSQL が止まっている、<code>TEST_DATABASE_URL</code> のポートが違う、などのときは、<code>test_db()</code> の <code>expect</code> の文が表示されて、テストが失敗します（<code>テスト用の PostgreSQL に接続できません（TEST_DATABASE_URL・TEST_DATABASE_PASSWORD と、PostgreSQL が動いているかを確かめてください）</code>）。この表示は、この教材では取っていません。</p>
+<ul>
+<li><strong>直し方:</strong> 第18巻 UNIT 04 の <code>pg_ctl status</code> で動いているかを確かめ、<code>.env</code> の <code>TEST_DATABASE_URL</code> のポート（練習では 5433）とパスワードを確かめます。</li>
+</ul>
+<h3 id="rustnote_6">RustNote ではここで使う</h3>
+<ul>
+<li><code>tests\repository.rs</code>（リポジトリのテスト 13 個）と <code>tests\http.rs</code>（ページのテスト。第21巻）が、<code>tests\common\mod.rs</code> の <code>test_db()</code> を使っています。</li>
+</ul>
+<h3 id="_64">練習問題</h3>
+<ol>
+<li>テストごとに別のスキーマを作るのはなぜですか。</li>
+<li>テストが終わらなくなったとき、PostgreSQL の何を見ますか。どんな状態のつなぎが怪しいですか。</li>
+</ol>
+<h3 id="_65">解答と解説</h3>
+<ol>
+<li>テストは同時にいくつも動くので、同じ表を使うと、ほかのテストが入れたデータで結果が変わってしまうからです。スキーマ（箱）が別なら、表もデータも別々になります。</li>
+<li><code>pg_stat_activity</code>（今のつなぎの一覧）と <code>pg_locks</code>（鍵の一覧）を見ます。<code>idle in transaction</code>（トランザクションの途中のまま何もしていない）のつなぎが長く残っていたら怪しいです。<code>pg_locks</code> の <code>granted</code> が <code>f</code> の物は、鍵を待っています。</li>
+</ol>
+<h3 id="_66">まとめ</h3>
+<ul>
+<li>テストごとに、PostgreSQL の中に別のスキーマ（箱）を作り、<code>search_path</code> でその箱だけを見る。終わったら箱ごと消す。</li>
+<li>テストは、本物とは別のデータベース（<code>rustnote_test</code>）を使う。</li>
+<li>止まったら <code>pg_stat_activity</code> と <code>pg_locks</code> を見る。<code>idle in transaction</code> と、<code>granted = f</code> の鍵が手がかりになる。</li>
+</ul>
+<h2 id="unit-08">UNIT 08: 動かして確かめる</h2>
+<h3 id="_67">この単元のゴール</h3>
+<ul>
+<li>空のデータベースにつないで初めて起動したときの表示を読み、表ができたことを確かめられる</li>
+<li>PostgreSQL につながらないときのエラー（パスワード・ポート）を読んで直せる</li>
+<li><code>GET /health</code> と <code>pg_stat_activity</code> で、アプリと DB が正しくつながっているかを確かめられる</li>
+</ul>
+<h3 id="_68">たとえ話でつかむ</h3>
+<p>新しい倉庫で、お店を開けてみます。開店のとき、配送係は、まず倉庫に棚がそろっているかを見て、足りなければ組み立てます（マイグレーション）。開店した後は、見回りの人（<code>/health</code>）が、ときどき「倉庫と話ができるか」を確かめます。倉庫が閉まっていたら、見回りの人は「今は使えません」と札を出します。</p>
+<h3 id="_69">まず動かす最小コード</h3>
+<p>アプリは、開発用のパソコンで、次のように動かします（HTTPS と Windows のログインは第21巻で扱うので、ここでは、このパソコンの中だけで使う <code>http://127.0.0.1:3000</code> で動かします）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">run</span>
+</code></pre></div></div>
+
+<p>空のデータベースにつないで、初めて起動したときの表示です（この教材では、表が1つも無い状態の <code>rustnote_test</code> の <code>public</code> スキーマにつないで取り、取った後に表を消しました）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-33"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;.env&quot;)
+マイグレーションを適用しました: 0001_users
+マイグレーションを適用しました: 0002_notes
+マイグレーションを適用しました: 0003_sessions
+マイグレーションを適用しました: 0004_note_images
+使ってよいグループ: 決めていません（Windows のログインが通った人は全員使えます）
+RustNote を起動しました: http://127.0.0.1:3000
+</code></pre></div></div>
+
+<ul>
+<li><code>設定ファイル: Some(".env")</code> … <code>.env</code> を読みました（UNIT 03）。本番では <code>Some("…\rustnote.env")</code> になります（第22巻）。</li>
+<li><code>マイグレーションを適用しました: …</code> … 4つの表を作りました（UNIT 05）。2回目からの起動では、もう適用済みなので、この行は出ません。</li>
+<li><code>使ってよいグループ: …</code> … 第21巻で扱います。</li>
+</ul>
+<h4 id="get-health">見回り: <code>GET /health</code></h4>
+<p><code>src\routes\health.rs</code> は、DB に <code>SELECT 1</code> を問い合わせ（UNIT 04 の <code>ping</code>）、答えが返れば 200、返らなければ 503 を返します。</p>
+<p>実際に、アプリを動かしたまま、PostgreSQL を止めたり動かしたりして、<code>curl.exe -s http://127.0.0.1:3000/health</code> を打った結果です（<code>-w</code> で状態コードも表示させています）。</p>
+<table>
+<thead>
+<tr>
+<th>PostgreSQL</th>
+<th>返ってきた物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>動いている</td>
+<td><code>{"status":"ok"}  HTTP 200</code></td>
+</tr>
+<tr>
+<td><code>pg_ctl -D D:\PostgreSQL\data stop -m fast</code> で止めた後</td>
+<td><code>{"status":"unavailable"}  HTTP 503</code></td>
+</tr>
+<tr>
+<td><code>pg_ctl -D D:\PostgreSQL\data -l D:\claude-tmp\pgctl.log start</code> で動かした後</td>
+<td><code>{"status":"ok"}  HTTP 200</code></td>
+</tr>
+</tbody>
+</table>
+<p>PostgreSQL を止めている間、アプリのログには次の1行が出ました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] ヘルスチェックで DB に接続できません: DB への接続を借りられません
+</code></pre></div></div>
+
+<ul>
+<li>止めている間は、プールがつなぎを貸せないので、503 になります。</li>
+<li>PostgreSQL を動かし直すと、<strong>アプリを再起動しなくても</strong> 200 に戻りました。プールは、切れたつなぎを捨てて、新しくつなぎ直すからです（UNIT 04 の <code>RecyclingMethod::Fast</code>。返ってきたつなぎが切れていないかを確かめています）。</li>
+<li><code>-l D:\claude-tmp\pgctl.log</code> は、起動の途中の表示を書くファイルです（練習の場所）。第18巻 UNIT 04 のとおり、本番の PostgreSQL は Windows のサービスとして動かすので、<code>pg_ctl start</code> は使いません。</li>
+</ul>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>pg_ctl stop -m fast</code></strong>（PostgreSQL のコマンド）: PostgreSQL を止めます。<code>-m fast</code> は、つながっているつなぎを待たずに切って、すぐ止める指定です（トランザクションの途中の物は取り消されます）。</li>
+<li><strong><code>curl.exe -w "…%{http_code}"</code></strong>（curl のオプション）: 返事の後に、決めた書式で情報を表示します。<code>%{http_code}</code> は状態コード（200 など）です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h3 id="_70">もう一歩: 実務に近い形</h3>
+<h4 id="postgresql_1">PostgreSQL の側から、アプリのつなぎを見る</h4>
+<p>アプリを動かしたまま、管理者のロールで、<code>pg_stat_activity</code> を見た結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">SELECT</span><span class="w"> </span><span class="n">pid</span><span class="p">,</span><span class="w"> </span><span class="n">usename</span><span class="p">,</span><span class="w"> </span><span class="n">datname</span><span class="p">,</span><span class="w"> </span><span class="n">application_name</span><span class="p">,</span><span class="w"> </span><span class="k">state</span><span class="w"> </span><span class="k">FROM</span><span class="w"> </span><span class="n">pg_stat_activity</span><span class="w"> </span><span class="k">WHERE</span><span class="w"> </span><span class="n">datname</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s1">&#39;rustnote&#39;</span><span class="w"> </span><span class="k">ORDER</span><span class="w"> </span><span class="k">BY</span><span class="w"> </span><span class="n">pid</span><span class="p">;</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code> pid  | usename  | datname  | application_name | state 
+------+----------+----------+------------------+-------
+ 1876 | rustnote | rustnote | rustnote         | idle
+(1 行)
+</code></pre></div></div>
+
+<ul>
+<li><code>application_name</code> が <code>rustnote</code> です。UNIT 04 の <code>pg.application_name("rustnote")</code> で付けた名前です。</li>
+<li><code>state</code> が <code>idle</code> は「プールの中で、貸し出されるのを待っている」状態です。つなぎは 1 本だけです。プールは、最初から 16 本作るのではなく、要るときに要る数だけ作ります（このときは、起動のときのマイグレーションの確かめと、<code>/health</code> を1回打っただけなので、1本で足りていました）。</li>
+<li><code>usename</code> は <code>rustnote</code> です。アプリは、管理者（postgres）ではなく、アプリ専用のロールでつないでいます（第18巻 UNIT 06）。</li>
+</ul>
+<h4 id="psql">保存したノートを psql で見る</h4>
+<p>第21巻のやり方でログインして、ノートを1件作り、画像を2枚付けた後に、psql で中身を見た結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code> id | user_id |    title     | done | version |          created_at           
+----+---------+--------------+------+---------+-------------------------------
+  1 |       1 | 社内の勉強会 | f    |       3 | 2026-12-19 08:30:12.068582+09
+(1 行)
+</code></pre></div></div>
+
+<ul>
+<li><code>done</code> の <code>f</code> は <code>false</code>（未完了）です。</li>
+<li><code>version</code> が 3 なのは、作った後に画像を2枚付けたからです（作ったとき 1。画像を付けると、ノートの中身が変わったとみなして 1 増やします。第20巻）。</li>
+</ul>
+<h3 id="_71">よくあるエラーと読み方</h3>
+<h4 id="1_2">エラー1: パスワードが違う</h4>
+<p><code>.env</code> の <code>DATABASE_PASSWORD</code> を間違えて起動したときの、実際の表示です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-38"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;.env&quot;)
+Error: PostgreSQL（postgres://rustnote@localhost:5433/rustnote）に接続できませんでした
+
+Caused by:
+    0: DB への接続を借りられません
+    1: Error occurred while creating a new object: db error
+    2: db error
+    3: FATAL: password authentication failed for user &quot;rustnote&quot;
+</code></pre></div></div>
+
+<ul>
+<li>1行目の <code>Error:</code> で、つなごうとした場所（URL）が分かります。パスワードは URL に入れていないので、ログに出ません（UNIT 03）。</li>
+<li><code>Caused by:</code> の下は、原因を 0 → 3 の順に、だんだん細かく並べた物です。いちばん下の <code>3:</code> が、PostgreSQL からの答えです。</li>
+<li><code>FATAL: password authentication failed for user "rustnote"</code> … 「rustnote のパスワードの確かめに失敗しました」。</li>
+<li><strong>直し方:</strong> <code>.env</code>（本番は <code>rustnote.env</code>）の <code>DATABASE_PASSWORD</code> を確かめます。第18巻 UNIT 06 で決めたパスワードです。</li>
+</ul>
+<h4 id="2-postgresql">エラー2: ポートが違う（PostgreSQL が動いていない）</h4>
+<p><code>DATABASE_URL</code> のポートを、動いていない 5499 にしたときの、実際の表示です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;.env&quot;)
+Error: PostgreSQL（postgres://rustnote@localhost:5499/rustnote）に接続できませんでした
+
+Caused by:
+    0: DB への接続を借りられません
+    1: Error occurred while creating a new object: error connecting to server
+    2: error connecting to server
+    3: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)
+</code></pre></div></div>
+
+<ul>
+<li><code>error connecting to server</code> … 「サーバーにつなげません」。</li>
+<li><code>対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)</code> … そのポートで待ち受けているプログラムが無い、という Windows の答えです。</li>
+<li><strong>直し方:</strong> <code>DATABASE_URL</code> のポートと、PostgreSQL のポート（<code>postgresql.conf</code> の <code>port</code>）が同じかを確かめます。同じなら、PostgreSQL が動いているかを、<code>pg_ctl status</code>（本番はサービスの状態）で確かめます。</li>
+</ul>
+<blockquote>
+<p><strong>ヒント:</strong> 起動のときに DB につながらないと、アプリは止まります（上の2つ）。起動した後に DB が止まったときは、アプリは止まらずに、<code>/health</code> が 503 になります。DB が戻れば、アプリを再起動しなくても元に戻ります（上の「見回り」で確かめました）。DB が止まっている間に、ノートの画面などを開いたときの表示は、この教材では試していません。</p>
+</blockquote>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>os error 10061</code></strong>（Windows のエラーの番号）: 「接続が拒否された」（WSAECONNREFUSED）。相手のコンピューターに届いたが、そのポートで待っているプログラムが無いときに出ます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h3 id="rustnote_7">RustNote ではここで使う</h3>
+<ul>
+<li>本番では、仮想サーバーの見張り（第22巻）が、<code>/health</code> を定期的に打って、503 が続いたら知らせるようにします。</li>
+</ul>
+<h3 id="_72">練習問題</h3>
+<ol>
+<li>起動した後に PostgreSQL を止めると、<code>/health</code> は何を返しますか。PostgreSQL を動かし直すと、どうなりますか。</li>
+<li>起動のときの <code>Caused by:</code> の、いちばん下の <code>3: FATAL: password authentication failed for user "rustnote"</code> は、何を直せばよいという意味ですか。</li>
+</ol>
+<h3 id="_73">解答と解説</h3>
+<ol>
+<li><code>{"status":"unavailable"}</code>（503）を返します。動かし直すと、アプリを再起動しなくても <code>{"status":"ok"}</code>（200）に戻ります。プールが、切れたつなぎを捨てて、つなぎ直すからです。</li>
+<li>rustnote のパスワードが違う、という PostgreSQL の答えです。<code>.env</code>（本番は <code>rustnote.env</code>）の <code>DATABASE_PASSWORD</code> を、第18巻で決めたパスワードに直します。</li>
+</ol>
+<h3 id="_74">まとめ</h3>
+<ul>
+<li>初めて起動すると、マイグレーションで表がそろう。2回目からは何もしない。</li>
+<li><code>/health</code> は DB と話せれば 200、話せなければ 503。DB が戻れば、アプリを再起動しなくても元に戻る。</li>
+<li><code>pg_stat_activity</code> の <code>application_name</code> で、アプリのつなぎを見分けられる。</li>
+<li>つながらないときは、<code>Caused by:</code> のいちばん下（PostgreSQL や Windows の答え）を読む。</li>
+</ul>
+<h2 id="_75">この巻のまとめ</h2>
+<p>この巻では、Turso（libSQL）で動いていた RustNote の「データの出し入れ」の部分を、PostgreSQL 用に書き直しました。次のチェックリストで、できるようになったことを確かめてください。自信がない項目は、括弧の中の単元に戻りましょう。</p>
+<p><strong>つなぐ準備</strong></p>
+<ul>
+<li>☐ Turso 版と PostgreSQL 版で、変わるファイルと変わらないファイルを言え、変わらない理由（リポジトリの trait）を説明できる（UNIT 01）</li>
+<li>☐ <code>cargo remove</code>・<code>cargo add</code> で部品を入れ替え、版を <code>=</code> で固定できる（UNIT 02）</li>
+<li>☐ <code>DATABASE_URL</code> と <code>DATABASE_PASSWORD</code> を分けて書き、<code>.env</code> の <code>\</code> を含む値を <code>'</code> で囲める（UNIT 03）</li>
+<li>☐ deadpool-postgres のプールの、最大の数（16）・待つ時間（5 秒）・借りる（<code>db.client().await?</code>）・返す（変数が片付く）を説明できる（UNIT 04）</li>
+</ul>
+<p><strong>出し入れと確かめ</strong></p>
+<ul>
+<li>☐ マイグレーションを PostgreSQL の型（<code>BIGINT GENERATED ALWAYS AS IDENTITY</code>・<code>BOOLEAN</code>・<code>TIMESTAMPTZ</code>・<code>BYTEA</code>）で書き、失敗したら何も残らないことを説明できる（UNIT 05）</li>
+<li>☐ <code>$1</code> で値を渡し、<code>query_one</code>・<code>query_opt</code>・<code>query</code>・<code>execute</code> を使い分け、<code>RETURNING</code>・<code>ILIKE</code>・<code>ON CONFLICT</code> を読める（UNIT 06）</li>
+<li>☐ Rust の型と PostgreSQL の型を合わせ、合わないときの <code>error serializing parameter</code>・<code>error deserializing column</code> を読める（UNIT 06）</li>
+<li>☐ テストごとにスキーマを分けて、<code>cargo test --test repository</code> を動かせる。止まったら <code>pg_stat_activity</code>・<code>pg_locks</code> を見られる（UNIT 07）</li>
+<li>☐ 初めての起動でマイグレーションが流れること、<code>/health</code> が DB の状態で 200 と 503 を返すこと、つながらないときの <code>Caused by:</code> の読み方を説明できる（UNIT 08）</li>
+</ul>
+<p>次の第20巻では、ノートに画像を付けて、圧縮してから PostgreSQL の中にしまう仕組みを作ります。</p>
+<h2 id="_76">用語ミニ辞典</h2>
+<p>この巻で出てきた主な用語です。コマンドやコードの意味は、各単元の「ここで初めて出てくるコード」の箱と、第23巻の一覧にまとめています。</p>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>読み・意味</th>
+<th>出てくる単元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>リポジトリ</td>
+<td>データのしまい方・取り出し方を引き受ける部品。ページの処理は、この部品の約束（trait）だけを知っている</td>
+<td>UNIT 01・06</td>
+</tr>
+<tr>
+<td>クレート</td>
+<td>Rust の部品（ライブラリ）。<code>Cargo.toml</code> の <code>[dependencies]</code> に書いて使う</td>
+<td>UNIT 02</td>
+</tr>
+<tr>
+<td>tokio-postgres</td>
+<td>Rust から PostgreSQL に SQL を送る部品</td>
+<td>UNIT 02・06</td>
+</tr>
+<tr>
+<td>deadpool-postgres</td>
+<td>tokio-postgres のつなぎを作り置きして貸し出す部品</td>
+<td>UNIT 02・04</td>
+</tr>
+<tr>
+<td>秘密の値（Secret）</td>
+<td>パスワードなど、ログや画面に出してはいけない値。<code>Secret</code> 型に包んで、表示されないようにする</td>
+<td>UNIT 03</td>
+</tr>
+<tr>
+<td>プール</td>
+<td>つなぎを作り置きして、借りて、返す仕組み</td>
+<td>UNIT 04</td>
+</tr>
+<tr>
+<td>タイムアウト</td>
+<td>決めた時間を過ぎたら、待つのをやめること</td>
+<td>UNIT 04</td>
+</tr>
+<tr>
+<td>マイグレーション</td>
+<td>表を作ったり変えたりする SQL を、番号の順に1回ずつ流す仕組み</td>
+<td>UNIT 05</td>
+</tr>
+<tr>
+<td>トランザクション</td>
+<td>いくつかの変更を「全部するか、全部しないか」にまとめる仕組み</td>
+<td>UNIT 05・07</td>
+</tr>
+<tr>
+<td>アドバイザリロック</td>
+<td>番号で決める、アプリどうしの約束の鍵。表やデータには何もしない</td>
+<td>UNIT 05</td>
+</tr>
+<tr>
+<td>UTC</td>
+<td>世界の基準の時刻。日本の時刻は UTC より 9 時間進んでいる（<code>+09</code>）</td>
+<td>UNIT 05・06</td>
+</tr>
+<tr>
+<td>upsert</td>
+<td>「無ければ追加、あれば更新」を1回で行うこと（update と insert を合わせた言葉）</td>
+<td>UNIT 06</td>
+</tr>
+<tr>
+<td>スキーマ</td>
+<td>1つのデータベースの中の、表を入れる箱。普段の表は <code>public</code> の箱に入っている</td>
+<td>UNIT 07</td>
+</tr>
+<tr>
+<td>idle in transaction</td>
+<td>トランザクションの途中のまま、何もしていないつなぎの状態。長く続くと、ほかの処理を待たせる</td>
+<td>UNIT 07</td>
+</tr>
+<tr>
+<td>ヘルスチェック</td>
+<td>アプリが動いているか、DB と話せるかを、外から確かめること（RustNote では <code>GET /health</code>）</td>
+<td>UNIT 08</td>
+</tr>
+</tbody>
+</table>
+
+<script>
+(function () {
+  // The old way (a hidden text box + execCommand) works where the clipboard API is refused.
+  function copyOld(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyOld(text); });
+    }
+    return copyOld(text);
+  }
+  var pasteNote = document.getElementById("paste-note");
+  var pasteTimer = null;
+  function showPasteNote() {
+    if (!pasteNote) { return; }
+    var webNote = document.getElementById("web-note");
+    if (webNote) { webNote.hidden = true; }
+    pasteNote.hidden = false;
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(function () { pasteNote.hidden = true; }, 15000);
+  }
+  if (pasteNote) {
+    pasteNote.querySelector("button").addEventListener("click", function () { pasteNote.hidden = true; });
+  }
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre.textContent.replace(/\n$/, "");
+      copyText(text).then(function () {
+        btn.textContent = "コピーしました";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "コピー"; btn.classList.remove("done"); }, 2000);
+        if (text.indexOf("\n") >= 0) { showPasteNote(); }
+      }, function () {
+        // could not write to the clipboard: select the code so that Ctrl+C copies it (lines are kept)
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        var range = document.createRange();
+        range.selectNodeContents(pre.querySelector("code") || pre);
+        sel.addRange(range);
+        btn.textContent = "選びました。Ctrl＋C を押してください";
+      });
+    });
+  });
+  if (/^#code-\d+$/.test(location.hash)) {
+    var note = document.getElementById("web-note");
+    if (note) { note.hidden = false; }
+  }
+})();
+</script>
+</body>
+</html>
