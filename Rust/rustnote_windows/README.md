@@ -20,7 +20,7 @@ Rust の Web フレームワーク **Topcoat 0.12** と **PostgreSQL** で作っ
 - フォームの送信が成功したら **303 で GET の画面へ移動**（PRG）し、「保存しました」などを一度だけ表示する
 - 他人のノート・画像は「見つからない」（404）として扱う
 - `GET /health` でヘルスチェック（DB に問い合わせて確認）
-- **Windows サービス**として動かせる（`rustnote.exe service`）。ログは `logs\rustnote.log` に書く（10 MiB で `rustnote.1.log` に回す）
+- **Windows サービス**として動かせる（`rustnote.exe service`。sc.exe で登録したときだけ使える。手で打つと、理由を画面に出して止まる）。ログは `logs\rustnote.log` に書く（10 MiB で `rustnote.1.log` に回す）
 
 ## 使っている技術と版
 
@@ -114,5 +114,6 @@ D:\RustNote\
 | `src\server.rs` | HTTP・HTTPS で待ち受ける。止める合図で、作業中の要求を終えてから止まる |
 | `src\service.rs`・`src\logfile.rs` | Windows サービスとして動かす部分と、ログのファイル |
 | `migrations\` | 表を作る SQL（起動のときに、まだの物だけ適用する） |
-| `tests\` | HTTP と DB の自動テスト |
+| `tests\` | HTTP・DB・コマンド（`cli.rs`）の自動テスト |
 | `examples\compress.rs` | 画像を RustNote と同じ方法で縮めて、大きさと時間を比べる道具 |
+| `examples\logfile_demo.rs` | サービスのログ（日時付き・10 MiB で回す）の動きを、サービスにしないで試す道具 |

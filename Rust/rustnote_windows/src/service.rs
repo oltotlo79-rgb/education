@@ -10,6 +10,7 @@ use std::ffi::OsString;
 use std::sync::Mutex;
 use std::time::Duration;
 
+use anyhow::Context;
 use tokio::sync::oneshot;
 use windows_service::{
     define_windows_service,
@@ -78,11 +79,14 @@ fn run_service() -> anyhow::Result<()> {
         Duration::ZERO,
     )?;
 
-    let runtime = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
-    let result = runtime.block_on(crate::app::run(async {
-        let _ = stop_rx.await;
-        eprintln!("[service] Windows から「止めて」の指示が来ました");
-    }));
+    // ログの準備と設定の読み込みに失敗しても、下で「止まりました」を SCM に伝えてから終わる
+    let result = prepare().and_then(|()| {
+        let runtime = tokio::runtime::Builder::new_multi_thread().enable_all().build()?;
+        runtime.block_on(crate::app::run(async {
+            let _ = stop_rx.await;
+            eprintln!("[service] Windows から「止めて」の指示が来ました");
+        }))
+    });
 
     // 「止まりました」と SCM に伝える（伝えないと、SCM は止まるのを待ち続ける）
     let exit_code = if result.is_ok() { 0 } else { 1 };
@@ -96,4 +100,16 @@ fn run_service() -> anyhow::Result<()> {
         process_id: None,
     })?;
     result
+}
+
+/// サービスとして起動されたときの準備: 実行ファイルのフォルダに移り、ログをファイルに書くようにし、
+/// 設定ファイル（rustnote.env）を読む
+fn prepare() -> anyhow::Result<()> {
+    // サービスは C:\Windows\System32 で起動されるので、実行ファイルのフォルダに移る
+    let dir = crate::app::exe_dir().context("実行ファイルの場所が分かりません")?;
+    std::env::set_current_dir(&dir).context("実行ファイルのフォルダに移れません")?;
+    crate::logfile::redirect_stderr(&dir.join("logs")).context("ログのファイルを開けません")?;
+    let env_file = crate::app::load_env_file()?;
+    eprintln!("[service] 起動します（設定ファイル: {env_file:?}）");
+    Ok(())
 }

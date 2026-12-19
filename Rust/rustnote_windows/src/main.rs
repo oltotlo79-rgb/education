@@ -6,19 +6,18 @@
 //! - `rustnote.exe selftest` … Windows の認証（SSPI）が、このパソコンで使えるかを確かめる
 
 use anyhow::Context;
-use rustnote::{app, logfile, server, service, windows_auth};
+use rustnote::{app, server, service, windows_auth};
 
 fn main() -> anyhow::Result<()> {
     let command = std::env::args().nth(1).unwrap_or_default();
     match command.as_str() {
         "service" => {
-            // サービスは C:\Windows\System32 で起動されるので、実行ファイルのフォルダに移る
-            let dir = app::exe_dir().context("実行ファイルの場所が分かりません")?;
-            std::env::set_current_dir(&dir).context("実行ファイルのフォルダに移れません")?;
-            logfile::redirect_stderr(&dir.join("logs")).context("ログのファイルを開けません")?;
-            let env_file = app::load_env_file()?;
-            eprintln!("[service] 起動します（設定ファイル: {env_file:?}）");
-            service::run().context("サービスとして起動できません（sc.exe から起動されたときだけ使えます）")?;
+            // まず、Windows のサービスの仕組み（SCM）につなぐ。ログのファイルの準備は、
+            // SCM から本当に起動されたときだけ、service.rs の中で行う。
+            // 手で `rustnote.exe service` と打ったときは、ここですぐ失敗し、理由がこの画面に出る
+            service::run().context(
+                "サービスとして起動できません（sc.exe から起動されたときだけ使えます。手で動かすときは、引数なしの rustnote.exe を使います）",
+            )?;
             Ok(())
         }
         "selftest" => selftest(),
