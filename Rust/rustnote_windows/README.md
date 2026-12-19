@@ -96,6 +96,7 @@ D:\RustNote\
   rustnote.env       … 設定（パスワードを含む。フォルダの権限を絞る）
   cert\rustnote.pfx  … HTTPS の証明書
   logs\              … サービスのログ（自動で作られる）
+  tools\             … 見張りのスクリプト（check-rustnote.ps1・size-report.ps1。第22巻）
 ```
 
 ## フォルダの中身
@@ -116,4 +117,5 @@ D:\RustNote\
 | `migrations\` | 表を作る SQL（起動のときに、まだの物だけ適用する） |
 | `tests\` | HTTP・DB・コマンド（`cli.rs`）の自動テスト |
 | `examples\compress.rs` | 画像を RustNote と同じ方法で縮めて、大きさと時間を比べる道具 |
+| `tools\check-rustnote.ps1`・`tools\size-report.ps1` | 5 分ごとの /health の確かめと、月に一度の DB の大きさの記録（タスク スケジューラで動かす。第22巻） |
 | `examples\logfile_demo.rs` | サービスのログ（日時付き・10 MiB で回す）の動きを、サービスにしないで試す道具 |
