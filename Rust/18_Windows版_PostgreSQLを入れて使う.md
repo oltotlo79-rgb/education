@@ -296,12 +296,13 @@ Get-NetTCPConnection -State Listen -LocalPort 5432, 5433 -ErrorAction SilentlyCo
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`Get-NetTCPConnection`**（PowerShell）: このパソコンの、TCP の通信の一覧を表示するコマンド。`-State Listen` で「待ち受けているもの（窓口を開けているもの）」だけに絞ります。
 > - **`-LocalPort`**（PowerShell）: `Get-NetTCPConnection -LocalPort 5432, 5433` は、自分の側のポートが 5432 番か 5433 番の物だけに絞る指定です。カンマで区切って、いくつも書けます。
 > - **`-ErrorAction SilentlyContinue`**（PowerShell）: エラーが起きても、赤い文字を出さずに先へ進む指定です。ここでは、該当する物が1つも無いときのエラーを出さないために使います。
 > - **`OwningProcess`**（PowerShell）: `Get-NetTCPConnection` の結果の列の1つで、そのポートを開けているプログラムの番号（プロセス ID）です。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Get-NetTCPConnection`（`-State Listen` も。第0巻）。
 
 - 何も表示されなければ、どちらのポートも空いています。
 - 何か表示されたら、そのポートは、すでにほかのプログラムが使っています。`OwningProcess` の番号を `Get-Process -Id 番号` で調べると、何のプログラムかが分かります。PostgreSQL がすでに入っているパソコンでは、5432 番に `postgres` が表示されます。**それは止めたり消したりしないでください**（ほかの用事で使っている物です）。この巻の練習では 5433 番を使うので、ぶつかりません。
@@ -502,12 +503,13 @@ curl.exe -L -O https://get.enterprisedb.com/postgresql/postgresql-19.0-4-windows
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`curl.exe`**（Windows のコマンド）: インターネットから、ファイルを取ってくる（ダウンロードする）コマンド。Windows 10 から、最初から入っています。PowerShell では `curl` と書くと別のコマンド（`Invoke-WebRequest`）になることがあるので、`.exe` まで書きます。
 > - **`curl.exe -L`**（Windows のコマンド）: `-L` は「別の場所へ案内されたら（リダイレクトされたら）、そちらへついていく」指定です。配布ページは、別の場所へ案内することが多いので付けておきます。
 > - **`curl.exe -O`**（Windows のコマンド）: `-O`（大文字のオー）は「URL の最後の名前のまま、今いるフォルダに保存する」指定です。
 > - **`| Out-Null`**（PowerShell）: コマンドの結果の表示を捨てる指定です。`New-Item` が作ったフォルダの情報を、画面に出さないために使います。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `curl.exe`（第0巻）。
 
 `.sha256` を取ってきたときの、実際の表示です。`curl.exe` は、進み具合の表（何バイト受け取ったか）を表示します。zip のときも同じ形で、数字が大きくなります。
 
@@ -536,10 +538,11 @@ Get-FileHash .\postgresql-19.0-4-windows-x64-binaries.zip -Algorithm SHA256
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`Get-FileHash`**（PowerShell）: ファイルの中身から「指紋」（ハッシュ）を計算して表示するコマンド。
 > - **`-Algorithm SHA256`**（PowerShell）: `Get-FileHash` で使う計算の方法を、SHA-256 にする指定です（何も書かなくても SHA-256 ですが、はっきり書いておきます）。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Get-FileHash`（第1巻）。
 
 実際の表示です（`Path` の行は、ファイルを置いたフォルダによって変わります）。
 
@@ -570,9 +573,10 @@ $actual -eq $expected
 > - **`$変数 = …`**（PowerShell）: `$expected = …` のように、`$` で始まる名前に、値を入れておく（変数）書き方です。
 > - **`.Split(" ")[0]`**（PowerShell）: 文字列を、空白のところで切り分けて（`Split`）、いちばん最初の部分（`[0]`）を取り出します。`.sha256` の中身の「指紋 ファイル名」から、指紋だけを取り出しています。
 > - **`(…).Hash`**（PowerShell）: かっこの中のコマンドの結果から、`Hash` という項目だけを取り出す書き方です。
-> - **`-eq`**（PowerShell）: 左と右が等しいかを比べ、等しければ `True`、違えば `False` を返します。文字列のときは、大文字と小文字を区別しません。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `-eq`（第1巻。文字を比べるときは、大文字と小文字を区別しない）。
 
 ```text
 True
@@ -592,10 +596,11 @@ Test-Path C:\Windows\System32\vcruntime140.dll
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`Test-Path`**（PowerShell）: 指定したファイルやフォルダが、あるかどうかを調べるコマンド。あれば `True`、無ければ `False` を返します。
 > - **DLL**（Windows）: いくつものプログラムが共通で使う、部品のファイル（拡張子が `.dll`）。プログラムを起動したときに、Windows が探して読み込みます。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Test-Path`（第1巻）。
 
 - `True` なら、入っています。開発用のパソコンでは `True` でした。
 - `False` なら、マイクロソフトの公式のページ「最新の Microsoft Visual C++ 再頒布可能パッケージ」から、**x64 用**の `vc_redist.x64.exe` を取ってきて入れます（管理者の権限が要るので、第17巻で決めた担当の人に頼みます）。入っていないと、`postgres.exe` を起動したときに「VCRUNTIME140.dll が見つからない」という意味の画面が出て、動きません。
@@ -613,15 +618,7 @@ Remove-Item D:\PostgreSQL\tmp
 Get-ChildItem D:\PostgreSQL\19
 ```
 
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`Expand-Archive`**（PowerShell）: zip ファイルを展開する（中のファイルを取り出す）コマンド。`-Path` に zip を、`-DestinationPath` に取り出す先のフォルダを書きます。
-> - **`Move-Item`**（PowerShell）: ファイルやフォルダを、別の場所（別の名前）へ移すコマンド。`Move-Item 元 先` の順に書きます。
-> - **`Remove-Item`**（PowerShell）: ファイルやフォルダを消すコマンド。ここでは、空になった `tmp` フォルダを消しています。
-
-<!-- /first-use -->
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Expand-Archive`（第17巻 UNIT 05）・`Move-Item`（第14巻）・`Remove-Item`（第0巻）。
 
 展開には時間がかかります。この教材の開発用のパソコンでは、`Expand-Archive` に **5分以上**かかりました（zip の中に、ファイルが 4491 個あるためです）。終わるまで、PowerShell の窓を閉じずに待ちます。
 
@@ -673,10 +670,11 @@ psql --version
 > **▶ ここで初めて出てくるコード**
 >
 > - **`$env:Path`**（PowerShell）: 環境変数 `Path`（コマンドを探すフォルダの一覧。`;` で区切る）を読んだり書いたりする書き方。ここで書きかえた物は、この PowerShell の窓を閉じると元に戻ります。
-> - **`Get-Command`**（PowerShell）: コマンドが、どこにあるプログラムなのかを調べるコマンド。`Source` の列に、プログラムのファイルの場所が出ます。
 > - **`psql --version`**（PostgreSQL のコマンド）: `psql` の版を表示します。入れた版のプログラムが呼ばれているかを確かめるのに使います。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Get-Command`（第1巻）。
 
 ```text
 Name       Source
@@ -860,9 +858,10 @@ $pw = [guid]::NewGuid().ToString("N")
 >
 > - **`[guid]::NewGuid()`**（PowerShell）: 世界中でほぼ重ならない、ランダムな番号（GUID）を作ります。`.ToString("N")` で、区切りの `-` が無い 32 文字（0〜9 と a〜f）にします。
 > - **`[System.IO.File]::WriteAllText()`**（PowerShell）: 文字列を、そのままファイルに書き込みます。PowerShell の `Set-Content` と違い、文字コードを UTF-8（BOM（ファイルの先頭の目印）なし）で書くので、PowerShell 以外のプログラムでも読みやすい形になります。
-> - **`` `n ``**（PowerShell）: PowerShell の文字列の中で、改行を表す書き方です（`` ` ``（バッククォート）と `n`）。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `` `n ``（改行。第1巻）。
 
 > **注意:** このパスワードは、**会社のパスワードの管理の道具（パスワードの金庫）に、必ず保存してください**。`$pw` と打つと表示されます。表示したら、画面を閉じる前に保存し、だれかに見られないようにします。管理者のパスワードを忘れると、データベースの管理ができなくなります（直す方法はありますが、手間がかかります）。
 
@@ -1695,13 +1694,14 @@ REVOKE CONNECT ON DATABASE rustnote_test FROM PUBLIC;
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`--`**（SQL）: 行の中の、`--` から後ろは説明（コメント）で、PostgreSQL は読み飛ばします。
 > - **`CREATE ROLE`**（SQL）: ロール（DB の利用者）を作ります。`LOGIN` を付けると、そのロールでつなげるようになります。付けないと、権限をまとめるための「グループ」になります。
 > - **`\password`**（psql の命令）: ロールのパスワードを、画面で2回聞いて決めます。打った文字は表示されず、パスワードは psql の中で scram-sha-256 の形に計算してから送られるので、ログにも残りません。
 > - **`CREATE DATABASE … OWNER …`**（SQL）: データベースを作り、持ち主（OWNER）を決めます。持ち主は、その中で表を作ったり消したりできます。
 > - **`REVOKE CONNECT ON DATABASE … FROM PUBLIC`**（SQL）: 「だれでも（`PUBLIC`）このデータベースにつなげる」という許可を取り消します。持ち主と管理者は、取り消した後もつなげます。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: SQL の `--`（コメント。第7巻）。
 
 `\password rustnote` を打つと、psql は次のように2回聞きます（psql の日本語の表示の文です）。
 
@@ -1949,11 +1949,13 @@ Select-String -Path D:\PostgreSQL\data\pg_hba.conf -NotMatch '^\s*(#|$)' | ForEa
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`Select-String`**（PowerShell）: ファイルの中から、決まった形の行を探すコマンド。`-NotMatch` を付けると、形に**合わない**行を探します。
+> - **`Select-String -NotMatch`**（PowerShell）: 形に**合わない**行を探します。
 > - **`'^\s*(#|$)'`**（正規表現）: 「行の始め（`^`）に空白（`\s*`）があってもよく、その後が `#` か、行の終わり（`$`）」という形。説明の行と空の行に合います。`-NotMatch` と組み合わせて、それ以外（設定の行）を取り出しています。
 > - **`ForEach-Object { $_.Line }`**（PowerShell）: 見つかった物を1つずつ取り出し（`$_`）、行の文字（`.Line`）だけを表示します。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Select-String`（第14巻）。
 
 ```text
 local   all             all                                     scram-sha-256
@@ -2558,10 +2560,11 @@ rustnote-20261219-0900.dump  60502
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`Get-Item`**（PowerShell）: ファイルやフォルダの情報（名前・大きさ・更新日時など）を取り出します。
 > - **`Format-Table … -AutoSize`**（PowerShell）: 結果を、指定した列だけの表にして表示します。`-AutoSize` は、列の幅を中身に合わせます。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `Get-Item`（第1巻）。
 
 - 60,502 バイト（約 59 KB）です。画像2枚（圧縮した後の合計 37,866 バイト。第20巻）も含めて、これだけの大きさです。
 
@@ -2770,27 +2773,24 @@ try {
 > - **`$env:PGPASSFILE`**（PowerShell）: 環境変数 `PGPASSFILE`（パスワードのファイルの場所）を、このスクリプトの中だけ決めます。
 > - **`Join-Path`**（PowerShell）: フォルダの名前とファイルの名前を、`\` でつなぎます。
 > - **`Get-Date -Format 'yyyyMMdd-HHmmss'`**（PowerShell）: 今の日時を、決まった形の文字にします。`yyyy` は年、`MM` は月、`dd` は日、`HH` は時（24時間）、`mm` は分、`ss` は秒です。
-> - **`"…$変数…"`**（PowerShell）: `"`（ダブルクォート）で囲んだ文字の中の `$変数` は、変数の中身に置き換わります。`$(…)` と書くと、かっこの中の式の結果が入ります。`'`（シングルクォート）の中では置き換わりません。
+> - **`"…$(…)…"`**（PowerShell）: `"…"` の中に `$(…)` と書くと、かっこの中の式の結果が入ります。`'`（シングルクォート）の中では、`$変数` も `$(…)` も置き換わりません。
 > - **`function 名前($引数) { … }`**（PowerShell）: 何度も使う手順に名前を付けます（関数）。
 > - **`Add-Content -Encoding UTF8`**（PowerShell）: ファイルの最後に、1行足します。
-> - **`Write-Output`**（PowerShell）: 結果を出力します（画面に出る）。
 > - **`try { … } catch { … }`**（PowerShell）: `try` の中でエラーが起きたら、`catch` の中を実行します。`$_.Exception.Message` で、エラーの文を読めます。
 > - **`& "パス\pg_dump.exe" …`**（PowerShell）: `&` は「この場所のプログラムを実行する」という印です。パスを `"` で囲んだときに要ります。
-> - **`2>&1`**（PowerShell）: エラーの出力（2番）を、ふつうの出力（1番）に合流させて、変数で受け取れるようにします。
 > - **`ForEach-Object { "$_" }`**（PowerShell）: 1行ずつ、ふつうの文字に変えます。
-> - **`$LASTEXITCODE`**（PowerShell）: 直前に動かしたプログラムの「終了コード」（0 なら成功、それ以外は失敗）が入っています。
 > - **`throw "…"`**（PowerShell）: わざとエラーを起こして、`catch` へ進みます。
 > - **`-join ' '`**（PowerShell）: 何行かの文字を、空白でつないで1行にします。
-> - **`-ne`**（PowerShell）: 「等しくない」を比べる演算子です（not equal）。`-lt` は「より小さい」（less than）です。
+> - **`-lt`**（PowerShell）: 「より小さい」を比べる演算子です（less than）。
 > - **`Rename-Item -NewName`**（PowerShell）: ファイルの名前を変えます。
 > - **`Split-Path -Leaf`**（PowerShell）: パスの、最後の部分（ファイルの名前）だけを取り出します。
 > - **`(Get-Date).AddDays(-14)`**（PowerShell）: 今から14日前の日時です。
-> - **`Get-ChildItem -Filter`**（PowerShell）: フォルダの中のファイルの一覧を、名前の形（`rustnote-*.dump`。`*` は何でもよい）で絞って取り出します。
 > - **`Where-Object { … }`**（PowerShell）: 条件に合う物だけを残します。`$_` は、今見ている1つです。`LastWriteTime` は、最後に書いた日時です。
-> - **`-ErrorAction SilentlyContinue`**（PowerShell）: コマンドに付けると、エラーが起きても表示せず、止まらずに進みます。ここでは「消す物（`.partial`）が無くてもエラーにしない」ために使っています。
 > - **`exit 0`・`exit 1`**（PowerShell）: スクリプトを終わり、終了コードを返します。タスク スケジューラは、この数で成功（0）と失敗を見分けます。
 
 <!-- /first-use -->
+
+- 前に出てきたコード（かっこの中は、説明のある巻）: `"…$変数…"`（第1巻）・`Write-Output`（第1巻）・`2>&1`（第1巻）・`$LASTEXITCODE`（第0巻）・`-ne`（第1巻）・`Get-ChildItem -Filter`（第1巻）・`-ErrorAction SilentlyContinue`（この巻の UNIT 01）。
 
 パスワードのファイル `D:\PostgreSQL\backup\pgpass.conf` には、UNIT 05 と同じ形で1行書きます。
 

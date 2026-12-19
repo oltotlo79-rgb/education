@@ -912,11 +912,11 @@ BUILTIN\Users          Alias S-1-5-32-545 Mandatory group, Enabled by default, E
 
 > **▶ ここで初めて出てくるコード**
 >
-> - **`whoami /groups`**（Windows のコマンド）: 今ログインしている人が入っているグループを、名前・種類・SID・状態の表で出します。
 > - **`BUILTIN\Users`**（Windows のグループ）: そのパソコンの「ふつうの利用者」のグループ。どの Windows にも初めからあり、SID は決まっています（`S-1-5-32-545`）。
 
 <!-- /first-use -->
 
+- `whoami /groups`（入っているグループの表を出す）は、第17巻 UNIT 06 で出てきました。
 - `BUILTIN\Administrators` の `Group used for deny only` は、「管理者のグループに入っているが、ふだんは、その力を使わない形になっている」という意味です（管理者として実行したときだけ使う）。
 - RustNote の `ALLOWED_GROUP` には、管理者のグループではなく、使う人のためのグループを作って決めます。
 
@@ -1447,14 +1447,7 @@ Kerberos は、パソコンとサーバーの時計が大きくずれている�
 ソース: Local CMOS Clock
 ```
 
-<!-- first-use -->
-
-> **▶ ここで初めて出てくるコード**
->
-> - **`w32tm /query /status`**（Windows のコマンド）: Windows の時刻合わせの様子（どこに合わせているか・最後に合わせた時刻）を出します。
-
-<!-- /first-use -->
-
+- `w32tm /query /status`（時刻合わせの様子を出す）は、第17巻 UNIT 06 で出てきました。
 - このパソコンでは、時刻合わせの記録がなく、ソースは `Local CMOS Clock`（パソコンの中の時計）でした。仮想サーバーでは、`ソース` にドメインコントローラーの名前が出るか、情報システムの担当と確かめます（試していません）。
 
 #### あいだに、ほかのサーバーを置かない

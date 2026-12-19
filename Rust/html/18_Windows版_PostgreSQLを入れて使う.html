@@ -664,7 +664,6 @@ li, tr { page-break-inside: avoid; }
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Get-NetTCPConnection</code></strong>（PowerShell）: このパソコンの、TCP の通信の一覧を表示するコマンド。<code>-State Listen</code> で「待ち受けているもの（窓口を開けているもの）」だけに絞ります。</li>
 <li><strong><code>-LocalPort</code></strong>（PowerShell）: <code>Get-NetTCPConnection -LocalPort 5432, 5433</code> は、自分の側のポートが 5432 番か 5433 番の物だけに絞る指定です。カンマで区切って、いくつも書けます。</li>
 <li><strong><code>-ErrorAction SilentlyContinue</code></strong>（PowerShell）: エラーが起きても、赤い文字を出さずに先へ進む指定です。ここでは、該当する物が1つも無いときのエラーを出さないために使います。</li>
 <li><strong><code>OwningProcess</code></strong>（PowerShell）: <code>Get-NetTCPConnection</code> の結果の列の1つで、そのポートを開けているプログラムの番号（プロセス ID）です。</li>
@@ -673,7 +672,12 @@ li, tr { page-break-inside: avoid; }
 <!-- /first-use -->
 
 <ul>
-<li>何も表示されなければ、どちらのポートも空いています。</li>
+<li>
+<p>前に出てきたコード（かっこの中は、説明のある巻）: <code>Get-NetTCPConnection</code>（<code>-State Listen</code> も。第0巻）。</p>
+</li>
+<li>
+<p>何も表示されなければ、どちらのポートも空いています。</p>
+</li>
 <li>何か表示されたら、そのポートは、すでにほかのプログラムが使っています。<code>OwningProcess</code> の番号を <code>Get-Process -Id 番号</code> で調べると、何のプログラムかが分かります。PostgreSQL がすでに入っているパソコンでは、5432 番に <code>postgres</code> が表示されます。<strong>それは止めたり消したりしないでください</strong>（ほかの用事で使っている物です）。この巻の練習では 5433 番を使うので、ぶつかりません。</li>
 </ul>
 <blockquote>
@@ -918,7 +922,6 @@ li, tr { page-break-inside: avoid; }
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>curl.exe</code></strong>（Windows のコマンド）: インターネットから、ファイルを取ってくる（ダウンロードする）コマンド。Windows 10 から、最初から入っています。PowerShell では <code>curl</code> と書くと別のコマンド（<code>Invoke-WebRequest</code>）になることがあるので、<code>.exe</code> まで書きます。</li>
 <li><strong><code>curl.exe -L</code></strong>（Windows のコマンド）: <code>-L</code> は「別の場所へ案内されたら（リダイレクトされたら）、そちらへついていく」指定です。配布ページは、別の場所へ案内することが多いので付けておきます。</li>
 <li><strong><code>curl.exe -O</code></strong>（Windows のコマンド）: <code>-O</code>（大文字のオー）は「URL の最後の名前のまま、今いるフォルダに保存する」指定です。</li>
 <li><strong><code>| Out-Null</code></strong>（PowerShell）: コマンドの結果の表示を捨てる指定です。<code>New-Item</code> が作ったフォルダの情報を、画面に出さないために使います。</li>
@@ -926,6 +929,9 @@ li, tr { page-break-inside: avoid; }
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>curl.exe</code>（第0巻）。</li>
+</ul>
 <p><code>.sha256</code> を取ってきたときの、実際の表示です。<code>curl.exe</code> は、進み具合の表（何バイト受け取ったか）を表示します。zip のときも同じ形で、数字が大きくなります。</p>
 <div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
                                  Dload  Upload  Total   Spent   Left   Speed
@@ -952,12 +958,14 @@ li, tr { page-break-inside: avoid; }
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Get-FileHash</code></strong>（PowerShell）: ファイルの中身から「指紋」（ハッシュ）を計算して表示するコマンド。</li>
 <li><strong><code>-Algorithm SHA256</code></strong>（PowerShell）: <code>Get-FileHash</code> で使う計算の方法を、SHA-256 にする指定です（何も書かなくても SHA-256 ですが、はっきり書いておきます）。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>Get-FileHash</code>（第1巻）。</li>
+</ul>
 <p>実際の表示です（<code>Path</code> の行は、ファイルを置いたフォルダによって変わります）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>f46b3a4e94a932a3627e0ebc88935a13ed61cee9f6c476b6860635a76eb37e80  postgresql-19.0-4-windows-x64-binaries.zip
 
@@ -985,11 +993,13 @@ Path      : D:\claude-tmp\pgdl\postgresql-19.0-4-windows-x64-binaries.zip
 <li><strong><code>$変数 = …</code></strong>（PowerShell）: <code>$expected = …</code> のように、<code>$</code> で始まる名前に、値を入れておく（変数）書き方です。</li>
 <li><strong><code>.Split(" ")[0]</code></strong>（PowerShell）: 文字列を、空白のところで切り分けて（<code>Split</code>）、いちばん最初の部分（<code>[0]</code>）を取り出します。<code>.sha256</code> の中身の「指紋 ファイル名」から、指紋だけを取り出しています。</li>
 <li><strong><code>(…).Hash</code></strong>（PowerShell）: かっこの中のコマンドの結果から、<code>Hash</code> という項目だけを取り出す書き方です。</li>
-<li><strong><code>-eq</code></strong>（PowerShell）: 左と右が等しいかを比べ、等しければ <code>True</code>、違えば <code>False</code> を返します。文字列のときは、大文字と小文字を区別しません。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>-eq</code>（第1巻。文字を比べるときは、大文字と小文字を区別しない）。</li>
+</ul>
 <div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>True
 </code></pre></div></div>
 
@@ -1006,14 +1016,18 @@ Path      : D:\claude-tmp\pgdl\postgresql-19.0-4-windows-x64-binaries.zip
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Test-Path</code></strong>（PowerShell）: 指定したファイルやフォルダが、あるかどうかを調べるコマンド。あれば <code>True</code>、無ければ <code>False</code> を返します。</li>
 <li><strong>DLL</strong>（Windows）: いくつものプログラムが共通で使う、部品のファイル（拡張子が <code>.dll</code>）。プログラムを起動したときに、Windows が探して読み込みます。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
 <ul>
-<li><code>True</code> なら、入っています。開発用のパソコンでは <code>True</code> でした。</li>
+<li>
+<p>前に出てきたコード（かっこの中は、説明のある巻）: <code>Test-Path</code>（第1巻）。</p>
+</li>
+<li>
+<p><code>True</code> なら、入っています。開発用のパソコンでは <code>True</code> でした。</p>
+</li>
 <li><code>False</code> なら、マイクロソフトの公式のページ「最新の Microsoft Visual C++ 再頒布可能パッケージ」から、<strong>x64 用</strong>の <code>vc_redist.x64.exe</code> を取ってきて入れます（管理者の権限が要るので、第17巻で決めた担当の人に頼みます）。入っていないと、<code>postgres.exe</code> を起動したときに「VCRUNTIME140.dll が見つからない」という意味の画面が出て、動きません。</li>
 </ul>
 <blockquote>
@@ -1028,18 +1042,9 @@ Path      : D:\claude-tmp\pgdl\postgresql-19.0-4-windows-x64-binaries.zip
 <span class="nb">Get-ChildItem</span> <span class="n">D</span><span class="p">:\</span><span class="n">PostgreSQL</span><span class="p">\</span><span class="n">19</span>
 </code></pre></div></div>
 
-<!-- first-use -->
-
-<blockquote>
-<p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Expand-Archive</code></strong>（PowerShell）: zip ファイルを展開する（中のファイルを取り出す）コマンド。<code>-Path</code> に zip を、<code>-DestinationPath</code> に取り出す先のフォルダを書きます。</li>
-<li><strong><code>Move-Item</code></strong>（PowerShell）: ファイルやフォルダを、別の場所（別の名前）へ移すコマンド。<code>Move-Item 元 先</code> の順に書きます。</li>
-<li><strong><code>Remove-Item</code></strong>（PowerShell）: ファイルやフォルダを消すコマンド。ここでは、空になった <code>tmp</code> フォルダを消しています。</li>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>Expand-Archive</code>（第17巻 UNIT 05）・<code>Move-Item</code>（第14巻）・<code>Remove-Item</code>（第0巻）。</li>
 </ul>
-</blockquote>
-<!-- /first-use -->
-
 <p>展開には時間がかかります。この教材の開発用のパソコンでは、<code>Expand-Archive</code> に <strong>5分以上</strong>かかりました（zip の中に、ファイルが 4491 個あるためです）。終わるまで、PowerShell の窓を閉じずに待ちます。</p>
 <p><code>Get-ChildItem</code> の実際の表示です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    ディレクトリ: D:\PostgreSQL\19
@@ -1108,12 +1113,14 @@ d-----        2026/12/19      6:41                share
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
 <li><strong><code>$env:Path</code></strong>（PowerShell）: 環境変数 <code>Path</code>（コマンドを探すフォルダの一覧。<code>;</code> で区切る）を読んだり書いたりする書き方。ここで書きかえた物は、この PowerShell の窓を閉じると元に戻ります。</li>
-<li><strong><code>Get-Command</code></strong>（PowerShell）: コマンドが、どこにあるプログラムなのかを調べるコマンド。<code>Source</code> の列に、プログラムのファイルの場所が出ます。</li>
 <li><strong><code>psql --version</code></strong>（PostgreSQL のコマンド）: <code>psql</code> の版を表示します。入れた版のプログラムが呼ばれているかを確かめるのに使います。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>Get-Command</code>（第1巻）。</li>
+</ul>
 <div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Name       Source
 ----       ------
 psql.exe   D:\PostgreSQL\19\bin\psql.exe
@@ -1325,11 +1332,13 @@ psql (PostgreSQL) 19.0
 <ul>
 <li><strong><code>[guid]::NewGuid()</code></strong>（PowerShell）: 世界中でほぼ重ならない、ランダムな番号（GUID）を作ります。<code>.ToString("N")</code> で、区切りの <code>-</code> が無い 32 文字（0〜9 と a〜f）にします。</li>
 <li><strong><code>[System.IO.File]::WriteAllText()</code></strong>（PowerShell）: 文字列を、そのままファイルに書き込みます。PowerShell の <code>Set-Content</code> と違い、文字コードを UTF-8（BOM（ファイルの先頭の目印）なし）で書くので、PowerShell 以外のプログラムでも読みやすい形になります。</li>
-<li><strong><code>`n</code></strong>（PowerShell）: PowerShell の文字列の中で、改行を表す書き方です（<code>`</code>（バッククォート）と <code>n</code>）。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>`n</code>（改行。第1巻）。</li>
+</ul>
 <blockquote>
 <p><strong>注意:</strong> このパスワードは、<strong>会社のパスワードの管理の道具（パスワードの金庫）に、必ず保存してください</strong>。<code>$pw</code> と打つと表示されます。表示したら、画面を閉じる前に保存し、だれかに見られないようにします。管理者のパスワードを忘れると、データベースの管理ができなくなります（直す方法はありますが、手間がかかります）。</p>
 </blockquote>
@@ -2158,7 +2167,6 @@ pg_ctl: サーバーが動作していません
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>--</code></strong>（SQL）: 行の中の、<code>--</code> から後ろは説明（コメント）で、PostgreSQL は読み飛ばします。</li>
 <li><strong><code>CREATE ROLE</code></strong>（SQL）: ロール（DB の利用者）を作ります。<code>LOGIN</code> を付けると、そのロールでつなげるようになります。付けないと、権限をまとめるための「グループ」になります。</li>
 <li><strong><code>\password</code></strong>（psql の命令）: ロールのパスワードを、画面で2回聞いて決めます。打った文字は表示されず、パスワードは psql の中で scram-sha-256 の形に計算してから送られるので、ログにも残りません。</li>
 <li><strong><code>CREATE DATABASE … OWNER …</code></strong>（SQL）: データベースを作り、持ち主（OWNER）を決めます。持ち主は、その中で表を作ったり消したりできます。</li>
@@ -2167,6 +2175,9 @@ pg_ctl: サーバーが動作していません
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: SQL の <code>--</code>（コメント。第7巻）。</li>
+</ul>
 <p><code>\password rustnote</code> を打つと、psql は次のように2回聞きます（psql の日本語の表示の文です）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ユーザー&quot;rustnote&quot;の新しいパスワードを入力してください:
 もう一度入力してください:
@@ -2422,13 +2433,16 @@ host    rustnote        rustnote        127.0.0.1/32            scram-sha-256
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Select-String</code></strong>（PowerShell）: ファイルの中から、決まった形の行を探すコマンド。<code>-NotMatch</code> を付けると、形に<strong>合わない</strong>行を探します。</li>
+<li><strong><code>Select-String -NotMatch</code></strong>（PowerShell）: 形に<strong>合わない</strong>行を探します。</li>
 <li><strong><code>'^\s*(#|$)'</code></strong>（正規表現）: 「行の始め（<code>^</code>）に空白（<code>\s*</code>）があってもよく、その後が <code>#</code> か、行の終わり（<code>$</code>）」という形。説明の行と空の行に合います。<code>-NotMatch</code> と組み合わせて、それ以外（設定の行）を取り出しています。</li>
 <li><strong><code>ForEach-Object { $_.Line }</code></strong>（PowerShell）: 見つかった物を1つずつ取り出し（<code>$_</code>）、行の文字（<code>.Line</code>）だけを表示します。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>Select-String</code>（第14巻）。</li>
+</ul>
 <div class="codehilite"><div class="code-wrap" id="code-63"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>local   all             all                                     scram-sha-256
 host    all             all             127.0.0.1/32            scram-sha-256
 host    all             all             ::1/128                 scram-sha-256
@@ -3057,14 +3071,18 @@ rustnote-20261219-0900.dump  60502
 <blockquote>
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
-<li><strong><code>Get-Item</code></strong>（PowerShell）: ファイルやフォルダの情報（名前・大きさ・更新日時など）を取り出します。</li>
 <li><strong><code>Format-Table … -AutoSize</code></strong>（PowerShell）: 結果を、指定した列だけの表にして表示します。<code>-AutoSize</code> は、列の幅を中身に合わせます。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
 <ul>
-<li>60,502 バイト（約 59 KB）です。画像2枚（圧縮した後の合計 37,866 バイト。第20巻）も含めて、これだけの大きさです。</li>
+<li>
+<p>前に出てきたコード（かっこの中は、説明のある巻）: <code>Get-Item</code>（第1巻）。</p>
+</li>
+<li>
+<p>60,502 バイト（約 59 KB）です。画像2枚（圧縮した後の合計 37,866 バイト。第20巻）も含めて、これだけの大きさです。</p>
+</li>
 </ul>
 <h4 id="3_7">手順3: 写しの中身の目次を見る</h4>
 <div class="codehilite"><div class="code-wrap" id="code-93"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">pg_restore</span> <span class="p">-</span><span class="n">-list</span> <span class="n">D</span><span class="p">:\</span><span class="n">PostgreSQL</span><span class="p">\</span><span class="n">backup</span><span class="p">\</span><span class="n">rustnote</span><span class="p">-</span><span class="n">20261219</span><span class="p">-</span><span class="n">0900</span><span class="p">.</span><span class="n">dump</span>
@@ -3266,29 +3284,27 @@ rustnote-20261219-0900.dump  60502
 <li><strong><code>$env:PGPASSFILE</code></strong>（PowerShell）: 環境変数 <code>PGPASSFILE</code>（パスワードのファイルの場所）を、このスクリプトの中だけ決めます。</li>
 <li><strong><code>Join-Path</code></strong>（PowerShell）: フォルダの名前とファイルの名前を、<code>\</code> でつなぎます。</li>
 <li><strong><code>Get-Date -Format 'yyyyMMdd-HHmmss'</code></strong>（PowerShell）: 今の日時を、決まった形の文字にします。<code>yyyy</code> は年、<code>MM</code> は月、<code>dd</code> は日、<code>HH</code> は時（24時間）、<code>mm</code> は分、<code>ss</code> は秒です。</li>
-<li><strong><code>"…$変数…"</code></strong>（PowerShell）: <code>"</code>（ダブルクォート）で囲んだ文字の中の <code>$変数</code> は、変数の中身に置き換わります。<code>$(…)</code> と書くと、かっこの中の式の結果が入ります。<code>'</code>（シングルクォート）の中では置き換わりません。</li>
+<li><strong><code>"…$(…)…"</code></strong>（PowerShell）: <code>"…"</code> の中に <code>$(…)</code> と書くと、かっこの中の式の結果が入ります。<code>'</code>（シングルクォート）の中では、<code>$変数</code> も <code>$(…)</code> も置き換わりません。</li>
 <li><strong><code>function 名前($引数) { … }</code></strong>（PowerShell）: 何度も使う手順に名前を付けます（関数）。</li>
 <li><strong><code>Add-Content -Encoding UTF8</code></strong>（PowerShell）: ファイルの最後に、1行足します。</li>
-<li><strong><code>Write-Output</code></strong>（PowerShell）: 結果を出力します（画面に出る）。</li>
 <li><strong><code>try { … } catch { … }</code></strong>（PowerShell）: <code>try</code> の中でエラーが起きたら、<code>catch</code> の中を実行します。<code>$_.Exception.Message</code> で、エラーの文を読めます。</li>
 <li><strong><code>&amp; "パス\pg_dump.exe" …</code></strong>（PowerShell）: <code>&amp;</code> は「この場所のプログラムを実行する」という印です。パスを <code>"</code> で囲んだときに要ります。</li>
-<li><strong><code>2&gt;&amp;1</code></strong>（PowerShell）: エラーの出力（2番）を、ふつうの出力（1番）に合流させて、変数で受け取れるようにします。</li>
 <li><strong><code>ForEach-Object { "$_" }</code></strong>（PowerShell）: 1行ずつ、ふつうの文字に変えます。</li>
-<li><strong><code>$LASTEXITCODE</code></strong>（PowerShell）: 直前に動かしたプログラムの「終了コード」（0 なら成功、それ以外は失敗）が入っています。</li>
 <li><strong><code>throw "…"</code></strong>（PowerShell）: わざとエラーを起こして、<code>catch</code> へ進みます。</li>
 <li><strong><code>-join ' '</code></strong>（PowerShell）: 何行かの文字を、空白でつないで1行にします。</li>
-<li><strong><code>-ne</code></strong>（PowerShell）: 「等しくない」を比べる演算子です（not equal）。<code>-lt</code> は「より小さい」（less than）です。</li>
+<li><strong><code>-lt</code></strong>（PowerShell）: 「より小さい」を比べる演算子です（less than）。</li>
 <li><strong><code>Rename-Item -NewName</code></strong>（PowerShell）: ファイルの名前を変えます。</li>
 <li><strong><code>Split-Path -Leaf</code></strong>（PowerShell）: パスの、最後の部分（ファイルの名前）だけを取り出します。</li>
 <li><strong><code>(Get-Date).AddDays(-14)</code></strong>（PowerShell）: 今から14日前の日時です。</li>
-<li><strong><code>Get-ChildItem -Filter</code></strong>（PowerShell）: フォルダの中のファイルの一覧を、名前の形（<code>rustnote-*.dump</code>。<code>*</code> は何でもよい）で絞って取り出します。</li>
 <li><strong><code>Where-Object { … }</code></strong>（PowerShell）: 条件に合う物だけを残します。<code>$_</code> は、今見ている1つです。<code>LastWriteTime</code> は、最後に書いた日時です。</li>
-<li><strong><code>-ErrorAction SilentlyContinue</code></strong>（PowerShell）: コマンドに付けると、エラーが起きても表示せず、止まらずに進みます。ここでは「消す物（<code>.partial</code>）が無くてもエラーにしない」ために使っています。</li>
 <li><strong><code>exit 0</code>・<code>exit 1</code></strong>（PowerShell）: スクリプトを終わり、終了コードを返します。タスク スケジューラは、この数で成功（0）と失敗を見分けます。</li>
 </ul>
 </blockquote>
 <!-- /first-use -->
 
+<ul>
+<li>前に出てきたコード（かっこの中は、説明のある巻）: <code>"…$変数…"</code>（第1巻）・<code>Write-Output</code>（第1巻）・<code>2&gt;&amp;1</code>（第1巻）・<code>$LASTEXITCODE</code>（第0巻）・<code>-ne</code>（第1巻）・<code>Get-ChildItem -Filter</code>（第1巻）・<code>-ErrorAction SilentlyContinue</code>（この巻の UNIT 01）。</li>
+</ul>
 <p>パスワードのファイル <code>D:\PostgreSQL\backup\pgpass.conf</code> には、UNIT 05 と同じ形で1行書きます。</p>
 <div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>localhost:5432:rustnote:rustnote:ここにrustnoteのパスワード
 </code></pre></div></div>
