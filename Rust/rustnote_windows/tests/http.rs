@@ -464,12 +464,14 @@ async fn bad_uploads_are_refused() {
     assert_eq!(response.status(), StatusCode::BAD_REQUEST);
     assert!(body_text(response).await.contains("JPEG・PNG・GIF・WebP の画像を選んでください"));
 
-    // 11 MiB を超える本文 → 413（Topcoat が読み取りの途中で断る）
+    // 11 MiB を超える本文 → 413（Topcoat が読み取りの途中で断る）。
+    // ほかの「大きすぎる画像」と同じ、日本語の説明の入ったエラーの画面になる
     let big = vec![0u8; 12 * 1024 * 1024];
     let response = app
         .post_image(&format!("{url}/images"), "big.jpg", &big, &cookie)
         .await;
     assert_eq!(response.status(), StatusCode::PAYLOAD_TOO_LARGE);
+    assert!(body_text(response).await.contains("画像のファイルが大きすぎます（10 MB まで）"));
 
     // ログインしていない → ログイン画面へ
     let request = Request::builder()
