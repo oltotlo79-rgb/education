@@ -406,7 +406,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（<code>aarch64-pc-windows-msvc</code>）</td>
+<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（<code>aarch64-pc-windows-msvc</code>）</td>
 </tr>
 <tr>
 <td>RustNote</td>
@@ -414,7 +414,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>topcoat</td>
-<td>0.11.0（セッション・クッキー・Origin の検査）</td>
+<td>0.12.1（セッション・クッキー・Origin の検査）</td>
 </tr>
 <tr>
 <td>argon2</td>
@@ -427,7 +427,7 @@ li, tr { page-break-inside: avoid; }
 <div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 教材の rustnote フォルダを、中身ごと（-Recurse）作業用のフォルダへコピーする</span>
 <span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="s2">&quot;教材のフォルダ\Rust\rustnote&quot;</span> <span class="p">.\</span><span class="n">rustnote</span>
 <span class="nb">cd </span><span class="n">rustnote</span>
-<span class="c"># このフォルダで使われる Rust の版を確かめる（1.99.1 になる）</span>
+<span class="c"># このフォルダで使われる Rust の版を確かめる（1.100.1 になる）</span>
 <span class="n">rustup</span> <span class="n">show</span> <span class="n">active-toolchain</span>
 </code></pre></div></div>
 
@@ -670,24 +670,24 @@ li, tr { page-break-inside: avoid; }
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（最初の1回は <code>Compiling</code> の行が続きます。ここでは省いています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.73s
-     Running tests\u01_three_checks.rs (target\debug\deps\u01_three_checks-453951381b45d085.exe)
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.71s
+     Running tests\u01_three_checks.rs (target\debug\build\rustnote/f4b88c1476d1fcfa\out\u01_three_checks-f4b88c1476d1fcfa.exe)
 
 running 1 test
-test three_checks ... GET /notes -&gt; 303 See Other (1.2911ms)
+test three_checks ... GET /notes -&gt; 303 See Other (2.1568ms)
 ① ログインしていない人が /notes → 303 See Other（移動先 /login）
-POST /signup -&gt; 303 See Other (431.6363ms)
-GET /notes -&gt; 200 OK (4.3897ms)
+POST /signup -&gt; 303 See Other (486.005ms)
+GET /notes -&gt; 200 OK (4.1746ms)
 ② alice がクッキーを付けて /notes → 200 OK
-POST /notes -&gt; 303 See Other (6.5401ms)
-POST /signup -&gt; 303 See Other (411.0846ms)
-GET /notes/1 -&gt; 200 OK (4.1062ms)
-GET /notes/1 -&gt; 404 Not Found (3.383ms)
+POST /notes -&gt; 303 See Other (7.2514ms)
+POST /signup -&gt; 303 See Other (397.3421ms)
+GET /notes/1 -&gt; 200 OK (2.3531ms)
+GET /notes/1 -&gt; 404 Not Found (1.5055ms)
 ③ /notes/1 を alice が開く → 200 OK
 ③ /notes/1 を bob が開く → 404 Not Found
 ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -811,14 +811,14 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.67s
-     Running tests\u01_session.rs (target\debug\deps\u01_session-959ad0a50e64eaa8.exe)
+<div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.99s
+     Running tests\u01_session.rs (target\debug\build\rustnote/187e4b4ef1454449\out\u01_session-187e4b4ef1454449.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (412.1617ms)
+POST /signup -&gt; 303 See Other (420.9307ms)
 --- ブラウザに渡すクッキー
 名前: __Host-session
-値（トークン）: F94h6_…（46 文字）
+値（トークン）: AZOWAd…（46 文字）
 属性: HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 --- DB の sessions 表
 token_hash: 32 バイト / user_id: 1 / 期限まで: 約 30 日
@@ -857,7 +857,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <ul>
 <li><code>__Host-session</code> の <code>__Host-</code> は、ブラウザに「<code>Secure</code> が付いていて、<code>Path=/</code> で、ほかのドメインと共有しないクッキーだけを受け付けよ」と求める、特別な名前の付け方です。名前の決まりを守らないクッキーは、ブラウザが受け付けません。</li>
 <li><code>HttpOnly</code> は「ページの JavaScript からは読めない」、<code>Secure</code> は「HTTPS のときだけ送る」、<code>SameSite=Lax</code> は「ほかのサイトからの POST には付けて送らない」という意味です。<code>Max-Age=2592000</code> は 30 日（2,592,000 秒）で消えるという意味です。属性の1つずつは、UNIT 06 でくわしく扱います。</li>
-<li>これらの属性は、Topcoat の <code>SessionConfig::default()</code> が付けています（RustNote の <code>routes.rs</code> の <code>.sessions(SessionConfig::default())</code>）。</li>
+<li>これらの属性は、Topcoat のセッションが、決まりとして付けています。RustNote の <code>routes.rs</code> は、<code>.layer(CookieLayer::new())</code> でクッキーを使えるようにしているだけで、セッションの設定は何も書いていません（第6巻 UNIT 10）。</li>
 </ul>
 <h5 id="2-db">解説2: DB には、トークンではなくハッシュを保存する</h5>
 <ul>
@@ -961,15 +961,15 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.68s
-     Running tests\u01_cross_site.rs (target\debug\deps\u01_cross_site-073450767187315a.exe)
+<div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.67s
+     Running tests\u01_cross_site.rs (target\debug\build\rustnote/43eefd1fe7238f4e\out\u01_cross_site-43eefd1fe7238f4e.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (499.5162ms)
-POST /notes -&gt; 303 See Other (7.2745ms)
+POST /signup -&gt; 303 See Other (403.8692ms)
+POST /notes -&gt; 303 See Other (6.301ms)
 Origin も Sec-Fetch-Site も無い（curl など）
     → 303 See Other　本文: &quot;&quot;
-POST /notes -&gt; 303 See Other (6.2706ms)
+POST /notes -&gt; 303 See Other (5.3406ms)
 同じサイトのフォーム（Origin: http://127.0.0.1:3000）
     → 303 See Other　本文: &quot;&quot;
 ほかのサイトのフォーム（Origin: https://evil.example）
@@ -979,7 +979,7 @@ POST /notes -&gt; 303 See Other (6.2706ms)
 保存されたノート: 2 件
 test cross_site_posts_are_rejected ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 </code></pre></div></div>
 
 <h4 id="1_3">▼ コードを1つずつ分解して解説</h4>
@@ -1131,11 +1131,32 @@ error[E0061]: this method takes 2 arguments but 1 argument was supplied
 12 |     let note = state.notes.find(NoteId::new(1)?).await?;
    |                            ^^^^----------------- argument #2 of type `NoteId` is missing
    |
+note: the `find` call is resolved to the method in `rustnote::repository::NoteRepository`, shadowing the method of the same name on trait `std::iter::Iterator`
+  --&gt; examples\e01_find_without_owner.rs:12:28
+   |
+12 |     let note = state.notes.find(NoteId::new(1)?).await?;
+   |                            ^^^^ refers to `rustnote::repository::NoteRepository::find`
+   = note: additionally, there are 5 other available methods that aren&#39;t in scope
 note: method defined here
   --&gt; src\repository\notes.rs:21:14
    |
 21 |     async fn find(&amp;self, owner: UserId, id: NoteId) -&gt; Result&lt;Option&lt;Note&gt;, RepoError&gt;;
    |              ^^^^
+help: you might have meant to call one of the other methods; you can use the fully-qualified path to call one of them explicitly
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = &lt;_ as std::iter::Iterator&gt;::find::&lt;_&gt;(&amp;mut state.notes, NoteId::new(1)?).await?;
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = &lt;_ as http::header::map::as_header_name::Sealed&gt;::find::&lt;_&gt;(&amp;state.notes, NoteId::new(1)?).await?;
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = &lt;_ as fallible_iterator::FallibleIterator&gt;::find::&lt;_&gt;(&amp;mut state.notes, NoteId::new(1)?).await?;
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = &lt;_ as fallible_streaming_iterator::FallibleStreamingIterator&gt;::find::&lt;_&gt;(&amp;mut state.notes, NoteId::new(1)?).await?;
+   |
+   = and 2 other candidates
 help: provide the argument
    |
 12 |     let note = state.notes.find(NoteId::new(1)?, /* NoteId */).await?;
@@ -1149,6 +1170,7 @@ error: could not compile `rustnote` (example &quot;e01_find_without_owner&quot;)
 <ul>
 <li><strong>何が起きたか:</strong> エラーが2つ出ました。1つ目の <code>E0308</code> は「<code>UserId</code> が来るはずの場所に、<code>NoteId</code> が来ました」です。<code>find</code> の1つ目の引数は持ち主（<code>owner: UserId</code>）なので、ノートの ID を渡すと型が合いません。2つ目の <code>E0061</code> は「このメソッドは引数を2つとるのに、1つしか渡されていません」です。<code>note:</code> が、<code>src/repository/notes.rs</code> の 21 行目の <code>async fn find(&amp;self, owner: UserId, id: NoteId)</code> を指しています。</li>
 <li><strong>これはエラーで正しい:</strong> RustNote は、ノートを読む・変えるメソッドに、必ず持ち主を渡すように作っています。持ち主の確かめを忘れると、コンパイルが通りません。しかも <code>UserId</code> と <code>NoteId</code> は別の型（newtype）なので、2つを入れ替えてもエラーになります（第4巻 UNIT 01）。</li>
+<li><strong>同じ名前の、ほかの <code>find</code> の案内は関係ない:</strong> Rust 1.100 では、<code>note: the find call is resolved to the method in rustnote::repository::NoteRepository</code> のあとに、<code>help: you might have meant to call one of the other methods</code> として、<code>Iterator</code> などのほかのトレイトの <code>find</code> の呼び方が並びます（<code>Iterator</code> は第4巻）。「名前が同じほかの <code>find</code> かもしれません」という案内ですが、ここで呼びたいのは RustNote のリポジトリの <code>find</code> なので、どれも使いません。</li>
 <li><strong>help の案内に注意:</strong> <code>help: provide the argument</code> は、<code>find(NoteId::new(1)?, /* NoteId */)</code> のように、足りない2つ目を足す形を案内しています。コンパイラーは「並び順のまちがい」までは分からないので、案内のとおりに直すと、まだ1つ目の型が合いません。正しくは、ログイン中のユーザーの ID を1つ目に渡して <code>find(user.id, note_id)</code> とします。確かめたら、このファイルは消しておきます。</li>
 </ul>
 <h4 id="3-sql">エラー3（エラーが出ない間違い）: SQL に持ち主の条件を書き忘れた</h4>
@@ -1341,33 +1363,33 @@ error: could not compile `rustnote` (example &quot;e01_find_without_owner&quot;)
 <div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u01_q1</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
-     Running tests\u01_q1.rs (target\debug\deps\u01_q1-bce08f7bd283041f.exe)
+<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.91s
+     Running tests\u01_q1.rs (target\debug\build\rustnote/e10c63a7789a1749\out\u01_q1-e10c63a7789a1749.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (463.1275ms)
-POST /login -&gt; 401 Unauthorized (430.3743ms)
-POST /login -&gt; 401 Unauthorized (383.3649ms)
-POST /login -&gt; 401 Unauthorized (382.3572ms)
-POST /login -&gt; 401 Unauthorized (386.5024ms)
-POST /login -&gt; 401 Unauthorized (401.7135ms)
-POST /login -&gt; 401 Unauthorized (385.1639ms)
-POST /login -&gt; 401 Unauthorized (627.995ms)
-POST /login -&gt; 401 Unauthorized (732.2201ms)
-POST /login -&gt; 401 Unauthorized (793.8449ms)
-POST /login -&gt; 401 Unauthorized (689.4254ms)
+POST /signup -&gt; 303 See Other (460.5156ms)
+POST /login -&gt; 401 Unauthorized (393.9637ms)
+POST /login -&gt; 401 Unauthorized (381.6918ms)
+POST /login -&gt; 401 Unauthorized (375.7687ms)
+POST /login -&gt; 401 Unauthorized (386.9129ms)
+POST /login -&gt; 401 Unauthorized (374.3518ms)
+POST /login -&gt; 401 Unauthorized (415.9025ms)
+POST /login -&gt; 401 Unauthorized (374.4025ms)
+POST /login -&gt; 401 Unauthorized (368.1063ms)
+POST /login -&gt; 401 Unauthorized (378.6807ms)
+POST /login -&gt; 401 Unauthorized (374.117ms)
 10 回まちがえた結果: [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]
-10 回にかかった時間: 5.2s
-POST /login -&gt; 303 See Other (762.2065ms)
+10 回にかかった時間: 3.8s
+POST /login -&gt; 303 See Other (399.6933ms)
 11 回目に正しいパスワード → 303 See Other
 test many_wrong_logins_are_not_limited ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.73s
 </code></pre></div></div>
 
 <ul>
 <li>10 回とも <code>401 Unauthorized</code> で、11 回目の正しいパスワードは <code>303 See Other</code>（ログイン成功）でした。RustNote は、何回まちがえても止めません。脅威モデルの表のとおり、<strong>回数の制限が無い</strong>ことが確かめられました。</li>
-<li>1回のまちがいに、約 0.4〜0.8 秒（10 回で 5.2 秒）かかっています。これは debug ビルドで Argon2id の照合をしている時間で、release ビルドでは約 20 ms です（第12巻 UNIT 01）。続けて計算すると、後半の回が 0.6〜0.8 秒と遅くなりましたが、これは PC の状態によるもので、RustNote が回数に応じてわざと遅くしているわけではありません。重い照合は総当たりを遅くしますが、止めはしません。たとえば 1 秒に 50 回なら、1 日で 400 万回以上試せてしまいます。</li>
+<li>1回のまちがいに、約 0.37〜0.42 秒（10 回で 3.8 秒）かかっています。これは debug ビルドで Argon2id の照合をしている時間で、release ビルドでは約 20 ms です（第12巻 UNIT 01）。PC の状態によっては、続けて計算するうちに遅くなる回もありますが、RustNote が回数に応じてわざと遅くしているわけではありません。重い照合は総当たりを遅くしますが、止めはしません。たとえば 1 秒に 50 回なら、1 日で 400 万回以上試せてしまいます。</li>
 <li>直すには、「同じメールアドレスへの失敗が、10 分に 5 回を超えたら、しばらく断る」「同じ送り元からの回数を数える」といった<strong>回数の制限</strong>が必要です。どこに、どの単位で数えるかは、UNIT 04 で扱います（RustNote のコードは、この巻では変えません）。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
@@ -1429,21 +1451,21 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u01_q2</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
-     Running tests\u01_q2.rs (target\debug\deps\u01_q2-07596b0af0a888f4.exe)
+<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.45s
+     Running tests\u01_q2.rs (target\debug\build\rustnote/3e54fb040e023b91\out\u01_q2-3e54fb040e023b91.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (435.2218ms)
+POST /signup -&gt; 303 See Other (415.0102ms)
 ログイン中の sessions の行: 1 件
-POST /logout -&gt; 303 See Other (6.6019ms)
+POST /logout -&gt; 303 See Other (3.8514ms)
 ログアウトの返事: 303 See Other
-消すためのクッキー: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 15:05:09 GMT
+消すためのクッキー: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Fri, 19 Dec 2025 02:42:33 GMT
 ログアウト後の sessions の行: 0 件
-GET /notes -&gt; 303 See Other (1.7167ms)
+GET /notes -&gt; 303 See Other (979.2µs)
 古いクッキーで /notes → 303 See Other（移動先 /login）
 test logout_deletes_the_session_record ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 </code></pre></div></div>
 
 <ul>
@@ -1652,15 +1674,15 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（salt とハッシュは、実行するたびに変わります）</p>
-<div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1回目: $argon2id$v=19$m=19456,t=2,p=1$1dvNLHkr/dGcDbOcgy0oJQ$RnSbHHJ2okKusYBaK9CZBGi2296o4wwB7odK1L2zNN0
-2回目: $argon2id$v=19$m=19456,t=2,p=1$aeqaiiI6e/Ku/15i4hVUhA$BGPdpiam7q+bdZvGloFn/mgzzS+1CSX+aAClhoQyM5w
+<div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1回目: $argon2id$v=19$m=19456,t=2,p=1$HwcQs6Rf128sfzvHw6CIFw$g7KcW8p64fVVh/o/K0maBk4byK4O5tn9cQqjZJCW0Nk
+2回目: $argon2id$v=19$m=19456,t=2,p=1$hbg4TOBihqsFnhWihNV6Cg$cOCfy8UcfrTujnFGaIeXZ5ZWY7kWheiFLIv6194TeOo
 2つは同じか: false
 --- 1回目を「$」で分ける
 方式: argon2id
 版: v=19
 重さの設定: m=19456,t=2,p=1
-salt（22 文字）: 1dvNLHkr/dGcDbOcgy0oJQ
-ハッシュ（43 文字）: RnSbHHJ2okKusYBaK9CZBGi2296o4wwB7odK1L2zNN0
+salt（22 文字）: HwcQs6Rf128sfzvHw6CIFw
+ハッシュ（43 文字）: g7KcW8p64fVVh/o/K0maBk4byK4O5tn9cQqjZJCW0Nk
 --- 照合
 正しいパスワード × 1回目: true
 正しいパスワード × 2回目: true
@@ -1748,26 +1770,26 @@ salt（22 文字）: 1dvNLHkr/dGcDbOcgy0oJQ
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>DefaultHasher（速いハッシュ）: 1秒に 11103251 回
-Argon2id（わざと重いハッシュ）: 1秒に 49 回
-差: 約 226596 倍
+<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>DefaultHasher（速いハッシュ）: 1秒に 10482891 回
+Argon2id（わざと重いハッシュ）: 1秒に 50 回
+差: 約 209657 倍
 </code></pre></div></div>
 
 <div style="max-width:720px;margin:18px auto;text-align:center;">
 <svg viewBox="0 0 720 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
 <text x="20" y="40" font-size="12" font-weight="700" fill="#0f172a">速いハッシュ</text>
 <rect x="160" y="24" width="540" height="26" rx="4" fill="#fed7aa"/>
-<text x="690" y="42" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">1秒に 11,103,251 回</text>
+<text x="690" y="42" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">1秒に 10,482,891 回</text>
 <text x="20" y="96" font-size="12" font-weight="700" fill="#0f172a">Argon2id</text>
 <rect x="160" y="80" width="3" height="26" rx="1" fill="#10b981"/>
-<text x="172" y="98" font-size="12" font-weight="700" fill="#047857">1秒に 49 回（本当の棒の長さは上の 23 万分の 1 で、描けないほど短い）</text>
+<text x="172" y="98" font-size="12" font-weight="700" fill="#047857">1秒に 50 回（本当の棒の長さは上の 21 万分の 1 で、描けないほど短い）</text>
 <text x="360" y="146" font-size="12" fill="#0f172a" text-anchor="middle">DB を盗んだ人が 1 億通りのパスワードを試すと: 速いハッシュは約 9 秒、Argon2id は約 24 日（PC 1台・この PC の速さで）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図8-7: 1秒に計算できる回数。この PC（Windows ARM64、release ビルド、1つのスレッド）で実際に測った数。わざと重い Argon2id は、総当たりを何十万倍も遅くする</div>
 </div>
 
 <ul>
-<li>速いハッシュは1秒に約 1110 万回、Argon2id は 49 回でした。約 23 万倍の差です。</li>
+<li>速いハッシュは1秒に約 1048 万回、Argon2id は 50 回でした。約 21 万倍の差です。</li>
 <li>1回のログインで 1 回計算するだけなら、Argon2id の 1/49 秒（約 20 ミリ秒）は、利用者が待つほどの時間ではありません。ところが、DB を盗んだ人が、よく使われるパスワードを 1 億通り試すとすると、速いハッシュなら約 9 秒、Argon2id なら約 24 日かかります（この PC 1台で、1つのスレッドで計算した場合の見積もりです）。<strong>正しい人には気にならず、総当たりする人にはとても重い</strong>のが、パスワード用のハッシュの役目です。</li>
 <li>Argon2id は、計算に毎回 19 MiB（<code>m=19456</code> KiB）のメモリを使います。メモリを多く使う計算は、たくさんの計算を同時に進める専用の機械（GPU など）でも、速くしにくいように作られています。</li>
 <li><code>DefaultHasher</code> は、<code>HashMap</code> の表を作るためのハッシュで、結果も 64 ビットと短く、パスワードのような秘密を守るためのものではありません。ここでは「速いハッシュ」の例として使っています。SHA-256 のような安全なハッシュでも、速すぎるので、パスワードの保存には向きません。</li>
@@ -1856,18 +1878,18 @@ Argon2id（わざと重いハッシュ）: 1秒に 49 回
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.77s
-     Running tests\u02_stored.rs (target\debug\deps\u02_stored-71fa20487cab143e.exe)
+<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.68s
+     Running tests\u02_stored.rs (target\debug\build\rustnote/29c7697f3942ec52\out\u02_stored-29c7697f3942ec52.exe)
 
 running 2 tests
-test broken_hash_makes_login_fail_safely ... POST /signup -&gt; 303 See Other (411.0144ms)
+test broken_hash_makes_login_fail_safely ... POST /signup -&gt; 303 See Other (415.2392ms)
 [error] サーバーの中でエラーが起きました &lt;- invalid encoding
-POST /login -&gt; 500 Internal Server Error (10.7842ms)
+POST /login -&gt; 500 Internal Server Error (11.9361ms)
 壊れたハッシュでログイン → 500 Internal Server Error
 画面に「時間をおいてもう一度お試しください」: true
 ok
-test same_password_different_hashes ... POST /signup -&gt; 303 See Other (410.558ms)
-POST /signup -&gt; 303 See Other (396.46ms)
+test same_password_different_hashes ... POST /signup -&gt; 303 See Other (423.35ms)
+POST /signup -&gt; 303 See Other (469.5421ms)
 alice@example.com: $argon2id$v=19$m=19456,t=2,p=1$…（97 文字）
     パスワードそのものが入っている: false
 bob@example.com: $argon2id$v=19$m=19456,t=2,p=1$…（97 文字）
@@ -1875,7 +1897,7 @@ bob@example.com: $argon2id$v=19$m=19456,t=2,p=1$…（97 文字）
 alice と bob のハッシュは同じか: false
 ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s
 </code></pre></div></div>
 
 <ul>
@@ -2060,27 +2082,27 @@ error: could not compile `rustnote` (example &quot;e02_old_api&quot;) due to 2 p
 <div class="codehilite"><div class="code-wrap" id="code-42"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u02_q2</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
-     Running tests\u02_q2.rs (target\debug\deps\u02_q2-2cfd71d17b7bceae.exe)
+<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.51s
+     Running tests\u02_q2.rs (target\debug\build\rustnote/e585560b79fccbe1\out\u02_q2-e585560b79fccbe1.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (437.7957ms)
-POST /login -&gt; 401 Unauthorized (994.1015ms)
-POST /login -&gt; 401 Unauthorized (391.4112ms)
-POST /login -&gt; 401 Unauthorized (377.8686ms)
-登録していないメール: 401（994 ms） / 401（391 ms） / 401（378 ms）
-POST /login -&gt; 401 Unauthorized (380.812ms)
-POST /login -&gt; 401 Unauthorized (449.7834ms)
-POST /login -&gt; 401 Unauthorized (730.5059ms)
-パスワードが違う: 401（381 ms） / 401（450 ms） / 401（730 ms）
+POST /signup -&gt; 303 See Other (424.4488ms)
+POST /login -&gt; 401 Unauthorized (778.1464ms)
+POST /login -&gt; 401 Unauthorized (368.9245ms)
+POST /login -&gt; 401 Unauthorized (372.7831ms)
+登録していないメール: 401（778 ms） / 401（369 ms） / 401（372 ms）
+POST /login -&gt; 401 Unauthorized (406.6191ms)
+POST /login -&gt; 401 Unauthorized (376.7359ms)
+POST /login -&gt; 401 Unauthorized (369.3748ms)
+パスワードが違う: 401（406 ms） / 401（376 ms） / 401（369 ms）
 test failed_logins_take_similar_time ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s
 </code></pre></div></div>
 
 <ul>
-<li>「登録していないメール」の2回目・3回目と、「パスワードが違う」の3回は、どれも約 380〜450 ミリ秒（debug ビルド）で、同じくらいです（「パスワードが違う」の3回目の 730 ミリ秒は、続けて計算していると PC の都合で遅くなる回があるもので、UNIT 01 の問1の 10 回でも後半が遅くなりました）。ダミーのハッシュのおかげで、時間から「登録されているかどうか」は分かりません。</li>
-<li>ところが、<strong>「登録していないメール」の1回目だけ、994 ミリ秒</strong>と、2倍以上かかりました。<code>DUMMY_HASH</code> は <code>LazyLock</code>（最初に使われたときに一度だけ作る）なので、最初の1回は「ダミーのハッシュを作る計算」と「照合の計算」の2回分の時間がかかるのです。サーバーを起動してから最初の1回だけですが、「登録していないメールの1回目は遅い」という差が残ります。</li>
+<li>「登録していないメール」の2回目・3回目と、「パスワードが違う」の3回は、どれも約 370〜410 ミリ秒（debug ビルド）で、同じくらいです（続けて計算していると、PC の都合で1回だけ遅くなることもあります）。ダミーのハッシュのおかげで、時間から「登録されているかどうか」は分かりません。</li>
+<li>ところが、<strong>「登録していないメール」の1回目だけ、778 ミリ秒</strong>と、約2倍かかりました。<code>DUMMY_HASH</code> は <code>LazyLock</code>（最初に使われたときに一度だけ作る）なので、最初の1回は「ダミーのハッシュを作る計算」と「照合の計算」の2回分の時間がかかるのです。サーバーを起動してから最初の1回だけですが、「登録していないメールの1回目は遅い」という差が残ります。</li>
 <li>これは、RustNote に残っている改善点です。起動するときに、先に一度 <code>DUMMY_HASH</code> を作っておけば（<code>LazyLock::force(&amp;DUMMY_HASH)</code> を呼ぶなど）、この差は無くなります（RustNote のコードは変えていません）。<strong>守りの仕組みも、測って確かめる</strong>と、こうした抜けが見つかります。</li>
 </ul>
 <p><strong>問3の解答:</strong></p>
@@ -2120,18 +2142,18 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-45"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u02_q3</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
-     Running tests\u02_q3.rs (target\debug\deps\u02_q3-6907ab08fcaab11f.exe)
+<div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.14s
+     Running tests\u02_q3.rs (target\debug\build\rustnote/8f953b12e37b87fd\out\u02_q3-8f953b12e37b87fd.exe)
 
 running 1 test
-POST /signup -&gt; 400 Bad Request (2.7655ms)
+POST /signup -&gt; 400 Bad Request (2.1264ms)
 登録の結果: 400 Bad Request
 エラーの文: true
 メールアドレスは入力欄に残る: true
 パスワードが画面のどこかにある: false
 test password_is_not_echoed_back ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 </code></pre></div></div>
 
 <ul>
@@ -2404,42 +2426,42 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（<code>POST /signup -&gt; …</code> のような行は、RustNote のアクセスログです）</p>
-<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
-     Running tests\u03_signup.rs (target\debug\deps\u03_signup-6525422e8736d1b3.exe)
+<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.81s
+     Running tests\u03_signup.rs (target\debug\build\rustnote/d531b09b9db33ecf\out\u03_signup-d531b09b9db33ecf.exe)
 
 running 1 test
-test signup_cases ... POST /signup -&gt; 303 See Other (427.2562ms)
+test signup_cases ... POST /signup -&gt; 303 See Other (428.9126ms)
 1. email=&quot;alice@example.com&quot; → 303 See Other
-POST /signup -&gt; 409 Conflict (405.0977ms)
+POST /signup -&gt; 409 Conflict (448.8642ms)
 2. email=&quot;  Alice@Example.COM  &quot; → 409 Conflict
    エラー: [&quot;そのメールアドレスは既に登録されています&quot;]
    メールの入力欄: &quot;  Alice@Example.COM  &quot;
-POST /signup -&gt; 400 Bad Request (274µs)
+POST /signup -&gt; 400 Bad Request (253.1µs)
 3. email=&quot;alice&quot; → 400 Bad Request
    エラー: [&quot;メールアドレスに @ がありません&quot;]
    メールの入力欄: &quot;alice&quot;
-POST /signup -&gt; 400 Bad Request (80.3µs)
+POST /signup -&gt; 400 Bad Request (154.7µs)
 4. email=&quot;alice@example&quot; → 400 Bad Request
    エラー: [&quot;メールアドレスの形式が正しくありません&quot;]
    メールの入力欄: &quot;alice@example&quot;
-POST /signup -&gt; 400 Bad Request (70µs)
+POST /signup -&gt; 400 Bad Request (99.4µs)
 5. email=&quot;bob@example.com&quot; → 400 Bad Request
    エラー: [&quot;パスワードは8文字以上にしてください&quot;]
    メールの入力欄: &quot;bob@example.com&quot;
-POST /signup -&gt; 400 Bad Request (66.8µs)
+POST /signup -&gt; 400 Bad Request (73µs)
 6. email=&quot;bob@example.com&quot; → 400 Bad Request
    エラー: [&quot;確認用のパスワードが一致しません&quot;]
    メールの入力欄: &quot;bob@example.com&quot;
-POST /signup -&gt; 400 Bad Request (727µs)
+POST /signup -&gt; 400 Bad Request (66.1µs)
 7. email=&quot;bob&quot; → 400 Bad Request
    エラー: [&quot;メールアドレスに @ がありません&quot;, &quot;パスワードは8文字以上にしてください&quot;, &quot;確認用のパスワードが一致しません&quot;]
    メールの入力欄: &quot;bob&quot;
-POST /signup -&gt; 303 See Other (531.5354ms)
+POST /signup -&gt; 303 See Other (384.2717ms)
 8. email=&quot;Bob@Example.com&quot; → 303 See Other
 users 表の email: [&quot;alice@example.com&quot;, &quot;bob@example.com&quot;]
 ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
 </code></pre></div></div>
 
 <h4 id="1_6">▼ コードを1つずつ分解して解説</h4>
@@ -2452,7 +2474,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h5 id="2_3">解説2: 問題は全部まとめて、すぐに返す</h5>
 <ul>
 <li>7の <code>bob</code>・<code>short</code>・<code>other</code> では、「@ がありません」「8文字以上にしてください」「確認用のパスワードが一致しません」の3つが、一度に出ました。1つ直すたびに、また別の問題を言われる、ということがありません（第10巻 UNIT 02 と同じ考えです）。</li>
-<li>アクセスログを見ると、400 の返事は 0.1 ミリ秒以下〜1 ミリ秒でした。1と8の 303 と、2の 409 は、約 0.4 秒です。<strong>入力が全部そろってから</strong>、重いパスワードのハッシュ（UNIT 02）を計算しているからです。409 も、ハッシュを計算したあとの <code>INSERT</code> で分かるので、同じくらいかかります。</li>
+<li>アクセスログを見ると、400 の返事は 0.07〜0.25 ミリ秒でした。1と8の 303 と、2の 409 は、約 0.4 秒です。<strong>入力が全部そろってから</strong>、重いパスワードのハッシュ（UNIT 02）を計算しているからです。409 も、ハッシュを計算したあとの <code>INSERT</code> で分かるので、同じくらいかかります。</li>
 </ul>
 <h3 id="_30">もう一歩: 実務に近い形</h3>
 <h4 id="3-2-2">例3-2: 同じメールの登録を、同時に2つ送る</h4>
@@ -2503,14 +2525,14 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-53"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u03_race</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1つ目: 409 Conflict
-2つ目: 303 See Other
+<div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1つ目: 303 See Other
+2つ目: 409 Conflict
 users 表の email: [&quot;alice@example.com&quot;]
 </code></pre></div></div>
 
 <ul>
 <li>片方が <code>303</code>、もう片方が <code>409</code> で、<code>users</code> 表の行は1つでした。2つの登録は、どちらも「パスワードのハッシュ（約 0.4 秒）」を計算してから <code>INSERT</code> します。先に <code>INSERT</code> したほうが成功し、あとのほうは <code>UNIQUE</code> に止められました。</li>
-<li>どちらが先になるかは、その時しだいです（この実行では、2つ目が先でした）。大事なのは、<strong>どちらが先でも、行が1つになる</strong>ことです。</li>
+<li>どちらが先になるかは、その時しだいです（この実行では 1つ目が先でしたが、前に動かしたときは 2つ目が先でした）。大事なのは、<strong>どちらが先でも、行が1つになる</strong>ことです。</li>
 </ul>
 <h3 id="_31">よくあるエラーと読み方</h3>
 <h4 id="1-unique">エラー1（エラーが出ない間違い）: UNIQUE を外して、先に探してから入れた</h4>
@@ -3054,8 +3076,8 @@ note: method defined here
 <div class="codehilite"><div class="code-wrap" id="code-68"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u04_timing</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-69"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>登録していないメール: 401（413 ms） / 401（378 ms） / 401（395 ms） / 401（394 ms）
-パスワードが違う:     401（389 ms） / 401（371 ms） / 401（393 ms） / 401（397 ms）
+<div class="codehilite"><div class="code-wrap" id="code-69"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>登録していないメール: 401（468 ms） / 401（366 ms） / 401（367 ms） / 401（375 ms）
+パスワードが違う:     401（386 ms） / 401（399 ms） / 401（377 ms） / 401（368 ms）
 </code></pre></div></div>
 
 <ul>
@@ -3136,8 +3158,8 @@ note: method defined here
 <div class="codehilite"><div class="code-wrap" id="code-71"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u04_renew</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1. 登録したときのトークン A: KB4ur-…（sessions: 1 行）
-2. ログインしたあとのトークン B: wke0MP…（sessions: 1 行）
+<div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1. 登録したときのトークン A: dbmivp…（sessions: 1 行）
+2. ログインしたあとのトークン B: 99Z228…（sessions: 1 行）
    A と B は同じ: false
 3. トークン A で GET /notes → 303 See Other → /login
 3. トークン B で GET /notes → 200 OK
@@ -3716,11 +3738,11 @@ help: consider `await`ing on the `Future`
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-86"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1. 登録した（ログインもした）
-   token_hash=17997F7B…（32 バイト） user_id=1 expires_at=1795965914（作ってから 2592000 秒）
+   token_hash=AD6DF6A9…（32 バイト） user_id=1 expires_at=1800240520（作ってから 2591999 秒）
 2. 1秒後に GET /notes → 200 OK（Set-Cookie: （なし））
-   token_hash=17997F7B…（32 バイト） user_id=1 expires_at=1795965914（作ってから 2592000 秒）
+   token_hash=AD6DF6A9…（32 バイト） user_id=1 expires_at=1800240520（作ってから 2591999 秒）
 3. POST /logout → 303 See Other
-   Set-Cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 15:25:15 GMT
+   Set-Cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Fri, 19 Dec 2025 02:48:42 GMT
    sessions の行: 0
 4. 前のクッキーのまま GET /notes → 303 See Other
 </code></pre></div></div>
@@ -3945,7 +3967,19 @@ error: could not compile `rustnote` (lib) due to 1 previous error
 </ul>
 <h3 id="rustnote_5">RustNote ではここで使う</h3>
 <ul>
-<li>セッションの設定は、<code>src/routes.rs</code> の <code>.sessions(SessionConfig::default())</code> です。<code>SessionConfig::default()</code> の期限は 30 日（Topcoat の <code>DEFAULT_LIFETIME</code>）で、<code>SessionConfig::builder().lifetime(…)</code> で変えられます。</li>
+<li>セッションの設定は、<code>src/routes.rs</code> に何も書いていません。期限は、決まりの 30 日（Topcoat の <code>SessionLifetime::DEFAULT</code>）です。変えるときは、ルーターに <code>.with(SessionLifetime(Duration::from_hours(24 * 14)))</code>（14 日）のように足します。</li>
+</ul>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>SessionLifetime(期間)</code></strong>（Topcoat）: セッションの期限を決める値。<code>.with(…)</code> でルーターに足すと、その期限になります。足さないときは <code>SessionLifetime::DEFAULT</code>（30 日）です。</li>
+<li><strong><code>Duration::from_hours(時間)</code></strong>（Rust の標準ライブラリ）: 決めた時間の長さ（<code>Duration</code>）を作ります。<code>24 * 14</code> 時間で 14 日です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+<ul>
 <li>記録の表は <code>migrations/0003_sessions.sql</code> で、<code>token_hash BLOB PRIMARY KEY</code>・<code>user_id</code>（<code>ON DELETE CASCADE</code>）・<code>expires_at INTEGER</code>（1970 年からの秒）と、<code>user_id</code> と <code>expires_at</code> の索引があります。</li>
 <li>照合は <code>src/auth.rs</code> の <code>load_current_user</code> で、<code>#[memoize(as_ref)]</code> により、1つのリクエストの中では DB に1回しか問い合わせません（第6巻 UNIT 07）。</li>
 <li>RustNote が使っていない Topcoat の関数に、<code>session::refresh</code>（同じトークンのまま期限を延ばす）と <code>session::rotate</code>（トークンを取り替え、前のハッシュを返す）があります。</li>
@@ -4034,7 +4068,7 @@ error: could not compile `rustnote` (lib) due to 1 previous error
 <li>Topcoat の OriginPolicy が、どのリクエストを通し、どれを 403 で止めるかを、<code>Origin</code> と <code>Sec-Fetch-Site</code> の組み合わせの表で確かめ、その判断の順番を説明できる</li>
 <li>本物のブラウザ（Chrome）で、<code>HttpOnly</code>（JavaScript から読めない）と <code>SameSite=Lax</code>（ほかのサイトからの送信にクッキーを付けない）が、実際にどう働くかを確かめられる</li>
 <li>CSRF の守りが、ブラウザの <code>SameSite</code> とサーバーの OriginPolicy の<strong>2つの層</strong>になっている理由と、片方を外したときに何が通るかを言える</li>
-<li>ほかのサービスからの POST を受け付けるときの <code>trust_origins</code> の書き方と、<code>cookie!</code> の書き間違いのエラーを読める</li>
+<li>ほかのサービスからの POST を受け付けるときの <code>trust_origins</code> の書き方と、<code>SameSite</code> の書き間違いのエラーを読める</li>
 </ul>
 <h3 id="_54">たとえ話でつかむ</h3>
 <p><img src="../images/R08-06_analogy.webp" alt="たとえ話の絵（クッキー・CSRF・Origin・SameSite）: 会社の、社内の書類の受付を考えます。" style="width: 100%;"></p>
@@ -4071,7 +4105,7 @@ error: could not compile `rustnote` (lib) due to 1 previous error
 </tr>
 <tr>
 <td>取引先の銀行だけ例外</td>
-<td><code>OriginPolicy::new().trust_origins([...])</code></td>
+<td><code>.with(OriginPolicy::trust_origins([...]))</code></td>
 </tr>
 </tbody>
 </table>
@@ -4159,7 +4193,7 @@ error: could not compile `rustnote` (lib) due to 1 previous error
 
 <h3 id="_56">まず動かす最小コード</h3>
 <h4 id="6-1-originpolicy">例6-1: OriginPolicy の判断を、表にして確かめる</h4>
-<p>RustNote は、OriginPolicy の設定を何も書いていません。<code>build_router</code> の <code>module_router!()…build()</code> が、Topcoat の決まりの <code>OriginPolicy::new()</code>（信じる送り元なし・外す道なし）を使います。</p>
+<p>RustNote は、OriginPolicy の設定を何も書いていません。<code>build_router</code> で何も足していないので、ルーターは、Topcoat の決まりの OriginPolicy（信じる送り元なし）で、どのリクエストも確かめます。</p>
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> alice を登録してから、ノートを作る <code>/notes</code> に、10 通りのリクエストを送ります。どれも alice のクッキーと <code>Host: 127.0.0.1:3000</code> を付け、<code>Origin</code> と <code>Sec-Fetch-Site</code> の付け方だけを変えます（9つは POST、最後の1つは GET）。返事の状態コードと、ノートが増えたかを表示します。</p>
 </blockquote>
@@ -4381,7 +4415,18 @@ GET /notes -&gt; 200 OK (6.5559ms)
 </ul>
 <h3 id="_58">よくあるエラーと読み方</h3>
 <h4 id="1-samesitelax-originpolicy">エラー1（エラーが出ない間違い）: SameSite=Lax があるからと、OriginPolicy を外した</h4>
-<p><code>build_router</code> に <code>.origin_policy(OriginPolicy::dangerous_disable())</code> を足して、Origin の確かめを外した場合です（練習用のコピーの <code>src/routes.rs</code> を書き換え、確かめたら元に戻します）。例6-1のテストを動かします。</p>
+<p><code>build_router</code> の <code>.with(state)</code> の次の行に <code>.with(OriginPolicy::dangerous_disable())</code> を足して（ファイルの上に <code>use topcoat::router::OriginPolicy;</code> も足します）、Origin の確かめを外した場合です（練習用のコピーの <code>src/routes.rs</code> を書き換え、確かめたら元に戻します）。例6-1のテストを動かします。</p>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>OriginPolicy::dangerous_disable()</code></strong>（Topcoat）: Origin の確かめを外す設定を作ります。<code>.with(…)</code> でルーターに足すと、アプリ全体で外れます。名前のとおり危ないので、ふつうは使いません。</li>
+<li><strong><code>OriginPolicy::trust_origins([…])</code></strong>（Topcoat）: Origin の確かめはしたまま、<code>[…]</code> に書いた送り元からの「変える」リクエストだけは通す設定を作ります。これも <code>.with(…)</code> でルーターに足します。Topcoat 0.11 までは <code>OriginPolicy::new().trust_origins(…)</code> を <code>.origin_policy(…)</code> で足す書き方でしたが、0.12 で変わりました。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
 <div class="codehilite"><div class="code-wrap" id="code-106"><button type="button" class="copy-btn">コピー</button><pre><span></span><code> 1. POST ヘッダーが何も無い（curl など） → 303 See Other（ノート +1）
  2. POST Origin が同じ → 303 See Other（ノート +1）
  3. POST Origin がほかのサイト → 303 See Other（ノート +1）
@@ -4400,7 +4445,7 @@ GET /notes -&gt; 200 OK (6.5559ms)
 <li><strong>学べること:</strong> <code>dangerous_disable</code>（危ない、外す）という名前のとおり、外すのは、アプリが自分で別の守り（CSRF トークンなど）を持っているときだけです。</li>
 </ul>
 <h4 id="2_9">エラー2（エラーが出ない間違い）: 信じる送り元の最後に / を付けた</h4>
-<p>決済のサービス（<code>https://pay.example</code>）のページから、支払いが終わったあとに RustNote へ POST で戻ってくる、という作りにしたい場合です。<code>trust_origins(["https://pay.example/"])</code> と、最後に <code>/</code> を付けて書きました。決済のサービスからの POST を確かめるテスト（<code>tests/u06_trust.rs</code>）を動かします。</p>
+<p>決済のサービス（<code>https://pay.example</code>）のページから、支払いが終わったあとに RustNote へ POST で戻ってくる、という作りにしたい場合です。<code>build_router</code> に <code>.with(OriginPolicy::trust_origins(["https://pay.example/"]))</code> と、最後に <code>/</code> を付けて書きました。決済のサービスからの POST を確かめるテスト（<code>tests/u06_trust.rs</code>）を動かします。</p>
 <div class="codehilite"><div class="code-wrap" id="code-107"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第8巻 UNIT 06: 決済サービス（https://pay.example）のページから、RustNote へ POST で戻ってくる場合。</span>
 <span class="sd">//! ブラウザは Origin と Sec-Fetch-Site を付けて送る。</span>
 <span class="sd">//! 実行: cargo test --test u06_trust -- --nocapture</span>
@@ -4446,7 +4491,7 @@ Origin: https://evil.example → 403 Forbidden
 Origin: https://evil.example → 403 Forbidden
 </code></pre></div></div>
 
-<p><code>/</code> を付けずに <code>trust_origins(["https://pay.example"])</code> と書いた版です。</p>
+<p><code>/</code> を付けずに <code>.with(OriginPolicy::trust_origins(["https://pay.example"]))</code> と書いた版です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-110"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Origin: https://pay.example → 303 See Other
 Origin: https://evil.example → 403 Forbidden
 </code></pre></div></div>
@@ -4456,25 +4501,28 @@ Origin: https://evil.example → 403 Forbidden
 <li><strong>学べること:</strong> <code>Origin</code> は「方式・名前・（決まりと違えば）ポート番号」だけの文字列で、最後に <code>/</code> も、道（<code>/pay</code> など）も付きません。設定したのに効かないときは、本物の <code>Origin</code> を確かめてから書きます。</li>
 <li>信じる送り元を足すと、そこからは、ログイン中の利用者のクッキー付きの POST が通るようになります。決済のサービスのように、本当に信じてよい所だけにします。</li>
 </ul>
-<h4 id="3-samesite-e0425">エラー3: SameSite の値を書き間違えた（E0425）</h4>
-<p>お知らせのクッキー（<code>src/flash.rs</code> の <code>set</code>）の <code>SameSite = Lax;</code> を、<code>SameSite = Loose;</code> と書いた場合です。</p>
+<h4 id="3-samesite-e0599">エラー3: SameSite の値を書き間違えた（E0599）</h4>
+<p>お知らせのクッキー（<code>src/flash.rs</code> の <code>set</code>）の <code>.same_site(SameSite::Lax)</code> を、<code>.same_site(SameSite::Loose)</code> と書いた場合です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-111"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-error[E0425]: cannot find value `Loose` in this scope
-  --&gt; src\flash.rs:92:20
+error[E0599]: no variant, associated function, or constant named `Loose` found for enum `SameSite` in the current scope
+  --&gt; src\flash.rs:92:34
    |
-92 |         SameSite = Loose;
-   |                    ^^^^^ not found in this scope
+92 |             .same_site(SameSite::Loose)
+   |                                  ^^^^^ variant, associated function, or constant not found in `SameSite`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rustnote` (lib) due to 1 previous error
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> 「<code>Loose</code> という値が見つかりません」というエラーです。<code>cookie!</code> マクロの <code>SameSite</code> には、<code>Strict</code>・<code>Lax</code>・<code>None</code> のどれかを書きます。マクロが、書いた名前をそのまま値として探すので、決まりに無い名前は、コンパイルで止まります。</li>
+<li><strong>何が起きたか:</strong> 「<code>SameSite</code> という enum（第2巻）に、<code>Loose</code> という種類はありません」というエラーです。<code>SameSite</code> には、<code>Strict</code>・<code>Lax</code>・<code>None</code> の3つの種類だけがあります。決まりに無い名前は、コンパイルで止まります。E0599 は、第2巻のメソッド名のつづり間違いと同じ番号で、「その名前は、その型に無い」という意味です。</li>
 <li><code>Strict</code> にすると、ほかのサイトのリンクから開いたときにも、クッキーを付けません（例6-2の4が、ログインしていない画面になります）。<code>None</code> にすると、ほかのサイトからの POST にもクッキーを付けるので、OriginPolicy だけが頼りになります（<code>None</code> のときは <code>Secure</code> も必要です）。</li>
 </ul>
 <h3 id="rustnote_6">RustNote ではここで使う</h3>
 <ul>
-<li>OriginPolicy は、RustNote のコードには1行も書かれていません。Topcoat のルーターが、いちばん外側の層として、決まりの <code>OriginPolicy::new()</code> を必ず付けるからです。外すには、<code>dangerous_disable</code> と、わざわざ書く必要があります。</li>
+<li>OriginPolicy は、RustNote のコードには1行も書かれていません。Topcoat のルーターは、設定が無ければ決まりの OriginPolicy（信じる送り元なし）で、どの層やページよりも先に、必ず確かめるからです。外すには、<code>dangerous_disable</code> と、わざわざ書く必要があります。</li>
 <li>セッションのクッキー（<code>__Host-session</code>）の属性は、Topcoat が決めています（<code>HttpOnly; SameSite=Lax; Secure; Path=/</code>）。<code>__Host-</code> という名前の始まりは、「<code>Secure</code> で、<code>Path=/</code> で、<code>Domain</code> を付けない」ときだけブラウザが受け付ける、という決まりで、同じサイトのほかの名前（<code>evil.example.com</code>）からは、このクッキーを書き換えられません。</li>
-<li>お知らせのクッキー（<code>flash</code>）は、RustNote が <code>cookie!</code> で作っていて、<code>Path=/</code>・<code>HttpOnly</code>・<code>SameSite=Lax</code>・<code>Max-Age=5 分</code> です（第10巻 UNIT 09）。中身は決まったコードだけなので、<code>Secure</code> は付けていません。</li>
+<li>お知らせのクッキー（<code>flash</code>）は、RustNote が <code>Cookie::build</code> で作っていて、<code>Path=/</code>・<code>HttpOnly</code>・<code>SameSite=Lax</code>・<code>Max-Age=5 分</code> です（第10巻 UNIT 09）。中身は決まったコードだけなので、<code>Secure</code> は付けていません。</li>
 <li>状態を変える操作は、全部 POST です（作成・保存・完了・削除・ログイン・ログアウト・登録）。GET で変える画面はありません。</li>
 </ul>
 <h3 id="_59">練習問題</h3>
@@ -5654,7 +5702,7 @@ user4 → 429（Too many requests. Please try again later.）
 </div>
 
 <h3 id="_83">まず動かす最小コード</h3>
-<p>この単元の例は、RustNote のコピーとは別の、小さな練習用のクレート（<code>mfa_lab</code>）で動かします。外の認証サービスのアカウントは使いません。使ったクレートと版です。</p>
+<p>この単元の例は、RustNote のコピーとは別の、小さな練習用のクレート（<code>mfa_lab</code>）で動かします。外の認証サービスのアカウントは使いません。<code>cargo new mfa_lab</code> で作り、<code>Cargo.toml</code> を次のようにします（使ったクレートと版です）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-136"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[package]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;mfa_lab&quot;</span>
 <span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
@@ -5663,9 +5711,9 @@ user4 → 429（Too many requests. Please try again later.）
 <span class="k">[dependencies]</span>
 <span class="n">base64</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.23.1&quot;</span>
 <span class="n">hmac</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.13.0&quot;</span>
-<span class="n">rand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.10.3&quot;</span>
+<span class="n">rand</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.10.5&quot;</span>
 <span class="n">sha1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.11.0&quot;</span>
-<span class="n">sha2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.11.1&quot;</span>
+<span class="n">sha2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.11.3&quot;</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5686,7 +5734,7 @@ user4 → 429（Too many requests. Please try again later.）
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>code_challenge</code> を「<code>code_verifier</code> の SHA-256 を、URL に入れられる base64 にしたもの」（S256 の方法）として作る関数を書き、RFC 7636（PKCE の決まり）の付録 B の例と同じ値になるかを確かめます。次に、ログインのたびに作る <code>code_verifier</code>・<code>state</code>・<code>nonce</code>（どれも、でたらめな 32 バイト）を作り、認証サービスへ移る URL を組み立てて、項目ごとに表示します（URL は送りません）。</p>
 </blockquote>
-<p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>examples</code> フォルダに、<code>pkce.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo run -q --example pkce</code> を実行します。</p>
+<p><strong>▶ 書く所と動かし方:</strong> 練習用のクレート <code>mfa_lab</code> の <code>examples</code> フォルダに、<code>pkce.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>mfa_lab</code> のフォルダで <code>cargo run -q --example pkce</code> を実行します。</p>
 <div class="codehilite"><div class="code-wrap" id="code-137"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第8巻 UNIT 09: OIDC の Authorization Code フローで使う PKCE・state・nonce を作る。</span>
 <span class="sd">//! 1. RFC 7636 の付録 B の例で、code_challenge の作り方が正しいかを確かめる</span>
 <span class="sd">//! 2. 新しい code_verifier・state・nonce を作り、認証サービスへ移る URL を組み立てる（送りはしない）</span>
@@ -5768,16 +5816,16 @@ user4 → 429（Too many requests. Please try again later.）
 <div class="codehilite"><div class="code-wrap" id="code-139"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo run -q --example pkce
 RFC 7636 の例: E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
 RFC の値と同じ: true
-code_verifier（43 文字）: VVf6-B34…
-code_challenge: KHgXPO4I…
+code_verifier（43 文字）: T77Kl-TE…
+code_challenge: DwCBAXsk…
 移る URL の長さ: 345 文字
   response_type = code
   client_id = rustnote
   redirect_uri = https%3A…
   scope = openid%20email
-  state = 9nozLdW3…
-  nonce = oaTAYD-o…
-  code_challenge = KHgXPO4I…
+  state = kksB_9ll…
+  nonce = q9QkitaR…
+  code_challenge = DwCBAXsk…
   code_challenge_method = S256
 </code></pre></div></div>
 
@@ -5800,7 +5848,7 @@ code_challenge: KHgXPO4I…
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> TOTP の計算（時刻を 30 秒ごとに数え、その数を HMAC-SHA1 にかけ、決まった場所から 4 バイトを取り出して、けた数で割った余りにする）を書き、RFC 6238 の付録 B の6つの例（8 けた）と同じになるかを確かめます。次に、6 けたで、今の数字・同じ数字の2回目・30 秒前の数字・90 秒前の数字を確かめ、最後に、時計が 40 秒遅れたスマートフォンの数字を、今の 30 秒だけで比べる場合と、前後 1 つ分まで比べる場合で確かめます。</p>
 </blockquote>
-<p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>examples</code> フォルダに、<code>totp.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo run -q --example totp</code> を実行します。</p>
+<p><strong>▶ 書く所と動かし方:</strong> 練習用のクレート <code>mfa_lab</code> の <code>examples</code> フォルダに、<code>totp.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>mfa_lab</code> のフォルダで <code>cargo run -q --example totp</code> を実行します。</p>
 <div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第8巻 UNIT 09: 二段階認証の TOTP（30 秒ごとに変わる数字）を、自分で計算する。</span>
 <span class="sd">//! 1. RFC 6238 の付録 B の例（SHA-1・8 けた）で、計算が正しいかを確かめる</span>
 <span class="sd">//! 2. 6 けたの数字で、時刻のずれ（前後 1 つ分）と、同じ数字の使い回しを確かめる</span>
@@ -5953,7 +6001,7 @@ code_challenge: KHgXPO4I…
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> パスワードの再設定のトークン（でたらめな 32 バイト）を作り、その SHA-256・メールアドレス・期限（1 時間後）・使ったかどうかを記録します。1文字違うトークン・正しいトークン（1 分後）・同じトークンの2回目・2 時間後の新しいトークン、の4つを確かめます。</p>
 </blockquote>
-<p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>examples</code> フォルダに、<code>reset.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo run -q --example reset</code> を実行します。</p>
+<p><strong>▶ 書く所と動かし方:</strong> 練習用のクレート <code>mfa_lab</code> の <code>examples</code> フォルダに、<code>reset.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>mfa_lab</code> のフォルダで <code>cargo run -q --example reset</code> を実行します。</p>
 <div class="codehilite"><div class="code-wrap" id="code-143"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第8巻 UNIT 09: パスワードの再設定（アカウントの回復）のための、使い捨てのトークンの作り方を試す。</span>
 <span class="sd">//! - メールで送るトークンは、でたらめな 32 バイト</span>
 <span class="sd">//! - 保存するのは、トークンの SHA-256 と、期限（1 時間）と、使ったかどうか</span>
@@ -6060,7 +6108,7 @@ code_challenge: KHgXPO4I…
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-145"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo run -q --example reset
-メールで送るトークン（43 文字）: MfqGlpUU…
+メールで送るトークン（43 文字）: qGQcMSj2…
 保存した記録: 1 件（トークンそのものは保存していない）
 1文字違うトークン → Err(&quot;違うトークン&quot;)
 正しいトークン（1 分後）→ Ok(&quot;alice@example.com&quot;)
@@ -6511,32 +6559,32 @@ error: could not compile `mfa_lab` (example &quot;e09_old_base64&quot;) due to 2
 <div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u10_guards</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
-     Running tests\u10_guards.rs (target\debug\deps\u10_guards-ceff6f46bfcca925.exe)
+<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.55s
+     Running tests\u10_guards.rs (target\debug\build\rustnote/d5a6581af46f84c9\out\u10_guards-d5a6581af46f84c9.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (482.2363ms)
-POST /signup -&gt; 303 See Other (474.2321ms)
-POST /notes -&gt; 303 See Other (36.4292ms)
-GET /notes/1 -&gt; 303 See Other (236.1µs)
-GET /notes/1 -&gt; 404 Not Found (6.3756ms)
-GET /notes/1/edit -&gt; 404 Not Found (4.3368ms)
-POST /notes/1/toggle -&gt; 404 Not Found (6.2ms)
-POST /notes/1/delete -&gt; 404 Not Found (3.4258ms)
+POST /signup -&gt; 303 See Other (534.7903ms)
+POST /signup -&gt; 303 See Other (540.7822ms)
+POST /notes -&gt; 303 See Other (9.0019ms)
+GET /notes/1 -&gt; 303 See Other (224.2µs)
+GET /notes/1 -&gt; 404 Not Found (3.1436ms)
+GET /notes/1/edit -&gt; 404 Not Found (2.8202ms)
+POST /notes/1/toggle -&gt; 404 Not Found (2.3674ms)
+POST /notes/1/delete -&gt; 404 Not Found (2.5582ms)
 ✓ 認可: ログインしていなければ 303、他人のノートはどの入口でも 404
-POST /login -&gt; 401 Unauthorized (393.9211ms)
-POST /login -&gt; 401 Unauthorized (789.0738ms)
+POST /login -&gt; 401 Unauthorized (475.3263ms)
+POST /login -&gt; 401 Unauthorized (925.2457ms)
 ✓ ログイン: 登録の無いメールも、違うパスワードも、同じ画面
-POST /login -&gt; 303 See Other (438.2771ms)
-GET /notes -&gt; 303 See Other (2.1151ms)
+POST /login -&gt; 303 See Other (511.5686ms)
+GET /notes -&gt; 303 See Other (5.6533ms)
 ✓ セッション: ログインのたびに新しいトークン、前のトークンは使えない
-POST /logout -&gt; 303 See Other (13.0876ms)
-GET /notes -&gt; 303 See Other (2.0733ms)
+POST /logout -&gt; 303 See Other (4.7561ms)
+GET /notes -&gt; 303 See Other (1.5137ms)
 ✓ ログアウト: 写し取ったクッキーも使えない
 ✓ CSRF: ほかのサイトからの POST は 403
 test guards ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.06s
 </code></pre></div></div>
 
 <ul>
@@ -6712,16 +6760,16 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>=== ここから ===
 --- 1. 攻撃する人が、alice のパスワードを 2 回まちがえる
-POST /login -&gt; 401 Unauthorized (388.3152ms)
-POST /login -&gt; 401 Unauthorized (400.7529ms)
+POST /login -&gt; 401 Unauthorized (433.2356ms)
+POST /login -&gt; 401 Unauthorized (362.4757ms)
 --- 2. alice が、メールの欄にパスワードを打ってしまう
-POST /login -&gt; 401 Unauthorized (817.2831ms)
+POST /login -&gt; 401 Unauthorized (742.7128ms)
 --- 3. alice がログインする
-POST /login -&gt; 303 See Other (438.5186ms)
+POST /login -&gt; 303 See Other (405.7009ms)
 --- 4. ほかのサイトのページが、alice のブラウザに POST /notes を送らせる
     （返事は 403 Forbidden）
 --- 5. alice がログアウトする
-POST /logout -&gt; 303 See Other (32.9143ms)
+POST /logout -&gt; 303 See Other (5.8795ms)
 === ここまで ===
 </code></pre></div></div>
 
@@ -6729,7 +6777,7 @@ POST /logout -&gt; 303 See Other (32.9143ms)
 <li><strong>分かること:</strong> 何のリクエストが、どう返ったか（<code>POST /login -&gt; 401</code>）と、かかった時間です。</li>
 <li><strong>分からないこと:</strong> ①と②の <code>401</code> が、<strong>誰の</strong>アカウントへの失敗なのか、<strong>どこから</strong>来たのかが、ありません。①は攻撃、②は alice の打ちまちがいですが、記録からは見分けられません。</li>
 <li><strong>残らないこと:</strong> ④の <code>403</code> は、どこにもありません。攻撃は止まっていますが、「止めた」という記録もありません。</li>
-<li>②だけ約 0.8 秒なのは、例10-1の解説2と同じく、<code>DUMMY_HASH</code> の最初の1回だからです（メールの形ではないので、登録の無いメールと同じく、ダミーで照合します）。</li>
+<li>②だけ約 0.7 秒なのは、例10-1の解説2と同じく、<code>DUMMY_HASH</code> の最初の1回だからです（メールの形ではないので、登録の無いメールと同じく、ダミーで照合します）。</li>
 </ul>
 <h4 id="10-3">例10-3: ログインとログアウトの、監査の記録を足す</h4>
 <blockquote>
@@ -6840,28 +6888,28 @@ POST /logout -&gt; 303 See Other (32.9143ms)
 
 <div class="codehilite"><div class="code-wrap" id="code-162"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>=== ここから ===
 --- 1. 攻撃する人が、alice のパスワードを 2 回まちがえる
-[audit] at=1793377607 ip=203.0.113.7 login_failed email=a…@example.com
-POST /login -&gt; 401 Unauthorized (455.926ms)
-[audit] at=1793377608 ip=203.0.113.7 login_failed email=a…@example.com
-POST /login -&gt; 401 Unauthorized (464.4212ms)
+[audit] at=1797649603 ip=203.0.113.7 login_failed email=a…@example.com
+POST /login -&gt; 401 Unauthorized (402.6983ms)
+[audit] at=1797649604 ip=203.0.113.7 login_failed email=a…@example.com
+POST /login -&gt; 401 Unauthorized (373.7259ms)
 --- 2. alice が、メールの欄にパスワードを打ってしまう
-[audit] at=1793377609 ip=198.51.100.20 login_failed email=（メールアドレスの形ではない）
-POST /login -&gt; 401 Unauthorized (798.9436ms)
+[audit] at=1797649604 ip=198.51.100.20 login_failed email=（メールアドレスの形ではない）
+POST /login -&gt; 401 Unauthorized (753.9776ms)
 --- 3. alice がログインする
-[audit] at=1793377609 ip=198.51.100.20 login_succeeded user=1
-POST /login -&gt; 303 See Other (409.3558ms)
+[audit] at=1797649605 ip=198.51.100.20 login_succeeded user=1
+POST /login -&gt; 303 See Other (408.6403ms)
 --- 4. ほかのサイトのページが、alice のブラウザに POST /notes を送らせる
     （返事は 403 Forbidden）
 --- 5. alice がログアウトする
-[audit] at=1793377609 ip=198.51.100.20 logged_out user=1
-POST /logout -&gt; 303 See Other (5.5758ms)
+[audit] at=1797649605 ip=198.51.100.20 logged_out user=1
+POST /logout -&gt; 303 See Other (5.5288ms)
 === ここまで ===
 </code></pre></div></div>
 
 <ul>
 <li>①は「<code>203.0.113.7</code> から、<code>a…@example.com</code> へのログインの失敗が2回」と読めます。②は「alice と同じ <code>198.51.100.20</code> から、メールの形ではない入力」です。①と②を、記録だけで見分けられるようになりました。</li>
 <li>③の <code>login_succeeded user=1</code> と、⑤の <code>logged_out user=1</code> で、alice（<code>users.id</code> が 1）が、いつからいつまでログインしていたかが分かります。</li>
-<li>④の <code>403</code> は、監査の記録を足しても残りません（図の2つ目）。Origin の検査は、ルーターが一番外側に置く層で、断ると、内側の層もページも動かないからです。topcoat-router 0.11.0 の中には、ログを書く所がありません。数えたいときは、<code>Router::handle</code> を呼ぶ側（テストなら、例10-2の <code>（返事は 403 Forbidden）</code> の行）で、状態コードを見る必要があります。RustNote では、攻撃が止まっていることを、例10-1の守りのテストで毎回確かめることにして、403 は記録しません。</li>
+<li>④の <code>403</code> は、監査の記録を足しても残りません（図の2つ目）。Origin の検査は、ルーターが一番外側に置く層で、断ると、内側の層もページも動かないからです。topcoat-router 0.12.1 の中には、ログを書く所がありません。数えたいときは、<code>Router::handle</code> を呼ぶ側（テストなら、例10-2の <code>（返事は 403 Forbidden）</code> の行）で、状態コードを見る必要があります。RustNote では、攻撃が止まっていることを、例10-1の守りのテストで毎回確かめることにして、403 は記録しません。</li>
 </ul>
 <blockquote>
 <p><strong>注意:</strong> 本物のサーバーを、プロキシ（入口の中継のサーバー）の後ろで動かすと、<code>client_ip</code> は、プロキシのアドレスになります。利用者のアドレスを記録したいときは、Topcoat の <code>TrustedProxies</code> で、どのプロキシが付けるヘッダーを信じるかを設定します。</p>
@@ -6969,27 +7017,27 @@ POST /logout -&gt; 303 See Other (5.5758ms)
 <div class="codehilite"><div class="code-wrap" id="code-164"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u10_incident</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
-     Running tests\u10_incident.rs (target\debug\deps\u10_incident-ba939ce4ce45f336.exe)
+<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.64s
+     Running tests\u10_incident.rs (target\debug\build\rustnote/e30258b5b4dcf86a\out\u10_incident-e30258b5b4dcf86a.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (519.3646ms)
-POST /signup -&gt; 303 See Other (457.4469ms)
-1. 漏れた token_hash: 7a06ad2a…（32 バイト）
+POST /signup -&gt; 303 See Other (460.7715ms)
+POST /signup -&gt; 303 See Other (466.4728ms)
+1. 漏れた token_hash: 6efcc6fc…（32 バイト）
    漏れた password_hash: $argon2id$v=19$m=19456,t=2,p=1…
-GET /notes -&gt; 303 See Other (5.0705ms)
+GET /notes -&gt; 303 See Other (3.4656ms)
    token_hash をクッキーの形にして GET /notes → 303 See Other
-   （サーバーが DB で探すのは、その SHA-256: 88ef522f…）
-POST /login -&gt; 401 Unauthorized (424.7284ms)
+   （サーバーが DB で探すのは、その SHA-256: 6e69bd6e…）
+POST /login -&gt; 401 Unauthorized (494.9606ms)
    password_hash をパスワードにしてログイン → 401 Unauthorized
 2. DELETE FROM sessions → 2 行
-GET /notes -&gt; 303 See Other (13.6784ms)
+GET /notes -&gt; 303 See Other (14.9817ms)
    alice のクッキーで GET /notes → 303 See Other
-GET /notes -&gt; 303 See Other (2.4851ms)
+GET /notes -&gt; 303 See Other (1.0225ms)
    bob のクッキーで GET /notes → 303 See Other
 test leaked_database ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
 </code></pre></div></div>
 
 <ul>
@@ -7048,9 +7096,9 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>✓ 認可: ログインしていなければ 303、他人のノートはどの入口でも 404
 ✓ ログイン: 登録の無いメールも、違うパスワードも、同じ画面
 ✓ セッション: ログインのたびに新しいトークン、前のトークンは使えない
-POST /logout -&gt; 303 See Other (4.0882ms)
-GET /notes -&gt; 200 OK (7.0256ms)
-thread &#39;guards&#39; (219200) panicked at tests\u10_guards.rs:80:5:
+POST /logout -&gt; 303 See Other (2.8548ms)
+GET /notes -&gt; 200 OK (7.3732ms)
+thread &#39;guards&#39; (25852) panicked at tests\u10_guards.rs:80:5:
 assertion `left == right` failed: ログアウトのあと、写し取ったクッキーは使えない
   left: 200
  right: 303
@@ -7174,7 +7222,7 @@ assertion `left == right` failed: ほかのサイトからの POST は 403
 <li>☐ パスワードを暗号化ではなくハッシュにして保存する理由と、salt の役目を、ミキサーと隠し味のたとえで説明できる</li>
 <li>☐ PHC 文字列 <code>$argon2id$v=19$m=19456,t=2,p=1$…</code> の5つの部分（方式・版・重さの設定・salt・ハッシュ）を読める</li>
 <li>☐ 同じパスワードでもハッシュが毎回違うのに、照合は成功する理由を言える</li>
-<li>☐ 速いハッシュと Argon2id の速さ（1秒に約 1110 万回と 49 回）の違いから、わざと重いハッシュを使う理由を説明できる</li>
+<li>☐ 速いハッシュと Argon2id の速さ（1秒に約 1048 万回と 50 回）の違いから、わざと重いハッシュを使う理由を説明できる</li>
 <li>☐ argon2 0.5 の書き方を写したときの <code>E0432</code>・<code>E0061</code> を読み、版を確かめてから写すことを言える</li>
 <li>☐ 保存したハッシュが壊れているとログインが 500 になる理由と、ダミーのハッシュで失敗の時間をそろえる仕組み（と、最初の1回だけ遅い抜け）を説明できる</li>
 </ul>
