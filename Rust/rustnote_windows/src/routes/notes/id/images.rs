@@ -7,9 +7,14 @@
 pub mod image_id;
 
 use topcoat::{
-    Result,
+    Error, Result,
     context::Cx,
-    router::{BodyLimit, content::multipart::Multipart, error::see_other, href, page},
+    router::{
+        BodyLimit,
+        content::multipart::Multipart,
+        error::{ContentTooLargeError, see_other},
+        href, page,
+    },
 };
 
 use super::id;
@@ -30,10 +35,10 @@ pub async fn upload(cx: &Cx, mut multipart: Multipart) -> Result<()> {
 
     // 1. フォームの欄を順番に読み、name="image" の欄（ファイル）を探す
     let mut file = None;
-    while let Some(field) = multipart.next_field().await? {
+    while let Some(field) = multipart.next_field().await.map_err(too_large_to_image_error)? {
         if field.name() == Some("image") {
             let file_name = clean_file_name(field.file_name().unwrap_or(""));
-            let bytes = field.bytes().await?;
+            let bytes = field.bytes().await.map_err(too_large_to_image_error)?;
             file = Some((file_name, bytes));
             break;
         }
@@ -70,4 +75,19 @@ pub async fn upload(cx: &Cx, mut multipart: Multipart) -> Result<()> {
 
     flash::set(cx, Flash::ImageAdded);
     Err(see_other(href!(super::show, id: note_id).resolve(cx)).into())
+}
+
+/// フォームを読んでいる途中のエラーを、利用者に見せる形に変える。
+/// 本文が上限（UPLOAD_BODY_LIMIT）を超えると、Topcoat は ContentTooLargeError を返す。
+/// そのままだと「content too large」という英語の文字だけの返事になるので、
+/// ほかの「大きすぎる画像」と同じ、日本語の説明の入ったエラーの画面（413）にする
+fn too_large_to_image_error(error: Error) -> Error {
+    if error.is::<ContentTooLargeError>() {
+        AppError::from(ImageError::TooLarge {
+            max_mb: MAX_UPLOAD_BYTES / 1024 / 1024,
+        })
+        .into()
+    } else {
+        error
+    }
 }

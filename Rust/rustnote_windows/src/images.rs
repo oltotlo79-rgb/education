@@ -51,6 +51,8 @@ pub enum ImageError {
     UnsupportedFormat,
     #[error("画像の縦か横が大きすぎます（{max} ピクセルまで）")]
     TooManyPixels { max: u32 },
+    #[error("画像の画素が多すぎます（読み取るのに {max_mb} MB より多くのメモリが要ります）")]
+    TooBigToDecode { max_mb: u64 },
     #[error("画像を読み取れません（ファイルが壊れているかもしれません）")]
     Broken,
     #[error("画像を WebP にできませんでした")]
@@ -62,7 +64,9 @@ impl ImageError {
     pub fn is_too_large(&self) -> bool {
         matches!(
             self,
-            ImageError::TooLarge { .. } | ImageError::TooManyPixels { .. }
+            ImageError::TooLarge { .. }
+                | ImageError::TooManyPixels { .. }
+                | ImageError::TooBigToDecode { .. }
         )
     }
 }
@@ -107,6 +111,14 @@ pub fn compress(bytes: &[u8]) -> Result<Compressed, ImageError> {
     reader.limits(limits);
 
     let mut decoder = reader.into_decoder().map_err(decode_error)?;
+    // into_decoder は「縦と横の上限」しか確かめない（ImageReader::decode なら、読み取りに要る
+    // メモリも確かめるが、向きの情報を先に読むために into_decoder を使っている）。
+    // そこで、読み取りに要るメモリ（縦 × 横 × 1 画素のバイト数）を、読み取る前にここで確かめる
+    if decoder.total_bytes() > MAX_DECODE_ALLOC {
+        return Err(ImageError::TooBigToDecode {
+            max_mb: MAX_DECODE_ALLOC / 1024 / 1024,
+        });
+    }
     // 3. 写真の向きの情報を先に読んでおく（読めなければ、回さない）
     let orientation = decoder.orientation().unwrap_or(Orientation::NoTransforms);
     let mut image = DynamicImage::from_decoder(decoder).map_err(decode_error)?;
@@ -208,6 +220,50 @@ mod tests {
             compress(b"hello, this is not an image").unwrap_err(),
             ImageError::UnsupportedFormat
         );
+    }
+
+    /// 縦横だけを決めた PNG の「頭の部分」を作る（画素のデータは入っていない）。
+    /// 読み取る前に断られるかを試すのに使う（本物の画像を作ると、何百 MB も要るため）
+    fn png_header_only(width: u32, height: u32) -> Vec<u8> {
+        // PNG の各部分（チャンク）の終わりに付ける、壊れていないかの確かめの数（CRC-32）
+        fn crc32(bytes: &[u8]) -> u32 {
+            let mut crc = 0xFFFF_FFFF_u32;
+            for &byte in bytes {
+                crc ^= u32::from(byte);
+                for _ in 0..8 {
+                    crc = if crc & 1 == 1 { (crc >> 1) ^ 0xEDB8_8320 } else { crc >> 1 };
+                }
+            }
+            !crc
+        }
+        // チャンク = 長さ（4 バイト）＋ 種類（4 文字）＋ 中身 ＋ CRC（4 バイト）
+        fn chunk(out: &mut Vec<u8>, kind: &[u8; 4], data: &[u8]) {
+            out.extend_from_slice(&u32::try_from(data.len()).unwrap().to_be_bytes());
+            let mut body = kind.to_vec();
+            body.extend_from_slice(data);
+            out.extend_from_slice(&body);
+            out.extend_from_slice(&crc32(&body).to_be_bytes());
+        }
+        let mut out = b"\x89PNG\r\n\x1a\n".to_vec();
+        let mut ihdr = Vec::new();
+        ihdr.extend_from_slice(&width.to_be_bytes());
+        ihdr.extend_from_slice(&height.to_be_bytes());
+        // 1 色 8 ビット・RGB（2）・圧縮の方法 0・フィルターの方法 0・飛び越し走査なし
+        ihdr.extend_from_slice(&[8, 2, 0, 0, 0]);
+        chunk(&mut out, b"IHDR", &ihdr);
+        // 空のデータを zlib で包んだ物（画素は 1 つも入っていない）
+        chunk(&mut out, b"IDAT", &[0x78, 0x9c, 0x03, 0x00, 0x00, 0x00, 0x00, 0x01]);
+        chunk(&mut out, b"IEND", &[]);
+        out
+    }
+
+    #[test]
+    fn memory_limit_is_checked_before_decoding() {
+        // 12000 x 12000 の RGB は、縦も横も上限（12000）の中だが、
+        // 読み取ると 12000 x 12000 x 3 = 432,000,000 バイト（約 412 MiB）になる
+        let error = compress(&png_header_only(12_000, 12_000)).unwrap_err();
+        assert!(error.is_too_large(), "大きすぎる画像として断られませんでした: {error:?}");
+        assert_eq!(error, ImageError::TooBigToDecode { max_mb: 256 });
     }
 
     #[test]
