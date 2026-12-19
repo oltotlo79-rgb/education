@@ -1,0 +1,3026 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>23_Windows版_出てきたコードと言葉の一覧</title>
+<style>
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-right {
+    content: counter(page);
+    font-size: 10px;
+    color: #64748b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans",
+               "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: #1e293b;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.4em 0 0.6em;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 22pt;
+  border-bottom: 3px solid #1e40af;
+  padding-bottom: 0.3em;
+  margin-top: 0.4em;
+  page-break-before: auto;
+}
+h2 {
+  font-size: 16pt;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 0.25em;
+  margin-top: 1.6em;
+}
+h3 { font-size: 13pt; color: #1e40af; }
+h4 { font-size: 12pt; color: #334155; }
+
+p { margin: 0.5em 0 0.8em; }
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { margin: 0.4em 0 0.9em; padding-left: 1.6em; }
+li { margin: 0.2em 0; }
+
+blockquote {
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  margin: 0.8em 0;
+  padding: 0.6em 1em;
+  color: #1e3a8a;
+  border-radius: 0 6px 6px 0;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.3em 0; }
+blockquote strong { color: #1e40af; }
+
+code {
+  /* DefCode (see _code_font.py) has ASCII and Japanese in ONE font, so a code
+     line is drawn as one text run and copies as one line in every PDF viewer. */
+  font-family: "Consolas", "Consolas", monospace;
+  font-size: 0.9em;
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  /* Long inline code (file paths / URLs) must break instead of overflowing. */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  /* In a PDF there is no horizontal scrolling, so long lines must wrap
+     instead of being clipped off the right edge of the page. */
+  overflow-x: hidden;
+  overflow-y: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 9.2pt;
+  line-height: 1.5;
+  margin: 0.8em 0;
+  page-break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+/* The codehilite extension wraps highlighted blocks in a scrolling div; make
+   that wrap too so nothing is clipped in the PDF. */
+.codehilite {
+  overflow-x: hidden;
+  /* overflow-x: hidden alone turns overflow-y into auto, and a glyph from a
+     fallback font that is a hair too tall then shows a vertical scrollbar. */
+  overflow-y: hidden;
+}
+.codehilite pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* No per-token colours: every coloured token became its own text run (and its
+   own tag) in the PDF, and some viewers then pasted each token on its own line.
+   Only whole comment lines get a colour, so each line is still one run. */
+pre .cmt { color: #94a3b8; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8em 0;
+  font-size: 9.6pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+
+img { max-width: 100%; height: auto; }
+
+hr {
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 1.6em 0;
+}
+
+/* Diagram blocks (the inline-styled <div>s in the source) */
+div[style] {
+  page-break-inside: avoid;
+}
+
+/* Tighten spacing right after headings */
+h1 + p, h2 + p, h3 + p, h4 + p { margin-top: 0.2em; }
+
+/* Avoid ugly page breaks inside list items / table rows */
+li, tr { page-break-inside: avoid; }
+
+@media screen {
+  body { max-width: 920px; margin: 0 auto; padding: 20px 20px 120px; font-size: 16px; }
+  pre { white-space: pre !important; word-break: normal !important; overflow-wrap: normal !important;
+        overflow-x: auto !important; font-size: 14px !important; }
+  img { max-width: 100%; height: auto; }
+}
+.web-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px;
+  padding: 8px 12px; margin-bottom: 16px; background: #eef2f7; border-radius: 8px; }
+.web-bar a { color: #1e3a5f; }
+.web-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 10; max-width: 90%;
+  font-size: 15px; font-weight: 700; background: #fff7ed; border: 2px solid #f2994a; border-radius: 8px;
+  padding: 10px 16px; margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.paste-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; width: 640px;
+  max-width: calc(100% - 32px); box-sizing: border-box; font-size: 15px; line-height: 1.7; background: #ecfdf5;
+  border: 2px solid #27ae60; border-radius: 8px; padding: 12px 40px 12px 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+.paste-note[hidden] { display: none; }
+.paste-note button { position: absolute; top: 4px; right: 6px; border: 0; background: transparent; font-size: 20px;
+  line-height: 1; cursor: pointer; color: #1f2937; padding: 4px 6px; }
+.code-wrap { position: relative; scroll-margin-top: 16px; }
+.code-wrap pre { padding-top: 40px !important; }
+.copy-btn { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 13px; font-weight: 700;
+  padding: 4px 12px; border: 0; border-radius: 6px; background: #2f80ed; color: #fff; cursor: pointer;
+  font-family: inherit; }
+.copy-btn:hover { background: #1c64c8; }
+.copy-btn.done { background: #27ae60; }
+.code-wrap:target pre { outline: 4px solid #f2994a; outline-offset: 2px; }
+.code-wrap:target .copy-btn { box-shadow: 0 0 0 4px #f2994a; }
+/* syntax colours on screen (the PDF uses one colour so that each line copies as one piece) */
+.codehilite .k, .codehilite .kd, .codehilite .kn, .codehilite .kr { color: #c084fc; }
+.codehilite .s, .codehilite .s1, .codehilite .s2, .codehilite .sb { color: #fcd34d; }
+.codehilite .c, .codehilite .c1, .codehilite .cm { color: #94a3b8; }
+.codehilite .nf, .codehilite .nx { color: #60a5fa; }
+.codehilite .nb { color: #34d399; }
+.codehilite .mi, .codehilite .mf { color: #f472b6; }
+.codehilite .nt { color: #f59e0b; }
+.codehilite .na { color: #93c5fd; }
+</style>
+</head>
+<body>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/23_Windows%E7%89%88_%E5%87%BA%E3%81%A6%E3%81%8D%E3%81%9F%E3%82%B3%E3%83%BC%E3%83%89%E3%81%A8%E8%A8%80%E8%91%89%E3%81%AE%E4%B8%80%E8%A6%A7.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div style="page-break-after: always; text-align: center; margin: 0; padding: 0;">
+<img src="../assets/cover.jpg" alt="表紙" style="width: 100%; max-height: 175mm; object-fit: cover; border-radius: 10px;">
+<div style="margin-top: 14px; font-size: 11px; letter-spacing: 0.18em; color: #c2410c; font-weight: 700;">VOLUME 23 / RUST BACKEND MASTERY — WINDOWS SERVER EDITION</div>
+<div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">Windows 版⑦ 出てきたコードと言葉の一覧</div>
+<div style="font-size: 13px; color: #475569; margin-top: 8px;">第17巻〜第22巻で初めて出てきた 369 個のコード・コマンドと、94 個の言葉を、内容ごとにまとめて復習する</div>
+</div>
+
+<style>
+/* 一覧の表: コードの列と「初めて出てくる所」の列を広めにして、短いコードが途中で折れないようにする */
+table th:first-child, table td:first-child { width: 25%; }
+table td:first-child code { word-break: normal; overflow-wrap: anywhere; }
+table th:last-child, table td:last-child { width: 15%; }
+/* 長い表は、ページの途中から始めて、次のページへ続ける（表全体を 1 ページに収めようとして、見出しの下を空けない） */
+table { page-break-inside: auto; }
+</style>
+
+<h1 id="23-windows-7">第23巻: Windows 版⑦ 出てきたコードと言葉の一覧</h1>
+<h2 id="_1">この巻について</h2>
+<p>Windows 版（第17巻〜第22巻）で<strong>初めて出てきた</strong>コード・コマンド・オプション・設定と、言葉を、内容ごとに並べ直した一覧です。第0巻〜第14巻の分は、付録 2（第15巻）の一覧にあります。</p>
+<ul>
+<li><strong>本文との関係:</strong> どのコードも、本文の中で初めて出てくる所のすぐ下に、「<strong>▶ ここで初めて出てくるコード</strong>」の箱で同じ説明を載せています。この巻は、それを集めて、分類ごとに並べ直した物です。言葉は、各巻の最後の「用語ミニ辞典」から集めました。</li>
+<li><strong>「初めて出てくる所」の列:</strong> その物が最初に出てくる巻と UNIT です。そこへ戻ると、実際にどう使ったか（実際の結果と一緒に）を読めます。</li>
+<li><strong>復習のしかた:</strong> 1つの分類の表を上から読み、説明を見ないで「何をする物か」を言えるか、試してください。言えなかった物は、「初めて出てくる所」へ戻って、本文を読み直します。</li>
+<li><strong>HTML 版なら:</strong> <code>Ctrl</code> ＋ <code>F</code> で、名前の一部から探せます。</li>
+<li>同じ物が、あとの巻でもう一度出てくるときは、本文で「第○巻で出てきました」と書いて、説明をくり返していません。この一覧も、最初の1回だけを載せています。</li>
+</ul>
+<h2 id="_2">分類の一覧</h2>
+<h3 id="_3">コード・コマンド</h3>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>数</th>
+<th>主に出てくる巻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#code-1">PowerShell</a></td>
+<td>78</td>
+<td>第17巻・第18巻・第21巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-2">Windows のコマンド</a></td>
+<td>28</td>
+<td>第17巻・第18巻・第21巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-3">Windows の仕組みと設定</a></td>
+<td>14</td>
+<td>第17巻・第18巻・第20巻・第21巻</td>
+</tr>
+<tr>
+<td><a href="#code-4">Windows の関数（Rust から呼ぶ）</a></td>
+<td>12</td>
+<td>第19巻・第21巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-5">PostgreSQL のコマンド</a></td>
+<td>49</td>
+<td>第18巻・第19巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-6">psql の命令</a></td>
+<td>10</td>
+<td>第18巻</td>
+</tr>
+<tr>
+<td><a href="#code-7">SQL（PostgreSQL）</a></td>
+<td>57</td>
+<td>第18巻・第19巻・第20巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-8">PostgreSQL の設定と仕組み</a></td>
+<td>3</td>
+<td>第18巻・第19巻・第20巻</td>
+</tr>
+<tr>
+<td><a href="#code-9">Rust から DB を使う部品</a></td>
+<td>22</td>
+<td>第19巻・第21巻</td>
+</tr>
+<tr>
+<td><a href="#code-10">Rust</a></td>
+<td>34</td>
+<td>第19巻・第20巻・第21巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-11">cargo</a></td>
+<td>4</td>
+<td>第20巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-12">Topcoat・HTTP・HTML</a></td>
+<td>26</td>
+<td>第20巻・第21巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-13">画像</a></td>
+<td>20</td>
+<td>第20巻</td>
+</tr>
+<tr>
+<td><a href="#code-14">curl</a></td>
+<td>7</td>
+<td>第19巻・第20巻・第21巻・第22巻</td>
+</tr>
+<tr>
+<td><a href="#code-15">RustNote の設定</a></td>
+<td>5</td>
+<td>第19巻・第20巻</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">言葉</h3>
+<table>
+<thead>
+<tr>
+<th>分類</th>
+<th>数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#word-1">サーバーと Windows</a></td>
+<td>23</td>
+</tr>
+<tr>
+<td><a href="#word-2">ネットワーク</a></td>
+<td>8</td>
+</tr>
+<tr>
+<td><a href="#word-3">会社のアカウントとログイン</a></td>
+<td>12</td>
+</tr>
+<tr>
+<td><a href="#word-4">証明書と HTTPS</a></td>
+<td>4</td>
+</tr>
+<tr>
+<td><a href="#word-5">PostgreSQL</a></td>
+<td>21</td>
+</tr>
+<tr>
+<td><a href="#word-6">Rust とアプリの部品</a></td>
+<td>10</td>
+</tr>
+<tr>
+<td><a href="#word-7">画像</a></td>
+<td>11</td>
+</tr>
+<tr>
+<td><a href="#word-8">運用</a></td>
+<td>5</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-1">コード: PowerShell</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>(Get-Process 名前).WorkingSet64</code>・<code>.PrivateMemorySize64</code></td>
+<td>そのプログラムが使っているメモリ（バイト）。ワーキング セットは「今、実際のメモリに載っている分」、プライベートは「そのプログラムだけが使っている分」です。<code>Get-Process</code> そのものは第0巻で出てきました。</td>
+<td>第17巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>/1MB</code></td>
+<td><code>1MB</code> は 1,048,576 を表します。バイトを MB に直すために割ります。</td>
+<td>第17巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>Measure-Object 項目 -Sum</code></td>
+<td>流れてきた物の、決めた項目（ここでは大きさ）を合計します。<code>.Sum</code> で合計、<code>.Count</code> で数を取り出します。</td>
+<td>第17巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>"{0:N1}" -f 値</code></td>
+<td>値を、3けたごとの <code>,</code> と、小数 1 けたで表します。<code>{0,-22}</code> は「22 文字の幅で、左に寄せる」です。</td>
+<td>第17巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>Compress-Archive -Path ファイル, フォルダ -DestinationPath 名前.zip</code></td>
+<td>ファイルやフォルダを、1つの zip にまとめます。<code>,</code> で区切って、いくつでも入れられます。</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>Format-List 項目, 項目</code></td>
+<td>結果を、「項目 : 値」の形で、1行に1つずつ出します。長い値（指紋など）が切れずに読めます。</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>Expand-Archive</code></td>
+<td>zip ファイルを展開する（中のファイルを取り出す）コマンド。<code>-Path</code> に zip を、<code>-DestinationPath</code> に取り出す先のフォルダを書きます（<code>-Path</code> は書かなくても、最初の値が zip だと分かります）。</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>Expand-Archive … -Force</code></td>
+<td>取り出す先に同じ名前のファイルがあっても、上書きします。</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>Get-ComputerInfo -Property 項目, 項目</code></td>
+<td>このコンピューターの情報（OS・CPU・メモリなど）のうち、決めた項目だけを出します。<code>CsTotalPhysicalMemory</code> はメモリの大きさ（バイト）です。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Get-Volume</code></td>
+<td>ドライブの一覧を、形（<code>FileSystem</code>）・大きさ・空き（バイト）と一緒に出します。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Where-Object 項目</code></td>
+<td>その項目に値があるものだけを残します。ここでは、ドライブ文字（C・D など）の無い、隠れた区画を外しています。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Sort-Object 項目</code></td>
+<td>決めた項目の順に並べ替えます。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>@{n='見出し';e={式}}</code></td>
+<td><code>Format-Table</code> などで、計算した値の列を作ります。<code>n</code> は列の見出し、<code>e</code> は値の計算です。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>[math]::Round(値)</code></td>
+<td>小数を四捨五入して、整数にします。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Get-TimeZone</code></td>
+<td>Windows の時刻の地域（タイムゾーン）を出します。日本なら <code>Tokyo Standard Time</code> です。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Get-NetIPAddress -AddressFamily IPv4</code></td>
+<td>このコンピューターの IP アドレス（IPv4 の形）を、つなぎ口（<code>InterfaceAlias</code>）ごとに出します。<code>127.0.0.1</code> は、自分自身を表す決まった番号です。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Test-NetConnection -ComputerName 名前 -Port 番号</code></td>
+<td>その名前のコンピューターの、その番号の入口に、つなげるかを試します。<code>TcpTestSucceeded : True</code> なら、つながりました。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>-LocalPort</code></td>
+<td><code>Get-NetTCPConnection -LocalPort 5432, 5433</code> は、自分の側のポートが 5432 番か 5433 番の物だけに絞る指定です。カンマで区切って、いくつも書けます。</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td><code>-ErrorAction SilentlyContinue</code></td>
+<td>エラーが起きても、赤い文字を出さずに先へ進む指定です。ここでは、該当する物が1つも無いときのエラーを出さないために使います。</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td><code>OwningProcess</code></td>
+<td><code>Get-NetTCPConnection</code> の結果の列の1つで、そのポートを開けているプログラムの番号（プロセス ID）です。</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td><code>\| Out-Null</code></td>
+<td>コマンドの結果の表示を捨てる指定です。<code>New-Item</code> が作ったフォルダの情報を、画面に出さないために使います。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>-Algorithm SHA256</code></td>
+<td><code>Get-FileHash</code> で使う計算の方法を、SHA-256 にする指定です（何も書かなくても SHA-256 ですが、はっきり書いておきます）。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>$変数 = …</code></td>
+<td><code>$expected = …</code> のように、<code>$</code> で始まる名前に、値を入れておく（変数）書き方です。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>.Split(" ")[0]</code></td>
+<td>文字列を、空白のところで切り分けて（<code>Split</code>）、いちばん最初の部分（<code>[0]</code>）を取り出します。<code>.sha256</code> の中身の「指紋 ファイル名」から、指紋だけを取り出しています。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>(…).Hash</code></td>
+<td>かっこの中のコマンドの結果から、<code>Hash</code> という項目だけを取り出す書き方です。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>$env:Path</code></td>
+<td>環境変数 <code>Path</code>（コマンドを探すフォルダの一覧。<code>;</code> で区切る）を読んだり書いたりする書き方。ここで書きかえた物は、この PowerShell の窓を閉じると元に戻ります。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>[Environment]::GetEnvironmentVariable()</code></td>
+<td>Windows に保存されている環境変数を読みます。2つ目の引数が <code>"Machine"</code> ならコンピューター全体の物、<code>"User"</code> なら今の利用者の物を読みます。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>[Environment]::SetEnvironmentVariable()</code></td>
+<td>Windows に環境変数を保存します。<code>"Machine"</code> に書くには、管理者の権限が要ります。書いた後に<strong>新しく開いた</strong>窓から有効になります。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>[guid]::NewGuid()</code></td>
+<td>世界中でほぼ重ならない、ランダムな番号（GUID）を作ります。<code>.ToString("N")</code> で、区切りの <code>-</code> が無い 32 文字（0〜9 と a〜f）にします。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>[System.IO.File]::WriteAllText()</code></td>
+<td>文字列を、そのままファイルに書き込みます。PowerShell の <code>Set-Content</code> と違い、文字コードを UTF-8（BOM（ファイルの先頭の目印）なし）で書くので、PowerShell 以外のプログラムでも読みやすい形になります。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>Start-Service</code></td>
+<td>Windows サービスを起動するコマンド。止めるのは <code>Stop-Service</code>、再起動は <code>Restart-Service</code> です。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>Get-Service</code></td>
+<td>Windows サービスの状態（動いているか：<code>Status</code>）を表示するコマンド。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>Read-Host -AsSecureString</code></td>
+<td>画面で文字を打ってもらい、打った文字は <code>*</code> で表示します。結果は、そのままでは読めない形（SecureString）で返ります。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>[System.Net.NetworkCredential]::new("", …).Password</code></td>
+<td>SecureString から、ふつうの文字列を取り出す書き方です。取り出した後は、<code>Remove-Variable</code> で消しておきます。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Remove-Variable</code></td>
+<td>PowerShell の変数を消します。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Select-String -NotMatch</code></td>
+<td>形に<strong>合わない</strong>行を探します。</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>'^\s*(#\|$)'</code></td>
+<td>「行の始め（<code>^</code>）に空白（<code>\s*</code>）があってもよく、その後が <code>#</code> か、行の終わり（<code>$</code>）」という形。説明の行と空の行に合います。<code>-NotMatch</code> と組み合わせて、それ以外（設定の行）を取り出しています。</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>ForEach-Object { $_.Line }</code></td>
+<td>見つかった物を1つずつ取り出し（<code>$_</code>）、行の文字（<code>.Line</code>）だけを表示します。</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Format-Table … -AutoSize</code></td>
+<td>結果を、指定した列だけの表にして表示します。<code>-AutoSize</code> は、列の幅を中身に合わせます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>$ErrorActionPreference = 'Stop'</code></td>
+<td>コマンドでエラーが起きたら、そこで止めて <code>catch</code> へ進む、という指定。既定（<code>'Continue'</code>）では、エラーを表示して次の行へ進んでしまいます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>$変数 = 値</code></td>
+<td>変数（値に付ける名札）を作ります。PowerShell の変数は <code>$</code> で始めます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>$env:PGPASSFILE</code></td>
+<td>環境変数 <code>PGPASSFILE</code>（パスワードのファイルの場所）を、このスクリプトの中だけ決めます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Join-Path</code></td>
+<td>フォルダの名前とファイルの名前を、<code>\</code> でつなぎます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Get-Date -Format 'yyyyMMdd-HHmmss'</code></td>
+<td>今の日時を、決まった形の文字にします。<code>yyyy</code> は年、<code>MM</code> は月、<code>dd</code> は日、<code>HH</code> は時（24時間）、<code>mm</code> は分、<code>ss</code> は秒です。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>"…$(…)…"</code></td>
+<td><code>"…"</code> の中に <code>$(…)</code> と書くと、かっこの中の式の結果が入ります。<code>'</code>（シングルクォート）の中では、<code>$変数</code> も <code>$(…)</code> も置き換わりません。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>function 名前($引数) { … }</code></td>
+<td>何度も使う手順に名前を付けます（関数）。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Add-Content -Encoding UTF8</code></td>
+<td>ファイルの最後に、1行足します。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>try { … } catch { … }</code></td>
+<td><code>try</code> の中でエラーが起きたら、<code>catch</code> の中を実行します。<code>$_.Exception.Message</code> で、エラーの文を読めます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>&amp; "パス\pg_dump.exe" …</code></td>
+<td><code>&amp;</code> は「この場所のプログラムを実行する」という印です。パスを <code>"</code> で囲んだときに要ります。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>ForEach-Object { "$_" }</code></td>
+<td>1行ずつ、ふつうの文字に変えます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>throw "…"</code></td>
+<td>わざとエラーを起こして、<code>catch</code> へ進みます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>-join ' '</code></td>
+<td>何行かの文字を、空白でつないで1行にします。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>-lt</code></td>
+<td>「より小さい」を比べる演算子です（less than）。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Rename-Item -NewName</code></td>
+<td>ファイルの名前を変えます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Split-Path -Leaf</code></td>
+<td>パスの、最後の部分（ファイルの名前）だけを取り出します。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>(Get-Date).AddDays(-14)</code></td>
+<td>今から14日前の日時です。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Where-Object { … }</code></td>
+<td>条件に合う物だけを残します。<code>$_</code> は、今見ている1つです。<code>LastWriteTime</code> は、最後に書いた日時です。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>exit 0</code>・<code>exit 1</code></td>
+<td>スクリプトを終わり、終了コードを返します。タスク スケジューラは、この数で成功（0）と失敗を見分けます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>New-ScheduledTaskAction</code></td>
+<td>タスク スケジューラで「何を動かすか」を作ります。<code>-Execute</code> がプログラム、<code>-Argument</code> がそれに渡す引数です。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>New-ScheduledTaskTrigger -Daily -At 2:00</code></td>
+<td>「いつ動かすか」を作ります。毎日 2 時です。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Register-ScheduledTask</code></td>
+<td>タスクを登録します。<code>-User 'NT AUTHORITY\SYSTEM'</code> で、だれもログインしていなくても動きます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>powershell.exe -NoProfile -ExecutionPolicy Bypass -File</code></td>
+<td>PowerShell を、個人の設定を読まずに（<code>-NoProfile</code>）、スクリプトの実行の制限を、この1回だけ外して（<code>-ExecutionPolicy Bypass</code>）、ファイルのスクリプトを動かします。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Stop-Service</code></td>
+<td>Windows のサービスを止めます（管理者の権限が要ります）。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>Invoke-WebRequest -UseDefaultCredentials</code></td>
+<td>今 Windows にログインしているアカウントで、Windows のログイン（Negotiate など）に答えながら、ページを開きます。</td>
+<td>第21巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>New-SelfSignedCertificate</code></td>
+<td>自己署名の証明書（誰の印も押していない、自分で作った証明書）を作ります。<code>-DnsName localhost</code> は「この証明書は localhost という名前のサーバーの物」という意味です。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Cert:\CurrentUser\My</code></td>
+<td>今のユーザーの「個人」の証明書の置き場所。フォルダのように <code>Cert:\</code> で開けます。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>-KeyExportPolicy Exportable</code></td>
+<td>秘密の鍵を、後でファイルに書き出してよい、という印。<code>.pfx</code> に書き出すために要ります。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Export-PfxCertificate</code></td>
+<td>証明書と秘密の鍵を、パスワードで包んで <code>.pfx</code> ファイルに書き出します。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Get-Volume -DriveLetter C,D</code></td>
+<td>決めたドライブ（ここでは C と D）だけを出します。</td>
+<td>第22巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>New-NetFirewallRule</code></td>
+<td>Windows のファイアウォール（外からの接続を通すか止めるかを決める仕組み）に、決まりを足します。<code>-Direction Inbound</code>（外から入ってくる）・<code>-LocalPort 443</code>・<code>-Action Allow</code>（通す）・<code>-Profile Domain</code>（会社のネットワークにつながっているときだけ）。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>New-EventLog -LogName Application -Source RustNote</code></td>
+<td>Windows のイベント ログの「Application」に、<code>RustNote</code> という名前（ソース）で書けるように登録します。UNIT 06 の見張りのスクリプトが使います。最初の1回だけ、管理者で行います。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>Select-String -Path ファイル -Pattern '探す形'</code></td>
+<td>ファイルの中から、形（正規表現）に合う行を探して、行の番号と一緒に出します。<code>\[</code> は「<code>[</code> という文字そのもの」という意味です。</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>Get-Content ファイル -Tail 20 -Wait</code></td>
+<td>ファイルの最後の 20 行を出し、その後も、書き足された行を出し続けます（Ctrl+C で終わる）。動いているサービスのログを見張るときに使います。</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>param([string]$Url = '…', [switch]$Practice)</code></td>
+<td>スクリプトが受け取る引数と、その既定値。<code>[switch]</code> は、付けたか付けないかだけの引数です。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>&amp; curl.exe @curlArgs</code></td>
+<td><code>@配列</code> は、配列の中身を、1つずつの引数にして渡す書き方（スプラッティング）です。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>$code, $seconds = "…".Split(' ')</code></td>
+<td>空白で区切った2つの値を、2つの変数に一度に入れます。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Write-EventLog</code></td>
+<td>Windows のイベント ログに1件書きます。<code>-Source</code> は、UNIT 04 の <code>New-EventLog</code> で登録した名前です。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)</code></td>
+<td>「今から始めて、5分ごとにくり返す」という、いつ動かすかの決まりを作ります。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-2">コード: Windows のコマンド</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mstsc /v:コンピューターの名前</code></td>
+<td>リモートデスクトップの画面を開き、そのコンピューターにつなぎます。ユーザー名は、会社のアカウント（<code>CORP\ユーザー名</code> など）を入れます。</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>cmd /c ver</code></td>
+<td>昔からある「コマンド プロンプト」に <code>ver</code>（Windows の版を出す）を打たせて、すぐ終わらせます。最後の数（ここでは <code>10251</code>）まで出るので、更新がどこまで入っているかも分かります。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>whoami /groups</code></td>
+<td>今ログインしている人が入っているグループを、名前・種類・SID・状態の表で出します。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>/fo csv</code></td>
+<td>結果を、<code>,</code> で区切った形（CSV）で出します。長い名前でも、列がずれません。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>w32tm /query /status</code></td>
+<td>Windows の時刻合わせの様子（どこに合わせているか・最後に合わせた時刻）を出します。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>curl.exe -L</code></td>
+<td><code>-L</code> は「別の場所へ案内されたら（リダイレクトされたら）、そちらへついていく」指定です。配布ページは、別の場所へ案内することが多いので付けておきます。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>curl.exe -O</code></td>
+<td><code>-O</code>（大文字のオー）は「URL の最後の名前のまま、今いるフォルダに保存する」指定です。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>notepad</code></td>
+<td>メモ帳で、ファイルを開くコマンド。<code>notepad ファイル名</code> と書きます。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>icacls</code></td>
+<td>ファイルやフォルダの、読み書きの許可（アクセス許可）を見たり変えたりするコマンド。<code>/grant 利用者:(許可)</code> で許可を与えます。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>(OI)(CI)F</code></td>
+<td><code>icacls</code> の許可の書き方。<code>OI</code>（中のファイルにも）・<code>CI</code>（中のフォルダにも）同じ許可を引き継がせ、<code>F</code>（フル コントロール：読む・書く・消すなど全部）を与えます。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>sc.exe failure</code></td>
+<td>サービスが止まったときに、Windows が何をするか（起動し直す・何もしない など）を決めるコマンド。<code>reset=</code> と <code>actions=</code> の後ろには、<strong>空白を1つ</strong>入れて値を書く決まりです（<code>reset= 86400</code>）。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>icacls /inheritance:r</code></td>
+<td>親のフォルダから引き継いだ許可を外します。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>icacls /grant:r</code></td>
+<td>許可を「足す」のではなく「置き換えて」与えます。<code>F</code> はフル コントロール、<code>R</code> は読むだけです。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>klist</code></td>
+<td>今のログインが持っている Kerberos のチケットの一覧を出します。ドメインの中で RustNote を開いた後なら、<code>HTTP/名前</code> のチケットがあれば Kerberos で名乗った、と分かります。</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>setspn -S SPN アカウント</code></td>
+<td>アカウントに SPN を登録します。<code>-S</code> は、同じ SPN がほかに無いかを確かめてから登録します。</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>setspn -L アカウント</code></td>
+<td>アカウントに登録されている SPN の一覧を出します。</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>robocopy コピー元 コピー先 [ファイル名]</code></td>
+<td>フォルダを写します。変わっていないファイルは飛ばします（スキップ）。</td>
+<td>第22巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>/MIR</code></td>
+<td>コピー先を、コピー元と同じにします（コピー元に無いファイルは、コピー先から<strong>消します</strong>）。古い CSS の束を残さないために使います。</td>
+<td>第22巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>/NP</code></td>
+<td>何 % 写したかの表示を出しません。ログを読みやすくします。</td>
+<td>第22巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>/R:回数 /W:秒</code></td>
+<td>写せなかったときに、何回・何秒ごとにやり直すか。</td>
+<td>第22巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>RX</code>・<code>M</code></td>
+<td><code>RX</code> は読むと動かす（実行する）、<code>M</code> は変更（読む・書く・消す）。<code>F</code>（フル コントロール）は第18巻で出てきました。</td>
+<td>第22巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>sc.exe create 名前 binPath= "…"</code></td>
+<td>サービスを登録します。<code>binPath=</code> は動かすコマンド（ここでは <code>rustnote.exe service</code>）。<code>=</code> の後ろに<strong>空白を1つ</strong>入れる決まりです（第18巻の <code>sc.exe failure</code> と同じ）。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>start= delayed-auto</code></td>
+<td>Windows の起動の後、少し遅れて自動で起動します（ほかの大事なサービスが先に起動できるように）。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>obj= "NT AUTHORITY\NetworkService" password= ""</code></td>
+<td>サービスを動かすアカウント。NETWORK SERVICE にはパスワードが無いので、空にします。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>depend= postgresql-19</code></td>
+<td>先に起動しておいてほしいサービス。PostgreSQL のサービス（第18巻）が起動してから、RustNote を起動します。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>sc.exe description 名前 "説明"</code></td>
+<td>サービスの画面に出る説明を決めます。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>sc.exe failureflag 名前 1</code></td>
+<td>「エラーで止まったと、サービス自身が報告したとき」にも、<code>sc.exe failure</code> の動き（起動し直す）を使う、という指定です。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>certutil -p パスワード -dump ファイル.pfx</code></td>
+<td><code>.pfx</code> の中の証明書の中身（発行者・期限など）を出します。「この日以前」が期限です。</td>
+<td>第22巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-3">コード: Windows の仕組みと設定</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NTFS・exFAT</td>
+<td>NTFS は Windows のふつうの形で、ファイルごとの許可を持てます。exFAT は USB メモリなどに使う形で、<strong>許可を持てません</strong>。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>Win32_ComputerSystem</code></td>
+<td><code>Get-CimInstance</code>（第1巻）に渡すと、コンピューターの名前・ドメイン・ドメインに入っているか（<code>PartOfDomain</code>）を出します。</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td>DLL</td>
+<td>いくつものプログラムが共通で使う、部品のファイル（拡張子が <code>.dll</code>）。プログラムを起動したときに、Windows が探して読み込みます。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>NT AUTHORITY\NetworkService</code></td>
+<td>Windows に最初からある、サービス用の利用者「NETWORK SERVICE」。パスワードが無く、画面からはログインできません。できることが少ないので、サービスを動かすのに向いています。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>%APPDATA%</code></td>
+<td>利用者ごとの、アプリの設定を置くフォルダ（<code>C:\Users\利用者\AppData\Roaming</code>）を表す環境変数です。PowerShell では <code>$env:APPDATA</code> と書きます。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>%USERPROFILE%</code></td>
+<td>今ログインしている人のフォルダ（<code>C:\Users\ユーザー名</code>）。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td>SPN</td>
+<td>Service Principal Name（サービスの名前）。名乗る相手のサーバーを表す名前で、<code>HTTP/サーバーの名前</code> の形です。Kerberos は、この名前でサーバーを探します（UNIT 08）。</td>
+<td>第21巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>BUILTIN\Users</code></td>
+<td>そのパソコンの「ふつうの利用者」のグループ。どの Windows にも初めからあり、SID は決まっています（<code>S-1-5-32-545</code>）。</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>.pfx</code></td>
+<td>証明書と秘密の鍵を、パスワードで包んで1つにしたファイル。PKCS#12 とも言います。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td>指紋（Thumbprint）</td>
+<td>証明書の中身から計算した、40 文字の目印。同じ証明書かどうかを見分けるのに使います。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td>SChannel</td>
+<td>Windows に入っている、暗号の通信（TLS）の部品。native-tls は、Windows ではこれを使います。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>AuthServerAllowlist</code></td>
+<td>統合 Windows 認証を使ってよいサーバーの名前の一覧。カンマで区切って書きます（例: <code>rustnote.corp.example.co.jp</code>）。前は <code>AuthServerWhitelist</code> という名前でした。</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>network.negotiate-auth.trusted-uris</code></td>
+<td>Negotiate で名乗ってよいサイトの一覧。</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>コンピューター名$</code></td>
+<td>名前の最後の <code>$</code> は、コンピューターのアカウント（パソコンやサーバーそのもののアカウント）を表します。</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-4">コード: Windows の関数（Rust から呼ぶ）</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>os error 10061</code></td>
+<td>「接続が拒否された」（WSAECONNREFUSED）。相手のコンピューターに届いたが、そのポートで待っているプログラムが無いときに出ます。</td>
+<td>第19巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>windows_sys::Win32::…</code></td>
+<td>Windows の関数・定数・型を、Rust から呼べる形にした物。<code>Cargo.toml</code> の <code>features</code>（第1巻）に、使う分野（<code>Win32_Security_Authentication_Identity</code> など）を書いた物だけが使えます。RustNote の <code>Cargo.toml</code> は、第19巻 UNIT 02 に全部載せました。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>AcceptSecurityContext</code></td>
+<td>サーバーの側で、相手から届いた名乗りのデータを確かめ、続きが要れば返すデータを作ります。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>SecHandle</code></td>
+<td>SSPI の中の、資格ややり取りを指す番号の組。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>QueryContextAttributesW</code></td>
+<td>終わったやり取りについて、情報（ここでは、相手の名前）を聞きます。最後の <code>W</code> は「文字を UTF-16 で扱う版」という意味です。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>FreeContextBuffer</code></td>
+<td>SSPI が用意したメモリを、SSPI に返します。返さないと、少しずつメモリが減っていきます。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>InitializeSecurityContextW</code></td>
+<td>名乗る側（ブラウザの側）で、名乗りのデータを作ります。サーバーから続きが届いたら、それを渡して、次のデータを作ります。</td>
+<td>第21巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>LookupAccountNameW</code></td>
+<td>アカウントやグループの名前から、SID を探します。見つからなければ、0x80070534（ERROR_NONE_MAPPED）です。</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>QuerySecurityContextToken</code></td>
+<td>確かめが終わったやり取りから、その人の通行証（アクセストークン）を受け取ります。</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>CheckTokenMembership</code></td>
+<td>通行証の中に、決めた SID のグループが入っているかを調べます。入っていれば、3つ目の入れ物に 0 以外が入ります。</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>CloseHandle</code></td>
+<td>Windows から借りた物（ここでは通行証）を返します。</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>SetStdHandle(STD_ERROR_HANDLE, …)</code></td>
+<td>このプログラムの「標準エラー出力」の行き先を、渡した物（ここではパイプの書く口）に替えます。</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-5">コード: PostgreSQL のコマンド</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>psql --version</code></td>
+<td><code>psql</code> の版を表示します。入れた版のプログラムが呼ばれているかを確かめるのに使います。</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>initdb</code></td>
+<td>PostgreSQL の、データの置き場所（クラスタ）を新しく作るコマンド。最初に1回だけ使います。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>initdb -D</code></td>
+<td>作るフォルダを指定します。フォルダが無ければ作り、あっても空でなければ止まります（大事なデータを上書きしないため）。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>initdb -U</code></td>
+<td>管理者（スーパーユーザー）のロールの名前を決めます。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>initdb -E</code></td>
+<td>データベースの文字コードを決めます。<code>UTF8</code> にします。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>--locale-provider=builtin</code></td>
+<td>文字の並べ方・大文字と小文字の決まり（ロケール）を、PostgreSQL に組み込まれた物から選ぶ指定です。PostgreSQL 17 からある方式です。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>--builtin-locale=C.UTF-8</code></td>
+<td>builtin の中から、<code>C.UTF-8</code>（文字の番号の順に並べる。大文字・小文字の変換は Unicode の決まりどおり）を選びます。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>initdb -A</code></td>
+<td>つないで来た人を、どの方法で確かめるかの既定を決めます（<code>pg_hba.conf</code> に書かれる。UNIT 07）。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>--pwfile</code></td>
+<td>管理者のパスワードを、指定したファイルの1行目から読みます。</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>pg_ctl</code></td>
+<td>PostgreSQL のサーバーを、起動（<code>start</code>）・停止（<code>stop</code>）・再起動（<code>restart</code>）・設定の読み直し（<code>reload</code>）・状態の確認（<code>status</code>）するコマンド。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl -D</code></td>
+<td>どのデータの置き場所のサーバーを操作するかを指定します。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl -l</code></td>
+<td>サーバーのログを書き出すファイルを指定します。UNIT 08 でログの集め役（ログ収集）を ON にするまでは、ログはこのファイルに書かれます。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl status</code></td>
+<td>サーバーが動いているかと、動いているならプログラムの番号（PID）と、起動したときのコマンドを表示します。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_isready</code></td>
+<td>指定したホストとポートの PostgreSQL が、つなぎを受け付けているかを調べます。ロールやパスワードは要りません。見張りの仕組みや、起動を待つときに使います。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_isready -h</code>・<code>-p</code></td>
+<td>調べる相手のホスト（<code>-h</code>）とポート（<code>-p</code>）です。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl stop</code></td>
+<td>サーバーを止めます。既定は <code>fast</code>（つないでいる人の作業を取り消して、すぐに安全に止める）です。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl restart</code></td>
+<td>サーバーを止めてから、もう一度起動します。つないでいたアプリは、いったん切れます。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl reload</code></td>
+<td>サーバーを止めずに、設定ファイルを読み直させます。つないでいるアプリは切れません。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pg_ctl register</code></td>
+<td>PostgreSQL を Windows サービスとして登録します。<code>-N</code> でサービスの名前、<code>-U</code> で動かす利用者、<code>-D</code> でデータの置き場所、<code>-S auto</code> で「Windows の起動のときに自動で起動する」を指定します。</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>psql</code></td>
+<td>PostgreSQL につないで、SQL や <code>\</code> で始まる命令を打つ道具。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -h</code></td>
+<td>つなぐ相手のホスト（コンピューターの名前やアドレス）。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -p</code></td>
+<td>つなぐ相手のポートの番号。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -U</code></td>
+<td>名乗るロールの名前。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -d</code></td>
+<td>使うデータベースの名前。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -w</code></td>
+<td>パスワードを画面で聞かない指定。パスワードのファイルなどで渡せないときは、聞かずにエラーで止まります。自動で動かすときに、画面で止まって待ち続けるのを防げます。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -v</code></td>
+<td>psql の変数に値を入れます（<code>-v 名前=値</code>）。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>psql -f</code></td>
+<td>SQL を書いたファイルを読んで、上から順に実行します。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>psql -c</code></td>
+<td>1つの命令（SQL か <code>\</code> の命令）を実行して、すぐ終わります。PowerShell から、結果だけを見たいときに便利です。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_dump</code></td>
+<td>1つのデータベースを、ファイルに書き出す（バックアップする）道具。データベースを止めずに、ある一瞬の状態を書き出せます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_dump -Fc</code></td>
+<td>「カスタム形式」（PostgreSQL 専用の、圧縮された形）で書き出します。<code>pg_restore</code> で、表を選んで戻すなどができます。何も付けないと、SQL の文の並び（テキスト）になります。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_dump -f</code></td>
+<td>書き出すファイルの名前。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_restore --list</code></td>
+<td>カスタム形式の写しに入っている物の一覧（目次）を表示します。データベースには何もしません。写しが壊れていないかの、簡単な確かめにもなります。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_restore</code></td>
+<td><code>pg_dump -Fc</code> の写しを読んで、<code>-d</code> のデータベースに戻します。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_restore --no-owner</code></td>
+<td>写しに書かれた「持ち主」をそのまま使わないという指定。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_restore --role=rustnote</code></td>
+<td>戻すときに、<code>rustnote</code> として作業します。<code>--no-owner</code> と組み合わせると、戻した表の持ち主が <code>rustnote</code> になります（管理者の物にならない）。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_dumpall --globals-only</code></td>
+<td>サーバー全体のうち、ロールなど「どのデータベースにも属さない物」だけを、SQL の文の形で書き出します。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>pg_upgrade</code></td>
+<td>メジャー版を上げるときに、古い版のデータの置き場所から、新しい版の置き場所へ、データを移す道具。<strong>新しい版の</strong> <code>pg_upgrade.exe</code> を使います。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>pg_upgrade -b</code>・<code>-B</code></td>
+<td>古い版（<code>-b</code>）と新しい版（<code>-B</code>）の、プログラムのフォルダ（<code>bin</code>）。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>pg_upgrade -d</code>・<code>-D</code></td>
+<td>古い版（<code>-d</code>）と新しい版（<code>-D</code>）の、データの置き場所。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>pg_upgrade -p</code>・<code>-P</code></td>
+<td>作業の間だけ、古い版（<code>-p</code>）と新しい版（<code>-P</code>）を起動するときのポート。ほかと重ならない番号にします。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>pg_upgrade --check</code></td>
+<td>移せるかどうかを確かめるだけで、何も変えません。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>pg_ctl -o "-p 5441"</code></td>
+<td><code>-o</code> の後ろの <code>"…"</code> は、サーバーに渡す追加の指定です。ここでは、ポートを 5441 にして起動しています。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>vacuumdb --analyze-only</code></td>
+<td>表の中身の「傾向」（どんな値が多いかなど。統計情報）を調べ直します。PostgreSQL は、この情報を使って、速い読み方（索引を使うかなど）を選びます。<code>pg_upgrade</code> は、この情報の一部を移さないので、移した後に作り直します。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>vacuumdb --all</code></td>
+<td>全部のデータベースに対して行います。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>vacuumdb --analyze-in-stages --missing-stats-only</code></td>
+<td>統計情報が無い所だけを、まず大まかに、次に細かく、の段階に分けて作ります。大まかな物が早くできるので、早めにアプリを動かし始められます。</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>\d 表の名前</code></td>
+<td>表の形（列・型・索引・制約）を見せます。<code>d</code> は describe（説明する）の頭文字です。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>psql -f ファイル</code></td>
+<td>ファイルに書いた SQL を、上から順に流します。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>pg_ctl stop -m fast</code></td>
+<td>PostgreSQL を止めます。<code>-m fast</code> は、つながっているつなぎを待たずに切って、すぐ止める指定です（トランザクションの途中の物は取り消されます）。</td>
+<td>第19巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>psql -At -F ','</code></td>
+<td><code>-A</code> は列をそろえない、<code>-t</code> は見出しと件数の行を出さない、<code>-F ','</code> は列の区切りを <code>,</code> にする、という指定です。結果が、CSV の1行の形になります。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-6">コード: psql の命令</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>\l</code></td>
+<td>データベースの一覧（list）を表示します。名前・持ち主・文字コード・ロケール・アクセス権限が出ます。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>\du</code></td>
+<td>ロールの一覧（describe users）を表示します。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>\conninfo</code></td>
+<td>今つないでいる相手（データベース・ロール・ホスト・ポートなど）を表示します。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>\q</code></td>
+<td>psql を終わります（quit）。PowerShell に戻ります。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>\?</code></td>
+<td><code>\</code> で始まる命令の一覧（説明つき）を表示します。SQL の書き方の説明は <code>\h</code>（例: <code>\h CREATE ROLE</code>）です。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>\password</code></td>
+<td>ロールのパスワードを、画面で2回聞いて決めます。打った文字は表示されず、パスワードは psql の中で scram-sha-256 の形に計算してから送られるので、ログにも残りません。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>\l rustnote*</code></td>
+<td><code>\l</code> の後ろに名前を書くと、その名前のデータベースだけを表示します。<code>*</code> は「後ろに何が続いてもよい」という意味です。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>:'pw'</code></td>
+<td>SQL のファイルの中に書く、psql の変数の書き方。<code>-v pw=値</code> で渡した値が、<code>'値'</code>（文字列）として入ります。値の中の <code>'</code> なども、正しく書き直してくれます。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>\dt+</code></td>
+<td>表（table）の一覧を、大きさなどの詳しい情報（<code>+</code>）つきで表示します。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>\encoding UTF8</code></td>
+<td>psql が送り受けする文字の決まりを、UTF-8 にします。SQL のファイルの先頭に書くと、そのファイルを UTF-8 として読みます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-7">コード: SQL（PostgreSQL）</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version()</code></td>
+<td>PostgreSQL の版と、作られた環境を文字列で返す関数です。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>current_user</code></td>
+<td>今つないでいるロールの名前を返します。</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>CREATE ROLE</code></td>
+<td>ロール（DB の利用者）を作ります。<code>LOGIN</code> を付けると、そのロールでつなげるようになります。付けないと、権限をまとめるための「グループ」になります。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>CREATE DATABASE … OWNER …</code></td>
+<td>データベースを作り、持ち主（OWNER）を決めます。持ち主は、その中で表を作ったり消したりできます。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>REVOKE CONNECT ON DATABASE … FROM PUBLIC</code></td>
+<td>「だれでも（<code>PUBLIC</code>）このデータベースにつなげる」という許可を取り消します。持ち主と管理者は、取り消した後もつなげます。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>CREATE ROLE … PASSWORD</code></td>
+<td>ロールを作るときに、パスワードも決めます。</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>SHOW</code></td>
+<td>PostgreSQL の設定の、今の値を表示します（<code>SHOW 設定の名前;</code>）。</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>pg_hba_file_rules</code></td>
+<td><code>pg_hba.conf</code> を PostgreSQL がどう読んだかを、1行ずつ見せてくれる表（ビュー）。書き間違いがあると、<code>error</code> の列に理由が出ます。</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>ALTER SYSTEM SET</code></td>
+<td>サーバーの設定を変えて、<code>postgresql.auto.conf</code> に書き込みます。反映には、設定によって <code>reload</code> か <code>restart</code> が要ります。管理者だけが使えます。</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>pg_reload_conf()</code></td>
+<td><code>pg_ctl reload</code> と同じく、設定ファイルを読み直させる関数です。psql の中から使えます。成功すると <code>t</code>（true）を返します。</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>pg_settings</code></td>
+<td>PostgreSQL のすべての設定と、今の値・単位・反映のしかた（<code>context</code>）などを見られる表（ビュー）。</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>IN (…)</code></td>
+<td>「かっこの中のどれかに等しい」という条件。<code>name IN ('a', 'b')</code> は <code>name = 'a' OR name = 'b'</code> と同じです。</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>pg_rotate_logfile()</code></td>
+<td>ログの集め役に、今すぐ新しいファイルに切り替えさせる関数です。</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>count(*)</code></td>
+<td>行の数を数えます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>sum(length(data))</code></td>
+<td><code>length</code> は、bytea（バイトの並び）の列なら、バイト数を返します。<code>sum</code> で、全部の行の合計にします。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>AS 名前</code></td>
+<td>結果の列に、名前を付けます。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>(SELECT …)</code></td>
+<td>SQL の中に、かっこで別の <code>SELECT</code> を入れられます（副問い合わせ）。ここでは、4つの数を1行に並べるために使っています。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>DROP DATABASE</code></td>
+<td>データベースを、中身ごと消します。取り消せないので、名前をよく確かめてから打ちます。つながっている人がいると消せません。</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>BIGINT</code></td>
+<td>大きな整数（Rust の <code>i64</code> と同じ範囲）。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>GENERATED ALWAYS AS IDENTITY</code></td>
+<td>行を足すたびに、PostgreSQL が 1, 2, 3, … と番号を振る列にします。SQLite の <code>AUTOINCREMENT</code> に当たります。<code>ALWAYS</code> は「アプリが番号を指定するのを許さない」という意味です。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>BOOLEAN</code></td>
+<td><code>true</code> か <code>false</code> だけを入れる型。Rust の <code>bool</code> と同じです。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>TIMESTAMPTZ</code></td>
+<td>時差の情報つきの日時（timestamp with time zone の短い書き方）。PostgreSQL の中では世界の基準の時刻（UTC）でしまい、取り出すときに好きな地域の時刻に直せます。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>now()</code></td>
+<td>今の日時（トランザクションが始まった時刻）。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>char_length(…)</code></td>
+<td>文字列の文字数を数えます（バイト数ではありません）。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>to_regclass('表の名前')</code></td>
+<td>その名前の表があれば名前を、無ければ空（NULL）を返します。表があるかを確かめるのに使います。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>pg_advisory_lock(番号)</code></td>
+<td>その番号の「鍵」を取ります。ほかのつなぎが同じ番号の鍵を持っていれば、返されるまで待ちます。表やデータには何もせず、アプリどうしの約束にだけ使う鍵です（advisory は「助言の」という意味）。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>pg_advisory_unlock(番号)</code></td>
+<td>その番号の鍵を返します。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>$1</code>・<code>$2</code>・<code>$3</code></td>
+<td>SQL の中の「値を後から入れる場所」。libSQL の <code>?1</code> に当たります。値は SQL の文字とは別に送られるので、利用者が入力した文字が SQL として動いてしまうこと（SQL インジェクション。第7巻 UNIT 07）は起きません。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>RETURNING 列, …</code></td>
+<td><code>INSERT</code>・<code>UPDATE</code>・<code>DELETE</code> した行の、その後の値を返してもらいます。PostgreSQL が振った番号（<code>id</code>）や、<code>now()</code> で入った日時を、もう一度 <code>SELECT</code> しなくても受け取れます。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>日時 AT TIME ZONE 'Asia/Tokyo'</code></td>
+<td><code>TIMESTAMPTZ</code> の日時を、日本の時刻に直します。<code>Asia/Tokyo</code> は、日本の時刻の決まった名前です。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>to_char(日時, '書式')</code></td>
+<td>日時を、決めた書式の文字列にします。<code>YYYY</code> は西暦4桁、<code>MM</code> は月、<code>DD</code> は日、<code>HH24</code> は 0〜23 時、<code>MI</code> は分、<code>SS</code> は秒です。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>ILIKE</code></td>
+<td>大文字と小文字を区別しない <code>LIKE</code>（第7巻 UNIT 02）。<code>rust</code> で <code>Rust</code> も見つかります。SQLite の <code>LIKE</code> は、英字の大文字・小文字を、もともと区別しませんでした。PostgreSQL の <code>LIKE</code> は区別するので、Turso 版と同じ動きにするために <code>ILIKE</code> を使います。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>ESCAPE '\'</code></td>
+<td><code>LIKE</code>・<code>ILIKE</code> の中で、<code>\</code> を「次の文字を、特別な意味ではなく、ただの文字として扱う」印にします。<code>100%</code> で検索したときの <code>%</code> が「何にでも一致する」にならないように、<code>escape_like</code> で <code>100\%</code> にしてから渡します。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>ON CONFLICT (列) DO UPDATE SET …</code></td>
+<td><code>INSERT</code> しようとした行が、その列の <code>UNIQUE</code>（重なってはいけない）に引っかかったら、追加の代わりに、既にある行を更新します。「追加か更新か」を1つの SQL で行うので、upsert（update と insert を合わせた言葉）と呼ばれます。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>EXCLUDED.列</code></td>
+<td><code>ON CONFLICT</code> の中で、「追加しようとして、はじかれた方の値」を指します。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>CREATE SCHEMA 名前</code>・<code>DROP SCHEMA IF EXISTS 名前 CASCADE</code></td>
+<td>スキーマ（箱）を作る・消す。<code>CASCADE</code> は「中の表なども全部まとめて消す」という意味です。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>pg_stat_activity</code></td>
+<td>今つながっている、つなぎの一覧。<code>pid</code>（PostgreSQL の中の受付係の番号）・<code>state</code>（状態）・<code>wait_event_type</code>（何を待っているか）・<code>query</code>（今か最後に動かした SQL）などが見られます。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>pg_locks</code></td>
+<td>今かかっている鍵（ロック）と、鍵を待っている物の一覧。<code>granted</code> が <code>f</code>（false）なら「まだ鍵をもらえずに待っている」です。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>pg_class</code></td>
+<td>表や索引の一覧。<code>relname</code> が名前です。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>left(文字, 数)</code></td>
+<td>文字の左から、その数の文字だけを取り出します。長い SQL を短く表示するのに使いました。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>pg_terminate_backend(pid)</code></td>
+<td>その番号のつなぎを、PostgreSQL の側から終わらせます。終わったつなぎのトランザクションは取り消され、持っていた鍵も返ります。自分と同じロールのつなぎなら、管理者でなくても終わらせられます。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>pg_backend_pid()</code></td>
+<td>今この SQL を送っている、自分のつなぎの番号。<code>pid &lt;&gt; pg_backend_pid()</code> で「自分以外」にしています。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>ALTER TABLE 表 ALTER COLUMN 列 SET STORAGE EXTERNAL</code></td>
+<td>その列の大きな値の、しまい方を決めます。<code>EXTERNAL</code> は「大きい値は表の外（TOAST）にしまうが、圧縮はしない」です。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>SHOW 設定の名前</code></td>
+<td>今の設定の値を見ます。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>octet_length(値)</code></td>
+<td>値のバイト数（中身の大きさ）。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>pg_column_size(値)</code></td>
+<td>その値を、PostgreSQL が実際にしまうのに使っているバイト数。圧縮されていれば、<code>octet_length</code> より小さくなります。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>pg_relation_size('表')</code>・<code>pg_total_relation_size('表')</code></td>
+<td>表の本体の大きさと、TOAST や索引も含めた全体の大きさ。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>pg_size_pretty(バイト数)</code></td>
+<td>バイト数を、<code>136 kB</code> のような読みやすい形にします。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>CREATE TEMP TABLE 表 AS SELECT …</code></td>
+<td><code>SELECT</code> の結果から、一時的な表を作ります。つなぎを切ると、自動で消えます。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>pg_attribute</code>・<code>attstorage</code></td>
+<td>列の一覧と、その列のしまい方。<code>e</code> は EXTERNAL、<code>x</code> は EXTENDED（圧縮もする、ふつうの既定）です。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>'表'::regclass</code></td>
+<td>表の名前を、PostgreSQL の中の表の番号に変えます。<code>pg_attribute</code> で表を指定するときに使います。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>SELECT … FOR UPDATE</code></td>
+<td>読んだ行に鍵をかけます。同じ行に <code>FOR UPDATE</code> しようとするほかのトランザクションは、こちらが確定（または取り消し）するまで待ちます。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>WITH 名前 AS ( … ) SELECT … FROM 名前</code></td>
+<td><code>( … )</code> の中の結果に名前を付けて、後の <code>SELECT</code> で使います（CTE：共通テーブル式）。ここでは、<code>INSERT … RETURNING *</code> で足した行を、一覧と同じ列の形（<code>image_columns()</code>。日本時間の日時など）にして受け取るために使っています。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>RETURNING *</code></td>
+<td>足した行の、すべての列を返します。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>pg_database_size('データベース')</code></td>
+<td>そのデータベース全体の大きさ（バイト数）。</td>
+<td>第20巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>sum(…)</code></td>
+<td>列の値の合計。</td>
+<td>第20巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>coalesce(値, 0)</code></td>
+<td>値が NULL（何も無い）なら 0 を使います。画像が1枚も無いとき、<code>sum</code> は NULL になるためです。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-8">コード: PostgreSQL の設定と仕組み</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>シグナル</td>
+<td>動いているプログラムに送る「合図」。<code>pg_ctl reload</code> は、サーバーに「設定ファイルを読み直して」という合図を送ります。合図を送るだけなので、すぐに戻ってきます。</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>search_path</code></td>
+<td>表の名前だけを書いたとき（<code>notes</code> など）、どのスキーマから探すかの順番。テストでは、そのテストの箱だけにします。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>default_toast_compression</code></td>
+<td>TOAST にしまうときに使う圧縮の方法の既定。この PostgreSQL では <code>lz4</code> でした。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-9">コード: Rust から DB を使う部品</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tokio_postgres::Config</code></td>
+<td>PostgreSQL へのつなぎの設定（ホスト・ポート・ロール・データベース・パスワードなど）。<code>"postgres://…".parse()</code> で URL から作れます。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>.password(…)</code>・<code>.application_name(…)</code>・<code>.connect_timeout(…)</code></td>
+<td>設定に、パスワード・つなぎの名前・つながるまで待つ時間を足します。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>NoTls</code></td>
+<td>通信を暗号化しない、という指定。同じコンピューターの中の PostgreSQL につなぐので、暗号化は要りません（第18巻 UNIT 07 の名簿で、自分自身からだけつなげるようにしています）。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>Manager::from_config</code></td>
+<td>「つなぎの作り方」を決めた物（マネージャー）を作ります。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>RecyclingMethod::Fast</code></td>
+<td>返ってきたつなぎを、次に貸す前に「切れていないか」だけを確かめる、という指定。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>Pool::builder(…).max_size(…).wait_timeout(…).build()</code></td>
+<td>プールを作ります。<code>max_size</code> が作り置きの最大の数、<code>wait_timeout</code> が「全部貸し出し中のとき、何秒待つか」です。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>Runtime::Tokio1</code></td>
+<td>待ち時間を数えるのに tokio を使う、という指定。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>pool.get().await</code></td>
+<td>プールから、つなぎを1本借ります。借りた物（<code>Client</code>）が片付く（変数のスコープが終わる）と、自動でプールに返ります。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>simple_query("SELECT 1")</code></td>
+<td>値を渡さない、簡単な SQL を送ります。<code>SELECT 1</code> は「1 を返して」というだけの SQL で、DB が答えられるかを確かめるのに使います。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>client.transaction().await</code></td>
+<td>トランザクションを始めます（第7巻 UNIT 05）。返ってくる <code>Transaction</code> を <code>commit()</code> せずに片付けると、そのトランザクションの変更はすべて取り消されます（ROLLBACK）。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>batch_execute(…)</code></td>
+<td><code>;</code> で区切った、いくつもの SQL を続けて実行します。マイグレーションのファイルには <code>CREATE TABLE</code> と <code>CREATE INDEX</code> などが並んでいるので、これを使います。</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>&amp;[&amp;値1, &amp;値2, …]</code></td>
+<td><code>$1</code>・<code>$2</code> に入れる値を、順番に並べて渡します。どの値も <code>&amp;</code> を付けて渡します。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>query_one</code></td>
+<td>行がちょうど1つ返ってくる SQL に使います。0 行や 2 行以上ならエラーです。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>query_opt</code></td>
+<td>行が 0 か 1 つ返ってくる SQL に使います。0 行なら <code>None</code> です。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>query</code></td>
+<td>何行でも返ってくる SQL に使います。結果は <code>Vec&lt;Row&gt;</code>（行の並び）です。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>execute</code></td>
+<td>行を返さない SQL（<code>DELETE</code> など）に使い、変わった行の数を返します。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>row.try_get::&lt;_, 型&gt;(列の番号)</code></td>
+<td>行の、その番号の列を、指定した Rust の型で読みます。型が合わなければ <code>Err</code> になります。番号は 0 から数えます。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>config.connect(NoTls).await</code></td>
+<td>プールを通さずに、1本だけつなぎます。返ってくる2つのうち、<code>client</code> は SQL を送る物、<code>connection</code> は実際に通信をする係です。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>tokio::spawn(connection)</code></td>
+<td>通信をする係（<code>connection</code>）を、別の仕事として動かし続けます。これを忘れると、<code>client</code> で SQL を送っても、返事が来ずに止まったままになります。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>config.options("-c 設定=値")</code></td>
+<td>つないだときに、そのつなぎだけで使う PostgreSQL の設定を決めます。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Identity::from_pkcs12(中身, パスワード)</code></td>
+<td><code>.pfx</code>（PKCS#12）の中身を、パスワードで開いて、証明書と秘密の鍵の組にします。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>TlsAcceptor::builder(…).min_protocol_version(…)</code></td>
+<td>HTTPS の受け付け役を作ります。<code>min_protocol_version</code> で、受け付ける TLS のいちばん古い版を決めます。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-10">コード: Rust</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tokio-postgres</code></td>
+<td>Rust から PostgreSQL を使う部品。tokio の上で動き、<code>.await</code> で結果を待ちます。</td>
+<td>第19巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>deadpool-postgres</code></td>
+<td>tokio-postgres のつなぎを作り置きして貸し出す「プール」の部品。</td>
+<td>第19巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>split_once</code></td>
+<td>文字列を、最初に見つかった区切りの所で2つに分けます。見つからなければ <code>None</code> です。</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>map_or(初めの値, \|…\| …)</code></td>
+<td><code>Option</code> が <code>Some</code> なら中身を関数で変え、<code>None</code> なら初めの値を使います。</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>Duration::from_secs(5)</code></td>
+<td>5 秒という長さの時間を表す値です。</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>std::time::SystemTime</code></td>
+<td>パソコンの時計で見た「ある瞬間」を表す型。<code>SystemTime::now()</code> で今の瞬間が取れます。</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>static NEXT: AtomicU32</code></td>
+<td>プログラム全体で1つだけある、いくつものスレッドから同時に増やしても数がずれない整数（atomic は「分けられない」という意味）。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>fetch_add(1, Ordering::SeqCst)</code></td>
+<td>今の値を返し、同時に 1 増やします。<code>Ordering::SeqCst</code> は「いちばん厳しい順番の守り方」の指定で、迷ったらこれを使います。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>std::process::id()</code></td>
+<td>今動いているプログラム（プロセス）の番号。テストの実行ファイルが違えば番号も違うので、名前が重なりません。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>std::thread::spawn(move \|\| …).join()</code></td>
+<td>新しいスレッドで仕事をさせ、<code>join()</code> でその終わりを待ちます。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>tokio::runtime::Builder::new_current_thread().enable_all().build()</code></td>
+<td>1つのスレッドだけで動く、小さな tokio のランタイムを作ります。<code>enable_all()</code> は、時間や通信の機能を全部使えるようにする指定です。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>runtime.block_on(async { … })</code></td>
+<td>そのランタイムで <code>async</code> の処理を動かし、終わるまで待ちます。</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>std::io::Cursor::new(bytes)</code></td>
+<td>メモリの中のバイト列を、ファイルのように先頭から読めるようにする包み。image クレートはファイルのような物から読むので、受け取ったバイト列をこれで包んで渡します。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>ImageFormat::Jpeg \| ImageFormat::Png \| …</code></td>
+<td><code>match</code> の中の <code>\|</code> は「どれかに当てはまれば」という意味です。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>0xEDB8_8320</code></td>
+<td><code>0x</code> は 16 進数、<code>_</code> は読みやすくするための区切りで、数の値には関係ありません。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>to_be_bytes()</code></td>
+<td>数を、大きい桁が先に来る順（ビッグエンディアン）のバイトの並びにします。PNG の数は、この順で書く決まりです。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>\x89</code>（<code>b"…"</code> の中）</td>
+<td>バイトの並び（<code>b"…"</code>。第5巻）の中で、英数字で書けないバイトを、<code>\x</code> と 16 進数 2 桁で書く書き方。<code>\x89</code> は、16 進数で 89 のバイト1つです。<code>\r</code>（復帰）・<code>\n</code>（改行）も同じように、1 バイトを表します。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>assert!(条件, "メッセージ {…:?}")</code></td>
+<td>条件が成り立たないとき、メッセージを表示してテストを失敗にします。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>let Some(…) = … else { … };</code></td>
+<td>「<code>Some</code> なら中身を取り出して続ける。そうでなければ <code>else</code> の中を実行する（そこで必ず関数を抜ける）」という書き方（let-else）。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>*const SecHandle</code>・<code>ptr::null()</code></td>
+<td>メモリの場所を、そのまま指す値（生ポインター）。C 言語の関数に「無し」を渡すときは、<code>ptr::null()</code>（どこも指さない）を使います。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>// SAFETY:</code> のコメント</td>
+<td><code>unsafe</code> の前に、「なぜ安全と言えるか」を書いておく習慣。読む人が確かめやすくなります。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td>UTF-16</td>
+<td>1文字を 2 バイト（または 4 バイト）で表す決まり。Windows の関数の多くは、文字を UTF-16 で受け渡します。Rust の <code>String</code> は UTF-8 なので、読み替えが要ります。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>unsafe impl Send for 型 {}</code>・<code>unsafe impl Sync for 型 {}</code></td>
+<td>「この型は、スレッドをまたいで渡してよい（Send）・いくつものスレッドから同時に読んでよい（Sync）」と、書いた人が責任を持って宣言します。コンパイラーには確かめられないので <code>unsafe</code> です。</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>std::env::args().nth(2)</code></td>
+<td>コマンドに続けて書いた言葉の、3つ目（0 から数えて 2）を取り出します。<code>rustnote.exe selftest HTTP/名前</code> の <code>HTTP/名前</code> です。</td>
+<td>第21巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>error @ (A \| B \| C)</code></td>
+<td>「A・B・C のどれかに当たったら、その値全体を <code>error</code> という名前で使う」という書き方。<code>@</code> の左が名前、右が形です。</td>
+<td>第21巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>.is_loopback()</code></td>
+<td>IP アドレスが、このパソコン自身を指す物（<code>127.0.0.1</code>・<code>::1</code>）かどうかを返します。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>.transpose()</code></td>
+<td><code>Option&lt;Result&lt;T, E&gt;&gt;</code> を <code>Result&lt;Option&lt;T&gt;, E&gt;</code> に入れ替えます。「証明書の設定があれば読み、読めなければエラー、設定が無ければ None」を、<code>?</code> 1つで書けます。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Command::new(…).arg(…).output()</code></td>
+<td>ほかのプログラムを動かし、終わるまで待って、終了コードと、画面に出した文（標準出力・標準エラー出力）を受け取ります。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>io::pipe()</code></td>
+<td>パイプ（片方の口に書いた物が、もう片方の口から読める管）を作り、読む口と書く口を返します。</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>std::mem::forget(値)</code></td>
+<td>値を、片付けずに手放します（<code>Drop</code> を呼ばない）。ここでは、パイプの書く口を閉じないために、わざと使います。</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>std::thread::Builder::new().name(…).spawn(…)</code></td>
+<td>名前を付けて、新しいスレッドを作ります。</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>error.source()</code></td>
+<td>そのエラーの原因になった、1つ下のエラーを返します（無ければ <code>None</code>）。たどっていくと、いちばん元の原因まで行けます。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>&amp;(dyn std::error::Error + 'static)</code></td>
+<td>「どんな種類のエラーでもよい」という受け取り方。<code>dyn</code> は、型を決めずに、トレイトで受け取る印です。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>text.contains(&amp;文字列)</code></td>
+<td>その文字列が、中に含まれているかを返します。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-11">コード: cargo</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cargo run --example 名前</code></td>
+<td><code>examples</code> フォルダの中の <code>名前.rs</code> を、ビルドして動かします。アプリ本体とは別の、試しや見本のためのプログラムを置く場所です。</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>cargo run … -- 引数</code></td>
+<td><code>--</code> より後ろは、cargo ではなく、動かすプログラムに渡されます。</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>cargo build --target x86_64-pc-windows-msvc</code></td>
+<td>今のパソコンとは別の種類のパソコン（ここでは x64 の Windows）向けに作ります。できた物は <code>target\x86_64-pc-windows-msvc\release\</code> に入ります。</td>
+<td>第22巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>env!("CARGO_BIN_EXE_rustnote")</code></td>
+<td><code>tests\</code> のテストの中で、このプロジェクトの <code>rustnote.exe</code> の場所を表します。cargo が、テストの前に作っておいてくれます。</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-12">コード: Topcoat・HTTP・HTML</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>enctype="multipart/form-data"</code></td>
+<td>フォームを、ファイルを送れる形（multipart：いくつかの部分に分けた形）で送ります。これが無いと、ファイルの中身は送られません。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>&lt;input type="file"&gt;</code></td>
+<td>ファイルを選ぶ欄。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>accept="image/jpeg,…"</code></td>
+<td>ファイルを選ぶ画面で、最初に見せるファイルの種類。あくまで「見せ方」で、ほかのファイルも選べてしまうので、サーバーでも確かめます（UNIT 03）。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>#[page(POST, with(BodyLimit::max(大きさ)))]</code></td>
+<td>このページだけ、受け取るリクエストの本文の上限を変えます。Topcoat の既定の上限は 2 MiB なので、画像を受け取るページだけ 11 MiB に上げています。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>Multipart</code></td>
+<td><code>multipart/form-data</code> のフォームを、欄（field）ごとに順番に読む物。<code>Cargo.toml</code> で <code>topcoat</code> に <code>features = ["multipart"]</code> を付けると使えます（第19巻 UNIT 02）。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>multipart.next_field().await</code></td>
+<td>次の欄を読みます。もう欄が無ければ <code>None</code> です。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>field.name()</code>・<code>field.file_name()</code></td>
+<td>欄の名前（<code>name="image"</code>）と、送られてきたファイルの名前。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>field.bytes().await</code></td>
+<td>欄の中身（ファイルの中身）を、全部読み取ります。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>ContentTooLargeError</code></td>
+<td>本文が <code>BodyLimit</code> の上限を超えたときに、Topcoat が返すエラーの型。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>error.is::&lt;型&gt;()</code></td>
+<td>そのエラーの中身が、指定した型のエラーかどうかを調べます。</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>(ヘッダーの配列, Vec&lt;u8&gt;)</code> を返す</td>
+<td><code>#[route]</code> の関数が、ヘッダーの組と、本文のバイト列を返すと、Topcoat はそれを HTTP の返事にします。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>HeaderValue::from_static("…")</code>・<code>HeaderValue::from_str(…)</code></td>
+<td>ヘッダーの値を作ります。<code>from_static</code> はプログラムに書いた決まった文字から、<code>from_str</code> は実行中にできた文字から作ります（使えない文字があれば <code>Err</code>）。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>header::CACHE_CONTROL</code>・<code>header::X_CONTENT_TYPE_OPTIONS</code></td>
+<td>ヘッダーの名前の決まった書き方。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>.ok_or_else(not_found)?</code></td>
+<td><code>None</code> なら Topcoat の 404 のエラーにして、関数を抜けます。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>Cache-Control: private, max-age=31536000, immutable</code></td>
+<td><code>private</code> は「この人のブラウザだけが取っておいてよい（途中の共有の置き場所には置かない）」、<code>max-age=31536000</code> は「31,536,000 秒（365 日）は取っておいてよい」、<code>immutable</code> は「中身は変わらないので、期限内は確かめに来なくてよい」という意味です。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>X-Content-Type-Options: nosniff</code></td>
+<td>ブラウザに「中身を見て形を推測せず、<code>Content-Type</code> のとおりに扱って」と伝えます。画像のふりをした別の物（HTML など）として扱われるのを防ぎます。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>loading="lazy"</code></td>
+<td>画像を、画面に見えそうな所まで来てから読みます。下の方の画像を、開いてすぐには読まないので、ページが早く表示されます。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>href!(…, images::image_id: image.id)</code></td>
+<td>URL の中の値のうち、孫の階層のモジュール（<code>images::image_id</code>）で決めた値を、モジュールの道筋付きの名前で指定します。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>WWW-Authenticate: Negotiate</code></td>
+<td>サーバーが 401 と一緒に返し、「Negotiate の方式で名乗ってください」と伝えます。後ろに値が付いているときは、NTLM の「問題」などの、続きのデータです。</td>
+<td>第21巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>Authorization: Negotiate 値</code></td>
+<td>ブラウザが、Windows に作ってもらった名乗りのデータを、base64 の文字にして送ります。</td>
+<td>第21巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>headers(cx)</code></td>
+<td>届いたリクエストのヘッダーの一覧を返します。<code>.get(header::AUTHORIZATION)</code> で <code>Authorization</code> を取り出します。</td>
+<td>第21巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>remote_addr(cx)</code></td>
+<td>接続の相手の IP アドレスとポート（<code>SocketAddr</code>）を返します。分からないときは <code>None</code> です。</td>
+<td>第21巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>response_headers(cx).append(名前, 値)</code></td>
+<td>これから返す返事に、ヘッダーを足します。<code>ask_negotiate</code> は、これで <code>WWW-Authenticate</code> を足します。</td>
+<td>第21巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>header::WWW_AUTHENTICATE</code>・<code>header::AUTHORIZATION</code></td>
+<td>ヘッダーの名前を、書き間違えないように定数にした物。</td>
+<td>第21巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>(StatusCode::UNAUTHORIZED)</code></td>
+<td>画面と一緒に返す状態コードを、401 にします。</td>
+<td>第21巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>topcoat asset bundle --release --out フォルダ</code></td>
+<td>CSS などを、名前に指紋の付いた束にして、決めたフォルダに書き出します。<code>rustnote.exe</code> は、自分の隣の <code>assets\</code> から読みます。</td>
+<td>第22巻 UNIT 02</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-13">コード: 画像</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>image/jpeg</code>・<code>image/png</code>・<code>image/gif</code>・<code>image/webp</code></td>
+<td>ブラウザやサーバーに、「中身はこの形の画像です」と伝える名前（MIME タイプ）。</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>dpi</code></td>
+<td>dots per inch。1インチ（2.54 cm）に並ぶ点の数。紙をスキャンするときの細かさで、300 dpi は書類のスキャンでよく使う細かさです。</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>ImageReader::new(…).with_guessed_format()</code></td>
+<td>画像を読む係を作り、ファイルの先頭のバイト（形ごとに決まった印がある）を見て、何の形かを当てます。ファイル名の拡張子（<code>.jpg</code> など）は見ません。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>reader.format()</code></td>
+<td>当てた形。<code>Some(ImageFormat::Jpeg)</code> などで、分からなければ <code>None</code> です。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>Limits</code></td>
+<td>画像を読み取るときの上限（縦・横の最大、使ってよいメモリの最大）を決める物。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>reader.into_decoder()</code></td>
+<td>画像の中身を読み取る係（デコーダー）を取り出します。この時点では、縦横などの「頭の部分」だけを読んでいて、画素はまだ読んでいません。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>decoder.orientation()</code></td>
+<td>写真に記録された「向き」の情報（Exif）を読みます。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>DynamicImage::from_decoder(decoder)</code></td>
+<td>画素をすべて読み取り、メモリの中の画像（<code>DynamicImage</code>）にします。ここで初めて、画素の分のメモリを使います。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>image.apply_orientation(…)</code></td>
+<td>向きの情報に従って、画像を回したり裏返したりします。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>image.width()</code>・<code>image.height()</code></td>
+<td>画像の横と縦の画素の数。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>image.resize(幅, 高さ, 縮め方)</code></td>
+<td>縦横の比を保ったまま、決めた幅と高さの枠に収まるように縮めます。<code>resize(1600, 1600, …)</code> なら、長い辺が 1600 になります。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>FilterType::CatmullRom</code></td>
+<td>縮めるときに、まわりの画素の色をどう混ぜるかの方法の1つ。きれいさと速さの釣り合いがよい方法です。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>webp::WebPConfig::new()</code></td>
+<td>WebP を作るときの設定。<code>quality</code>（画質 0〜100）と <code>method</code>（0〜6。大きいほど時間をかけて小さくする）を決めます。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>image.color().has_alpha()</code></td>
+<td>その画像が、透明さ（アルファ）の情報を持っているか。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>to_rgba8()</code>・<code>to_rgb8()</code></td>
+<td>画素を、「赤・緑・青・透明さ」の4つ（RGBA）か、「赤・緑・青」の3つ（RGB）の、それぞれ 8 ビットの並びにします。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>webp::Encoder::from_rgb(…).encode_advanced(&amp;config)</code></td>
+<td>画素の並びを、設定に従って WebP のファイルのバイト列にします。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>memory.to_vec()</code></td>
+<td>できた WebP を、Rust の <code>Vec&lt;u8&gt;</code>（バイトの並び）に写します。</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>decoder.total_bytes()</code></td>
+<td>その画像を読み取ったときに要るバイト数（縦 × 横 × 1画素のバイト数）。画素を読む前に、頭の部分だけから計算できます。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td>PNG のチャンク（<code>IHDR</code>・<code>IDAT</code>・<code>IEND</code>）</td>
+<td>PNG のファイルは、最初の 8 バイトの印（<code>\x89PNG\r\n\x1a\n</code>）の後に、「チャンク」という部分が並んだ物です。<code>IHDR</code> は縦横や色の種類、<code>IDAT</code> は画素のデータ（zlib で圧縮した物）、<code>IEND</code> はおしまいの印です。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+<tr>
+<td>CRC-32</td>
+<td>データが壊れていないかを確かめるための、32 ビットの数。PNG は、チャンクごとに付けます。</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-14">コード: curl</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>curl.exe -w "…%{http_code}"</code></td>
+<td>返事の後に、決めた書式で情報を表示します。<code>%{http_code}</code> は状態コード（200 など）です。</td>
+<td>第19巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>curl -D -</code></td>
+<td>返事のヘッダーを、画面（<code>-</code> は画面の意味）に表示します。</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>curl --negotiate -u :</code></td>
+<td>Negotiate の方式で名乗ります。<code>-u :</code> は「ユーザー名とパスワードは空。今ログインしているアカウントを使う」という意味です。</td>
+<td>第21巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>curl -k</code></td>
+<td>証明書が信じられなくても、つなぎます（確かめを飛ばす）。本物のサーバーには使いません。</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>curl.exe -o NUL</code></td>
+<td>返事の中身を捨てます（<code>NUL</code> は Windows の「どこにも書かない」場所）。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>curl.exe --max-time 10</code></td>
+<td>10 秒で返事が終わらなければ、あきらめます。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>%{time_total}</code></td>
+<td>全部にかかった秒数。</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="code-15">コード: RustNote の設定</h2>
+<table>
+<thead>
+<tr>
+<th>コード</th>
+<th>意味と使い方</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>postgres://ロール@ホスト:ポート/データベース</code></td>
+<td>PostgreSQL の場所を1行で書く形。第18巻 UNIT 05 の4つの情報（<code>-U</code>・<code>-h</code>・<code>-p</code>・<code>-d</code>）を、1つにまとめた物です。</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>DATABASE_PASSWORD</code></td>
+<td>PostgreSQL のパスワード。<code>DATABASE_URL</code> とは別に書きます。</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>TEST_DATABASE_URL</code>・<code>TEST_DATABASE_PASSWORD</code></td>
+<td>自動テスト（<code>cargo test</code>）が使う PostgreSQL。本物の <code>rustnote</code> とは別のデータベース（<code>rustnote_test</code>）にします。</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>'…'</code>（.env の値）</td>
+<td><code>.env</code> で、値を <code>'</code> で囲むと、中の文字（<code>\</code> など）を、そのままの文字として読みます。</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>MAX_IMAGES_PER_NOTE</code></td>
+<td>1 つのノートに付けられる画像の数の上限（10）。<code>src\domain.rs</code> にあります。</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-1">言葉: サーバーと Windows</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>仮想サーバー</td>
+<td>大きなコンピューターの中に、ソフトウェアで作った、1台のコンピューターのような物</td>
+<td>第17巻 UNIT 01</td>
+</tr>
+<tr>
+<td>Windows Server</td>
+<td>サーバー用の Windows</td>
+<td>第17巻 UNIT 01</td>
+</tr>
+<tr>
+<td>LTSC</td>
+<td>長く（何年も）直しの版が出る、Windows Server の出し方</td>
+<td>第17巻 使うツールと版</td>
+</tr>
+<tr>
+<td>デスクトップ エクスペリエンス</td>
+<td>Windows Server の、画面のある入れ方</td>
+<td>第17巻 UNIT 03</td>
+</tr>
+<tr>
+<td>x64・ARM64</td>
+<td>CPU の種類。会社のサーバーの多くは x64</td>
+<td>第17巻 UNIT 03</td>
+</tr>
+<tr>
+<td>リモートデスクトップ</td>
+<td>ネットワークの先のコンピューターの画面を見て、操作する仕組み（3389 番）</td>
+<td>第17巻 UNIT 03</td>
+</tr>
+<tr>
+<td>Windows サービス</td>
+<td>ログインしていなくても、Windows が起動すると自動で動くプログラム</td>
+<td>第18巻 UNIT 04</td>
+</tr>
+<tr>
+<td>SCM</td>
+<td>サービス コントロール マネージャー。サービスの起動・停止を指示する Windows の仕組み</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td>NETWORK SERVICE</td>
+<td>Windows に初めからある、サービス用のアカウント。パスワードが無い</td>
+<td>第22巻 UNIT 01</td>
+</tr>
+<tr>
+<td>タスク スケジューラ</td>
+<td>決まった時刻にプログラムを動かす Windows の機能</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td>イベント ログ</td>
+<td>Windows が、起きたことを記録する場所。「Application」はアプリ用</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td>NTFS・exFAT</td>
+<td>ドライブの形。NTFS は許可を持てる。exFAT は持てない</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td>継承（inheritance）</td>
+<td>親のフォルダの許可を、中のファイルやフォルダが引き継ぐこと</td>
+<td>第22巻 UNIT 03</td>
+</tr>
+<tr>
+<td>環境変数</td>
+<td>プログラムに、外から設定を渡すための「名前と値」の組。<code>PATH</code> など</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td>PATH</td>
+<td>コマンドの名前だけで実行できるように、プログラムを探すフォルダを並べた環境変数</td>
+<td>第18巻 UNIT 02</td>
+</tr>
+<tr>
+<td>タイムゾーン</td>
+<td>時刻の地域。日本は UTC+09:00</td>
+<td>第17巻 UNIT 06</td>
+</tr>
+<tr>
+<td>ワーキング セット</td>
+<td>プログラムが、今、実際のメモリに載せている分</td>
+<td>第17巻 UNIT 02</td>
+</tr>
+<tr>
+<td>共有メモリ</td>
+<td>いくつかのプログラムが、一緒に使うメモリ</td>
+<td>第17巻 UNIT 02</td>
+</tr>
+<tr>
+<td>パイプ</td>
+<td>片方の口に書いた物が、もう片方の口から読める管</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td>CP932・UTF-8</td>
+<td>日本語の文字をバイトにする決まり。Windows の古い決まりが CP932</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td>UTF-16</td>
+<td>1文字を 2 バイト（または 4 バイト）で表す決まり。Windows の関数が使う</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td>zip</td>
+<td>いくつかのファイルを、1つにまとめて小さくした物</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+<tr>
+<td>指紋（SHA-256）</td>
+<td>ファイルの中身から計算した、決まった長さの文字。1バイト違っても変わる</td>
+<td>第17巻 UNIT 05</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-2">言葉: ネットワーク</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DNS</td>
+<td>名前を、コンピューターの番号（IP アドレス）に直す仕組み</td>
+<td>第17巻 UNIT 03</td>
+</tr>
+<tr>
+<td>固定の IP アドレス</td>
+<td>変わらない、コンピューターの番号</td>
+<td>第17巻 UNIT 03</td>
+</tr>
+<tr>
+<td>IP アドレス</td>
+<td>ネットワークの中でコンピューターを見分ける番号。<code>127.0.0.1</code>・<code>::1</code> は自分自身</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td>ポート</td>
+<td>1台のコンピューターの中の「窓口の番号」。PostgreSQL の既定は 5432</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td>0.0.0.0</td>
+<td>「このサーバーの、どの入口からでも受け付ける」という意味のアドレス</td>
+<td>第22巻 UNIT 01</td>
+</tr>
+<tr>
+<td>ファイアウォール</td>
+<td>外からの接続を、通すか止めるかを決める仕組み</td>
+<td>第22巻 UNIT 04</td>
+</tr>
+<tr>
+<td>ローカル イントラネット</td>
+<td>Windows が「社内のサイト」として扱うサイトの区分</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td>リバース プロキシ・ロード バランサー</td>
+<td>サーバーの前に立って、要求を取り次ぐ・振り分けるサーバー</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-3">言葉: 会社のアカウントとログイン</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ドメイン・ドメインコントローラー</td>
+<td>会社のアカウントのまとまりと、それを管理するコンピューター</td>
+<td>第17巻 UNIT 01</td>
+</tr>
+<tr>
+<td>ドメイン・Active Directory</td>
+<td>会社の中のパソコンとアカウントを、まとめて管理する仕組み</td>
+<td>第21巻 UNIT 01</td>
+</tr>
+<tr>
+<td>統合 Windows 認証</td>
+<td>Windows にログインしている人を、そのままアプリの利用者として受け入れる仕組み</td>
+<td>第21巻 UNIT 01</td>
+</tr>
+<tr>
+<td>Kerberos</td>
+<td>ケルベロス。ドメインの中で使う、チケットで確かめる方式。1往復</td>
+<td>第21巻 UNIT 01</td>
+</tr>
+<tr>
+<td>NTLM</td>
+<td>エヌティーエルエム。古くからある、問題と答えで確かめる方式。2往復</td>
+<td>第21巻 UNIT 01</td>
+</tr>
+<tr>
+<td>Negotiate</td>
+<td>Kerberos が使えれば Kerberos、使えなければ NTLM、と決める方式</td>
+<td>第21巻 UNIT 01</td>
+</tr>
+<tr>
+<td>SSPI</td>
+<td>Windows の、認証を呼び出す窓口（関数の集まり）</td>
+<td>第21巻 UNIT 01</td>
+</tr>
+<tr>
+<td>HRESULT</td>
+<td>Windows の関数が返す、成功・失敗と理由の番号。失敗は 0x8 で始まる</td>
+<td>第21巻 UNIT 03</td>
+</tr>
+<tr>
+<td>SPN</td>
+<td>サーバーの名前（<code>HTTP/名前</code>）。Kerberos が、チケットを作る相手を探すのに使う</td>
+<td>第21巻 UNIT 04</td>
+</tr>
+<tr>
+<td>SID</td>
+<td>Windows が、アカウントやグループに付ける番号</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td>通行証（アクセストークン）</td>
+<td>ログインした人が、どのグループに入っているかの一覧</td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td>グループ ポリシー</td>
+<td>会社のパソコンの設定を、まとめて配る仕組み</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-4">言葉: 証明書と HTTPS</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自己署名の証明書</td>
+<td>誰の印も押していない、自分で作った証明書。練習用</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td>認証局</td>
+<td>証明書を発行し、「本物だ」と保証する仕組み。会社の中にもある</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td>.pfx（PKCS#12）</td>
+<td>証明書と秘密の鍵を、パスワードで包んだファイル</td>
+<td>第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td>証明書の期限</td>
+<td>証明書が使える最後の日。過ぎるとブラウザが警告を出す</td>
+<td>第22巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-5">言葉: PostgreSQL</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DB サーバー</td>
+<td>データベースを預かり、ほかのプログラムからの注文（SQL）を受け付ける、ずっと動いているプログラム</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>ポストグレス・キュー・エル。無料で使える DB サーバー。この巻では 19 を使う</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td>マイナー版・メジャー版</td>
+<td>19.0 → 19.1（直しだけ）と、19 → 20（形が変わる）の違い</td>
+<td>第18巻 UNIT 01</td>
+</tr>
+<tr>
+<td>データの置き場所（クラスタ）</td>
+<td><code>initdb</code> で作る、PostgreSQL のデータを全部入れるフォルダ</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td>ロケール</td>
+<td>言語や国による決まり（文字の並べ順など）。この巻では builtin の C.UTF-8</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td>scram-sha-256</td>
+<td>パスワードを、そのまま送らずに確かめる方法</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td>psql</td>
+<td>PostgreSQL に文字でつないで、SQL を打つ道具</td>
+<td>第18巻 UNIT 05</td>
+</tr>
+<tr>
+<td>ロール</td>
+<td>PostgreSQL の利用者（とグループ）</td>
+<td>第18巻 UNIT 03</td>
+</tr>
+<tr>
+<td>最小の権限</td>
+<td>仕事に要る権限だけを与える考え方</td>
+<td>第18巻 UNIT 06</td>
+</tr>
+<tr>
+<td>pg_hba.conf</td>
+<td>つないで来た人を通すかを決める名簿のファイル</td>
+<td>第18巻 UNIT 07</td>
+</tr>
+<tr>
+<td>統計情報</td>
+<td>表の中身の傾向。PostgreSQL が速い読み方を選ぶのに使う</td>
+<td>第18巻 UNIT 10</td>
+</tr>
+<tr>
+<td>スキーマ</td>
+<td>1つのデータベースの中の、表を入れる箱。普段の表は <code>public</code> の箱に入っている</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td>トランザクション</td>
+<td>いくつかの変更を「全部するか、全部しないか」にまとめる仕組み</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td>アドバイザリロック</td>
+<td>番号で決める、アプリどうしの約束の鍵。表やデータには何もしない</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td>upsert</td>
+<td>「無ければ追加、あれば更新」を1回で行うこと（update と insert を合わせた言葉）</td>
+<td>第19巻 UNIT 06</td>
+</tr>
+<tr>
+<td>マイグレーション</td>
+<td>表を作ったり変えたりする SQL を、番号の順に1回ずつ流す仕組み</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td>UTC</td>
+<td>世界の基準の時刻。日本の時刻は UTC より 9 時間進んでいる（<code>+09</code>）</td>
+<td>第19巻 UNIT 05</td>
+</tr>
+<tr>
+<td>idle in transaction</td>
+<td>トランザクションの途中のまま、何もしていないつなぎの状態。長く続くと、ほかの処理を待たせる</td>
+<td>第19巻 UNIT 07</td>
+</tr>
+<tr>
+<td>BYTEA</td>
+<td>PostgreSQL の、バイトの並びをしまう型</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td>TOAST</td>
+<td>PostgreSQL が、大きな値を表の本体とは別の所にしまう仕組み</td>
+<td>第20巻 UNIT 06</td>
+</tr>
+<tr>
+<td>VACUUM・autovacuum</td>
+<td>PostgreSQL の掃除。消した行の跡を片付けて使い回せるようにする</td>
+<td>第20巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-6">言葉: Rust とアプリの部品</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>クレート</td>
+<td>Rust の部品（ライブラリ）。<code>Cargo.toml</code> の <code>[dependencies]</code> に書いて使う</td>
+<td>第19巻 UNIT 02</td>
+</tr>
+<tr>
+<td>リポジトリ</td>
+<td>データのしまい方・取り出し方を引き受ける部品。ページの処理は、この部品の約束（trait）だけを知っている</td>
+<td>第19巻 UNIT 01</td>
+</tr>
+<tr>
+<td>tokio-postgres</td>
+<td>Rust から PostgreSQL に SQL を送る部品</td>
+<td>第19巻 UNIT 02</td>
+</tr>
+<tr>
+<td>deadpool-postgres</td>
+<td>tokio-postgres のつなぎを作り置きして貸し出す部品</td>
+<td>第19巻 UNIT 02</td>
+</tr>
+<tr>
+<td>プール</td>
+<td>つなぎを作り置きして、借りて、返す仕組み</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td>タイムアウト</td>
+<td>決めた時間を過ぎたら、待つのをやめること</td>
+<td>第19巻 UNIT 04</td>
+</tr>
+<tr>
+<td>秘密の値（Secret）</td>
+<td>パスワードなど、ログや画面に出してはいけない値。<code>Secret</code> 型に包んで、表示されないようにする</td>
+<td>第19巻 UNIT 03</td>
+</tr>
+<tr>
+<td>multipart</td>
+<td>フォームを、いくつかの部分に分けて送る形。ファイルを送るときに使う</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td>キャッシュ</td>
+<td>一度取ってきた物を、手元に取っておいて使い回すこと</td>
+<td>第20巻 UNIT 07</td>
+</tr>
+<tr>
+<td>ヘルスチェック</td>
+<td>アプリが動いているか、DB と話せるかを、外から確かめること（RustNote では <code>GET /health</code>）</td>
+<td>第19巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-7">言葉: 画像</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>画素・ピクセル</td>
+<td>画像を作っている、いちばん小さな色の点</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>非可逆圧縮・可逆圧縮</td>
+<td>情報を捨てて小さくする（元に戻らない）縮め方と、何も捨てない縮め方</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>画質（quality）</td>
+<td>非可逆圧縮で、どのくらい捨てるかの目盛り。0〜100</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>WebP</td>
+<td>ウェッピー。Google が作った画像の形。JPEG より小さくなりやすい</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>サムネイル</td>
+<td>一覧で見せるための、小さく縮めた画像</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>MiB</td>
+<td>メビバイト。1024 × 1024 バイト</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>dpi</td>
+<td>1 インチに並ぶ点の数。スキャンの細かさ</td>
+<td>第20巻 UNIT 02</td>
+</tr>
+<tr>
+<td>デコード・エンコード</td>
+<td>画像のファイルを画素の並びに戻すこと・画素の並びをファイルにすること</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td>Exif</td>
+<td>写真に、撮った日時・向き・場所などを書き込む決まり</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td>RGB・RGBA</td>
+<td>色を赤・緑・青（と透明さ）の明るさで表す方法</td>
+<td>第20巻 UNIT 03</td>
+</tr>
+<tr>
+<td>画像の爆弾</td>
+<td>ファイルは小さいのに、読み取ると巨大になる画像</td>
+<td>第20巻 UNIT 04</td>
+</tr>
+</tbody>
+</table>
+<h2 id="word-8">言葉: 運用</h2>
+<table>
+<thead>
+<tr>
+<th>言葉</th>
+<th>意味</th>
+<th>初めて出てくる所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ログ</td>
+<td>プログラムが何をしたかの記録</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td>ログのローテーション</td>
+<td>ログのファイルが大きくなったら、名前を変えて新しいファイルにすること</td>
+<td>第22巻 UNIT 05</td>
+</tr>
+<tr>
+<td>バックアップ・リストア</td>
+<td>写しを取ること・写しから戻すこと</td>
+<td>第18巻 UNIT 09</td>
+</tr>
+<tr>
+<td>戻す訓練</td>
+<td>バックアップを実際に戻して、使えるかを確かめる練習</td>
+<td>第22巻 UNIT 07</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>値を <code>,</code> で区切って並べた、表計算ソフトで開ける文字のファイル</td>
+<td>第22巻 UNIT 06</td>
+</tr>
+</tbody>
+</table>
+<h2 id="_5">この巻のまとめ</h2>
+<ul>
+<li>Windows 版で初めて出てきたコードと言葉を、内容ごとに並べました。分からない物があったら、「初めて出てくる所」へ戻ります。</li>
+<li>第0巻〜第14巻の分は付録 2（第15巻）に、やりたいことから探すときは付録 3（第16巻）にあります。</li>
+</ul>
+
+<script>
+(function () {
+  // The old way (a hidden text box + execCommand) works where the clipboard API is refused.
+  function copyOld(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyOld(text); });
+    }
+    return copyOld(text);
+  }
+  var pasteNote = document.getElementById("paste-note");
+  var pasteTimer = null;
+  function showPasteNote() {
+    if (!pasteNote) { return; }
+    var webNote = document.getElementById("web-note");
+    if (webNote) { webNote.hidden = true; }
+    pasteNote.hidden = false;
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(function () { pasteNote.hidden = true; }, 15000);
+  }
+  if (pasteNote) {
+    pasteNote.querySelector("button").addEventListener("click", function () { pasteNote.hidden = true; });
+  }
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre.textContent.replace(/\n$/, "");
+      copyText(text).then(function () {
+        btn.textContent = "コピーしました";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "コピー"; btn.classList.remove("done"); }, 2000);
+        if (text.indexOf("\n") >= 0) { showPasteNote(); }
+      }, function () {
+        // could not write to the clipboard: select the code so that Ctrl+C copies it (lines are kept)
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        var range = document.createRange();
+        range.selectNodeContents(pre.querySelector("code") || pre);
+        sel.addRange(range);
+        btn.textContent = "選びました。Ctrl＋C を押してください";
+      });
+    });
+  });
+  if (/^#code-\d+$/.test(location.hash)) {
+    var note = document.getElementById("web-note");
+    if (note) { note.hidden = false; }
+  }
+})();
+</script>
+</body>
+</html>
