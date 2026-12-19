@@ -1,0 +1,1775 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>22_Windows版_仮想サーバーで動かし続ける</title>
+<style>
+
+@page {
+  size: A4;
+  margin: 18mm 16mm 20mm 16mm;
+  @bottom-right {
+    content: counter(page);
+    font-size: 10px;
+    color: #64748b;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  font-family: "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans",
+               "Noto Sans JP", "Segoe UI", system-ui, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.75;
+  color: #1e293b;
+  background: #ffffff;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  color: #0f172a;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.4em 0 0.6em;
+  page-break-after: avoid;
+}
+h1 {
+  font-size: 22pt;
+  border-bottom: 3px solid #1e40af;
+  padding-bottom: 0.3em;
+  margin-top: 0.4em;
+  page-break-before: auto;
+}
+h2 {
+  font-size: 16pt;
+  border-bottom: 1.5px solid #cbd5e1;
+  padding-bottom: 0.25em;
+  margin-top: 1.6em;
+}
+h3 { font-size: 13pt; color: #1e40af; }
+h4 { font-size: 12pt; color: #334155; }
+
+p { margin: 0.5em 0 0.8em; }
+
+a { color: #1d4ed8; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+ul, ol { margin: 0.4em 0 0.9em; padding-left: 1.6em; }
+li { margin: 0.2em 0; }
+
+blockquote {
+  border-left: 4px solid #3b82f6;
+  background: #eff6ff;
+  margin: 0.8em 0;
+  padding: 0.6em 1em;
+  color: #1e3a8a;
+  border-radius: 0 6px 6px 0;
+  page-break-inside: avoid;
+}
+blockquote p { margin: 0.3em 0; }
+blockquote strong { color: #1e40af; }
+
+code {
+  /* DefCode (see _code_font.py) has ASCII and Japanese in ONE font, so a code
+     line is drawn as one text run and copies as one line in every PDF viewer. */
+  font-family: "Consolas", "Consolas", monospace;
+  font-size: 0.9em;
+  background: #f1f5f9;
+  color: #be123c;
+  padding: 0.12em 0.36em;
+  border-radius: 4px;
+  /* Long inline code (file paths / URLs) must break instead of overflowing. */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 8px;
+  padding: 12px 14px;
+  /* In a PDF there is no horizontal scrolling, so long lines must wrap
+     instead of being clipped off the right edge of the page. */
+  overflow-x: hidden;
+  overflow-y: hidden;
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-size: 9.2pt;
+  line-height: 1.5;
+  margin: 0.8em 0;
+  page-break-inside: avoid;
+}
+pre code {
+  background: transparent;
+  color: inherit;
+  padding: 0;
+  font-size: inherit;
+  white-space: inherit;
+  word-break: inherit;
+  overflow-wrap: inherit;
+}
+
+/* The codehilite extension wraps highlighted blocks in a scrolling div; make
+   that wrap too so nothing is clipped in the PDF. */
+.codehilite {
+  overflow-x: hidden;
+  /* overflow-x: hidden alone turns overflow-y into auto, and a glyph from a
+     fallback font that is a hair too tall then shows a vertical scrollbar. */
+  overflow-y: hidden;
+}
+.codehilite pre {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* No per-token colours: every coloured token became its own text run (and its
+   own tag) in the PDF, and some viewers then pasted each token on its own line.
+   Only whole comment lines get a colour, so each line is still one run. */
+pre .cmt { color: #94a3b8; }
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8em 0;
+  font-size: 9.6pt;
+  page-break-inside: avoid;
+}
+th, td {
+  border: 1px solid #e2e8f0;
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+th {
+  background: #f1f5f9;
+  color: #0f172a;
+  font-weight: 700;
+}
+tr:nth-child(even) td { background: #f8fafc; }
+
+img { max-width: 100%; height: auto; }
+
+hr {
+  border: none;
+  border-top: 1px dashed #cbd5e1;
+  margin: 1.6em 0;
+}
+
+/* Diagram blocks (the inline-styled <div>s in the source) */
+div[style] {
+  page-break-inside: avoid;
+}
+
+/* Tighten spacing right after headings */
+h1 + p, h2 + p, h3 + p, h4 + p { margin-top: 0.2em; }
+
+/* Avoid ugly page breaks inside list items / table rows */
+li, tr { page-break-inside: avoid; }
+
+@media screen {
+  body { max-width: 920px; margin: 0 auto; padding: 20px 20px 120px; font-size: 16px; }
+  pre { white-space: pre !important; word-break: normal !important; overflow-wrap: normal !important;
+        overflow-x: auto !important; font-size: 14px !important; }
+  img { max-width: 100%; height: auto; }
+}
+.web-bar { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; font-size: 14px;
+  padding: 8px 12px; margin-bottom: 16px; background: #eef2f7; border-radius: 8px; }
+.web-bar a { color: #1e3a5f; }
+.web-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 10; max-width: 90%;
+  font-size: 15px; font-weight: 700; background: #fff7ed; border: 2px solid #f2994a; border-radius: 8px;
+  padding: 10px 16px; margin: 0; box-shadow: 0 4px 16px rgba(0,0,0,0.15); }
+.paste-note { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 11; width: 640px;
+  max-width: calc(100% - 32px); box-sizing: border-box; font-size: 15px; line-height: 1.7; background: #ecfdf5;
+  border: 2px solid #27ae60; border-radius: 8px; padding: 12px 40px 12px 16px; box-shadow: 0 4px 16px rgba(0,0,0,0.18); }
+.paste-note[hidden] { display: none; }
+.paste-note button { position: absolute; top: 4px; right: 6px; border: 0; background: transparent; font-size: 20px;
+  line-height: 1; cursor: pointer; color: #1f2937; padding: 4px 6px; }
+.code-wrap { position: relative; scroll-margin-top: 16px; }
+.code-wrap pre { padding-top: 40px !important; }
+.copy-btn { position: absolute; top: 8px; right: 8px; z-index: 2; font-size: 13px; font-weight: 700;
+  padding: 4px 12px; border: 0; border-radius: 6px; background: #2f80ed; color: #fff; cursor: pointer;
+  font-family: inherit; }
+.copy-btn:hover { background: #1c64c8; }
+.copy-btn.done { background: #27ae60; }
+.code-wrap:target pre { outline: 4px solid #f2994a; outline-offset: 2px; }
+.code-wrap:target .copy-btn { box-shadow: 0 0 0 4px #f2994a; }
+/* syntax colours on screen (the PDF uses one colour so that each line copies as one piece) */
+.codehilite .k, .codehilite .kd, .codehilite .kn, .codehilite .kr { color: #c084fc; }
+.codehilite .s, .codehilite .s1, .codehilite .s2, .codehilite .sb { color: #fcd34d; }
+.codehilite .c, .codehilite .c1, .codehilite .cm { color: #94a3b8; }
+.codehilite .nf, .codehilite .nx { color: #60a5fa; }
+.codehilite .nb { color: #34d399; }
+.codehilite .mi, .codehilite .mf { color: #f472b6; }
+.codehilite .nt { color: #f59e0b; }
+.codehilite .na { color: #93c5fd; }
+</style>
+</head>
+<body>
+<div class="web-bar"><a href="index.html">この資料の一覧</a><a href="../pdf/22_Windows%E7%89%88_%E4%BB%AE%E6%83%B3%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E3%81%A7%E5%8B%95%E3%81%8B%E3%81%97%E7%B6%9A%E3%81%91%E3%82%8B.pdf">PDF 版</a><span>コードの枠の右上の「コピー」を押すと、そのまま 1 回でコピーできます（字下げ・空の行もそのまま）。</span></div><p class="web-note" id="web-note" hidden>色の付いた枠のコードの、右上の「コピー」ボタンを押してください。コピーしたら、PDF を見ていた画面に戻ります（ブラウザーで PDF を見ていた時は「戻る」、VS Code で見ていた時は VS Code の窓に切り替えます）。</p><div class="paste-note" id="paste-note" role="status" hidden><button type="button" aria-label="閉じる">×</button><b>複数の行をコピーしました。</b>貼り付けた時に、次の確認が出ることがあります。どちらもエラーではなく、知らないうちにコマンドが動かないようにするための安全の確認です。<br>・コマンド プロンプトや PowerShell の窓（Windows Terminal）:「<b>複数の行を含むテキストを貼り付けようとしています。</b>…続行してもよろしいですか?」→ <b>「強制的に貼り付け」</b>を押す<br>・VS Code のターミナル:「<b>○ 行のテキストをターミナルに貼り付けますか?</b>」→ <b>「貼り付け」</b>を押す（「1 行として貼り付け」は、何行もの文字を 1 行にまとめて貼る物なので、押さないでください）</div><div style="page-break-after: always; text-align: center; margin: 0; padding: 0;">
+<img src="../assets/cover.jpg" alt="表紙" style="width: 100%; max-height: 175mm; object-fit: cover; border-radius: 10px;">
+<div style="margin-top: 14px; font-size: 11px; letter-spacing: 0.18em; color: #c2410c; font-weight: 700;">VOLUME 22 / RUST BACKEND MASTERY — WINDOWS SERVER EDITION</div>
+<div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">Windows 版⑥ 仮想サーバーで動かし続ける</div>
+<div style="font-size: 13px; color: #475569; margin-top: 8px;">RustNote を社内の仮想サーバーに置き、Windows のサービスとして動かし、見張り・更新・戻す訓練までを整える</div>
+</div>
+
+<h1 id="22-windows-6">第22巻: Windows 版⑥ 仮想サーバーで動かし続ける</h1>
+<h2 id="_1">この巻で身に付けること</h2>
+<p>第12巻では、<code>fly deploy</code> の1つのコマンドで、RustNote をインターネットに公開しました。建物（サーバー）も、電気（起動・再起動）も、警備（HTTPS の証明書）も、Fly.io が用意してくれました。</p>
+<p>社内の仮想サーバーでは、それを<strong>自分たちで用意します</strong>。ファイルを置く場所を決め、設定ファイルを書き、Windows の「サービス」として登録し、止まったら起き上がるようにし、動いているかを見張り、新しい版に入れ替え、壊れたときに戻せるかを訓練します。この巻は、その全部の手順です。</p>
+<h3 id="_2">到達目標</h3>
+<p>この巻を終えると、次のことができるようになります。</p>
+<ul>
+<li>仮想サーバーの上の、RustNote のファイルの置き方と、動かすアカウントを説明できる</li>
+<li>x64 の仮想サーバー向けの <code>rustnote.exe</code> と CSS の束を作り、まとめて置ける</li>
+<li><code>rustnote.env</code> を書き、<code>icacls</code> でフォルダの許可を絞れる</li>
+<li><code>sc.exe</code> で RustNote を Windows のサービスとして登録し、止まったら起き直すようにする手順を説明できる</li>
+<li>サービスのログ（<code>logs\rustnote.log</code>）を読み、<code>/health</code> を5分ごとに見張るスクリプトを動かせる</li>
+<li>新しい版への入れ替えと、バックアップから戻す訓練（別のサーバーで RustNote まで動かす）ができる</li>
+</ul>
+<h3 id="_3">学習地図</h3>
+<div style="max-width: 720px; margin: 18px auto; text-align: center;">
+<svg viewBox="0 0 720 300" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+<defs>
+<marker id="ar-22-001" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect x="6" y="30" width="708" height="110" rx="12" fill="#eff6ff"/>
+<rect x="6" y="160" width="708" height="110" rx="12" fill="#ecfdf5"/>
+<text x="360" y="20" font-size="13" fill="#475569" text-anchor="middle">上の段から順に進みます（各段の中は左から右へ）</text>
+<text x="60" y="80" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">置いて</text>
+<text x="60" y="100" font-size="14" font-weight="700" fill="#1e40af" text-anchor="middle">動かす</text>
+<text x="60" y="210" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">動かし</text>
+<text x="60" y="230" font-size="14" font-weight="700" fill="#047857" text-anchor="middle">続ける</text>
+<rect x="120" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="185" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 01</text>
+<text x="185" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">本番の形</text>
+<text x="185" y="110" font-size="11" fill="#475569" text-anchor="middle">置き場所とアカウント</text>
+<rect x="268" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="333" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 02</text>
+<text x="333" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">本番用に作る</text>
+<text x="333" y="110" font-size="11" fill="#475569" text-anchor="middle">x64 と CSS の束</text>
+<rect x="416" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="481" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 03</text>
+<text x="481" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">設定と許可</text>
+<text x="481" y="110" font-size="11" fill="#475569" text-anchor="middle">rustnote.env・icacls</text>
+<rect x="564" y="45" width="130" height="80" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
+<text x="629" y="68" font-size="12" font-weight="700" fill="#3b82f6" text-anchor="middle">UNIT 04</text>
+<text x="629" y="90" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">サービスにする</text>
+<text x="629" y="110" font-size="11" fill="#475569" text-anchor="middle">sc.exe・ファイアウォール</text>
+<line x1="250" y1="85" x2="264" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+<line x1="398" y1="85" x2="412" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+<line x1="546" y1="85" x2="560" y2="85" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+<rect x="120" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="185" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 05</text>
+<text x="185" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">ログを読む</text>
+<text x="185" y="240" font-size="11" fill="#475569" text-anchor="middle">rustnote.log</text>
+<rect x="268" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="333" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 06</text>
+<text x="333" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">見張る</text>
+<text x="333" y="240" font-size="11" fill="#475569" text-anchor="middle">/health・DB の大きさ</text>
+<rect x="416" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="481" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 07</text>
+<text x="481" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">更新と戻す訓練</text>
+<text x="481" y="240" font-size="11" fill="#475569" text-anchor="middle">入れ替え・復元</text>
+<rect x="564" y="175" width="130" height="80" rx="8" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
+<text x="629" y="198" font-size="12" font-weight="700" fill="#10b981" text-anchor="middle">UNIT 08</text>
+<text x="629" y="220" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">運用の決まり</text>
+<text x="629" y="240" font-size="11" fill="#475569" text-anchor="middle">毎日・毎月・困ったとき</text>
+<line x1="250" y1="215" x2="264" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+<line x1="398" y1="215" x2="412" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+<line x1="546" y1="215" x2="560" y2="215" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+<path d="M629,125 L629,145 L185,145 L185,171" fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-001)"/>
+</svg>
+<div style="font-size: 12px; color: #64748b; margin-top: 6px;">図22-1: この巻の学習地図</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>単元</th>
+<th>テーマ</th>
+<th>ひとことで言うと</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UNIT 01</td>
+<td>本番の形</td>
+<td><code>D:\RustNote</code> に全部を置き、NETWORK SERVICE で動かす</td>
+</tr>
+<tr>
+<td>UNIT 02</td>
+<td>本番用に作る</td>
+<td>x64 の <code>rustnote.exe</code> と CSS の束を作り、まとめて置く</td>
+</tr>
+<tr>
+<td>UNIT 03</td>
+<td>設定と許可</td>
+<td><code>rustnote.env</code> を書き、フォルダの許可を絞る</td>
+</tr>
+<tr>
+<td>UNIT 04</td>
+<td>サービスにする</td>
+<td><code>sc.exe</code> で登録し、止まったら起き直すようにする</td>
+</tr>
+<tr>
+<td>UNIT 05</td>
+<td>ログを読む</td>
+<td><code>logs\rustnote.log</code> は日時付き。10 MiB で回る</td>
+</tr>
+<tr>
+<td>UNIT 06</td>
+<td>見張る</td>
+<td><code>/health</code> を5分ごとに。DB の大きさを月に一度</td>
+</tr>
+<tr>
+<td>UNIT 07</td>
+<td>更新と戻す訓練</td>
+<td>入れ替えの手順と、別のサーバーへ戻して動かす訓練</td>
+</tr>
+<tr>
+<td>UNIT 08</td>
+<td>運用の決まり</td>
+<td>毎日・毎月すること、困ったときの見る所</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">前提知識（先に読んでおく巻）</h3>
+<ul>
+<li><strong>第18巻（PostgreSQL）:</strong> サービスの登録（<code>pg_ctl register</code>）・<code>icacls</code>・<code>sc.exe failure</code>・バックアップ（<code>pg_dump</code>）とタスク スケジューラ。この巻は、同じやり方を RustNote に使います。</li>
+<li><strong>第19巻〜第21巻（Windows 版③④⑤）:</strong> 設定（<code>.env</code>）・<code>/health</code>・画像・Windows のログイン・HTTPS。</li>
+</ul>
+<blockquote>
+<p><strong>注意:</strong> この教材の開発用のパソコンでは、管理者の権限で実行していません。そのため、<strong>管理者の権限が要る手順（サービスの登録・ファイアウォール・イベント ログの登録・タスクの登録）は、実行していません</strong>。そのつど「試していません」と書きます。それ以外（本番用の作成・設定・許可・ログ・見張り・戻す訓練）は、練習のフォルダと練習用の PostgreSQL で、実際に動かしました。</p>
+</blockquote>
+<h3 id="_5">使うツールと版</h3>
+<table>
+<thead>
+<tr>
+<th>項目</th>
+<th>版・内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rust</td>
+<td>1.100.1（<code>x86_64-pc-windows-msvc</code> を足した物）</td>
+</tr>
+<tr>
+<td>Topcoat</td>
+<td>0.12.1（<code>topcoat asset bundle</code>）</td>
+</tr>
+<tr>
+<td>windows-service</td>
+<td>0.8.1（Windows のサービスとして動かす部品）</td>
+</tr>
+<tr>
+<td>PostgreSQL</td>
+<td>19.0（練習: 本番役 5433 番・訓練用 5434 番）</td>
+</tr>
+<tr>
+<td>curl</td>
+<td>8.23.0（Windows に入っている <code>curl.exe</code>）</td>
+</tr>
+<tr>
+<td>試したパソコン</td>
+<td>Windows 11 Home（ARM64）。x64 の <code>rustnote.exe</code> は、Windows の働きで、そのまま動きました</td>
+</tr>
+</tbody>
+</table>
+<h2 id="unit-01">UNIT 01: 本番の形を決める</h2>
+<h3 id="_6">この単元のゴール</h3>
+<ul>
+<li>仮想サーバーの上の、RustNote のファイルの置き場所を説明できる</li>
+<li>RustNote を動かすアカウント（NETWORK SERVICE）と、待ち受けのアドレス・ポートを決められる</li>
+</ul>
+<h3 id="_7">たとえ話でつかむ</h3>
+<p>お店を出すとき、まず「どの棚に何を置くか」を決めます。商品（<code>rustnote.exe</code>）・飾り付け（CSS）・金庫の暗証番号のメモ（<code>rustnote.env</code>）・営業許可証（証明書）・日誌（ログ）。金庫のメモは、店長と、店番の人（RustNote を動かすアカウント）だけが見られる引き出しにしまいます。</p>
+<h3 id="_8">図で理解する</h3>
+<div style="max-width: 720px; margin: 18px auto; text-align: center;">
+<svg viewBox="0 0 720 270" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
+<defs>
+<marker id="ar-22-0101" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
+</defs>
+<rect x="10" y="10" width="700" height="250" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="30" y="36" font-size="13" font-weight="700" fill="#0f172a">社内の仮想サーバー（Windows Server・x64）</text>
+<rect x="30" y="50" width="300" height="195" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
+<text x="180" y="72" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle"><tspan font-family="Consolas, monospace">D:\RustNote</tspan>（サービス: RustNote）</text>
+<text x="50" y="98" font-size="12" fill="#0f172a" font-family="Consolas, monospace">rustnote.exe</text>
+<text x="50" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">assets\（CSS の束）</text>
+<text x="50" y="142" font-size="12" fill="#0f172a" font-family="Consolas, monospace">rustnote.env（秘密）</text>
+<text x="50" y="164" font-size="12" fill="#0f172a" font-family="Consolas, monospace">cert\rustnote.pfx（秘密）</text>
+<text x="50" y="186" font-size="12" fill="#0f172a" font-family="Consolas, monospace">logs\（ログ・見張りの記録）</text>
+<text x="50" y="208" font-size="12" fill="#0f172a" font-family="Consolas, monospace">tools\（見張りのスクリプト）</text>
+<text x="50" y="232" font-size="11" fill="#475569">動かすアカウント: NETWORK SERVICE</text>
+<rect x="390" y="50" width="300" height="110" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text x="540" y="72" font-size="13" font-weight="700" fill="#047857" text-anchor="middle"><tspan font-family="Consolas, monospace">D:\PostgreSQL</tspan>（第18巻）</text>
+<text x="410" y="98" font-size="12" fill="#0f172a" font-family="Consolas, monospace">19\bin・data\</text>
+<text x="410" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">backup\（毎晩の写し）</text>
+<text x="410" y="144" font-size="11" fill="#475569">サービス: postgresql-19・5432 番</text>
+<line x1="330" y1="110" x2="386" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-0101)"/>
+<text x="358" y="102" font-size="10" fill="#475569" text-anchor="middle">つなぐ</text>
+<rect x="390" y="180" width="300" height="65" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+<text x="540" y="204" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">社内のパソコンのブラウザ</text>
+<text x="540" y="226" font-size="11" fill="#0f172a" text-anchor="middle">https://rustnote.corp.example.co.jp/（443 番）</text>
+<line x1="386" y1="212" x2="334" y2="190" stroke="#475569" stroke-width="2" marker-end="url(#ar-22-0101)"/>
+</svg>
+<div style="font-size: 12px; color: #64748b; margin-top: 6px;">図22-2: 本番の形。RustNote と PostgreSQL は、同じ仮想サーバーの中でつながる</div>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>決めること</th>
+<th>この教材の決め方</th>
+<th>わけ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>置き場所</td>
+<td><code>D:\RustNote</code>（データ用のドライブ）</td>
+<td>Windows の入った C: と分けると、入れ替えやバックアップが分かりやすい</td>
+</tr>
+<tr>
+<td>動かすアカウント</td>
+<td><code>NT AUTHORITY\NetworkService</code></td>
+<td>パスワードが無く、できることが少ない。ネットワークの上ではコンピューターのアカウントとして振る舞うので、第21巻の SPN をコンピューターのアカウントに登録すれば合う（ドメインがないので試していません）</td>
+</tr>
+<tr>
+<td>待ち受け</td>
+<td><code>HOST=0.0.0.0</code>・<code>PORT=443</code></td>
+<td>ほかのパソコンから、<code>https://名前/</code> で開けるようにする</td>
+</tr>
+<tr>
+<td>起動の順番</td>
+<td>PostgreSQL の後</td>
+<td>RustNote は、起動のときに DB につながらないと止まる（第19巻）</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>用語:</strong> 0.0.0.0（「このサーバーの、どのネットワークの入口からでも受け付ける」という意味のアドレス）</p>
+</blockquote>
+<h3 id="_9">もう一歩: 実務に近い形</h3>
+<h4 id="443">443 番は、管理者でなくても使える</h4>
+<p>Windows には、「1024 より小さいポートを使うには管理者が要る」という決まりがありません。練習のパソコンで、管理者でない窓から <code>PORT=443</code> で動かした、実際の結果です（ほかのパソコンからは受け付けない <code>127.0.0.1</code> で試しました）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;D:\\claude-tmp\\deploy\\RustNote\\rustnote.env&quot;)
+使ってよいグループ: 決めていません（Windows のログインが通った人は全員使えます）
+RustNote を起動しました: https://127.0.0.1:443
+</code></pre></div></div>
+
+<ul>
+<li>このとき、<code>curl.exe -k https://localhost:443/health</code> は 200 を返しました。</li>
+<li>ただし、同じポートを、ほかのプログラム（IIS など）が使っていると、起動できません。RustNote を2つ、同じポート（3443 番）で動かしたときの、2つ目の表示です。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;.env&quot;)
+使ってよいグループ: 決めていません（Windows のログインが通った人は全員使えます）
+Error: 127.0.0.1:3443 で待ち受けられません（ほかのプログラムが使っていないか、確かめてください）
+
+Caused by:
+    通常、各ソケット アドレスに対してプロトコル、ネットワーク アドレス、またはポートのどれか 1 つのみを使用できます。 (os error 10048)
+</code></pre></div></div>
+
+<ul>
+<li><code>os error 10048</code> は、Windows の「そのアドレスとポートは、もう使われています」という番号です。仮想サーバーを申請するときに、443 番を RustNote に使うことを伝えておきます（第17巻）。</li>
+</ul>
+<h4 id="network-service">NETWORK SERVICE の注意</h4>
+<ul>
+<li>PostgreSQL（第18巻）も NETWORK SERVICE で動いています。同じアカウントなので、PostgreSQL のサービスからも、<code>rustnote.env</code> を読めることになります。同じサーバーの中の、信頼できるサービスどうしなので、この教材では許します。</li>
+<li>もっと細かく分けたいときは、サービスごとのアカウント（仮想サービス アカウント。<code>NT SERVICE\RustNote</code>）を使う方法もあります。そのときは、Windows のログインと SPN の関係を、情報システムの担当と確かめてください（この教材では試していません）。</li>
+</ul>
+<h3 id="rustnote">RustNote ではここで使う</h3>
+<ul>
+<li>起動のとき、<code>rustnote.exe</code> は、自分と同じフォルダの <code>rustnote.env</code> を、最初に探します（<code>src\app.rs</code> の <code>load_env_file</code>）。</li>
+</ul>
+<h3 id="_10">練習問題</h3>
+<ol>
+<li>RustNote のファイルを、C: ではなく D: に置くのはなぜですか。</li>
+<li>RustNote を、PostgreSQL の後に起動させる必要があるのはなぜですか。</li>
+</ol>
+<h3 id="_11">解答と解説</h3>
+<ol>
+<li>Windows の入ったドライブと分けると、RustNote のファイルの入れ替えやバックアップの範囲が分かりやすく、Windows の更新とも混ざらないからです。</li>
+<li>RustNote は、起動のときに PostgreSQL につながらないと、エラーで止まるからです（第19巻）。</li>
+</ol>
+<h3 id="_12">まとめ</h3>
+<ul>
+<li><code>D:\RustNote</code> に、実行ファイル・CSS の束・設定・証明書・ログ・見張りのスクリプトをまとめる。</li>
+<li>NETWORK SERVICE で動かし、<code>0.0.0.0:443</code> で待ち受け、PostgreSQL の後に起動する。</li>
+</ul>
+<h2 id="unit-02">UNIT 02: 本番用に作る</h2>
+<h3 id="_13">この単元のゴール</h3>
+<ul>
+<li>x64 の仮想サーバー向けの <code>rustnote.exe</code> と、CSS の束（<code>assets\</code>）を作れる</li>
+<li><code>robocopy</code> で、変わったファイルだけを置き場所へ写せる</li>
+</ul>
+<h3 id="_14">たとえ話でつかむ</h3>
+<p>お店に並べる商品は、試作品（<code>cargo run</code> の最適化しない版）ではなく、工場で仕上げた物（<code>--release</code>）にします。そして、お店の棚の形（x64）に合う箱に入れて、飾り付け（CSS）と一緒に運び込みます。</p>
+<h3 id="_15">まず動かす最小コード</h3>
+<p>開発用のパソコンで、x64 の Windows 向けに作ります（README の「本番（仮想サーバー）向けのビルド」と同じ手順です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">rustup</span> <span class="n">target</span> <span class="n">add</span> <span class="n">x86_64-pc-windows-msvc</span>   <span class="c"># 最初の1回だけ</span>
+<span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-target</span> <span class="n">x86_64-pc-windows-msvc</span> <span class="p">-</span><span class="n">-bin</span> <span class="n">rustnote</span>
+<span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-bin</span> <span class="n">rustnote</span> <span class="p">-</span><span class="n">-out</span> <span class="n">target</span><span class="p">\</span><span class="n">x86_64-pc-windows-msvc</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">assets</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>cargo build --target x86_64-pc-windows-msvc</code></strong>（cargo のオプション）: 今のパソコンとは別の種類のパソコン（ここでは x64 の Windows）向けに作ります。できた物は <code>target\x86_64-pc-windows-msvc\release\</code> に入ります。</li>
+<li><strong><code>topcoat asset bundle --release --out フォルダ</code></strong>（Topcoat のコマンド）: CSS などを、名前に指紋の付いた束にして、決めたフォルダに書き出します。<code>rustnote.exe</code> は、自分の隣の <code>assets\</code> から読みます。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>実際の結果の、最後の行です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `release` profile [optimized] target(s) in 3m 01s
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>bundled assets into target\x86_64-pc-windows-msvc\release\assets
+</code></pre></div></div>
+
+<ul>
+<li>最初のビルド（部品を全部作る）は 3 分 1 秒でした。コードを少し変えた後は、39 秒ほどでした。</li>
+<li>開発用のパソコンが ARM64 でも、x64 用を作れます。Visual Studio Build Tools の x64 用の C/C++ コンパイラーが要ります（画像の部品 webp が C 言語のコードを含むため）。</li>
+</ul>
+<h3 id="_16">もう一歩: 実務に近い形</h3>
+<h4 id="robocopy">置き場所へ写す: <code>robocopy</code></h4>
+<p>できた物を、仮想サーバーの <code>D:\RustNote</code> へ写します。ここでは、練習のフォルダへ写しました。CSS の束を写した、実際の結果です（一部）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">robocopy</span> <span class="n">target</span><span class="p">\</span><span class="n">x86_64-pc-windows-msvc</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">assets</span> <span class="n">D</span><span class="p">:\</span><span class="n">RustNote</span><span class="p">\</span><span class="n">assets</span> <span class="p">/</span><span class="n">MIR</span> <span class="p">/</span><span class="n">NP</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  オプション: *.* /S /E /DCOPY:DA /COPY:DAT /PURGE /MIR /NP /R:1000000 /W:30
+
+    新しいディレクトリ       2   D:\claude-tmp\rnwin\target\x86_64-pc-windows-msvc\release\assets\
+      新しいファイル            184    manifest.toml
+      新しいファイル           5410    style-76e92e19dfaea1bd.css
+
+                  合計     コピー済み      スキップ       不一致        失敗    Extras
+   ディレクトリ:         1         1         0         0         0         0
+     ファイル:         2         2         0         0         0         0
+</code></pre></div></div>
+
+<p>同じコマンドを、もう一度打った結果です（一部）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>                  合計     コピー済み      スキップ       不一致        失敗    Extras
+   ディレクトリ:         1         0         1         0         0         0
+     ファイル:         2         0         2         0         0         0
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>robocopy コピー元 コピー先 [ファイル名]</code></strong>（Windows のコマンド）: フォルダを写します。変わっていないファイルは飛ばします（スキップ）。</li>
+<li><strong><code>/MIR</code></strong>（<code>robocopy</code> のオプション）: コピー先を、コピー元と同じにします（コピー元に無いファイルは、コピー先から<strong>消します</strong>）。古い CSS の束を残さないために使います。</li>
+<li><strong><code>/NP</code></strong>（<code>robocopy</code> のオプション）: 何 % 写したかの表示を出しません。ログを読みやすくします。</li>
+<li><strong><code>/R:回数 /W:秒</code></strong>（<code>robocopy</code> のオプション）: 写せなかったときに、何回・何秒ごとにやり直すか。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>1回目は 2 つのファイルを写し、2回目は「変わっていない」ので 2 つとも飛ばしました。</li>
+<li><strong>終了コードに注意:</strong> <code>robocopy</code> の終了コードは、1回目が 1、2回目が 0 でした。<strong>1 は「写した」という成功</strong>です。8 以上が失敗です。スクリプトで「0 以外は失敗」と決めつけると、間違えます。</li>
+<li><strong>やり直しの既定に注意:</strong> 何も決めないと <code>/R:1000000 /W:30</code>（30 秒ごとに 100 万回やり直す）になります。ファイルが使用中で写せないと、何日も待ち続けます。スクリプトでは <code>/R:2 /W:5</code> のように決めます。</li>
+<li><code>/MIR</code> は、コピー先の余分なファイルを消します。<code>D:\RustNote</code> そのものに <code>/MIR</code> を使うと、<code>rustnote.env</code> や <code>logs\</code> まで消えます。<code>/MIR</code> は、<code>assets\</code> だけに使います。</li>
+</ul>
+<h4 id="_17">置いたフォルダから動かしてみる</h4>
+<p>置き場所にできたファイルです（練習のフォルダ。ログは除く）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>D:\RustNote\rustnote.exe                         10,348,032
+D:\RustNote\rustnote.env                                332
+D:\RustNote\cert\rustnote.pfx                         2,654
+D:\RustNote\tools\check-rustnote.ps1                  1,671
+D:\RustNote\tools\size-report.ps1                     1,317
+D:\RustNote\assets\style-76e92e19dfaea1bd.css         5,410
+D:\RustNote\assets\manifest.toml                        184
+</code></pre></div></div>
+
+<p>サービスにする前に、手で動かして確かめます。別のフォルダ（<code>D:\claude-tmp</code>）にいるまま、置き場所の <code>rustnote.exe</code> を動かした、実際の表示です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;D:\\claude-tmp\\deploy\\RustNote\\rustnote.env&quot;)
+使ってよいグループ: 決めていません（Windows のログインが通った人は全員使えます）
+RustNote を起動しました: https://127.0.0.1:3444
+</code></pre></div></div>
+
+<ul>
+<li>今いるフォルダではなく、<strong>実行ファイルの隣の <code>rustnote.env</code></strong> を読みました（<code>\\</code> は、Rust の <code>{:?}</code> が <code>\</code> を2つに書いて見せる表し方です）。</li>
+<li>練習では、x64 の <code>rustnote.exe</code> を、ARM64 のパソコンでそのまま動かせました（Windows が x64 の命令を読み替えて動かす働きがあるためです）。</li>
+<li>仮想サーバーでは、続けて <code>rustnote.exe selftest</code>（第21巻 UNIT 04）を動かし、Windows の認証の窓口が使えることを確かめます。</li>
+</ul>
+<h3 id="_18">よくあるエラーと読み方</h3>
+<h4 id="1-assets">エラー1: <code>assets\</code> が無い</h4>
+<p><code>rustnote.exe</code> だけを写して、<code>assets\</code> を写し忘れると、起動のときに止まります（<code>src\app.rs</code>）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>アセットの束（実行ファイルの隣の assets\）がありません。`topcoat asset bundle --release` で作り、実行ファイルと一緒に置いてください
+</code></pre></div></div>
+
+<ul>
+<li>この文は、コードの中の文です。この教材では、この失敗は起こしていません。</li>
+</ul>
+<h3 id="rustnote_1">RustNote ではここで使う</h3>
+<ul>
+<li>新しい版に入れ替えるときも、この単元の <code>cargo build</code>・<code>topcoat asset bundle</code>・<code>robocopy</code> を使います（UNIT 07）。</li>
+</ul>
+<h3 id="_19">練習問題</h3>
+<ol>
+<li><code>robocopy</code> の終了コードが 1 でした。成功ですか、失敗ですか。</li>
+<li><code>D:\RustNote</code> そのものに <code>/MIR</code> を使ってはいけないのはなぜですか。</li>
+</ol>
+<h3 id="_20">解答と解説</h3>
+<ol>
+<li>成功です。1 は「ファイルを写した」という意味です。<code>robocopy</code> では、8 以上が失敗です。</li>
+<li><code>/MIR</code> は、コピー元に無いファイルをコピー先から消すので、仮想サーバーにしか無い <code>rustnote.env</code>・<code>cert\</code>・<code>logs\</code> が消えてしまうからです。</li>
+</ol>
+<h3 id="_21">まとめ</h3>
+<ul>
+<li><code>cargo build --release --target x86_64-pc-windows-msvc</code> と <code>topcoat asset bundle --release --out …</code> で、本番用を作る。</li>
+<li><code>robocopy</code> で写す。終了コードは 1 が成功、8 以上が失敗。<code>/MIR</code> は <code>assets\</code> だけ。</li>
+</ul>
+<h2 id="unit-03">UNIT 03: 設定と許可</h2>
+<h3 id="_22">この単元のゴール</h3>
+<ul>
+<li>本番の <code>rustnote.env</code> を書ける</li>
+<li><code>icacls</code> で、<code>D:\RustNote</code> の許可を、SYSTEM・管理者・NETWORK SERVICE だけに絞れる</li>
+</ul>
+<h3 id="_23">たとえ話でつかむ</h3>
+<p>金庫の暗証番号のメモ（<code>rustnote.env</code>）を、誰でも開けられる棚に置いてはいけません。鍵の掛かる引き出しに入れ、鍵は店長（管理者）と店番（NETWORK SERVICE）だけが持ちます。</p>
+<h3 id="_24">まず動かす最小コード</h3>
+<h4 id="rustnoteenv"><code>rustnote.env</code>（本番）</h4>
+<p><code>D:\RustNote\rustnote.env</code> に、次のように書きます（値は例です）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HOST=0.0.0.0
+PORT=443
+DATABASE_URL=postgres://rustnote@localhost:5432/rustnote
+DATABASE_PASSWORD=（第18巻 UNIT 06 で決めた、アプリのパスワード）
+TLS_PFX_PATH=&#39;D:\RustNote\cert\rustnote.pfx&#39;
+TLS_PFX_PASSWORD=（証明書のパスワード）
+ALLOWED_GROUP=&#39;CORP\RustNote-Users&#39;
+</code></pre></div></div>
+
+<ul>
+<li><code>\</code> を含む値は <code>'</code> で囲みます（第21巻 UNIT 06）。</li>
+<li><code>TEST_DATABASE_URL</code>（テスト用）は、本番には書きません。</li>
+<li>練習では、同じ形で、ポートと DB の番号だけを練習用にした <code>rustnote.env</code> を使いました（UNIT 02 の起動の表示）。</li>
+</ul>
+<h4 id="_25">フォルダの許可を絞る</h4>
+<p>管理者として実行した PowerShell で、次の2つを打ちます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">icacls</span> <span class="n">D</span><span class="p">:\</span><span class="n">RustNote</span> <span class="p">/</span><span class="n">inheritance</span><span class="p">:</span><span class="nb">r </span><span class="p">/</span><span class="n">grant</span><span class="p">:</span><span class="nb">r </span><span class="s2">&quot;SYSTEM:(OI)(CI)F&quot;</span> <span class="s2">&quot;BUILTIN\Administrators:(OI)(CI)F&quot;</span> <span class="s2">&quot;NT AUTHORITY\NetworkService:(OI)(CI)RX&quot;</span>
+<span class="n">icacls</span> <span class="n">D</span><span class="p">:\</span><span class="n">RustNote</span><span class="p">\</span><span class="n">logs</span> <span class="p">/</span><span class="n">grant</span> <span class="s2">&quot;NT AUTHORITY\NetworkService:(OI)(CI)M&quot;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>icacls フォルダ /inheritance:r</code></strong>（Windows のコマンド）: 親のフォルダから引き継いでいる許可（<code>(I)</code> の付いた行）を、全部外します。</li>
+<li><strong><code>/grant:r 利用者:許可</code></strong>（<code>icacls</code> のオプション）: その利用者の許可を、書いた物に<strong>置き換えます</strong>（<code>:r</code> が無いと、今の許可に足します）。</li>
+<li><strong><code>RX</code>・<code>M</code></strong>（<code>icacls</code> の許可の書き方）: <code>RX</code> は読むと動かす（実行する）、<code>M</code> は変更（読む・書く・消す）。<code>F</code>（フル コントロール）は第18巻で出てきました。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>1行目: <code>D:\RustNote</code> の中は、SYSTEM と管理者が全部、NETWORK SERVICE は読むと動かすだけにします。</li>
+<li>2行目: ログのフォルダだけは、NETWORK SERVICE が書けるようにします。</li>
+</ul>
+<h3 id="_26">もう一歩: 実務に近い形</h3>
+<h4 id="_27">実際に試した（そして、わかったこと）</h4>
+<p>練習のフォルダで試しました。まず、ドライブの形を見ました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>&gt; Get-Volume -DriveLetter C,D | Select-Object DriveLetter, FileSystemType, Size, SizeRemaining
+
+DriveLetter FileSystemType          Size SizeRemaining
+----------- --------------          ---- -------------
+          C NTFS           1021771247616    6537928704
+          D exFAT           127867551744   67834609664
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>Get-Volume -DriveLetter C,D</code></strong>（PowerShell）: ドライブの形（<code>FileSystemType</code>）・大きさ・空き（バイト）を出します。</li>
+<li><strong>NTFS・exFAT</strong>（ドライブの形）: NTFS は Windows のふつうの形で、ファイルごとの許可を持てます。exFAT は USB メモリなどに使う形で、<strong>許可を持てません</strong>。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>練習のパソコンの D: は exFAT でした。exFAT の <code>D:\RustNote</code> に <code>icacls</code> を打つと、「アクセス許可が設定されていません。すべてのユーザーがフル コントロールを保持しています。」と出て、何も変わりませんでした。</li>
+<li><strong>仮想サーバーのデータ用のドライブは、NTFS にしてもらいます</strong>（申請のときに確かめる。第17巻）。</li>
+</ul>
+<p>そこで、NTFS の C: に、秘密の入っていない練習用のフォルダを作って試しました。結果は、次のとおりです（フォルダの名前は <code>D:\RustNote</code> に、利用者の名前は伏せて置き換えています）。</p>
+<p><strong>前:</strong> 親のフォルダから引き継いだ許可が並んでいました（一部）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>D:\RustNote NT AUTHORITY\SYSTEM:(I)(OI)(CI)(F)
+            BUILTIN\Administrators:(I)(OI)(CI)(F)
+            PC名\ユーザー名:(I)(OI)(CI)(F)
+</code></pre></div></div>
+
+<p><strong>1行目の <code>icacls</code> の後:</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>D:\RustNote NT AUTHORITY\NETWORK SERVICE:(OI)(CI)(RX)
+            BUILTIN\Administrators:(OI)(CI)(F)
+            NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+</code></pre></div></div>
+
+<ul>
+<li>自分の名前の行が消え、3つだけになりました。</li>
+</ul>
+<p><strong>ところが、2行目の <code>icacls</code> は、失敗しました。</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>icacls : D:\RustNote\logs: アクセスが拒否されました。
+0 個のファイルが正常に処理されました。1 個のファイルを処理できませんでした
+</code></pre></div></div>
+
+<ul>
+<li>管理者として実行して<strong>いない</strong>窓で試したからです。1行目で、自分の名前の許可が消えたので、もう <code>logs</code> に入れません。管理者のグループの許可（<code>F</code>）は、管理者として実行した窓でしか使えません（第21巻 UNIT 06 の <code>deny only</code>）。</li>
+<li>同じ窓で <code>rustnote.env</code> を開くと、「アクセスが拒否されました。」でした。秘密が守られている、ということでもあります。</li>
+<li><strong>どうするか:</strong> この2行は、必ず<strong>管理者として実行した PowerShell</strong> で打ちます。練習では、フォルダの持ち主は許可をいつでも書き換えられるので、<code>icacls D:\RustNote /grant 自分:(OI)(CI)F</code> で元に戻してから、練習のフォルダを消しました。</li>
+</ul>
+<h3 id="_28">よくあるエラーと読み方</h3>
+<h4 id="1">エラー1: サービスが「アクセスが拒否されました」で止まる</h4>
+<p><code>logs</code> に NETWORK SERVICE の書く許可（2行目）を付け忘れると、サービスはログのファイルを開けずに止まります（<code>ログのファイルを開けません</code>。この教材では起こしていません）。</p>
+<h3 id="rustnote_2">RustNote ではここで使う</h3>
+<ul>
+<li><code>rustnote.env</code> と <code>cert\rustnote.pfx</code> は秘密です。Git にも入れません（<code>.gitignore</code>）。仮想サーバーの中だけに置き、パスワードは会社のパスワードの金庫にも控えます。</li>
+</ul>
+<h3 id="_29">練習問題</h3>
+<ol>
+<li><code>icacls D:\RustNote /inheritance:r …</code> の後、管理者として実行していない窓から <code>rustnote.env</code> を開けませんでした。これは良いことですか。</li>
+<li>練習のパソコンの D: で、<code>icacls</code> が効かなかったのはなぜですか。</li>
+</ol>
+<h3 id="_30">解答と解説</h3>
+<ol>
+<li>良いことです。ふつうの利用者のままでは秘密を読めない、という形になっています。設定を変えるときは、管理者として実行した窓で開きます。</li>
+<li>D: が exFAT で、ファイルごとの許可を持てない形だったからです。仮想サーバーのデータ用のドライブは NTFS にします。</li>
+</ol>
+<h3 id="_31">まとめ</h3>
+<ul>
+<li>本番の <code>rustnote.env</code> は <code>0.0.0.0:443</code>・5432 番・証明書・グループ。<code>\</code> は <code>'</code> で囲む。</li>
+<li><code>icacls</code> で、SYSTEM・管理者・NETWORK SERVICE（読むと動かす。<code>logs</code> だけ書く）に絞る。管理者として実行した窓で打つ。NTFS のドライブでしか効かない。</li>
+</ul>
+<h2 id="unit-04">UNIT 04: サービスにする</h2>
+<h3 id="_32">この単元のゴール</h3>
+<ul>
+<li><code>sc.exe</code> で RustNote を Windows のサービスとして登録する手順を説明できる</li>
+<li>止まったときに、Windows が起動し直すように設定できる（<code>failure</code>・<code>failureflag</code>）</li>
+<li>ファイアウォールとイベント ログの準備を説明できる</li>
+</ul>
+<blockquote>
+<p><strong>注意:</strong> この単元の登録の手順は、管理者の権限が要るため、<strong>どれも実行していません</strong>。実際に動かしたのは、<code>rustnote.exe service</code> を手で打ったときの動き（と、それを直した話）だけです。</p>
+</blockquote>
+<h3 id="_33">たとえ話でつかむ</h3>
+<p>店番の人を雇う（サービスとして登録する）ときは、「どの店で（<code>binPath</code>）」「誰として（<code>obj</code>）」「開店の何時から（<code>start</code>）」「隣の倉庫（PostgreSQL）が開いてから（<code>depend</code>）」を決めて、名簿に書きます。倒れたら、1分休んで、また店に立ってもらいます（<code>failure</code>）。</p>
+<h3 id="_34">まず動かす最小コード</h3>
+<p>管理者として実行した PowerShell で、次のように登録します（<strong>試していません</strong>）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">create</span> <span class="n">RustNote</span> <span class="n">binPath</span><span class="p">=</span> <span class="s2">&quot;D:\RustNote\rustnote.exe service&quot;</span> <span class="n">start</span><span class="p">=</span> <span class="n">delayed-auto</span> <span class="n">obj</span><span class="p">=</span> <span class="s2">&quot;NT AUTHORITY\NetworkService&quot;</span> <span class="n">password</span><span class="p">=</span> <span class="s2">&quot;&quot;</span> <span class="n">depend</span><span class="p">=</span> <span class="n">postgresql</span><span class="p">-</span><span class="n">19</span> <span class="n">DisplayName</span><span class="p">=</span> <span class="s2">&quot;RustNote&quot;</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">description</span> <span class="n">RustNote</span> <span class="s2">&quot;社内のノートのアプリ（RustNote）&quot;</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">failure</span> <span class="n">RustNote</span> <span class="n">reset</span><span class="p">=</span> <span class="n">86400</span> <span class="n">actions</span><span class="p">=</span> <span class="n">restart</span><span class="p">/</span><span class="n">60000</span><span class="p">/</span><span class="n">restart</span><span class="p">/</span><span class="n">60000</span><span class="p">/</span><span class="n">restart</span><span class="p">/</span><span class="n">60000</span>
+<span class="n">sc</span><span class="p">.</span><span class="n">exe</span> <span class="n">failureflag</span> <span class="n">RustNote</span> <span class="n">1</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>sc.exe create 名前 binPath= "…"</code></strong>（Windows のコマンド）: サービスを登録します。<code>binPath=</code> は動かすコマンド（ここでは <code>rustnote.exe service</code>）。<code>=</code> の後ろに<strong>空白を1つ</strong>入れる決まりです（第18巻の <code>sc.exe failure</code> と同じ）。</li>
+<li><strong><code>start= delayed-auto</code></strong>（<code>sc.exe create</code> のオプション）: Windows の起動の後、少し遅れて自動で起動します（ほかの大事なサービスが先に起動できるように）。</li>
+<li><strong><code>obj= "NT AUTHORITY\NetworkService" password= ""</code></strong>（<code>sc.exe create</code> のオプション）: サービスを動かすアカウント。NETWORK SERVICE にはパスワードが無いので、空にします。</li>
+<li><strong><code>depend= postgresql-19</code></strong>（<code>sc.exe create</code> のオプション）: 先に起動しておいてほしいサービス。PostgreSQL のサービス（第18巻）が起動してから、RustNote を起動します。</li>
+<li><strong><code>sc.exe description 名前 "説明"</code></strong>（Windows のコマンド）: サービスの画面に出る説明を決めます。</li>
+<li><strong><code>sc.exe failureflag 名前 1</code></strong>（Windows のコマンド）: 「エラーで止まったと、サービス自身が報告したとき」にも、<code>sc.exe failure</code> の動き（起動し直す）を使う、という指定です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li><strong><code>failureflag</code> が要るわけ:</strong> <code>sc.exe failure</code> の「起動し直す」は、そのままでは、プロセスが<strong>突然落ちたとき</strong>にしか使われません。RustNote は、DB につながらないなどで止まるとき、Windows に「エラー（終了コード 1）で止まりました」と<strong>きちんと報告してから</strong>終わります（<code>src\service.rs</code>）。この「報告した止まり方」でも起動し直すには、<code>failureflag</code> を 1 にします。</li>
+<li>登録の後は、第18巻と同じ <code>Start-Service RustNote</code>・<code>Get-Service RustNote</code>・<code>Stop-Service RustNote</code> で、起動・確かめ・停止をします。</li>
+</ul>
+<h4 id="_35">ファイアウォールとイベント ログ（試していません）</h4>
+<div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">New-NetFirewallRule</span> <span class="n">-DisplayName</span> <span class="s2">&quot;RustNote (HTTPS)&quot;</span> <span class="n">-Direction</span> <span class="n">Inbound</span> <span class="n">-Protocol</span> <span class="n">TCP</span> <span class="n">-LocalPort</span> <span class="n">443</span> <span class="n">-Action</span> <span class="n">Allow</span> <span class="n">-Profile</span> <span class="n">Domain</span>
+<span class="nb">New-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="n">RustNote</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>New-NetFirewallRule</code></strong>（PowerShell）: Windows のファイアウォール（外からの接続を通すか止めるかを決める仕組み）に、決まりを足します。<code>-Direction Inbound</code>（外から入ってくる）・<code>-LocalPort 443</code>・<code>-Action Allow</code>（通す）・<code>-Profile Domain</code>（会社のネットワークにつながっているときだけ）。</li>
+<li><strong><code>New-EventLog -LogName Application -Source RustNote</code></strong>（PowerShell）: Windows のイベント ログの「Application」に、<code>RustNote</code> という名前（ソース）で書けるように登録します。UNIT 06 の見張りのスクリプトが使います。最初の1回だけ、管理者で行います。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>会社によっては、ファイアウォールの決まりを、情報システムの担当がまとめて配っています。その場合は、443 番を開けてもらうように頼みます。</li>
+</ul>
+<h3 id="_36">もう一歩: 実務に近い形</h3>
+<h4 id="rustnoteexe-service"><code>rustnote.exe service</code> を手で打つと、どうなるか</h4>
+<p><code>service</code> は、Windows のサービスの仕組み（SCM）から起動されたときだけ使えます。練習のフォルダで、<code>rustnote.exe service</code> と手で打ってみました。<strong>初めの RustNote</strong> では、画面には何も出ず、終了コードは 1 でした（失敗）。代わりに、<code>logs\rustnote.log</code> が作られていて、次のように書かれていました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>2026-12-19 09:59:55.490 [service] 起動します（設定ファイル: None）
+2026-12-19 09:59:55.490 Error: サービスとして起動できません（sc.exe から起動されたときだけ使えます）
+2026-12-19 09:59:55.490
+2026-12-19 09:59:55.490 Caused by:
+2026-12-19 09:59:55.490     0: IO error in winapi call
+2026-12-19 09:59:55.490     1: サービス プロセスをサービス コントローラーに接続できませんでした。 (os error 1063)
+</code></pre></div></div>
+
+<ul>
+<li>初めの RustNote は、SCM につなぐ<strong>前に</strong>、エラーの書き先をログのファイルに替えていました。そのため、手で打った人には、何も見えませんでした。仮想サーバーで「サービスが起動しない」と調べている人が、これに出会うと、とても迷います。</li>
+<li>そこで、<strong>先に SCM につなぎ、本当にサービスとして起動されたときだけ</strong>、ログのファイルと設定の準備をするように直しました（<code>src\main.rs</code>・<code>src\service.rs</code> の <code>prepare</code>）。先に、手で打ったときに画面に理由が出ることを確かめるテスト（<code>tests\cli.rs</code>）を書き、失敗する（画面の文が空）ことを確かめてから直しました。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="s">&quot;service&quot;</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="c1">// まず、Windows のサービスの仕組み（SCM）につなぐ。ログのファイルの準備は、</span>
+<span class="w">            </span><span class="c1">// SCM から本当に起動されたときだけ、service.rs の中で行う。</span>
+<span class="w">            </span><span class="c1">// 手で `rustnote.exe service` と打ったときは、ここですぐ失敗し、理由がこの画面に出る</span>
+<span class="w">            </span><span class="n">service</span><span class="p">::</span><span class="n">run</span><span class="p">().</span><span class="n">context</span><span class="p">(</span>
+<span class="w">                </span><span class="s">&quot;サービスとして起動できません（sc.exe から起動されたときだけ使えます。手で動かすときは、引数なしの rustnote.exe を使います）&quot;</span><span class="p">,</span>
+<span class="w">            </span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">            </span><span class="nb">Ok</span><span class="p">(())</span>
+<span class="w">        </span><span class="p">}</span>
+</code></pre></div></div>
+
+<p>直した後の、手で打ったときの表示です。<code>logs</code> のフォルダも作られません。</p>
+<div class="codehilite"><div class="code-wrap" id="code-22"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: サービスとして起動できません（sc.exe から起動されたときだけ使えます。手で動かすときは、引数なしの rustnote.exe を使います）
+
+Caused by:
+    0: IO error in winapi call
+    1: サービス プロセスをサービス コントローラーに接続できませんでした。 (os error 1063)
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>env!("CARGO_BIN_EXE_rustnote")</code></strong>（Rust・cargo）: <code>tests\</code> のテストの中で、このプロジェクトの <code>rustnote.exe</code> の場所を表します。cargo が、テストの前に作っておいてくれます。</li>
+<li><strong><code>Command::new(…).arg(…).output()</code></strong>（Rust の標準ライブラリ）: ほかのプログラムを動かし、終わるまで待って、終了コードと、画面に出した文（標準出力・標準エラー出力）を受け取ります。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>サービスとして起動されたときは、<code>prepare</code> が実行ファイルのフォルダに移り（サービスは <code>C:\Windows\System32</code> で起動されるため）、ログのファイルを開き、<code>rustnote.env</code> を読みます。準備に失敗しても、SCM に「止まりました」を伝えてから終わるので、<code>failure</code> の設定で起動し直されます。</li>
+</ul>
+<h3 id="_37">よくあるエラーと読み方</h3>
+<table>
+<thead>
+<tr>
+<th>様子</th>
+<th>考えられるわけ</th>
+<th>見る所</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Start-Service</code> で「サービスを開始できません」</td>
+<td><code>logs</code> に書けない・<code>rustnote.env</code> が読めない</td>
+<td><code>logs\rustnote.log</code>・UNIT 03 の許可</td>
+</tr>
+<tr>
+<td>起動してすぐ止まる</td>
+<td>PostgreSQL につながらない・証明書を開けない</td>
+<td><code>logs\rustnote.log</code> の <code>Error:</code> の行</td>
+</tr>
+<tr>
+<td>手で <code>rustnote.exe service</code> と打つと 1063</td>
+<td>サービスの仕組みから起動されていない（正しい動き）</td>
+<td>手で動かすときは、引数なしの <code>rustnote.exe</code></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>この表の上の2行は、コードの中のエラーの文から作りました。サービスとしては起こしていません。</li>
+</ul>
+<h3 id="rustnote_3">RustNote ではここで使う</h3>
+<ul>
+<li>サービスとして動いている RustNote の様子は、UNIT 05 のログと、UNIT 06 の見張りで見ます。</li>
+</ul>
+<h3 id="_38">練習問題</h3>
+<ol>
+<li><code>sc.exe create</code> の <code>depend= postgresql-19</code> は、何のためですか。</li>
+<li><code>sc.exe failureflag RustNote 1</code> を付けないと、DB につながらずに RustNote が止まったとき、どうなりますか。</li>
+</ol>
+<h3 id="_39">解答と解説</h3>
+<ol>
+<li>PostgreSQL のサービスが起動してから、RustNote を起動するためです。RustNote は、起動のときに DB につながらないと止まります。</li>
+<li>RustNote は「エラーで止まりました」と Windows に報告してから終わるので、そのままでは「突然落ちた」とは見なされず、起動し直されません。止まったままになります。</li>
+</ol>
+<h3 id="_40">まとめ</h3>
+<ul>
+<li><code>sc.exe create</code> で、<code>binPath</code>・<code>start= delayed-auto</code>・NETWORK SERVICE・<code>depend= postgresql-19</code> を決めて登録する。<code>failure</code> と <code>failureflag 1</code> で、止まったら起き直す。</li>
+<li><code>rustnote.exe service</code> を手で打つと、理由を画面に出して止まる（直した）。サービスのときだけ、ログと設定を準備する。</li>
+</ul>
+<h2 id="unit-05">UNIT 05: ログを読む</h2>
+<h3 id="_41">この単元のゴール</h3>
+<ul>
+<li>サービスのログ（<code>logs\rustnote.log</code>）が、どう作られるかを説明できる</li>
+<li>ログの行の種類を知り、<code>Select-String</code> でエラーの行を探せる</li>
+</ul>
+<h3 id="_42">たとえ話でつかむ</h3>
+<p>店番の人は、気付いたことを日誌に書きます。でも、店番には机（画面）がありません。そこで、話したことを、隣の書記（ログのスレッド）が聞き取り、時刻を付けて日誌（ファイル）に書き写します。日誌が厚くなりすぎたら、新しい冊子に替えます。</p>
+<h3 id="_43">まず動かす最小コード</h3>
+<p><code>src\logfile.rs</code> の中心です。<code>eprintln!</code> の書き先（標準エラー出力）を、パイプ（管）につなぎかえ、反対側を別のスレッドが読んで、1行ずつ日時を付けてファイルに書きます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="p">(</span><span class="n">reader</span><span class="p">,</span><span class="w"> </span><span class="n">writer</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">io</span><span class="p">::</span><span class="n">pipe</span><span class="p">()</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="c1">// SAFETY: writer はこのプロセスが終わるまで開いたままにする（下の forget）ので、</span>
+<span class="w">    </span><span class="c1">// 標準エラー出力の行き先として渡してよい</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">unsafe</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">SetStdHandle</span><span class="p">(</span><span class="n">STD_ERROR_HANDLE</span><span class="p">,</span><span class="w"> </span><span class="n">writer</span><span class="p">.</span><span class="n">as_raw_handle</span><span class="p">())</span><span class="w"> </span><span class="p">};</span>
+<span class="w">    </span><span class="k">if</span><span class="w"> </span><span class="n">ok</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">io</span><span class="p">::</span><span class="n">Error</span><span class="p">::</span><span class="n">last_os_error</span><span class="p">());</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="c1">// writer を片付けると、パイプの書き込み口が閉じてしまうので、わざと片付けない</span>
+<span class="w">    </span><span class="n">std</span><span class="p">::</span><span class="n">mem</span><span class="p">::</span><span class="n">forget</span><span class="p">(</span><span class="n">writer</span><span class="p">);</span>
+
+<span class="w">    </span><span class="n">std</span><span class="p">::</span><span class="n">thread</span><span class="p">::</span><span class="n">Builder</span><span class="p">::</span><span class="n">new</span><span class="p">()</span>
+<span class="w">        </span><span class="p">.</span><span class="n">name</span><span class="p">(</span><span class="s">&quot;log-writer&quot;</span><span class="p">.</span><span class="n">to_string</span><span class="p">())</span>
+<span class="w">        </span><span class="p">.</span><span class="n">spawn</span><span class="p">(</span><span class="k">move</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="k">for</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">BufReader</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">reader</span><span class="p">).</span><span class="n">lines</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="n">line</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">line</span><span class="p">.</span><span class="n">unwrap_or_else</span><span class="p">(</span><span class="o">|</span><span class="n">e</span><span class="o">|</span><span class="w"> </span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;（ログの行を読めません: {e}）&quot;</span><span class="p">));</span>
+<span class="w">                </span><span class="kd">let</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="fm">writeln!</span><span class="p">(</span><span class="n">file</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;{} {line}&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">now_local</span><span class="p">());</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">})</span><span class="o">?</span><span class="p">;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>io::pipe()</code></strong>（Rust の標準ライブラリ）: パイプ（片方の口に書いた物が、もう片方の口から読める管）を作り、読む口と書く口を返します。</li>
+<li><strong><code>SetStdHandle(STD_ERROR_HANDLE, …)</code></strong>（Windows の関数）: このプログラムの「標準エラー出力」の行き先を、渡した物（ここではパイプの書く口）に替えます。</li>
+<li><strong><code>std::mem::forget(値)</code></strong>（Rust の標準ライブラリ）: 値を、片付けずに手放します（<code>Drop</code> を呼ばない）。ここでは、パイプの書く口を閉じないために、わざと使います。</li>
+<li><strong><code>std::thread::Builder::new().name(…).spawn(…)</code></strong>（Rust の標準ライブラリ）: 名前を付けて、新しいスレッドを作ります。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h4 id="_44">サービスにしないで試す</h4>
+<p>サービスの登録は試せないので、同じ <code>logfile.rs</code> を使う、試しのプログラム（<code>examples\logfile_demo.rs</code>）を作りました。練習のフォルダに、ログを書かせた結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>&gt; .\target\debug\examples\logfile_demo.exe D:\claude-tmp\deploy\logdemo
+ここから先の eprintln! は、D:\claude-tmp\deploy\logdemo\rustnote.log に書かれます
+書き終わりました
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-25"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>2026-12-19 10:03:39.007 [demo] 1 行目
+2026-12-19 10:03:39.007 [demo] 2 行目（複数行のエラーは、行ごとに日時が付きます）
+2026-12-19 10:03:39.007   続きの行
+</code></pre></div></div>
+
+<ul>
+<li>画面（標準出力）の2行は <code>println!</code> なので、画面に出ました。<code>eprintln!</code> の3行は、画面には出ず、ファイルに日時付きで残りました。</li>
+</ul>
+<h4 id="10-mib">10 MiB で、古いほうへ回す</h4>
+<p>ログのファイルが 10 MiB を超えていたら、起動のときに <code>rustnote.1.log</code> に名前を変え、新しい <code>rustnote.log</code> に書き始めます。わざと 10 MiB を超えるファイルを置いて、もう一度動かした結果です（大きさはバイト）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>前:  rustnote.log    10485946
+後:  rustnote.1.log  10485946
+     rustnote.log         185
+</code></pre></div></div>
+
+<ul>
+<li>前の <code>rustnote.1.log</code> は、上書きされて消えます。残るのは、今と1つ前の2つだけです（ディスクがログで埋まらないように）。</li>
+</ul>
+<h3 id="_45">もう一歩: 実務に近い形</h3>
+<h4 id="_46">ログの行の種類</h4>
+<table>
+<thead>
+<tr>
+<th>行の始まり</th>
+<th>意味</th>
+<th>出てくる巻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[service] 起動します</code></td>
+<td>サービスとして起動し、設定ファイルを読んだ</td>
+<td>この巻</td>
+</tr>
+<tr>
+<td><code>マイグレーションを適用しました: …</code></td>
+<td>DB の形を新しくした（新しい版の最初の起動）</td>
+<td>第19巻</td>
+</tr>
+<tr>
+<td><code>RustNote を起動しました: https://…</code></td>
+<td>待ち受けを始めた</td>
+<td>第19巻</td>
+</tr>
+<tr>
+<td><code>GET /notes -&gt; 200 OK (18.5ms)</code></td>
+<td>1つのリクエストと、その結果・かかった時間</td>
+<td>第19巻</td>
+</tr>
+<tr>
+<td><code>[login] …</code></td>
+<td>Windows のログイン・グループで断った</td>
+<td>第21巻</td>
+</tr>
+<tr>
+<td><code>[error] …</code></td>
+<td>困ったこと（DB につながらないなど）</td>
+<td>この巻</td>
+</tr>
+<tr>
+<td><code>[tls] …</code></td>
+<td>暗号の握手（HTTPS）に失敗した</td>
+<td>第21巻</td>
+</tr>
+<tr>
+<td><code>Error: …</code> と <code>Caused by:</code></td>
+<td>起動できずに止まった理由</td>
+<td>第19巻</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><code>[login]</code> の行には、利用者の Windows のアカウントの名前が入ります。ログは、社内の決まりに従って、関係者だけが見られる所に置き、決めた期間で消します。</li>
+</ul>
+<h4 id="_47">エラーの行を探す</h4>
+<div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="n">D</span><span class="p">:\</span><span class="n">RustNote</span><span class="p">\</span><span class="n">logs</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">log</span> <span class="n">-Pattern</span> <span class="s1">&#39;\[error\]&#39;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>Select-String -Path ファイル -Pattern '探す形'</code></strong>（PowerShell）: ファイルの中から、形（正規表現）に合う行を探して、行の番号と一緒に出します。<code>\[</code> は「<code>[</code> という文字そのもの」という意味です。</li>
+<li><strong><code>Get-Content ファイル -Tail 20 -Wait</code></strong>（PowerShell）: ファイルの最後の 20 行を出し、その後も、書き足された行を出し続けます（Ctrl+C で終わる）。動いているサービスのログを見張るときに使います。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>練習で、コンソールで動かした RustNote の出力（ファイルに書いた物）から探した、実際の結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>4: [error] ヘルスチェックで DB に接続できません: DB への接続を借りられません: Error occurred while creating a new object: error connecting to server: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)
+</code></pre></div></div>
+
+<ul>
+<li>先頭の <code>4:</code> は、ファイルの中の行の番号です。</li>
+<li>この行が、原因（10061: DB のサーバーが待ち受けていない）まで書いてあるのは、UNIT 06 の見張りを試しているときに直したからです。</li>
+</ul>
+<h3 id="_48">よくあるエラーと読み方</h3>
+<h4 id="1_1">エラー1: ログが文字化けする</h4>
+<p><code>logs\rustnote.log</code> は UTF-8 で書かれます。VS Code なら、そのまま読めます。PowerShell 5.1 の <code>Get-Content</code> では、<code>-Encoding UTF8</code> を付けないと、日本語が化けることがあります（第18巻 UNIT 08 と同じ）。</p>
+<h3 id="rustnote_4">RustNote ではここで使う</h3>
+<ul>
+<li>サービスが起動しないときは、まず <code>logs\rustnote.log</code> の最後の <code>Error:</code> と <code>Caused by:</code> を読みます。</li>
+</ul>
+<h3 id="_49">練習問題</h3>
+<ol>
+<li>サービスとして動いている RustNote の <code>eprintln!</code> の文は、どこに残りますか。</li>
+<li>ログのファイルが、ディスクを埋め尽くさないのはなぜですか。</li>
+</ol>
+<h3 id="_50">解答と解説</h3>
+<ol>
+<li><code>D:\RustNote\logs\rustnote.log</code> に、行ごとに日時が付いて残ります。サービスには画面が無いので、<code>logfile.rs</code> がファイルへつなぎかえています。</li>
+<li>起動のときに 10 MiB を超えていたら <code>rustnote.1.log</code> に名前を変え、前の <code>rustnote.1.log</code> は消えるので、多くても 2 つのファイル（20 MiB ほど）までだからです。ただし、ずっと起動したままだと、1つのファイルが 10 MiB を超えて大きくなり続けるので、ときどき大きさを見ます（UNIT 08）。</li>
+</ol>
+<h3 id="_51">まとめ</h3>
+<ul>
+<li>サービスのログは <code>logs\rustnote.log</code>。行ごとに日時が付く。起動のときに 10 MiB を超えていたら回す。</li>
+<li><code>Select-String</code> で <code>[error]</code> を探す。<code>[login]</code> の行には名前が入るので、ログの扱いに気を付ける。</li>
+</ul>
+<h2 id="unit-06">UNIT 06: 見張る</h2>
+<h3 id="_52">この単元のゴール</h3>
+<ul>
+<li><code>/health</code> を5分ごとに確かめ、続けて失敗したら知らせるスクリプトを動かせる</li>
+<li>DB の大きさを、月に一度、記録できる</li>
+</ul>
+<h3 id="_53">たとえ話でつかむ</h3>
+<p>警備員が5分ごとにお店を見回り、「異常なし」を日誌に書きます。3回続けて異常があったら、本部（会社の見張りの仕組み）に連絡します。1回だけなら、たまたまかもしれないので、すぐには連絡しません。</p>
+<h3 id="_54">まず動かす最小コード</h3>
+<p><code>D:\RustNote\tools\check-rustnote.ps1</code> です（RustNote のプロジェクトの <code>tools\</code> に入っています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote が動いているかを確かめ、結果を check.log に 1 行ずつ足す（タスク スケジューラで 5 分ごとに動かす）</span>
+<span class="c"># - /health が 200 なら ok、それ以外（503・つながらない・10 秒で返事が無い）なら NG</span>
+<span class="c"># - NG が 3 回続いたら（15 分）、Windows のイベント ログに「エラー」を 1 回書く（会社の見張りの仕組みが拾う）</span>
+<span class="k">param</span><span class="p">(</span>
+    <span class="no">[string]</span><span class="nv">$Url</span> <span class="p">=</span> <span class="s1">&#39;https://rustnote.corp.example.co.jp/health&#39;</span><span class="p">,</span>
+    <span class="no">[string]</span><span class="nv">$LogDir</span> <span class="p">=</span> <span class="s1">&#39;D:\RustNote\logs&#39;</span><span class="p">,</span>
+    <span class="no">[switch]</span><span class="nv">$Practice</span>   <span class="c"># 練習用の自己署名の証明書のときだけ付ける（curl の -k）。本番では付けない</span>
+<span class="p">)</span>
+<span class="nv">$ErrorActionPreference</span> <span class="p">=</span> <span class="s1">&#39;Stop&#39;</span>
+<span class="nv">$logFile</span>   <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$LogDir</span> <span class="s1">&#39;check.log&#39;</span>
+<span class="nv">$stateFile</span> <span class="p">=</span> <span class="nb">Join-Path</span> <span class="nv">$LogDir</span> <span class="s1">&#39;check.state&#39;</span>   <span class="c"># 続けて NG になった回数を覚えておくファイル</span>
+
+<span class="nv">$curlArgs</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">&#39;-s&#39;</span><span class="p">,</span> <span class="s1">&#39;-o&#39;</span><span class="p">,</span> <span class="s1">&#39;NUL&#39;</span><span class="p">,</span> <span class="s1">&#39;-w&#39;</span><span class="p">,</span> <span class="s1">&#39;%{http_code} %{time_total}&#39;</span><span class="p">,</span> <span class="s1">&#39;--max-time&#39;</span><span class="p">,</span> <span class="s1">&#39;10&#39;</span><span class="p">,</span> <span class="nv">$Url</span><span class="p">)</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$Practice</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$curlArgs</span> <span class="p">=</span> <span class="p">@(</span><span class="s1">&#39;-k&#39;</span><span class="p">)</span> <span class="p">+</span> <span class="nv">$curlArgs</span> <span class="p">}</span>
+<span class="nv">$out</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="nv">@curlArgs</span>
+<span class="nv">$code</span><span class="p">,</span> <span class="nv">$seconds</span> <span class="p">=</span> <span class="s2">&quot;$out&quot;</span><span class="p">.</span><span class="n">Split</span><span class="p">(</span><span class="s1">&#39; &#39;</span><span class="p">)</span>
+
+<span class="nv">$fails</span> <span class="p">=</span> <span class="n">0</span>
+<span class="k">if</span> <span class="p">(</span><span class="nb">Test-Path</span> <span class="nv">$stateFile</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$fails</span> <span class="p">=</span> <span class="no">[int]</span><span class="p">(</span><span class="nb">Get-Content</span> <span class="nv">$stateFile</span><span class="p">)</span> <span class="p">}</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$code</span> <span class="o">-eq</span> <span class="s1">&#39;200&#39;</span><span class="p">)</span> <span class="p">{</span> <span class="nv">$fails</span> <span class="p">=</span> <span class="n">0</span><span class="p">;</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s1">&#39;ok&#39;</span> <span class="p">}</span> <span class="k">else</span> <span class="p">{</span> <span class="nv">$fails</span> <span class="p">+=</span> <span class="n">1</span><span class="p">;</span> <span class="nv">$result</span> <span class="p">=</span> <span class="s1">&#39;NG&#39;</span> <span class="p">}</span>
+
+<span class="nv">$now</span> <span class="p">=</span> <span class="nb">Get-Date</span> <span class="n">-Format</span> <span class="s1">&#39;yyyy-MM-dd HH:mm:ss&#39;</span>
+<span class="nb">Add-Content</span> <span class="n">-Path</span> <span class="nv">$logFile</span> <span class="n">-Encoding</span> <span class="n">UTF8</span> <span class="n">-Value</span> <span class="s2">&quot;$now $result http=$code 秒=$seconds 続けてNG=$fails&quot;</span>
+<span class="nb">Set-Content</span> <span class="n">-Path</span> <span class="nv">$stateFile</span> <span class="n">-Value</span> <span class="nv">$fails</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nv">$fails</span> <span class="o">-eq</span> <span class="n">3</span><span class="p">)</span> <span class="p">{</span>
+    <span class="nb">Write-EventLog</span> <span class="n">-LogName</span> <span class="n">Application</span> <span class="n">-Source</span> <span class="s1">&#39;RustNote&#39;</span> <span class="n">-EventId</span> <span class="n">1001</span> <span class="n">-EntryType</span> <span class="n">Error</span> <span class="p">`</span>
+        <span class="n">-Message</span> <span class="s2">&quot;RustNote の /health が 3 回続けて失敗しました（$Url、http=$code）&quot;</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>param([string]$Url = '…', [switch]$Practice)</code></strong>（PowerShell）: スクリプトが受け取る引数と、その既定値。<code>[switch]</code> は、付けたか付けないかだけの引数です。</li>
+<li><strong><code>&amp; curl.exe @curlArgs</code></strong>（PowerShell）: <code>@配列</code> は、配列の中身を、1つずつの引数にして渡す書き方（スプラッティング）です。</li>
+<li><strong><code>curl.exe -o NUL</code></strong>（curl のオプション）: 返事の中身を捨てます（<code>NUL</code> は Windows の「どこにも書かない」場所）。</li>
+<li><strong><code>curl.exe --max-time 10</code></strong>（curl のオプション）: 10 秒で返事が終わらなければ、あきらめます。</li>
+<li><strong><code>%{time_total}</code></strong>（curl の <code>-w</code> の書式）: 全部にかかった秒数。</li>
+<li><strong><code>$code, $seconds = "…".Split(' ')</code></strong>（PowerShell）: 空白で区切った2つの値を、2つの変数に一度に入れます。</li>
+<li><strong><code>Write-EventLog</code></strong>（PowerShell）: Windows のイベント ログに1件書きます。<code>-Source</code> は、UNIT 04 の <code>New-EventLog</code> で登録した名前です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li><code>Test-Path</code>（第1巻）・<code>Join-Path</code>（第18巻）・<code>Add-Content</code>（第14巻）・<code>Set-Content</code>（第0巻）は、前の巻で出てきたコマンドです。</li>
+<li>状態コードだけでなく、かかった秒数も残します。遅くなってきたことに、早く気付けます。</li>
+<li>続けて失敗した回数を、<code>check.state</code> というファイルに覚えておきます。スクリプトは、毎回新しく動くので、前の回の結果を、ファイルに残しておく必要があります。</li>
+</ul>
+<h3 id="_55">もう一歩: 実務に近い形</h3>
+<h4 id="3">3つの場合を、実際に動かした</h4>
+<p>練習のフォルダで、①動いている、②DB（訓練用の PostgreSQL）を止めた（3回）、③RustNote も止めた、の順に動かしました。<code>check.log</code> は、次のようになりました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>2026-12-19 10:17:15 ok http=200 秒=0.243503 続けてNG=0
+2026-12-19 10:17:22 NG http=503 秒=4.343356 続けてNG=1
+2026-12-19 10:17:28 NG http=503 秒=4.364067 続けてNG=2
+2026-12-19 10:17:34 NG http=503 秒=4.366070 続けてNG=3
+2026-12-19 10:17:39 NG http=000 秒=2.237942 続けてNG=4
+</code></pre></div></div>
+
+<ul>
+<li>②の 503 は、RustNote は動いているが DB につながらない、という返事です（第19巻）。返事までに 4 秒ほどかかりました。</li>
+<li>③の <code>000</code> は、curl が返事を1つも受け取れなかった（つながらなかった）という意味です。</li>
+<li>3回目の NG のとき、イベント ログに書こうとして、次のエラーになりました。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-31"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Write-EventLog : ソースが見つかりませんでしたが、いくつかまたはすべてのログを検索できませんでした。アクセス不可能なログ: Security, State
+</code></pre></div></div>
+
+<ul>
+<li><code>RustNote</code> というソースを、まだ登録していなかったからです。UNIT 04 の <code>New-EventLog -LogName Application -Source RustNote</code> を、管理者で一度打っておきます（試していません）。</li>
+</ul>
+<h4 id="_56">見張りで見つけた、ログの足りない所</h4>
+<p>②のとき、RustNote のログには、最初、次の行が出ていました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] ヘルスチェックで DB に接続できません: DB への接続を借りられません
+</code></pre></div></div>
+
+<ul>
+<li>これでは、DB が止まっているのか、パスワードが違うのか、分かりません。原因（<code>source</code>）の文も、つなげて書くように直しました（<code>src\error.rs</code> の <code>with_causes</code>）。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-33"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// エラーの文に、その原因（source）の文を「: 」でつなげて 1 行にする（ログ用）。</span>
+<span class="sd">/// 部品によっては、自分の文の中に原因の文も入れているので、もう入っている文はつなげない</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">with_causes</span><span class="p">(</span><span class="n">error</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="p">(</span><span class="k">dyn</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">Error</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="o">&#39;</span><span class="nb">static</span><span class="p">))</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">String</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">to_string</span><span class="p">();</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">error</span><span class="p">.</span><span class="n">source</span><span class="p">();</span>
+<span class="w">    </span><span class="k">while</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">cause</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">source</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">cause_text</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cause</span><span class="p">.</span><span class="n">to_string</span><span class="p">();</span>
+<span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="o">!</span><span class="n">text</span><span class="p">.</span><span class="n">contains</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cause_text</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="n">text</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="s">&quot;: &quot;</span><span class="p">);</span>
+<span class="w">            </span><span class="n">text</span><span class="p">.</span><span class="n">push_str</span><span class="p">(</span><span class="o">&amp;</span><span class="n">cause_text</span><span class="p">);</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">        </span><span class="n">source</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cause</span><span class="p">.</span><span class="n">source</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="w">    </span><span class="n">text</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>error.source()</code></strong>（Rust の <code>Error</code> トレイト）: そのエラーの原因になった、1つ下のエラーを返します（無ければ <code>None</code>）。たどっていくと、いちばん元の原因まで行けます。</li>
+<li><strong><code>&amp;(dyn std::error::Error + 'static)</code></strong>（Rust の型）: 「どんな種類のエラーでもよい」という受け取り方。<code>dyn</code> は、型を決めずに、トレイトで受け取る印です。</li>
+<li><strong><code>text.contains(&amp;文字列)</code></strong>（Rust の文字列）: その文字列が、中に含まれているかを返します。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>直した後の、同じ場合のログです。</p>
+<div class="codehilite"><div class="code-wrap" id="code-34"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] ヘルスチェックで DB に接続できません: DB への接続を借りられません: Error occurred while creating a new object: error connecting to server: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)
+</code></pre></div></div>
+
+<ul>
+<li>最後の <code>10061</code> は「相手のコンピューターが、そのポートで待ち受けていない」という Windows の番号です。PostgreSQL のサービスが止まっている、と分かります。</li>
+<li>先にテスト（<code>with_causes_shows_the_reason_behind_the_message</code> など2つ）を書き、関数が無くてコンパイルできないことを確かめてから作りました。</li>
+</ul>
+<h4 id="_57">タスク スケジューラに登録する（試していません）</h4>
+<div class="codehilite"><div class="code-wrap" id="code-35"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$action</span>  <span class="p">=</span> <span class="nb">New-ScheduledTaskAction</span> <span class="n">-Execute</span> <span class="s1">&#39;powershell.exe&#39;</span> <span class="n">-Argument</span> <span class="s1">&#39;-NoProfile -ExecutionPolicy Bypass -File D:\RustNote\tools\check-rustnote.ps1&#39;</span>
+<span class="nv">$trigger</span> <span class="p">=</span> <span class="nb">New-ScheduledTaskTrigger</span> <span class="n">-Once</span> <span class="n">-At</span> <span class="p">(</span><span class="nb">Get-Date</span><span class="p">)</span> <span class="n">-RepetitionInterval</span> <span class="p">(</span><span class="nb">New-TimeSpan</span> <span class="n">-Minutes</span> <span class="n">5</span><span class="p">)</span>
+<span class="nb">Register-ScheduledTask</span> <span class="n">-TaskName</span> <span class="s1">&#39;RustNote 見張り&#39;</span> <span class="n">-Action</span> <span class="nv">$action</span> <span class="n">-Trigger</span> <span class="nv">$trigger</span> <span class="n">-User</span> <span class="s1">&#39;NT AUTHORITY\SYSTEM&#39;</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>New-ScheduledTaskTrigger -Once -At (Get-Date) -RepetitionInterval (New-TimeSpan -Minutes 5)</code></strong>（PowerShell）: 「今から始めて、5分ごとにくり返す」という、いつ動かすかの決まりを作ります。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<h4 id="db">DB の大きさを、月に一度残す</h4>
+<p><code>D:\RustNote\tools\size-report.ps1</code> は、第20巻 UNIT 08 の SQL と同じ数を、<code>size.csv</code> に1行足します。中心の部分です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$line</span> <span class="p">=</span> <span class="p">&amp;</span> <span class="s2">&quot;$PgBin\psql.exe&quot;</span> <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="nv">$Port</span> <span class="n">-U</span> <span class="n">rustnote</span> <span class="n">-d</span> <span class="n">rustnote</span> <span class="n">-At</span> <span class="o">-F</span> <span class="s1">&#39;,&#39;</span> <span class="n">-c</span> <span class="nv">$sql</span>
+<span class="k">if</span> <span class="p">(</span><span class="nv">$LASTEXITCODE</span> <span class="o">-ne</span> <span class="n">0</span><span class="p">)</span> <span class="p">{</span> <span class="k">throw</span> <span class="s2">&quot;psql が失敗しました（終了コード $LASTEXITCODE）&quot;</span> <span class="p">}</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>psql -At -F ','</code></strong>（psql のオプション）: <code>-A</code> は列をそろえない、<code>-t</code> は見出しと件数の行を出さない、<code>-F ','</code> は列の区切りを <code>,</code> にする、という指定です。結果が、CSV の1行の形になります。</li>
+<li><strong><code>coalesce(値, 0)</code></strong>（SQL）: 値が NULL（何も無い）なら 0 を使います。画像が1枚も無いとき、<code>sum</code> は NULL になるためです。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<p>練習の本番役の DB（5433 番）で動かした結果の <code>size.csv</code> です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>date,db_bytes,images,original_bytes,stored_bytes,table_bytes
+2026-12-19,8821279,2,1867181,42454,139264
+</code></pre></div></div>
+
+<ul>
+<li>練習では、パスワードを環境変数で渡して動かしました。本番では、第18巻 UNIT 09 のバックアップと同じ <code>pgpass.conf</code> を使います。</li>
+<li>表計算ソフトで開くと、月ごとの増え方を、グラフにできます。第20巻の見積もり（1 枚あたり約 42,600 バイト）と比べます。</li>
+</ul>
+<h3 id="_58">よくあるエラーと読み方</h3>
+<table>
+<thead>
+<tr>
+<th>様子</th>
+<th>わけ</th>
+<th>どうするか</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>check.log</code> が <code>http=000</code></td>
+<td>RustNote が止まっている・名前を引けない</td>
+<td><code>Get-Service RustNote</code>・<code>logs\rustnote.log</code></td>
+</tr>
+<tr>
+<td><code>check.log</code> が <code>http=503</code></td>
+<td>RustNote は動いているが DB につながらない</td>
+<td><code>Get-Service postgresql-19</code>・<code>[error]</code> の行</td>
+</tr>
+<tr>
+<td><code>Write-EventLog</code> の「ソースが見つかりません」</td>
+<td><code>New-EventLog</code> をしていない</td>
+<td>UNIT 04</td>
+</tr>
+</tbody>
+</table>
+<h3 id="rustnote_5">RustNote ではここで使う</h3>
+<ul>
+<li>第19巻で作った <code>/health</code>（DB に <code>SELECT 1</code> を問い合わせる）を、ここで見張りに使います。</li>
+</ul>
+<h3 id="_59">練習問題</h3>
+<ol>
+<li>1回の NG で、すぐにイベント ログへ書かないのはなぜですか。</li>
+<li><code>http=000</code> と <code>http=503</code> は、それぞれ何が起きていると考えられますか。</li>
+</ol>
+<h3 id="_60">解答と解説</h3>
+<ol>
+<li>たまたま1回だけ遅れたり、再起動の途中だったりすることがあるからです。3回（15分）続いたら、本当に困っていると判断します。</li>
+<li><code>000</code> は RustNote に返事をもらえなかった（止まっている・つながらない）、<code>503</code> は RustNote は動いているが DB につながらない、です。</li>
+</ol>
+<h3 id="_61">まとめ</h3>
+<ul>
+<li><code>check-rustnote.ps1</code> を5分ごとに動かし、<code>check.log</code> に残す。3回続けて NG ならイベント ログへ（ソースの登録が要る）。</li>
+<li><code>size-report.ps1</code> を月に一度動かし、<code>size.csv</code> で増え方を見る。</li>
+<li>ログには原因まで書く（<code>with_causes</code>）。見張りを試して、足りない所に気付けた。</li>
+</ul>
+<h2 id="unit-07">UNIT 07: 更新と、戻す訓練</h2>
+<h3 id="_62">この単元のゴール</h3>
+<ul>
+<li>新しい版に入れ替える手順と、元に戻す手順を説明できる</li>
+<li>バックアップを別のサーバーに戻し、RustNote まで動かして確かめる訓練ができる</li>
+</ul>
+<h3 id="_63">たとえ話でつかむ</h3>
+<p>避難訓練は、本当に火事が起きる前にします。バックアップ（避難の計画）も、<strong>実際に戻して、お店が開けるところまで</strong>試しておかないと、いざというときに使えるか分かりません。</p>
+<h3 id="_64">まず動かす最小コード</h3>
+<h4 id="_65">新しい版に入れ替える（サービスとしては試していません）</h4>
+<ol>
+<li>開発用のパソコンで、新しい版を作る（UNIT 02）。</li>
+<li>使う人に、止める時間を知らせる。</li>
+<li>第18巻 UNIT 09 のバックアップのスクリプトを、手で動かす（入れ替えの直前の写し）。</li>
+<li>管理者の PowerShell で <code>Stop-Service RustNote</code>。</li>
+<li>今の <code>rustnote.exe</code> と <code>assets\</code> を、<code>D:\RustNote-old\日付\</code> に写しておく（戻すため）。</li>
+<li>新しい <code>rustnote.exe</code> と <code>assets\</code> を写す（<code>robocopy</code>。UNIT 02）。</li>
+<li><code>Start-Service RustNote</code>。</li>
+<li><code>logs\rustnote.log</code> で、<code>マイグレーションを適用しました</code>（あれば）と <code>RustNote を起動しました</code> を確かめ、<code>/health</code> が 200 か、画面でログインとノートが見えるかを確かめる。</li>
+</ol>
+<ul>
+<li><strong>戻すとき:</strong> <code>Stop-Service</code> → <code>D:\RustNote-old\日付\</code> から写し戻す → <code>Start-Service</code>。ただし、新しい版で<strong>マイグレーションが入った</strong>ときは、DB の形も新しくなっています。古い版は新しい形を知らないので、3. のバックアップから DB も戻します（下の訓練の手順）。</li>
+<li>そのため、新しい版を入れる前に、<code>migrations\</code> に新しいファイルがあるかを確かめておきます。</li>
+</ul>
+<h3 id="_66">もう一歩: 実務に近い形</h3>
+<h4 id="rustnote_6">戻す訓練: 別のサーバーで、RustNote まで動かす</h4>
+<p>第18巻 UNIT 09 では、同じサーバーの別のデータベースに戻し、件数を確かめました。ここでは、もう一歩進めて、<strong>別の PostgreSQL（訓練用のサーバー）に戻し、本番用の <code>rustnote.exe</code> をつないで、画面と画像まで</strong>確かめました。練習では、同じパソコンに2つ目の PostgreSQL（5434 番）を作り、訓練用のサーバーの代わりにしました。</p>
+<p><strong>手順1: 写しを取る（本番役の 5433 番）</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-38"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">pg_dump</span> <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="n">5433</span> <span class="n">-U</span> <span class="n">rustnote</span> <span class="n">-d</span> <span class="n">rustnote</span> <span class="n">-Fc</span> <span class="o">-f</span> <span class="n">D</span><span class="p">:\</span><span class="n">PostgreSQL</span><span class="p">\</span><span class="n">backup</span><span class="p">\</span><span class="n">rustnote-drill</span><span class="p">.</span><span class="n">dump</span>
+<span class="n">pg_dumpall</span> <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="n">5433</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="p">-</span><span class="n">-globals-only</span> <span class="o">-f</span> <span class="n">globals</span><span class="p">.</span><span class="n">sql</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>pg_dump seconds: 1.2
+Name   : rustnote-drill.dump
+Length : 60990
+</code></pre></div></div>
+
+<ul>
+<li>ノートも画像も入って、61 KB ほどでした（画像は縮めてあるため。第20巻）。</li>
+</ul>
+<p><strong>手順2: 訓練用のサーバーを作る</strong></p>
+<p>第18巻 UNIT 03・04 と同じ <code>initdb</code> で、<code>D:\PostgreSQL\drill</code> に作り、ポートを 5434 番にして起動しました。</p>
+<p><strong>手順3: ロールを戻す → 落とし穴</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-40"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">psql</span> <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="n">5434</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="n">-d</span> <span class="n">postgres</span> <span class="o">-f</span> <span class="n">globals</span><span class="p">.</span><span class="n">sql</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-41"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>SET
+SET
+SET
+psql:D:/claude-tmp/drill/globals.sql:16: ERROR:  role &quot;postgres&quot; already exists
+ALTER ROLE
+CREATE ROLE
+ALTER ROLE
+</code></pre></div></div>
+
+<ul>
+<li><code>postgres</code> は <code>initdb</code> で作られているので、<code>CREATE ROLE postgres</code> はエラーになりました。これは気にしなくてよいエラーです。</li>
+<li><strong>落とし穴:</strong> 続く <code>ALTER ROLE postgres … PASSWORD '…'</code> は成功しました。つまり、<strong>訓練用のサーバーの <code>postgres</code> のパスワードが、本番のパスワードに置き換わりました</strong>。次の <code>psql</code> を、<code>initdb</code> のときに決めたパスワードで打つと、こうなりました。</li>
+</ul>
+<div class="codehilite"><div class="code-wrap" id="code-42"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>psql: エラー: &quot;localhost&quot;(::1)、ポート5434のサーバーへの接続に失敗しました: FATAL:  password authentication failed for user &quot;postgres&quot;
+</code></pre></div></div>
+
+<ul>
+<li>訓練のときは、これを覚えておき、本番の管理者のパスワードで続けます。訓練用のサーバーを、ほかの人と共有するなら、訓練の後に <code>postgres</code> のパスワードを変えます。</li>
+<li><code>rustnote</code> のロールも、本番と同じパスワードで作られます。だから、本番と同じ <code>rustnote.env</code> のパスワードで、RustNote がつなげます。</li>
+</ul>
+<p><strong>手順4: データベースを作り、写しを戻す</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">psql</span> <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="n">5434</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="n">-d</span> <span class="n">postgres</span> <span class="n">-c</span> <span class="s2">&quot;CREATE DATABASE rustnote OWNER rustnote;&quot;</span>
+<span class="n">pg_restore</span> <span class="n">-h</span> <span class="n">localhost</span> <span class="n">-p</span> <span class="n">5434</span> <span class="n">-U</span> <span class="n">postgres</span> <span class="n">-d</span> <span class="n">rustnote</span> <span class="p">-</span><span class="n">-no-owner</span> <span class="p">-</span><span class="n">-role</span><span class="p">=</span><span class="n">rustnote</span> <span class="n">D</span><span class="p">:\</span><span class="n">PostgreSQL</span><span class="p">\</span><span class="n">backup</span><span class="p">\</span><span class="n">rustnote-drill</span><span class="p">.</span><span class="n">dump</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-44"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CREATE DATABASE
+pg_restore exit=0 seconds: 1.01
+</code></pre></div></div>
+
+<p><strong>手順5: 件数を比べる</strong></p>
+<p>本番役と訓練用で、同じ SQL を打った結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-45"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 本番役（5433）
+ users | notes | images | image_bytes |    migration
+-------+-------+--------+-------------+------------------
+     1 |     1 |      2 |       37866 | 0004_note_images
+(1 行)
+--- 訓練用（5434）
+ users | notes | images | image_bytes |    migration
+-------+-------+--------+-------------+------------------
+     1 |     1 |      2 |       37866 | 0004_note_images
+(1 行)
+</code></pre></div></div>
+
+<ul>
+<li><code>migration</code> は、<code>schema_migrations</code> の最後の版（<code>max(version)</code>）です。DB の形も同じだと分かります。</li>
+</ul>
+<p><strong>手順6: 本番用の <code>rustnote.exe</code> をつないで、画面と画像まで確かめる</strong></p>
+<p>UNIT 02 の置き場所の <code>rustnote.env</code> を、訓練用のサーバー（5434 番）につなぐように書いて起動しました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>設定ファイル: Some(&quot;D:\\claude-tmp\\deploy\\RustNote\\rustnote.env&quot;)
+使ってよいグループ: 決めていません（Windows のログインが通った人は全員使えます）
+RustNote を起動しました: https://127.0.0.1:3444
+GET /login/windows -&gt; 401 Unauthorized (13.3223ms)
+GET /login/windows -&gt; 401 Unauthorized (4.1557ms)
+[login] Windows のアカウント MicrosoftAccount\(メールアドレス) でログインしました（user_id=1）
+GET /login/windows -&gt; 303 See Other (63.3696ms)
+GET /notes -&gt; 200 OK (33.8089ms)
+GET /notes/1 -&gt; 200 OK (22.3761ms)
+</code></pre></div></div>
+
+<ul>
+<li><code>マイグレーションを適用しました</code> の行がありません。戻した DB の形が、もう最新だったからです。</li>
+<li>戻した DB の <code>user_id=1</code> の人として、ログインできました（Windows のアカウントの名前が、戻した <code>users</code> の表の物と一致した）。</li>
+</ul>
+<p>PowerShell でログインし、ノートのページと、そこにある画像を、全部開いた結果です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-47"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /health -&gt; 200 {&quot;status&quot;:&quot;ok&quot;}
+GET /login/windows -&gt; 200（最後に開いたページ: /notes）
+GET /notes/1 -&gt; 200
+GET /notes/1/images/1 -&gt; 200 image/webp 23048 バイト
+GET /notes/1/images/1/thumb -&gt; 200 image/webp 2960 バイト
+GET /notes/1/images/2 -&gt; 200 image/webp 14818 バイト
+GET /notes/1/images/2/thumb -&gt; 200 image/webp 1628 バイト
+</code></pre></div></div>
+
+<ul>
+<li>2 枚の画像の大きさの合計（23,048 ＋ 14,818 ＝ 37,866）が、手順5の <code>image_bytes</code> と一致しました。画像も、ちゃんと戻っています。</li>
+<li>訓練が終わったら、訓練用のサーバーを止めて（<code>pg_ctl stop</code>）、フォルダを消します。</li>
+</ul>
+<h3 id="_67">よくあるエラーと読み方</h3>
+<h4 id="1-db">エラー1: 戻した DB に、アプリのロールでつなげない</h4>
+<p>第18巻 UNIT 07 で、本番の <code>pg_hba.conf</code> は、<code>rustnote</code> が <code>rustnote</code> と <code>rustnote_test</code> にしかつなげないように絞りました。同じサーバーの<strong>別の名前の</strong>データベース（<code>rustnote_restore</code> など）に戻しても、RustNote はつなげません（第18巻 UNIT 09 のエラー1）。RustNote まで動かす訓練は、この単元のように、<strong>別のサーバーに、同じ名前（<code>rustnote</code>）で</strong>戻して行います。</p>
+<h3 id="rustnote_7">RustNote ではここで使う</h3>
+<ul>
+<li>戻す訓練は、3か月に一度など、日を決めて行います（UNIT 08）。</li>
+</ul>
+<h3 id="_68">練習問題</h3>
+<ol>
+<li>新しい版にマイグレーションが入っていたとき、古い版に戻すには、何が要りますか。</li>
+<li>訓練用のサーバーで <code>globals.sql</code> を流した後、<code>postgres</code> のパスワードはどうなっていましたか。</li>
+</ol>
+<h3 id="_69">解答と解説</h3>
+<ol>
+<li>古い版の <code>rustnote.exe</code> と <code>assets\</code> に加えて、入れ替えの直前に取った DB のバックアップです。DB の形が新しくなっているので、DB も戻します。</li>
+<li>本番の <code>postgres</code> のパスワードに置き換わっていました。<code>globals.sql</code> の <code>ALTER ROLE postgres … PASSWORD</code> が成功したからです。</li>
+</ol>
+<h3 id="_70">まとめ</h3>
+<ul>
+<li>入れ替え: バックアップ → 止める → 古い版を取っておく → 写す → 起動 → ログと <code>/health</code> と画面で確かめる。</li>
+<li>戻す訓練は、別のサーバーに同じ名前で戻し、本番用の <code>rustnote.exe</code> で画面と画像まで確かめる。<code>globals.sql</code> は <code>postgres</code> のパスワードも本番と同じにする。</li>
+</ul>
+<h2 id="unit-08">UNIT 08: 運用の決まりごと</h2>
+<h3 id="_71">この単元のゴール</h3>
+<ul>
+<li>毎日・毎週・毎月・3か月ごとにすることを、一覧で説明できる</li>
+<li>困ったときに、どこを見ればよいかを説明できる</li>
+</ul>
+<h3 id="_72">たとえ話でつかむ</h3>
+<p>お店には、開店・閉店のチェックリストと、「こんなときはここに電話」という連絡表が貼ってあります。新しい店番の人でも、それを見れば、同じように店を回せます。</p>
+<h3 id="_73">まず動かす最小コード</h3>
+<h4 id="_74">証明書の期限を見る</h4>
+<p>HTTPS の証明書には、期限があります。期限が切れると、ブラウザが警告を出し、Windows のログインもできなくなります。<code>certutil</code> で期限を見られます。練習用の証明書で動かした、実際の結果です（一部）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-48"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">certutil</span> <span class="n">-p</span> <span class="err">（</span><span class="n">証明書のパスワード</span><span class="err">）</span> <span class="n">-dump</span> <span class="n">D</span><span class="p">:\</span><span class="n">RustNote</span><span class="p">\</span><span class="n">cert</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">pfx</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>================ 証明書 0 ================
+発行者: CN=localhost
+ この日以降: 2026/12/19 8:17
+ この日以前: 2027/12/19 8:27
+サブジェクト: CN=localhost
+CertUtil: -dump コマンドは正常に完了しました。
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>certutil -p パスワード -dump ファイル.pfx</code></strong>（Windows のコマンド）: <code>.pfx</code> の中の証明書の中身（発行者・期限など）を出します。「この日以前」が期限です。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<ul>
+<li>練習用の証明書は、1年後の 2027/12/19 が期限でした。本番の証明書の期限は、情報システムの担当に聞いて、1か月前に更新を頼む予定を入れておきます。</li>
+<li>コマンドにパスワードを書くと、画面とコマンドの履歴に残ります。人に見られない所で打つか、<code>-p</code> を付けずに打って、聞かれたときに入れます。</li>
+</ul>
+<h3 id="_75">もう一歩: 実務に近い形</h3>
+<h4 id="_76">運用のチェックリスト</h4>
+<table>
+<thead>
+<tr>
+<th>いつ</th>
+<th>すること</th>
+<th>見る所・道具</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>毎日（自動）</td>
+<td><code>/health</code> を5分ごとに確かめる</td>
+<td><code>check.log</code>・イベント ログ（UNIT 06）</td>
+</tr>
+<tr>
+<td>毎日（自動）</td>
+<td>DB のバックアップ</td>
+<td><code>D:\PostgreSQL\backup\backup.log</code>（第18巻）</td>
+</tr>
+<tr>
+<td>毎週</td>
+<td>バックアップの「成功」の行と、エラーのログを見る</td>
+<td><code>backup.log</code>・<code>Select-String '\[error\]'</code>（UNIT 05）</td>
+</tr>
+<tr>
+<td>毎週</td>
+<td>Windows の更新と再起動の後、RustNote が起き上がったかを見る</td>
+<td><code>Get-Service RustNote</code>・<code>check.log</code></td>
+</tr>
+<tr>
+<td>毎月</td>
+<td>DB の大きさを記録する</td>
+<td><code>size.csv</code>（UNIT 06）</td>
+</tr>
+<tr>
+<td>毎月</td>
+<td>ディスクの空きを見る</td>
+<td><code>Get-Volume</code>（UNIT 03）</td>
+</tr>
+<tr>
+<td>毎月</td>
+<td>証明書の期限を見る</td>
+<td><code>certutil -dump</code>（この単元）</td>
+</tr>
+<tr>
+<td>3か月ごと</td>
+<td>戻す訓練</td>
+<td>UNIT 07</td>
+</tr>
+<tr>
+<td>版を入れ替えるとき</td>
+<td>入れ替えの手順</td>
+<td>UNIT 07</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_77">困ったときの見る所</h4>
+<table>
+<thead>
+<tr>
+<th>様子</th>
+<th>まず見る所</th>
+<th>関係する巻</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>画面が開かない（つながらない）</td>
+<td><code>Get-Service RustNote</code>・<code>logs\rustnote.log</code> の最後・ファイアウォール</td>
+<td>この巻</td>
+</tr>
+<tr>
+<td>「ユーザー名とパスワード」を聞かれる</td>
+<td>ブラウザのイントラネットの設定</td>
+<td>第21巻 UNIT 08</td>
+</tr>
+<tr>
+<td>403 になる</td>
+<td><code>ALLOWED_GROUP</code> のグループ・<code>whoami /groups</code></td>
+<td>第21巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>/health</code> が 503</td>
+<td><code>Get-Service postgresql-19</code>・PostgreSQL のログ</td>
+<td>第18巻 UNIT 08</td>
+</tr>
+<tr>
+<td>画像を付けられない</td>
+<td>画面のエラーの文（大きすぎる・形が違う）</td>
+<td>第20巻 UNIT 05</td>
+</tr>
+<tr>
+<td>証明書の警告が出る</td>
+<td>証明書の期限・名前</td>
+<td>この単元・第21巻 UNIT 07</td>
+</tr>
+<tr>
+<td>ディスクが足りない</td>
+<td><code>size.csv</code>・<code>D:\PostgreSQL\backup</code> の古いファイル</td>
+<td>第18巻 UNIT 09・第20巻 UNIT 08</td>
+</tr>
+</tbody>
+</table>
+<h4 id="_78">情報システムの担当に頼むことのまとめ</h4>
+<p>第21巻 UNIT 08 の一覧に、この巻の分を足すと、次のとおりです。</p>
+<ul>
+<li>仮想サーバー（Windows Server・x64）。データ用のドライブは <strong>NTFS</strong>（UNIT 03）</li>
+<li>会社のドメインに入れる・DNS の名前・SPN・グループ・証明書・ブラウザの設定（第21巻）</li>
+<li>ファイアウォールで 443 番を、会社のネットワークから開ける（UNIT 04）</li>
+<li>自分の管理者の権限（サービスの登録・タスクの登録・<code>New-EventLog</code> のため）</li>
+<li>バックアップを、仮想サーバーの外に写す先（第18巻 UNIT 09）</li>
+<li>イベント ログの「RustNote」のエラーを、会社の見張りの仕組みで拾ってもらう（UNIT 06）</li>
+</ul>
+<h3 id="_79">よくあるエラーと読み方</h3>
+<h4 id="1-windows-rustnote">エラー1: Windows の更新の再起動の後、RustNote だけが止まっている</h4>
+<p><code>start= delayed-auto</code> と <code>depend= postgresql-19</code> があれば、PostgreSQL の後に起動します。それでも止まっていたら、<code>logs\rustnote.log</code> の最後の <code>Error:</code> を見ます。<code>failureflag</code> を付け忘れていると、1回の失敗で止まったままになります（UNIT 04）。この教材では起こしていません。</p>
+<h3 id="rustnote_8">RustNote ではここで使う</h3>
+<ul>
+<li>この巻のチェックリストを、仮想サーバーの運用の手順書として、社内の共有の場所に置きます。</li>
+</ul>
+<h3 id="_80">練習問題</h3>
+<ol>
+<li>証明書の期限が切れると、RustNote のどの機能に影響がありますか。</li>
+<li>「戻す訓練」を3か月ごとに行うのはなぜですか。</li>
+</ol>
+<h3 id="_81">解答と解説</h3>
+<ol>
+<li>HTTPS で開けなくなる（ブラウザが警告を出す）ので、ログインのクッキー（<code>Secure</code>）も、Windows のログインも使えなくなります。実質、RustNote 全体が使えなくなります。</li>
+<li>バックアップが本当に戻せるか、手順が今の環境で通るか（版や設定が変わっていないか）を、困る前に確かめるためです。</li>
+</ol>
+<h3 id="_82">まとめ</h3>
+<ul>
+<li>毎日（自動）・毎週・毎月・3か月ごとのチェックリストで回す。</li>
+<li>困ったときは、まず <code>logs\rustnote.log</code>・<code>check.log</code>・<code>Get-Service</code>。</li>
+<li>証明書の期限は <code>certutil -dump</code> で見て、1か月前に更新を頼む。</li>
+</ul>
+<h2 id="_83">この巻のまとめ</h2>
+<p>この巻では、RustNote を社内の仮想サーバーに置き、Windows のサービスとして動かし続けるための手順を整えました。次のチェックリストで、できるようになったことを確かめてください。</p>
+<p><strong>置いて動かす</strong></p>
+<ul>
+<li>☐ <code>D:\RustNote</code> の置き方と、NETWORK SERVICE・<code>0.0.0.0:443</code>・PostgreSQL の後に起動、を説明できる（UNIT 01）</li>
+<li>☐ x64 の <code>rustnote.exe</code> と CSS の束を作り、<code>robocopy</code> で写せる。終了コードの読み方が分かる（UNIT 02）</li>
+<li>☐ 本番の <code>rustnote.env</code> を書き、<code>icacls</code> で許可を絞れる。NTFS でしか効かないことと、管理者の窓で打つ理由を説明できる（UNIT 03）</li>
+<li>☐ <code>sc.exe create</code>・<code>failure</code>・<code>failureflag</code> で、サービスにして、止まったら起き直す手順を説明できる（UNIT 04）</li>
+</ul>
+<p><strong>動かし続ける</strong></p>
+<ul>
+<li>☐ <code>logs\rustnote.log</code> の作られ方と行の種類が分かり、<code>Select-String</code> でエラーを探せる（UNIT 05）</li>
+<li>☐ <code>check-rustnote.ps1</code> と <code>size-report.ps1</code> で見張れる（UNIT 06）</li>
+<li>☐ 入れ替えの手順と、別のサーバーで RustNote まで動かす戻す訓練ができる（UNIT 07）</li>
+<li>☐ 運用のチェックリストと、困ったときの見る所を説明できる（UNIT 08）</li>
+</ul>
+<p>次の第23巻では、第17巻〜第22巻の Windows 版で初めて出てきたコマンドやコードを、内容別の一覧にまとめます。</p>
+<h2 id="_84">用語ミニ辞典</h2>
+<p>この巻で出てきた主な用語です。コマンドやコードの意味は、各単元の「ここで初めて出てくるコード」の箱と、第23巻の一覧にまとめています。</p>
+<table>
+<thead>
+<tr>
+<th>用語</th>
+<th>読み・意味</th>
+<th>出てくる単元</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>サービス</td>
+<td>だれもログインしていなくても、Windows と一緒に動くプログラム</td>
+<td>UNIT 01・04</td>
+</tr>
+<tr>
+<td>SCM</td>
+<td>サービス コントロール マネージャー。サービスの起動・停止を指示する Windows の仕組み</td>
+<td>UNIT 04</td>
+</tr>
+<tr>
+<td>NETWORK SERVICE</td>
+<td>Windows に初めからある、サービス用のアカウント。パスワードが無い</td>
+<td>UNIT 01・03・04</td>
+</tr>
+<tr>
+<td>0.0.0.0</td>
+<td>「このサーバーの、どの入口からでも受け付ける」という意味のアドレス</td>
+<td>UNIT 01</td>
+</tr>
+<tr>
+<td>NTFS・exFAT</td>
+<td>ドライブの形。NTFS はファイルごとの許可を持てる。exFAT は持てない</td>
+<td>UNIT 03</td>
+</tr>
+<tr>
+<td>継承（inheritance）</td>
+<td>親のフォルダの許可を、中のファイルやフォルダが引き継ぐこと</td>
+<td>UNIT 03</td>
+</tr>
+<tr>
+<td>ファイアウォール</td>
+<td>外からの接続を、通すか止めるかを決める仕組み</td>
+<td>UNIT 04</td>
+</tr>
+<tr>
+<td>イベント ログ</td>
+<td>Windows が、起きたことを記録する場所。「Application」はアプリ用</td>
+<td>UNIT 04・06</td>
+</tr>
+<tr>
+<td>パイプ</td>
+<td>片方の口に書いた物が、もう片方の口から読める管</td>
+<td>UNIT 05</td>
+</tr>
+<tr>
+<td>ログのローテーション</td>
+<td>ログのファイルが大きくなったら、名前を変えて新しいファイルにすること</td>
+<td>UNIT 05</td>
+</tr>
+<tr>
+<td>ヘルスチェック</td>
+<td>動いているかを、決まった URL（<code>/health</code>）で確かめること</td>
+<td>UNIT 06</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>値を <code>,</code> で区切って並べた、表計算ソフトで開ける文字のファイル</td>
+<td>UNIT 06</td>
+</tr>
+<tr>
+<td>戻す訓練</td>
+<td>バックアップを実際に戻して、使えるかを確かめる練習</td>
+<td>UNIT 07</td>
+</tr>
+<tr>
+<td>証明書の期限</td>
+<td>証明書が使える最後の日。過ぎるとブラウザが警告を出す</td>
+<td>UNIT 08</td>
+</tr>
+</tbody>
+</table>
+
+<script>
+(function () {
+  // The old way (a hidden text box + execCommand) works where the clipboard API is refused.
+  function copyOld(text) {
+    return new Promise(function (resolve, reject) {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.top = "0"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      document.body.removeChild(ta);
+      ok ? resolve() : reject();
+    });
+  }
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () { return copyOld(text); });
+    }
+    return copyOld(text);
+  }
+  var pasteNote = document.getElementById("paste-note");
+  var pasteTimer = null;
+  function showPasteNote() {
+    if (!pasteNote) { return; }
+    var webNote = document.getElementById("web-note");
+    if (webNote) { webNote.hidden = true; }
+    pasteNote.hidden = false;
+    clearTimeout(pasteTimer);
+    pasteTimer = setTimeout(function () { pasteNote.hidden = true; }, 15000);
+  }
+  if (pasteNote) {
+    pasteNote.querySelector("button").addEventListener("click", function () { pasteNote.hidden = true; });
+  }
+  document.querySelectorAll(".copy-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var pre = btn.parentElement.querySelector("pre");
+      var text = pre.textContent.replace(/\n$/, "");
+      copyText(text).then(function () {
+        btn.textContent = "コピーしました";
+        btn.classList.add("done");
+        setTimeout(function () { btn.textContent = "コピー"; btn.classList.remove("done"); }, 2000);
+        if (text.indexOf("\n") >= 0) { showPasteNote(); }
+      }, function () {
+        // could not write to the clipboard: select the code so that Ctrl+C copies it (lines are kept)
+        var sel = window.getSelection();
+        sel.removeAllRanges();
+        var range = document.createRange();
+        range.selectNodeContents(pre.querySelector("code") || pre);
+        sel.addRange(range);
+        btn.textContent = "選びました。Ctrl＋C を押してください";
+      });
+    });
+  });
+  if (/^#code-\d+$/.test(location.hash)) {
+    var note = document.getElementById("web-note");
+    if (note) { note.hidden = false; }
+  }
+})();
+</script>
+</body>
+</html>
