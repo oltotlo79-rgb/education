@@ -754,7 +754,7 @@ Caused by:
 </ul>
 <h3 id="_23">もう一歩: 実務に近い形</h3>
 <h4 id="env"><code>.env</code> の中の <code>\</code> に注意</h4>
-<p><code>.env</code> を読む部品（dotenvy）は、<code>'</code> や <code>"</code> で囲んでいない値の中の <code>\</code> を、<strong>特別な文字の始まり</strong>として読みます。Windows のパス（<code>D:\RustNote\cert\rustnote.pfx</code>）や、グループの名前（<code>CORP\RustNote-Users</code>）をそのまま書くと、読めなかったり、<code>\</code> が消えた別の値になったりします。</p>
+<p><code>.env</code> を読む部品（dotenvy）は、囲んでいない値と、<code>"</code> で囲んだ値の中の <code>\</code> を、<strong>特別な文字の始まり</strong>として読みます。Windows のパス（<code>D:\RustNote\cert\rustnote.pfx</code>）や、グループの名前（<code>CORP\RustNote-Users</code>）をそのまま書くと、読めなかったり、書いたのと違う値になったりします（<code>\\</code> と2つ書くと、<code>\</code> 1つとして読まれます。第21巻 UNIT 06 で、4つの書き方を試しています）。</p>
 <p>この教材を作るときに、実際に <code>TLS_PFX_PATH=D:\claude-tmp\rnwin\rustnote.pfx</code>（練習の場所）と書いてしまいました。初めの RustNote は、読めなかった行より後を黙って捨てていたため、HTTPS の設定が効かないまま起動してしまい、原因を探すのに時間がかかりました。そこで、読めない行があったら、起動のときに止めるように直しました（<code>src\app.rs</code> の <code>load_env_file</code>）。直した後の表示です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 設定ファイル .env の中の「D:\claude-tmp\rnwin\rustnote.pfx」を読めません（Windows のパスは &#39; で囲んでください）
 </code></pre></div></div>
