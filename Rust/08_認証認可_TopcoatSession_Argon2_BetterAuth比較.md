@@ -142,9 +142,9 @@
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（`aarch64-pc-windows-msvc`） |
+| Rust | **1.99 以上**（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（`aarch64-pc-windows-msvc`） |
 | RustNote | 教材の `Rust/rustnote/`（`rustnote` 0.1.0）。この巻では `src/` を変えずに、`tests/` と `examples/` に確かめ用のファイルを足す |
-| topcoat | 0.11.0（セッション・クッキー・Origin の検査） |
+| topcoat | 0.12.1（セッション・クッキー・Origin の検査） |
 | argon2 | 0.6.0（パスワードのハッシュ。UNIT 02 でくわしく扱います） |
 
 ### 練習用のフォルダを用意する
@@ -155,7 +155,7 @@
 # 教材の rustnote フォルダを、中身ごと（-Recurse）作業用のフォルダへコピーする
 Copy-Item -Recurse "教材のフォルダ\Rust\rustnote" .\rustnote
 cd rustnote
-# このフォルダで使われる Rust の版を確かめる（1.99.1 になる）
+# このフォルダで使われる Rust の版を確かめる（1.100.1 になる）
 rustup show active-toolchain
 ```
 
@@ -377,24 +377,24 @@ cargo test --test u01_three_checks -- --nocapture --test-threads=1
 **▼ 実行結果**（最初の1回は `Compiling` の行が続きます。ここでは省いています）
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.73s
-     Running tests\u01_three_checks.rs (target\debug\deps\u01_three_checks-453951381b45d085.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.71s
+     Running tests\u01_three_checks.rs (target\debug\build\rustnote/f4b88c1476d1fcfa\out\u01_three_checks-f4b88c1476d1fcfa.exe)
 
 running 1 test
-test three_checks ... GET /notes -> 303 See Other (1.2911ms)
+test three_checks ... GET /notes -> 303 See Other (2.1568ms)
 ① ログインしていない人が /notes → 303 See Other（移動先 /login）
-POST /signup -> 303 See Other (431.6363ms)
-GET /notes -> 200 OK (4.3897ms)
+POST /signup -> 303 See Other (486.005ms)
+GET /notes -> 200 OK (4.1746ms)
 ② alice がクッキーを付けて /notes → 200 OK
-POST /notes -> 303 See Other (6.5401ms)
-POST /signup -> 303 See Other (411.0846ms)
-GET /notes/1 -> 200 OK (4.1062ms)
-GET /notes/1 -> 404 Not Found (3.383ms)
+POST /notes -> 303 See Other (7.2514ms)
+POST /signup -> 303 See Other (397.3421ms)
+GET /notes/1 -> 200 OK (2.3531ms)
+GET /notes/1 -> 404 Not Found (1.5055ms)
 ③ /notes/1 を alice が開く → 200 OK
 ③ /notes/1 を bob が開く → 404 Not Found
 ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
 ```
 
 <!-- first-use -->
@@ -520,14 +520,14 @@ cargo test --test u01_session -- --nocapture
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.67s
-     Running tests\u01_session.rs (target\debug\deps\u01_session-959ad0a50e64eaa8.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.99s
+     Running tests\u01_session.rs (target\debug\build\rustnote/187e4b4ef1454449\out\u01_session-187e4b4ef1454449.exe)
 
 running 1 test
-POST /signup -> 303 See Other (412.1617ms)
+POST /signup -> 303 See Other (420.9307ms)
 --- ブラウザに渡すクッキー
 名前: __Host-session
-値（トークン）: F94h6_…（46 文字）
+値（トークン）: AZOWAd…（46 文字）
 属性: HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 --- DB の sessions 表
 token_hash: 32 バイト / user_id: 1 / 期限まで: 約 30 日
@@ -567,7 +567,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 - `__Host-session` の `__Host-` は、ブラウザに「`Secure` が付いていて、`Path=/` で、ほかのドメインと共有しないクッキーだけを受け付けよ」と求める、特別な名前の付け方です。名前の決まりを守らないクッキーは、ブラウザが受け付けません。
 - `HttpOnly` は「ページの JavaScript からは読めない」、`Secure` は「HTTPS のときだけ送る」、`SameSite=Lax` は「ほかのサイトからの POST には付けて送らない」という意味です。`Max-Age=2592000` は 30 日（2,592,000 秒）で消えるという意味です。属性の1つずつは、UNIT 06 でくわしく扱います。
-- これらの属性は、Topcoat の `SessionConfig::default()` が付けています（RustNote の `routes.rs` の `.sessions(SessionConfig::default())`）。
+- これらの属性は、Topcoat のセッションが、決まりとして付けています。RustNote の `routes.rs` は、`.layer(CookieLayer::new())` でクッキーを使えるようにしているだけで、セッションの設定は何も書いていません（第6巻 UNIT 10）。
 
 ##### 解説2: DB には、トークンではなくハッシュを保存する
 
@@ -675,15 +675,15 @@ cargo test --test u01_cross_site -- --nocapture
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.68s
-     Running tests\u01_cross_site.rs (target\debug\deps\u01_cross_site-073450767187315a.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.67s
+     Running tests\u01_cross_site.rs (target\debug\build\rustnote/43eefd1fe7238f4e\out\u01_cross_site-43eefd1fe7238f4e.exe)
 
 running 1 test
-POST /signup -> 303 See Other (499.5162ms)
-POST /notes -> 303 See Other (7.2745ms)
+POST /signup -> 303 See Other (403.8692ms)
+POST /notes -> 303 See Other (6.301ms)
 Origin も Sec-Fetch-Site も無い（curl など）
     → 303 See Other　本文: ""
-POST /notes -> 303 See Other (6.2706ms)
+POST /notes -> 303 See Other (5.3406ms)
 同じサイトのフォーム（Origin: http://127.0.0.1:3000）
     → 303 See Other　本文: ""
 ほかのサイトのフォーム（Origin: https://evil.example）
@@ -693,7 +693,7 @@ POST /notes -> 303 See Other (6.2706ms)
 保存されたノート: 2 件
 test cross_site_posts_are_rejected ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -802,11 +802,32 @@ error[E0061]: this method takes 2 arguments but 1 argument was supplied
 12 |     let note = state.notes.find(NoteId::new(1)?).await?;
    |                            ^^^^----------------- argument #2 of type `NoteId` is missing
    |
+note: the `find` call is resolved to the method in `rustnote::repository::NoteRepository`, shadowing the method of the same name on trait `std::iter::Iterator`
+  --> examples\e01_find_without_owner.rs:12:28
+   |
+12 |     let note = state.notes.find(NoteId::new(1)?).await?;
+   |                            ^^^^ refers to `rustnote::repository::NoteRepository::find`
+   = note: additionally, there are 5 other available methods that aren't in scope
 note: method defined here
   --> src\repository\notes.rs:21:14
    |
 21 |     async fn find(&self, owner: UserId, id: NoteId) -> Result<Option<Note>, RepoError>;
    |              ^^^^
+help: you might have meant to call one of the other methods; you can use the fully-qualified path to call one of them explicitly
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = <_ as std::iter::Iterator>::find::<_>(&mut state.notes, NoteId::new(1)?).await?;
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = <_ as http::header::map::as_header_name::Sealed>::find::<_>(&state.notes, NoteId::new(1)?).await?;
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = <_ as fallible_iterator::FallibleIterator>::find::<_>(&mut state.notes, NoteId::new(1)?).await?;
+   |
+12 -     let note = state.notes.find(NoteId::new(1)?).await?;
+12 +     let note = <_ as fallible_streaming_iterator::FallibleStreamingIterator>::find::<_>(&mut state.notes, NoteId::new(1)?).await?;
+   |
+   = and 2 other candidates
 help: provide the argument
    |
 12 |     let note = state.notes.find(NoteId::new(1)?, /* NoteId */).await?;
@@ -819,6 +840,7 @@ error: could not compile `rustnote` (example "e01_find_without_owner") due to 2 
 
 - **何が起きたか:** エラーが2つ出ました。1つ目の `E0308` は「`UserId` が来るはずの場所に、`NoteId` が来ました」です。`find` の1つ目の引数は持ち主（`owner: UserId`）なので、ノートの ID を渡すと型が合いません。2つ目の `E0061` は「このメソッドは引数を2つとるのに、1つしか渡されていません」です。`note:` が、`src/repository/notes.rs` の 21 行目の `async fn find(&self, owner: UserId, id: NoteId)` を指しています。
 - **これはエラーで正しい:** RustNote は、ノートを読む・変えるメソッドに、必ず持ち主を渡すように作っています。持ち主の確かめを忘れると、コンパイルが通りません。しかも `UserId` と `NoteId` は別の型（newtype）なので、2つを入れ替えてもエラーになります（第4巻 UNIT 01）。
+- **同じ名前の、ほかの `find` の案内は関係ない:** Rust 1.100 では、`note: the find call is resolved to the method in rustnote::repository::NoteRepository` のあとに、`help: you might have meant to call one of the other methods` として、`Iterator` などのほかのトレイトの `find` の呼び方が並びます（`Iterator` は第4巻）。「名前が同じほかの `find` かもしれません」という案内ですが、ここで呼びたいのは RustNote のリポジトリの `find` なので、どれも使いません。
 - **help の案内に注意:** `help: provide the argument` は、`find(NoteId::new(1)?, /* NoteId */)` のように、足りない2つ目を足す形を案内しています。コンパイラーは「並び順のまちがい」までは分からないので、案内のとおりに直すと、まだ1つ目の型が合いません。正しくは、ログイン中のユーザーの ID を1つ目に渡して `find(user.id, note_id)` とします。確かめたら、このファイルは消しておきます。
 
 #### エラー3（エラーが出ない間違い）: SQL に持ち主の条件を書き忘れた
@@ -1024,32 +1046,32 @@ cargo test --test u01_q1 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
-     Running tests\u01_q1.rs (target\debug\deps\u01_q1-bce08f7bd283041f.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.91s
+     Running tests\u01_q1.rs (target\debug\build\rustnote/e10c63a7789a1749\out\u01_q1-e10c63a7789a1749.exe)
 
 running 1 test
-POST /signup -> 303 See Other (463.1275ms)
-POST /login -> 401 Unauthorized (430.3743ms)
-POST /login -> 401 Unauthorized (383.3649ms)
-POST /login -> 401 Unauthorized (382.3572ms)
-POST /login -> 401 Unauthorized (386.5024ms)
-POST /login -> 401 Unauthorized (401.7135ms)
-POST /login -> 401 Unauthorized (385.1639ms)
-POST /login -> 401 Unauthorized (627.995ms)
-POST /login -> 401 Unauthorized (732.2201ms)
-POST /login -> 401 Unauthorized (793.8449ms)
-POST /login -> 401 Unauthorized (689.4254ms)
+POST /signup -> 303 See Other (460.5156ms)
+POST /login -> 401 Unauthorized (393.9637ms)
+POST /login -> 401 Unauthorized (381.6918ms)
+POST /login -> 401 Unauthorized (375.7687ms)
+POST /login -> 401 Unauthorized (386.9129ms)
+POST /login -> 401 Unauthorized (374.3518ms)
+POST /login -> 401 Unauthorized (415.9025ms)
+POST /login -> 401 Unauthorized (374.4025ms)
+POST /login -> 401 Unauthorized (368.1063ms)
+POST /login -> 401 Unauthorized (378.6807ms)
+POST /login -> 401 Unauthorized (374.117ms)
 10 回まちがえた結果: [401, 401, 401, 401, 401, 401, 401, 401, 401, 401]
-10 回にかかった時間: 5.2s
-POST /login -> 303 See Other (762.2065ms)
+10 回にかかった時間: 3.8s
+POST /login -> 303 See Other (399.6933ms)
 11 回目に正しいパスワード → 303 See Other
 test many_wrong_logins_are_not_limited ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.73s
 ```
 
 - 10 回とも `401 Unauthorized` で、11 回目の正しいパスワードは `303 See Other`（ログイン成功）でした。RustNote は、何回まちがえても止めません。脅威モデルの表のとおり、**回数の制限が無い**ことが確かめられました。
-- 1回のまちがいに、約 0.4〜0.8 秒（10 回で 5.2 秒）かかっています。これは debug ビルドで Argon2id の照合をしている時間で、release ビルドでは約 20 ms です（第12巻 UNIT 01）。続けて計算すると、後半の回が 0.6〜0.8 秒と遅くなりましたが、これは PC の状態によるもので、RustNote が回数に応じてわざと遅くしているわけではありません。重い照合は総当たりを遅くしますが、止めはしません。たとえば 1 秒に 50 回なら、1 日で 400 万回以上試せてしまいます。
+- 1回のまちがいに、約 0.37〜0.42 秒（10 回で 3.8 秒）かかっています。これは debug ビルドで Argon2id の照合をしている時間で、release ビルドでは約 20 ms です（第12巻 UNIT 01）。PC の状態によっては、続けて計算するうちに遅くなる回もありますが、RustNote が回数に応じてわざと遅くしているわけではありません。重い照合は総当たりを遅くしますが、止めはしません。たとえば 1 秒に 50 回なら、1 日で 400 万回以上試せてしまいます。
 - 直すには、「同じメールアドレスへの失敗が、10 分に 5 回を超えたら、しばらく断る」「同じ送り元からの回数を数える」といった**回数の制限**が必要です。どこに、どの単位で数えるかは、UNIT 04 で扱います（RustNote のコードは、この巻では変えません）。
 
 **問2の解答:**
@@ -1116,21 +1138,21 @@ cargo test --test u01_q2 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
-     Running tests\u01_q2.rs (target\debug\deps\u01_q2-07596b0af0a888f4.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.45s
+     Running tests\u01_q2.rs (target\debug\build\rustnote/3e54fb040e023b91\out\u01_q2-3e54fb040e023b91.exe)
 
 running 1 test
-POST /signup -> 303 See Other (435.2218ms)
+POST /signup -> 303 See Other (415.0102ms)
 ログイン中の sessions の行: 1 件
-POST /logout -> 303 See Other (6.6019ms)
+POST /logout -> 303 See Other (3.8514ms)
 ログアウトの返事: 303 See Other
-消すためのクッキー: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 15:05:09 GMT
+消すためのクッキー: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Fri, 19 Dec 2025 02:42:33 GMT
 ログアウト後の sessions の行: 0 件
-GET /notes -> 303 See Other (1.7167ms)
+GET /notes -> 303 See Other (979.2µs)
 古いクッキーで /notes → 303 See Other（移動先 /login）
 test logout_deletes_the_session_record ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 ```
 
 - ログアウトで、`sessions` の行は 1 件から 0 件になりました。返事の `Set-Cookie` は、値が空の `__Host-session=` と、`Max-Age=0`・過去の `Expires`（1年前）で、ブラウザに「このクッキーを今すぐ消せ」と伝えています。
@@ -1321,15 +1343,15 @@ cargo run -q --example u02_hash
 **▼ 実行結果**（salt とハッシュは、実行するたびに変わります）
 
 ```text
-1回目: $argon2id$v=19$m=19456,t=2,p=1$1dvNLHkr/dGcDbOcgy0oJQ$RnSbHHJ2okKusYBaK9CZBGi2296o4wwB7odK1L2zNN0
-2回目: $argon2id$v=19$m=19456,t=2,p=1$aeqaiiI6e/Ku/15i4hVUhA$BGPdpiam7q+bdZvGloFn/mgzzS+1CSX+aAClhoQyM5w
+1回目: $argon2id$v=19$m=19456,t=2,p=1$HwcQs6Rf128sfzvHw6CIFw$g7KcW8p64fVVh/o/K0maBk4byK4O5tn9cQqjZJCW0Nk
+2回目: $argon2id$v=19$m=19456,t=2,p=1$hbg4TOBihqsFnhWihNV6Cg$cOCfy8UcfrTujnFGaIeXZ5ZWY7kWheiFLIv6194TeOo
 2つは同じか: false
 --- 1回目を「$」で分ける
 方式: argon2id
 版: v=19
 重さの設定: m=19456,t=2,p=1
-salt（22 文字）: 1dvNLHkr/dGcDbOcgy0oJQ
-ハッシュ（43 文字）: RnSbHHJ2okKusYBaK9CZBGi2296o4wwB7odK1L2zNN0
+salt（22 文字）: HwcQs6Rf128sfzvHw6CIFw
+ハッシュ（43 文字）: g7KcW8p64fVVh/o/K0maBk4byK4O5tn9cQqjZJCW0Nk
 --- 照合
 正しいパスワード × 1回目: true
 正しいパスワード × 2回目: true
@@ -1423,25 +1445,25 @@ cargo run -q --release --example u02_speed
 **▼ 実行結果**
 
 ```text
-DefaultHasher（速いハッシュ）: 1秒に 11103251 回
-Argon2id（わざと重いハッシュ）: 1秒に 49 回
-差: 約 226596 倍
+DefaultHasher（速いハッシュ）: 1秒に 10482891 回
+Argon2id（わざと重いハッシュ）: 1秒に 50 回
+差: 約 209657 倍
 ```
 
 <div style="max-width:720px;margin:18px auto;text-align:center;">
 <svg viewBox="0 0 720 170" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
 <text x="20" y="40" font-size="12" font-weight="700" fill="#0f172a">速いハッシュ</text>
 <rect x="160" y="24" width="540" height="26" rx="4" fill="#fed7aa"/>
-<text x="690" y="42" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">1秒に 11,103,251 回</text>
+<text x="690" y="42" font-size="12" font-weight="700" fill="#c2410c" text-anchor="end">1秒に 10,482,891 回</text>
 <text x="20" y="96" font-size="12" font-weight="700" fill="#0f172a">Argon2id</text>
 <rect x="160" y="80" width="3" height="26" rx="1" fill="#10b981"/>
-<text x="172" y="98" font-size="12" font-weight="700" fill="#047857">1秒に 49 回（本当の棒の長さは上の 23 万分の 1 で、描けないほど短い）</text>
+<text x="172" y="98" font-size="12" font-weight="700" fill="#047857">1秒に 50 回（本当の棒の長さは上の 21 万分の 1 で、描けないほど短い）</text>
 <text x="360" y="146" font-size="12" fill="#0f172a" text-anchor="middle">DB を盗んだ人が 1 億通りのパスワードを試すと: 速いハッシュは約 9 秒、Argon2id は約 24 日（PC 1台・この PC の速さで）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図8-7: 1秒に計算できる回数。この PC（Windows ARM64、release ビルド、1つのスレッド）で実際に測った数。わざと重い Argon2id は、総当たりを何十万倍も遅くする</div>
 </div>
 
-- 速いハッシュは1秒に約 1110 万回、Argon2id は 49 回でした。約 23 万倍の差です。
+- 速いハッシュは1秒に約 1048 万回、Argon2id は 50 回でした。約 21 万倍の差です。
 - 1回のログインで 1 回計算するだけなら、Argon2id の 1/49 秒（約 20 ミリ秒）は、利用者が待つほどの時間ではありません。ところが、DB を盗んだ人が、よく使われるパスワードを 1 億通り試すとすると、速いハッシュなら約 9 秒、Argon2id なら約 24 日かかります（この PC 1台で、1つのスレッドで計算した場合の見積もりです）。**正しい人には気にならず、総当たりする人にはとても重い**のが、パスワード用のハッシュの役目です。
 - Argon2id は、計算に毎回 19 MiB（`m=19456` KiB）のメモリを使います。メモリを多く使う計算は、たくさんの計算を同時に進める専用の機械（GPU など）でも、速くしにくいように作られています。
 - `DefaultHasher` は、`HashMap` の表を作るためのハッシュで、結果も 64 ビットと短く、パスワードのような秘密を守るためのものではありません。ここでは「速いハッシュ」の例として使っています。SHA-256 のような安全なハッシュでも、速すぎるので、パスワードの保存には向きません。
@@ -1534,18 +1556,18 @@ cargo test --test u02_stored -- --nocapture --test-threads=1
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.77s
-     Running tests\u02_stored.rs (target\debug\deps\u02_stored-71fa20487cab143e.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.68s
+     Running tests\u02_stored.rs (target\debug\build\rustnote/29c7697f3942ec52\out\u02_stored-29c7697f3942ec52.exe)
 
 running 2 tests
-test broken_hash_makes_login_fail_safely ... POST /signup -> 303 See Other (411.0144ms)
+test broken_hash_makes_login_fail_safely ... POST /signup -> 303 See Other (415.2392ms)
 [error] サーバーの中でエラーが起きました <- invalid encoding
-POST /login -> 500 Internal Server Error (10.7842ms)
+POST /login -> 500 Internal Server Error (11.9361ms)
 壊れたハッシュでログイン → 500 Internal Server Error
 画面に「時間をおいてもう一度お試しください」: true
 ok
-test same_password_different_hashes ... POST /signup -> 303 See Other (410.558ms)
-POST /signup -> 303 See Other (396.46ms)
+test same_password_different_hashes ... POST /signup -> 303 See Other (423.35ms)
+POST /signup -> 303 See Other (469.5421ms)
 alice@example.com: $argon2id$v=19$m=19456,t=2,p=1$…（97 文字）
     パスワードそのものが入っている: false
 bob@example.com: $argon2id$v=19$m=19456,t=2,p=1$…（97 文字）
@@ -1553,7 +1575,7 @@ bob@example.com: $argon2id$v=19$m=19456,t=2,p=1$…（97 文字）
 alice と bob のハッシュは同じか: false
 ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.28s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s
 ```
 
 - 2人とも、`$argon2id$v=19$m=19456,t=2,p=1$` で始まる 97 文字の文字列で、パスワードそのものは入っていません。同じパスワードなのに、2人のハッシュは違います（salt が違うから）。DB を見ても、「alice と bob は同じパスワードだ」とは分かりません。
@@ -1754,26 +1776,26 @@ cargo test --test u02_q2 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.63s
-     Running tests\u02_q2.rs (target\debug\deps\u02_q2-2cfd71d17b7bceae.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.51s
+     Running tests\u02_q2.rs (target\debug\build\rustnote/e585560b79fccbe1\out\u02_q2-e585560b79fccbe1.exe)
 
 running 1 test
-POST /signup -> 303 See Other (437.7957ms)
-POST /login -> 401 Unauthorized (994.1015ms)
-POST /login -> 401 Unauthorized (391.4112ms)
-POST /login -> 401 Unauthorized (377.8686ms)
-登録していないメール: 401（994 ms） / 401（391 ms） / 401（378 ms）
-POST /login -> 401 Unauthorized (380.812ms)
-POST /login -> 401 Unauthorized (449.7834ms)
-POST /login -> 401 Unauthorized (730.5059ms)
-パスワードが違う: 401（381 ms） / 401（450 ms） / 401（730 ms）
+POST /signup -> 303 See Other (424.4488ms)
+POST /login -> 401 Unauthorized (778.1464ms)
+POST /login -> 401 Unauthorized (368.9245ms)
+POST /login -> 401 Unauthorized (372.7831ms)
+登録していないメール: 401（778 ms） / 401（369 ms） / 401（372 ms）
+POST /login -> 401 Unauthorized (406.6191ms)
+POST /login -> 401 Unauthorized (376.7359ms)
+POST /login -> 401 Unauthorized (369.3748ms)
+パスワードが違う: 401（406 ms） / 401（376 ms） / 401（369 ms）
 test failed_logins_take_similar_time ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.81s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.12s
 ```
 
-- 「登録していないメール」の2回目・3回目と、「パスワードが違う」の3回は、どれも約 380〜450 ミリ秒（debug ビルド）で、同じくらいです（「パスワードが違う」の3回目の 730 ミリ秒は、続けて計算していると PC の都合で遅くなる回があるもので、UNIT 01 の問1の 10 回でも後半が遅くなりました）。ダミーのハッシュのおかげで、時間から「登録されているかどうか」は分かりません。
-- ところが、**「登録していないメール」の1回目だけ、994 ミリ秒**と、2倍以上かかりました。`DUMMY_HASH` は `LazyLock`（最初に使われたときに一度だけ作る）なので、最初の1回は「ダミーのハッシュを作る計算」と「照合の計算」の2回分の時間がかかるのです。サーバーを起動してから最初の1回だけですが、「登録していないメールの1回目は遅い」という差が残ります。
+- 「登録していないメール」の2回目・3回目と、「パスワードが違う」の3回は、どれも約 370〜410 ミリ秒（debug ビルド）で、同じくらいです（続けて計算していると、PC の都合で1回だけ遅くなることもあります）。ダミーのハッシュのおかげで、時間から「登録されているかどうか」は分かりません。
+- ところが、**「登録していないメール」の1回目だけ、778 ミリ秒**と、約2倍かかりました。`DUMMY_HASH` は `LazyLock`（最初に使われたときに一度だけ作る）なので、最初の1回は「ダミーのハッシュを作る計算」と「照合の計算」の2回分の時間がかかるのです。サーバーを起動してから最初の1回だけですが、「登録していないメールの1回目は遅い」という差が残ります。
 - これは、RustNote に残っている改善点です。起動するときに、先に一度 `DUMMY_HASH` を作っておけば（`LazyLock::force(&DUMMY_HASH)` を呼ぶなど）、この差は無くなります（RustNote のコードは変えていません）。**守りの仕組みも、測って確かめる**と、こうした抜けが見つかります。
 
 **問3の解答:**
@@ -1818,18 +1840,18 @@ cargo test --test u02_q3 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
-     Running tests\u02_q3.rs (target\debug\deps\u02_q3-6907ab08fcaab11f.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.14s
+     Running tests\u02_q3.rs (target\debug\build\rustnote/8f953b12e37b87fd\out\u02_q3-8f953b12e37b87fd.exe)
 
 running 1 test
-POST /signup -> 400 Bad Request (2.7655ms)
+POST /signup -> 400 Bad Request (2.1264ms)
 登録の結果: 400 Bad Request
 エラーの文: true
 メールアドレスは入力欄に残る: true
 パスワードが画面のどこかにある: false
 test password_is_not_echoed_back ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 ```
 
 - 400 で、「パスワードは8文字以上にしてください」が出ました。メールアドレスは入力欄（`value="alice@example.com"`）に残りますが、パスワード（`short77`）は、画面のどこにもありません。
@@ -2091,42 +2113,42 @@ cargo test --test u03_signup -- --nocapture --test-threads=1
 **▼ 実行結果**（`POST /signup -> …` のような行は、RustNote のアクセスログです）
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
-     Running tests\u03_signup.rs (target\debug\deps\u03_signup-6525422e8736d1b3.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.81s
+     Running tests\u03_signup.rs (target\debug\build\rustnote/d531b09b9db33ecf\out\u03_signup-d531b09b9db33ecf.exe)
 
 running 1 test
-test signup_cases ... POST /signup -> 303 See Other (427.2562ms)
+test signup_cases ... POST /signup -> 303 See Other (428.9126ms)
 1. email="alice@example.com" → 303 See Other
-POST /signup -> 409 Conflict (405.0977ms)
+POST /signup -> 409 Conflict (448.8642ms)
 2. email="  Alice@Example.COM  " → 409 Conflict
    エラー: ["そのメールアドレスは既に登録されています"]
    メールの入力欄: "  Alice@Example.COM  "
-POST /signup -> 400 Bad Request (274µs)
+POST /signup -> 400 Bad Request (253.1µs)
 3. email="alice" → 400 Bad Request
    エラー: ["メールアドレスに @ がありません"]
    メールの入力欄: "alice"
-POST /signup -> 400 Bad Request (80.3µs)
+POST /signup -> 400 Bad Request (154.7µs)
 4. email="alice@example" → 400 Bad Request
    エラー: ["メールアドレスの形式が正しくありません"]
    メールの入力欄: "alice@example"
-POST /signup -> 400 Bad Request (70µs)
+POST /signup -> 400 Bad Request (99.4µs)
 5. email="bob@example.com" → 400 Bad Request
    エラー: ["パスワードは8文字以上にしてください"]
    メールの入力欄: "bob@example.com"
-POST /signup -> 400 Bad Request (66.8µs)
+POST /signup -> 400 Bad Request (73µs)
 6. email="bob@example.com" → 400 Bad Request
    エラー: ["確認用のパスワードが一致しません"]
    メールの入力欄: "bob@example.com"
-POST /signup -> 400 Bad Request (727µs)
+POST /signup -> 400 Bad Request (66.1µs)
 7. email="bob" → 400 Bad Request
    エラー: ["メールアドレスに @ がありません", "パスワードは8文字以上にしてください", "確認用のパスワードが一致しません"]
    メールの入力欄: "bob"
-POST /signup -> 303 See Other (531.5354ms)
+POST /signup -> 303 See Other (384.2717ms)
 8. email="Bob@Example.com" → 303 See Other
 users 表の email: ["alice@example.com", "bob@example.com"]
 ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.45s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.31s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -2140,7 +2162,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ##### 解説2: 問題は全部まとめて、すぐに返す
 
 - 7の `bob`・`short`・`other` では、「@ がありません」「8文字以上にしてください」「確認用のパスワードが一致しません」の3つが、一度に出ました。1つ直すたびに、また別の問題を言われる、ということがありません（第10巻 UNIT 02 と同じ考えです）。
-- アクセスログを見ると、400 の返事は 0.1 ミリ秒以下〜1 ミリ秒でした。1と8の 303 と、2の 409 は、約 0.4 秒です。**入力が全部そろってから**、重いパスワードのハッシュ（UNIT 02）を計算しているからです。409 も、ハッシュを計算したあとの `INSERT` で分かるので、同じくらいかかります。
+- アクセスログを見ると、400 の返事は 0.07〜0.25 ミリ秒でした。1と8の 303 と、2の 409 は、約 0.4 秒です。**入力が全部そろってから**、重いパスワードのハッシュ（UNIT 02）を計算しているからです。409 も、ハッシュを計算したあとの `INSERT` で分かるので、同じくらいかかります。
 
 ### もう一歩: 実務に近い形
 
@@ -2197,13 +2219,13 @@ cargo test --test u03_race -- --nocapture
 ```
 
 ```text
-1つ目: 409 Conflict
-2つ目: 303 See Other
+1つ目: 303 See Other
+2つ目: 409 Conflict
 users 表の email: ["alice@example.com"]
 ```
 
 - 片方が `303`、もう片方が `409` で、`users` 表の行は1つでした。2つの登録は、どちらも「パスワードのハッシュ（約 0.4 秒）」を計算してから `INSERT` します。先に `INSERT` したほうが成功し、あとのほうは `UNIQUE` に止められました。
-- どちらが先になるかは、その時しだいです（この実行では、2つ目が先でした）。大事なのは、**どちらが先でも、行が1つになる**ことです。
+- どちらが先になるかは、その時しだいです（この実行では 1つ目が先でしたが、前に動かしたときは 2つ目が先でした）。大事なのは、**どちらが先でも、行が1つになる**ことです。
 
 ### よくあるエラーと読み方
 
@@ -2760,8 +2782,8 @@ cargo test --test u04_timing -- --nocapture
 ```
 
 ```text
-登録していないメール: 401（413 ms） / 401（378 ms） / 401（395 ms） / 401（394 ms）
-パスワードが違う:     401（389 ms） / 401（371 ms） / 401（393 ms） / 401（397 ms）
+登録していないメール: 401（468 ms） / 401（366 ms） / 401（367 ms） / 401（375 ms）
+パスワードが違う:     401（386 ms） / 401（399 ms） / 401（377 ms） / 401（368 ms）
 ```
 
 - 「登録していないメール」と「パスワードが違う」は、どの回も約 370〜410 ms で、ほぼ同じ時間でした。どちらも Argon2id の照合を1回しているからです。
@@ -2846,8 +2868,8 @@ cargo test --test u04_renew -- --nocapture
 ```
 
 ```text
-1. 登録したときのトークン A: KB4ur-…（sessions: 1 行）
-2. ログインしたあとのトークン B: wke0MP…（sessions: 1 行）
+1. 登録したときのトークン A: dbmivp…（sessions: 1 行）
+2. ログインしたあとのトークン B: 99Z228…（sessions: 1 行）
    A と B は同じ: false
 3. トークン A で GET /notes → 303 See Other → /login
 3. トークン B で GET /notes → 200 OK
@@ -3433,11 +3455,11 @@ cargo test --test u05_life -- --nocapture
 
 ```text
 1. 登録した（ログインもした）
-   token_hash=17997F7B…（32 バイト） user_id=1 expires_at=1795965914（作ってから 2592000 秒）
+   token_hash=AD6DF6A9…（32 バイト） user_id=1 expires_at=1800240520（作ってから 2591999 秒）
 2. 1秒後に GET /notes → 200 OK（Set-Cookie: （なし））
-   token_hash=17997F7B…（32 バイト） user_id=1 expires_at=1795965914（作ってから 2592000 秒）
+   token_hash=AD6DF6A9…（32 バイト） user_id=1 expires_at=1800240520（作ってから 2591999 秒）
 3. POST /logout → 303 See Other
-   Set-Cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 15:25:15 GMT
+   Set-Cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Fri, 19 Dec 2025 02:48:42 GMT
    sessions の行: 0
 4. 前のクッキーのまま GET /notes → 303 See Other
 ```
@@ -3678,7 +3700,16 @@ error: could not compile `rustnote` (lib) due to 1 previous error
 
 ### RustNote ではここで使う
 
-- セッションの設定は、`src/routes.rs` の `.sessions(SessionConfig::default())` です。`SessionConfig::default()` の期限は 30 日（Topcoat の `DEFAULT_LIFETIME`）で、`SessionConfig::builder().lifetime(…)` で変えられます。
+- セッションの設定は、`src/routes.rs` に何も書いていません。期限は、決まりの 30 日（Topcoat の `SessionLifetime::DEFAULT`）です。変えるときは、ルーターに `.with(SessionLifetime(Duration::from_hours(24 * 14)))`（14 日）のように足します。
+
+<!-- first-use -->
+
+> **▶ ここで初めて出てくるコード**
+>
+> - **`SessionLifetime(期間)`**（Topcoat）: セッションの期限を決める値。`.with(…)` でルーターに足すと、その期限になります。足さないときは `SessionLifetime::DEFAULT`（30 日）です。
+> - **`Duration::from_hours(時間)`**（Rust の標準ライブラリ）: 決めた時間の長さ（`Duration`）を作ります。`24 * 14` 時間で 14 日です。
+
+<!-- /first-use -->
 - 記録の表は `migrations/0003_sessions.sql` で、`token_hash BLOB PRIMARY KEY`・`user_id`（`ON DELETE CASCADE`）・`expires_at INTEGER`（1970 年からの秒）と、`user_id` と `expires_at` の索引があります。
 - 照合は `src/auth.rs` の `load_current_user` で、`#[memoize(as_ref)]` により、1つのリクエストの中では DB に1回しか問い合わせません（第6巻 UNIT 07）。
 - RustNote が使っていない Topcoat の関数に、`session::refresh`（同じトークンのまま期限を延ばす）と `session::rotate`（トークンを取り替え、前のハッシュを返す）があります。
@@ -3776,7 +3807,7 @@ cargo test --test u05_q -- --nocapture
 - Topcoat の OriginPolicy が、どのリクエストを通し、どれを 403 で止めるかを、`Origin` と `Sec-Fetch-Site` の組み合わせの表で確かめ、その判断の順番を説明できる
 - 本物のブラウザ（Chrome）で、`HttpOnly`（JavaScript から読めない）と `SameSite=Lax`（ほかのサイトからの送信にクッキーを付けない）が、実際にどう働くかを確かめられる
 - CSRF の守りが、ブラウザの `SameSite` とサーバーの OriginPolicy の**2つの層**になっている理由と、片方を外したときに何が通るかを言える
-- ほかのサービスからの POST を受け付けるときの `trust_origins` の書き方と、`cookie!` の書き間違いのエラーを読める
+- ほかのサービスからの POST を受け付けるときの `trust_origins` の書き方と、`SameSite` の書き間違いのエラーを読める
 
 ### たとえ話でつかむ
 
@@ -3795,7 +3826,7 @@ cargo test --test u05_q -- --nocapture
 | 外から来た「変える依頼」は受け取らない | OriginPolicy：GET 以外で、ほかのサイトからなら 403 |
 | 社員証は社内でだけ見せる | クッキーの `SameSite=Lax`（ほかのサイトからの送信には付けない） |
 | 見るだけの用事は通す | GET・HEAD・OPTIONS は確かめない |
-| 取引先の銀行だけ例外 | `OriginPolicy::new().trust_origins([...])` |
+| 取引先の銀行だけ例外 | `.with(OriginPolicy::trust_origins([...]))` |
 
 > **用語:** CSRF（シーサーフ。Cross-Site Request Forgery：ほかのサイトのページが、ログイン中の利用者のブラウザに、本人の知らないうちにリクエストを送らせる攻撃。ブラウザはクッキーを付けて送るので、サーバーには本人からのリクエストに見える。第6巻 UNIT 10）
 
@@ -3883,7 +3914,7 @@ CSRF の守りの、2つの層です（例6-2で、本物のブラウザで確�
 
 #### 例6-1: OriginPolicy の判断を、表にして確かめる
 
-RustNote は、OriginPolicy の設定を何も書いていません。`build_router` の `module_router!()…build()` が、Topcoat の決まりの `OriginPolicy::new()`（信じる送り元なし・外す道なし）を使います。
+RustNote は、OriginPolicy の設定を何も書いていません。`build_router` で何も足していないので、ルーターは、Topcoat の決まりの OriginPolicy（信じる送り元なし）で、どのリクエストも確かめます。
 
 > **▼ このコードがやること（先に日本語で）:** alice を登録してから、ノートを作る `/notes` に、10 通りのリクエストを送ります。どれも alice のクッキーと `Host: 127.0.0.1:3000` を付け、`Origin` と `Sec-Fetch-Site` の付け方だけを変えます（9つは POST、最後の1つは GET）。返事の状態コードと、ノートが増えたかを表示します。
 
@@ -4118,7 +4149,16 @@ GET /notes -> 200 OK (6.5559ms)
 
 #### エラー1（エラーが出ない間違い）: SameSite=Lax があるからと、OriginPolicy を外した
 
-`build_router` に `.origin_policy(OriginPolicy::dangerous_disable())` を足して、Origin の確かめを外した場合です（練習用のコピーの `src/routes.rs` を書き換え、確かめたら元に戻します）。例6-1のテストを動かします。
+`build_router` の `.with(state)` の次の行に `.with(OriginPolicy::dangerous_disable())` を足して（ファイルの上に `use topcoat::router::OriginPolicy;` も足します）、Origin の確かめを外した場合です（練習用のコピーの `src/routes.rs` を書き換え、確かめたら元に戻します）。例6-1のテストを動かします。
+
+<!-- first-use -->
+
+> **▶ ここで初めて出てくるコード**
+>
+> - **`OriginPolicy::dangerous_disable()`**（Topcoat）: Origin の確かめを外す設定を作ります。`.with(…)` でルーターに足すと、アプリ全体で外れます。名前のとおり危ないので、ふつうは使いません。
+> - **`OriginPolicy::trust_origins([…])`**（Topcoat）: Origin の確かめはしたまま、`[…]` に書いた送り元からの「変える」リクエストだけは通す設定を作ります。これも `.with(…)` でルーターに足します。Topcoat 0.11 までは `OriginPolicy::new().trust_origins(…)` を `.origin_policy(…)` で足す書き方でしたが、0.12 で変わりました。
+
+<!-- /first-use -->
 
 ```text
  1. POST ヘッダーが何も無い（curl など） → 303 See Other（ノート +1）
@@ -4139,7 +4179,7 @@ GET /notes -> 200 OK (6.5559ms)
 
 #### エラー2（エラーが出ない間違い）: 信じる送り元の最後に / を付けた
 
-決済のサービス（`https://pay.example`）のページから、支払いが終わったあとに RustNote へ POST で戻ってくる、という作りにしたい場合です。`trust_origins(["https://pay.example/"])` と、最後に `/` を付けて書きました。決済のサービスからの POST を確かめるテスト（`tests/u06_trust.rs`）を動かします。
+決済のサービス（`https://pay.example`）のページから、支払いが終わったあとに RustNote へ POST で戻ってくる、という作りにしたい場合です。`build_router` に `.with(OriginPolicy::trust_origins(["https://pay.example/"]))` と、最後に `/` を付けて書きました。決済のサービスからの POST を確かめるテスト（`tests/u06_trust.rs`）を動かします。
 
 ```rust
 //! 第8巻 UNIT 06: 決済サービス（https://pay.example）のページから、RustNote へ POST で戻ってくる場合。
@@ -4191,7 +4231,7 @@ Origin: https://pay.example → 403 Forbidden
 Origin: https://evil.example → 403 Forbidden
 ```
 
-`/` を付けずに `trust_origins(["https://pay.example"])` と書いた版です。
+`/` を付けずに `.with(OriginPolicy::trust_origins(["https://pay.example"]))` と書いた版です。
 
 ```text
 Origin: https://pay.example → 303 See Other
@@ -4202,28 +4242,30 @@ Origin: https://evil.example → 403 Forbidden
 - **学べること:** `Origin` は「方式・名前・（決まりと違えば）ポート番号」だけの文字列で、最後に `/` も、道（`/pay` など）も付きません。設定したのに効かないときは、本物の `Origin` を確かめてから書きます。
 - 信じる送り元を足すと、そこからは、ログイン中の利用者のクッキー付きの POST が通るようになります。決済のサービスのように、本当に信じてよい所だけにします。
 
-#### エラー3: SameSite の値を書き間違えた（E0425）
+#### エラー3: SameSite の値を書き間違えた（E0599）
 
-お知らせのクッキー（`src/flash.rs` の `set`）の `SameSite = Lax;` を、`SameSite = Loose;` と書いた場合です。
+お知らせのクッキー（`src/flash.rs` の `set`）の `.same_site(SameSite::Lax)` を、`.same_site(SameSite::Loose)` と書いた場合です。
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-error[E0425]: cannot find value `Loose` in this scope
-  --> src\flash.rs:92:20
+error[E0599]: no variant, associated function, or constant named `Loose` found for enum `SameSite` in the current scope
+  --> src\flash.rs:92:34
    |
-92 |         SameSite = Loose;
-   |                    ^^^^^ not found in this scope
+92 |             .same_site(SameSite::Loose)
+   |                                  ^^^^^ variant, associated function, or constant not found in `SameSite`
 
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `rustnote` (lib) due to 1 previous error
 ```
 
-- **何が起きたか:** 「`Loose` という値が見つかりません」というエラーです。`cookie!` マクロの `SameSite` には、`Strict`・`Lax`・`None` のどれかを書きます。マクロが、書いた名前をそのまま値として探すので、決まりに無い名前は、コンパイルで止まります。
+- **何が起きたか:** 「`SameSite` という enum（第2巻）に、`Loose` という種類はありません」というエラーです。`SameSite` には、`Strict`・`Lax`・`None` の3つの種類だけがあります。決まりに無い名前は、コンパイルで止まります。E0599 は、第2巻のメソッド名のつづり間違いと同じ番号で、「その名前は、その型に無い」という意味です。
 - `Strict` にすると、ほかのサイトのリンクから開いたときにも、クッキーを付けません（例6-2の4が、ログインしていない画面になります）。`None` にすると、ほかのサイトからの POST にもクッキーを付けるので、OriginPolicy だけが頼りになります（`None` のときは `Secure` も必要です）。
 
 ### RustNote ではここで使う
 
-- OriginPolicy は、RustNote のコードには1行も書かれていません。Topcoat のルーターが、いちばん外側の層として、決まりの `OriginPolicy::new()` を必ず付けるからです。外すには、`dangerous_disable` と、わざわざ書く必要があります。
+- OriginPolicy は、RustNote のコードには1行も書かれていません。Topcoat のルーターは、設定が無ければ決まりの OriginPolicy（信じる送り元なし）で、どの層やページよりも先に、必ず確かめるからです。外すには、`dangerous_disable` と、わざわざ書く必要があります。
 - セッションのクッキー（`__Host-session`）の属性は、Topcoat が決めています（`HttpOnly; SameSite=Lax; Secure; Path=/`）。`__Host-` という名前の始まりは、「`Secure` で、`Path=/` で、`Domain` を付けない」ときだけブラウザが受け付ける、という決まりで、同じサイトのほかの名前（`evil.example.com`）からは、このクッキーを書き換えられません。
-- お知らせのクッキー（`flash`）は、RustNote が `cookie!` で作っていて、`Path=/`・`HttpOnly`・`SameSite=Lax`・`Max-Age=5 分` です（第10巻 UNIT 09）。中身は決まったコードだけなので、`Secure` は付けていません。
+- お知らせのクッキー（`flash`）は、RustNote が `Cookie::build` で作っていて、`Path=/`・`HttpOnly`・`SameSite=Lax`・`Max-Age=5 分` です（第10巻 UNIT 09）。中身は決まったコードだけなので、`Secure` は付けていません。
 - 状態を変える操作は、全部 POST です（作成・保存・完了・削除・ログイン・ログアウト・登録）。GET で変える画面はありません。
 
 ### 練習問題
@@ -5398,7 +5440,7 @@ TOTP の数字の作り方と、確かめ方です（例9-2）。
 
 ### まず動かす最小コード
 
-この単元の例は、RustNote のコピーとは別の、小さな練習用のクレート（`mfa_lab`）で動かします。外の認証サービスのアカウントは使いません。使ったクレートと版です。
+この単元の例は、RustNote のコピーとは別の、小さな練習用のクレート（`mfa_lab`）で動かします。外の認証サービスのアカウントは使いません。`cargo new mfa_lab` で作り、`Cargo.toml` を次のようにします（使ったクレートと版です）。
 
 ```toml
 [package]
@@ -5409,9 +5451,9 @@ edition = "2024"
 [dependencies]
 base64 = "0.23.1"
 hmac = "0.13.0"
-rand = "0.10.3"
+rand = "0.10.5"
 sha1 = "0.11.0"
-sha2 = "0.11.1"
+sha2 = "0.11.3"
 ```
 
 <!-- first-use -->
@@ -5430,7 +5472,7 @@ sha2 = "0.11.1"
 
 > **▼ このコードがやること（先に日本語で）:** `code_challenge` を「`code_verifier` の SHA-256 を、URL に入れられる base64 にしたもの」（S256 の方法）として作る関数を書き、RFC 7636（PKCE の決まり）の付録 B の例と同じ値になるかを確かめます。次に、ログインのたびに作る `code_verifier`・`state`・`nonce`（どれも、でたらめな 32 バイト）を作り、認証サービスへ移る URL を組み立てて、項目ごとに表示します（URL は送りません）。
 
-**▶ 書く所と動かし方:** コピーした `rustnote` フォルダの `examples` フォルダに、`pkce.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`rustnote` のフォルダで `cargo run -q --example pkce` を実行します。
+**▶ 書く所と動かし方:** 練習用のクレート `mfa_lab` の `examples` フォルダに、`pkce.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`mfa_lab` のフォルダで `cargo run -q --example pkce` を実行します。
 
 ```rust
 //! 第8巻 UNIT 09: OIDC の Authorization Code フローで使う PKCE・state・nonce を作る。
@@ -5514,16 +5556,16 @@ cargo run -q --example pkce
 ### cargo run -q --example pkce
 RFC 7636 の例: E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM
 RFC の値と同じ: true
-code_verifier（43 文字）: VVf6-B34…
-code_challenge: KHgXPO4I…
+code_verifier（43 文字）: T77Kl-TE…
+code_challenge: DwCBAXsk…
 移る URL の長さ: 345 文字
   response_type = code
   client_id = rustnote
   redirect_uri = https%3A…
   scope = openid%20email
-  state = 9nozLdW3…
-  nonce = oaTAYD-o…
-  code_challenge = KHgXPO4I…
+  state = kksB_9ll…
+  nonce = q9QkitaR…
+  code_challenge = DwCBAXsk…
   code_challenge_method = S256
 ```
 
@@ -5547,7 +5589,7 @@ code_challenge: KHgXPO4I…
 
 > **▼ このコードがやること（先に日本語で）:** TOTP の計算（時刻を 30 秒ごとに数え、その数を HMAC-SHA1 にかけ、決まった場所から 4 バイトを取り出して、けた数で割った余りにする）を書き、RFC 6238 の付録 B の6つの例（8 けた）と同じになるかを確かめます。次に、6 けたで、今の数字・同じ数字の2回目・30 秒前の数字・90 秒前の数字を確かめ、最後に、時計が 40 秒遅れたスマートフォンの数字を、今の 30 秒だけで比べる場合と、前後 1 つ分まで比べる場合で確かめます。
 
-**▶ 書く所と動かし方:** コピーした `rustnote` フォルダの `examples` フォルダに、`totp.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`rustnote` のフォルダで `cargo run -q --example totp` を実行します。
+**▶ 書く所と動かし方:** 練習用のクレート `mfa_lab` の `examples` フォルダに、`totp.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`mfa_lab` のフォルダで `cargo run -q --example totp` を実行します。
 
 ```rust
 //! 第8巻 UNIT 09: 二段階認証の TOTP（30 秒ごとに変わる数字）を、自分で計算する。
@@ -5701,7 +5743,7 @@ cargo run -q --example totp
 
 > **▼ このコードがやること（先に日本語で）:** パスワードの再設定のトークン（でたらめな 32 バイト）を作り、その SHA-256・メールアドレス・期限（1 時間後）・使ったかどうかを記録します。1文字違うトークン・正しいトークン（1 分後）・同じトークンの2回目・2 時間後の新しいトークン、の4つを確かめます。
 
-**▶ 書く所と動かし方:** コピーした `rustnote` フォルダの `examples` フォルダに、`reset.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`rustnote` のフォルダで `cargo run -q --example reset` を実行します。
+**▶ 書く所と動かし方:** 練習用のクレート `mfa_lab` の `examples` フォルダに、`reset.rs` という名前の**新しいファイル**を作り、下のコードを貼り付けて保存します。`mfa_lab` のフォルダで `cargo run -q --example reset` を実行します。
 
 ```rust
 //! 第8巻 UNIT 09: パスワードの再設定（アカウントの回復）のための、使い捨てのトークンの作り方を試す。
@@ -5810,7 +5852,7 @@ cargo run -q --example reset
 
 ```text
 ### cargo run -q --example reset
-メールで送るトークン（43 文字）: MfqGlpUU…
+メールで送るトークン（43 文字）: qGQcMSj2…
 保存した記録: 1 件（トークンそのものは保存していない）
 1文字違うトークン → Err("違うトークン")
 正しいトークン（1 分後）→ Ok("alice@example.com")
@@ -6256,32 +6298,32 @@ cargo test --test u10_guards -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.64s
-     Running tests\u10_guards.rs (target\debug\deps\u10_guards-ceff6f46bfcca925.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.55s
+     Running tests\u10_guards.rs (target\debug\build\rustnote/d5a6581af46f84c9\out\u10_guards-d5a6581af46f84c9.exe)
 
 running 1 test
-POST /signup -> 303 See Other (482.2363ms)
-POST /signup -> 303 See Other (474.2321ms)
-POST /notes -> 303 See Other (36.4292ms)
-GET /notes/1 -> 303 See Other (236.1µs)
-GET /notes/1 -> 404 Not Found (6.3756ms)
-GET /notes/1/edit -> 404 Not Found (4.3368ms)
-POST /notes/1/toggle -> 404 Not Found (6.2ms)
-POST /notes/1/delete -> 404 Not Found (3.4258ms)
+POST /signup -> 303 See Other (534.7903ms)
+POST /signup -> 303 See Other (540.7822ms)
+POST /notes -> 303 See Other (9.0019ms)
+GET /notes/1 -> 303 See Other (224.2µs)
+GET /notes/1 -> 404 Not Found (3.1436ms)
+GET /notes/1/edit -> 404 Not Found (2.8202ms)
+POST /notes/1/toggle -> 404 Not Found (2.3674ms)
+POST /notes/1/delete -> 404 Not Found (2.5582ms)
 ✓ 認可: ログインしていなければ 303、他人のノートはどの入口でも 404
-POST /login -> 401 Unauthorized (393.9211ms)
-POST /login -> 401 Unauthorized (789.0738ms)
+POST /login -> 401 Unauthorized (475.3263ms)
+POST /login -> 401 Unauthorized (925.2457ms)
 ✓ ログイン: 登録の無いメールも、違うパスワードも、同じ画面
-POST /login -> 303 See Other (438.2771ms)
-GET /notes -> 303 See Other (2.1151ms)
+POST /login -> 303 See Other (511.5686ms)
+GET /notes -> 303 See Other (5.6533ms)
 ✓ セッション: ログインのたびに新しいトークン、前のトークンは使えない
-POST /logout -> 303 See Other (13.0876ms)
-GET /notes -> 303 See Other (2.0733ms)
+POST /logout -> 303 See Other (4.7561ms)
+GET /notes -> 303 See Other (1.5137ms)
 ✓ ログアウト: 写し取ったクッキーも使えない
 ✓ CSRF: ほかのサイトからの POST は 403
 test guards ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.70s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.06s
 ```
 
 - 5つの `✓` が出て、テストが通りました。`✓` の前の行は、RustNote のアクセスログ（`routes.rs` の `access_log`）です。守りごとに、どのリクエストが送られ、どう返ったかが分かります。
@@ -6430,23 +6472,23 @@ cargo test --test u10_audit -- --nocapture
 ```text
 === ここから ===
 --- 1. 攻撃する人が、alice のパスワードを 2 回まちがえる
-POST /login -> 401 Unauthorized (388.3152ms)
-POST /login -> 401 Unauthorized (400.7529ms)
+POST /login -> 401 Unauthorized (433.2356ms)
+POST /login -> 401 Unauthorized (362.4757ms)
 --- 2. alice が、メールの欄にパスワードを打ってしまう
-POST /login -> 401 Unauthorized (817.2831ms)
+POST /login -> 401 Unauthorized (742.7128ms)
 --- 3. alice がログインする
-POST /login -> 303 See Other (438.5186ms)
+POST /login -> 303 See Other (405.7009ms)
 --- 4. ほかのサイトのページが、alice のブラウザに POST /notes を送らせる
     （返事は 403 Forbidden）
 --- 5. alice がログアウトする
-POST /logout -> 303 See Other (32.9143ms)
+POST /logout -> 303 See Other (5.8795ms)
 === ここまで ===
 ```
 
 - **分かること:** 何のリクエストが、どう返ったか（`POST /login -> 401`）と、かかった時間です。
 - **分からないこと:** ①と②の `401` が、**誰の**アカウントへの失敗なのか、**どこから**来たのかが、ありません。①は攻撃、②は alice の打ちまちがいですが、記録からは見分けられません。
 - **残らないこと:** ④の `403` は、どこにもありません。攻撃は止まっていますが、「止めた」という記録もありません。
-- ②だけ約 0.8 秒なのは、例10-1の解説2と同じく、`DUMMY_HASH` の最初の1回だからです（メールの形ではないので、登録の無いメールと同じく、ダミーで照合します）。
+- ②だけ約 0.7 秒なのは、例10-1の解説2と同じく、`DUMMY_HASH` の最初の1回だからです（メールの形ではないので、登録の無いメールと同じく、ダミーで照合します）。
 
 #### 例10-3: ログインとログアウトの、監査の記録を足す
 
@@ -6564,27 +6606,27 @@ cargo test --test u10_audit -- --nocapture
 ```text
 === ここから ===
 --- 1. 攻撃する人が、alice のパスワードを 2 回まちがえる
-[audit] at=1793377607 ip=203.0.113.7 login_failed email=a…@example.com
-POST /login -> 401 Unauthorized (455.926ms)
-[audit] at=1793377608 ip=203.0.113.7 login_failed email=a…@example.com
-POST /login -> 401 Unauthorized (464.4212ms)
+[audit] at=1797649603 ip=203.0.113.7 login_failed email=a…@example.com
+POST /login -> 401 Unauthorized (402.6983ms)
+[audit] at=1797649604 ip=203.0.113.7 login_failed email=a…@example.com
+POST /login -> 401 Unauthorized (373.7259ms)
 --- 2. alice が、メールの欄にパスワードを打ってしまう
-[audit] at=1793377609 ip=198.51.100.20 login_failed email=（メールアドレスの形ではない）
-POST /login -> 401 Unauthorized (798.9436ms)
+[audit] at=1797649604 ip=198.51.100.20 login_failed email=（メールアドレスの形ではない）
+POST /login -> 401 Unauthorized (753.9776ms)
 --- 3. alice がログインする
-[audit] at=1793377609 ip=198.51.100.20 login_succeeded user=1
-POST /login -> 303 See Other (409.3558ms)
+[audit] at=1797649605 ip=198.51.100.20 login_succeeded user=1
+POST /login -> 303 See Other (408.6403ms)
 --- 4. ほかのサイトのページが、alice のブラウザに POST /notes を送らせる
     （返事は 403 Forbidden）
 --- 5. alice がログアウトする
-[audit] at=1793377609 ip=198.51.100.20 logged_out user=1
-POST /logout -> 303 See Other (5.5758ms)
+[audit] at=1797649605 ip=198.51.100.20 logged_out user=1
+POST /logout -> 303 See Other (5.5288ms)
 === ここまで ===
 ```
 
 - ①は「`203.0.113.7` から、`a…@example.com` へのログインの失敗が2回」と読めます。②は「alice と同じ `198.51.100.20` から、メールの形ではない入力」です。①と②を、記録だけで見分けられるようになりました。
 - ③の `login_succeeded user=1` と、⑤の `logged_out user=1` で、alice（`users.id` が 1）が、いつからいつまでログインしていたかが分かります。
-- ④の `403` は、監査の記録を足しても残りません（図の2つ目）。Origin の検査は、ルーターが一番外側に置く層で、断ると、内側の層もページも動かないからです。topcoat-router 0.11.0 の中には、ログを書く所がありません。数えたいときは、`Router::handle` を呼ぶ側（テストなら、例10-2の `（返事は 403 Forbidden）` の行）で、状態コードを見る必要があります。RustNote では、攻撃が止まっていることを、例10-1の守りのテストで毎回確かめることにして、403 は記録しません。
+- ④の `403` は、監査の記録を足しても残りません（図の2つ目）。Origin の検査は、ルーターが一番外側に置く層で、断ると、内側の層もページも動かないからです。topcoat-router 0.12.1 の中には、ログを書く所がありません。数えたいときは、`Router::handle` を呼ぶ側（テストなら、例10-2の `（返事は 403 Forbidden）` の行）で、状態コードを見る必要があります。RustNote では、攻撃が止まっていることを、例10-1の守りのテストで毎回確かめることにして、403 は記録しません。
 
 > **注意:** 本物のサーバーを、プロキシ（入口の中継のサーバー）の後ろで動かすと、`client_ip` は、プロキシのアドレスになります。利用者のアドレスを記録したいときは、Topcoat の `TrustedProxies` で、どのプロキシが付けるヘッダーを信じるかを設定します。
 
@@ -6693,27 +6735,27 @@ cargo test --test u10_incident -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
-     Running tests\u10_incident.rs (target\debug\deps\u10_incident-ba939ce4ce45f336.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.64s
+     Running tests\u10_incident.rs (target\debug\build\rustnote/e30258b5b4dcf86a\out\u10_incident-e30258b5b4dcf86a.exe)
 
 running 1 test
-POST /signup -> 303 See Other (519.3646ms)
-POST /signup -> 303 See Other (457.4469ms)
-1. 漏れた token_hash: 7a06ad2a…（32 バイト）
+POST /signup -> 303 See Other (460.7715ms)
+POST /signup -> 303 See Other (466.4728ms)
+1. 漏れた token_hash: 6efcc6fc…（32 バイト）
    漏れた password_hash: $argon2id$v=19$m=19456,t=2,p=1…
-GET /notes -> 303 See Other (5.0705ms)
+GET /notes -> 303 See Other (3.4656ms)
    token_hash をクッキーの形にして GET /notes → 303 See Other
-   （サーバーが DB で探すのは、その SHA-256: 88ef522f…）
-POST /login -> 401 Unauthorized (424.7284ms)
+   （サーバーが DB で探すのは、その SHA-256: 6e69bd6e…）
+POST /login -> 401 Unauthorized (494.9606ms)
    password_hash をパスワードにしてログイン → 401 Unauthorized
 2. DELETE FROM sessions → 2 行
-GET /notes -> 303 See Other (13.6784ms)
+GET /notes -> 303 See Other (14.9817ms)
    alice のクッキーで GET /notes → 303 See Other
-GET /notes -> 303 See Other (2.4851ms)
+GET /notes -> 303 See Other (1.0225ms)
    bob のクッキーで GET /notes → 303 See Other
 test leaked_database ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.60s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
 ```
 
 - **ハッシュでは入れない:** `token_hash` を、本物のクッキーと同じ形にして送っても、`303`（ログイン画面へ）でした。サーバーは、受け取ったトークンを**もう一度 SHA-256 にかけてから** DB で探します（UNIT 05）。出力の2つの16進数のとおり、探す値は、DB の `token_hash` とは別の値になるので、見つかりません。`password_hash` をパスワードにしても `401` でした。照合は、送られた文字列を Argon2id にかけて比べるので、ハッシュの文字列は、正しいパスワードになりません（UNIT 02）。
@@ -6775,9 +6817,9 @@ UNIT 05 のエラー1と同じく、`log_out` で、クッキーだけを消し�
 ✓ 認可: ログインしていなければ 303、他人のノートはどの入口でも 404
 ✓ ログイン: 登録の無いメールも、違うパスワードも、同じ画面
 ✓ セッション: ログインのたびに新しいトークン、前のトークンは使えない
-POST /logout -> 303 See Other (4.0882ms)
-GET /notes -> 200 OK (7.0256ms)
-thread 'guards' (219200) panicked at tests\u10_guards.rs:80:5:
+POST /logout -> 303 See Other (2.8548ms)
+GET /notes -> 200 OK (7.3732ms)
+thread 'guards' (25852) panicked at tests\u10_guards.rs:80:5:
 assertion `left == right` failed: ログアウトのあと、写し取ったクッキーは使えない
   left: 200
  right: 303
@@ -6914,7 +6956,7 @@ assertion `left == right` failed: ほかのサイトからの POST は 403
 - ☐ パスワードを暗号化ではなくハッシュにして保存する理由と、salt の役目を、ミキサーと隠し味のたとえで説明できる
 - ☐ PHC 文字列 `$argon2id$v=19$m=19456,t=2,p=1$…` の5つの部分（方式・版・重さの設定・salt・ハッシュ）を読める
 - ☐ 同じパスワードでもハッシュが毎回違うのに、照合は成功する理由を言える
-- ☐ 速いハッシュと Argon2id の速さ（1秒に約 1110 万回と 49 回）の違いから、わざと重いハッシュを使う理由を説明できる
+- ☐ 速いハッシュと Argon2id の速さ（1秒に約 1048 万回と 50 回）の違いから、わざと重いハッシュを使う理由を説明できる
 - ☐ argon2 0.5 の書き方を写したときの `E0432`・`E0061` を読み、版を確かめてから写すことを言える
 - ☐ 保存したハッシュが壊れているとログインが 500 になる理由と、ダミーのハッシュで失敗の時間をそろえる仕組み（と、最初の1回だけ遅い抜け）を説明できる
 
