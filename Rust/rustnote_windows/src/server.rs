@@ -29,16 +29,15 @@ pub async fn run(
     router: Router,
     shutdown: impl Future<Output = ()>,
 ) -> anyhow::Result<()> {
+    // 証明書は、待ち受けを始める前に読む（読めないのに「起動しました」と出さないため）
+    let acceptor = config.tls.as_ref().map(load_tls).transpose()?;
     let tcp = TcpListener::bind(config.listen)
         .await
         .with_context(|| format!("{} で待ち受けられません（ほかのプログラムが使っていないか、確かめてください）", config.listen))?;
     eprintln!("RustNote を起動しました: {}", config.listen_url());
-    match &config.tls {
+    match acceptor {
         None => topcoat::serve_until(tcp, router, shutdown).await?,
-        Some(tls) => {
-            let acceptor = load_tls(tls)?;
-            topcoat::serve_until(TlsListener::new(tcp, acceptor), router, shutdown).await?
-        }
+        Some(acceptor) => topcoat::serve_until(TlsListener::new(tcp, acceptor), router, shutdown).await?,
     }
     eprintln!("RustNote を止めました");
     Ok(())
