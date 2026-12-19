@@ -26,7 +26,7 @@ use topcoat::{
     Result,
     asset::{AssetConfig, RouterBuilderAssetExt},
     context::Cx,
-    cookie::RouterBuilderCookieExt,
+    cookie::CookieLayer,
     router::{
         Body, Next, Router, Slot,
         error::{SeeOther, see_other},
@@ -34,7 +34,6 @@ use topcoat::{
         request::{method, uri},
         response::Response,
     },
-    session::{RouterBuilderSessionExt, SessionConfig},
     view::{View, error_boundary, view},
 };
 
@@ -49,14 +48,13 @@ use crate::views::{STYLESHEET, error_page, flash_banner, site_header};
 ///   テストでは CSS の URL だけを決めた設定を渡す
 pub fn build_router(state: AppState, assets: impl Into<AssetConfig>) -> Router {
     module_router!()
-        // クッキーを読み書きできるようにする（セッションとフラッシュメッセージで使う）
-        .cookies()
-        // セッション（ログイン）。トークンは __Host-session クッキーで運ばれる
-        .sessions(SessionConfig::default())
+        // クッキーを読み書きできるようにする（セッションとフラッシュメッセージで使う）。
+        // セッション（ログイン）のトークンも、既定では __Host-session クッキーで運ばれる
+        .layer(CookieLayer::new())
         // CSS を /_topcoat/assets/... で配信する
         .assets(assets)
-        // どのページからも app_state(cx) で借りられるようにする
-        .app_context(state)
+        // どのページからも app_state(cx) で借りられるようにする（全部の要求で共有する値）
+        .with(state)
         .build()
 }
 

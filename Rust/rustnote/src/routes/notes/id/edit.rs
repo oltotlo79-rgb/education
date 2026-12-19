@@ -15,11 +15,11 @@ use serde::Deserialize;
 use topcoat::{
     Result,
     context::Cx,
-    router::{StatusCode, content::Form, error::see_other, href, page, path_param},
+    router::{StatusCode, content::Form, error::see_other, href, page},
     view::{View, view},
 };
 
-use super::{Id, find_own_note};
+use super::{find_own_note, id};
 use crate::auth::require_user;
 use crate::domain::NewNote;
 use crate::error::{AppError, RepoError};
@@ -39,7 +39,7 @@ pub struct EditForm {
 #[page]
 pub async fn edit_page(cx: &Cx) -> Result<impl View> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     let note = find_own_note(cx, user.id, id).await?;
 
     let form = NoteFormState {
@@ -49,18 +49,18 @@ pub async fn edit_page(cx: &Cx) -> Result<impl View> {
     Ok(view! {
         <h1>"ノートを編集"</h1>
         note_form(
-            action: href!(update, Id(id)).resolve(cx),
+            action: href!(update, id: id).resolve(cx),
             submit_label: "保存する",
             form: form
         )
-        <p><a href=(href!(super::show, Id(id)))>"← 保存せずに戻る"</a></p>
+        <p><a href=(href!(super::show, id: id))>"← 保存せずに戻る"</a></p>
     })
 }
 
 #[page(POST)]
 pub async fn update(cx: &Cx, Form(input): Form<EditForm>) -> Result<impl View> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     // 他人のノート・存在しないノートは、入力の検査より先に 404 にする
     find_own_note(cx, user.id, id).await?;
 
@@ -82,7 +82,7 @@ pub async fn update(cx: &Cx, Form(input): Form<EditForm>) -> Result<impl View> {
             match result {
                 Ok(_) => {
                     flash::set(cx, Flash::NoteUpdated);
-                    return Err(see_other(href!(super::show, Id(id)).resolve(cx)).into());
+                    return Err(see_other(href!(super::show, id: id).resolve(cx)).into());
                 }
                 Err(RepoError::VersionMismatch) => {
                     // 最新の内容を読み直し、その version で再表示する（入力した内容は残す）
@@ -105,10 +105,10 @@ pub async fn update(cx: &Cx, Form(input): Form<EditForm>) -> Result<impl View> {
         (status)
         <h1>"ノートを編集"</h1>
         note_form(
-            action: href!(update, Id(id)).resolve(cx),
+            action: href!(update, id: id).resolve(cx),
             submit_label: "保存する",
             form: form
         )
-        <p><a href=(href!(super::show, Id(id)))>"← 保存せずに戻る"</a></p>
+        <p><a href=(href!(super::show, id: id))>"← 保存せずに戻る"</a></p>
     })
 }

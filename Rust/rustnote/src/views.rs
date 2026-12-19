@@ -29,7 +29,7 @@ pub const STYLESHEET: Asset = asset!("assets/style.css");
 
 /// 画面の上の帯（アプリ名・ログイン中のメール・ログアウトボタン）
 #[component]
-pub async fn site_header(user: Option<User>) -> Result<impl View> {
+pub async fn site_header(cx: &Cx, user: Option<User>) -> Result<impl View> {
     Ok(view! {
         <header class="site-header">
             <a class="brand" href=(href!(crate::routes::home))>"RustNote"</a>
@@ -55,7 +55,7 @@ pub async fn site_header(user: Option<User>) -> Result<impl View> {
 
 /// フラッシュメッセージ（無ければ何も出さない）
 #[component]
-pub async fn flash_banner(flash: Option<Flash>) -> Result<impl View> {
+pub async fn flash_banner(cx: &Cx, flash: Option<Flash>) -> Result<impl View> {
     Ok(view! {
         if let Some(flash) = flash {
             <p class=(class!("flash", flash.kind())) role="status">(flash.message())</p>
@@ -65,7 +65,7 @@ pub async fn flash_banner(flash: Option<Flash>) -> Result<impl View> {
 
 /// 入力欄の下に出すエラー文（無ければ何も出さない）
 #[component]
-pub async fn field_error(message: Option<String>) -> Result<impl View> {
+pub async fn field_error(cx: &Cx, message: Option<String>) -> Result<impl View> {
     Ok(view! {
         if let Some(message) = message {
             <p class="field-error">(message)</p>
@@ -111,6 +111,7 @@ impl NoteFormState {
 /// ノートの入力フォーム
 #[component]
 pub async fn note_form(
+    cx: &Cx,
     action: String,
     submit_label: &str,
     form: NoteFormState,
@@ -154,7 +155,7 @@ pub async fn note_form(
 
 /// 一覧の「前へ・次へ」。検索キーワードはそのまま引き継ぐ
 #[component]
-pub async fn pagination(page: NotePage, query: NoteQuery) -> Result<impl View> {
+pub async fn pagination(cx: &Cx, page: NotePage, query: NoteQuery) -> Result<impl View> {
     let link = |page_number: u32| {
         let mut params: Vec<(&str, String)> = Vec::new();
         if let Some(keyword) = &query.keyword {
@@ -222,9 +223,8 @@ pub fn error_page(cx: &Cx, error: Error) -> Result<impl View + '_> {
         return Err(error);
     };
 
-    // 普通の関数の中で view! を使うときは、先頭に `cx =>` を書いて文脈を渡す
+    // view! は、まわりの変数 `cx` を文脈として使う（普通の関数でも、引数を cx という名前にしておく）
     Ok(view! {
-        cx =>
         (status)
         <section class="error-page">
             <h1>

@@ -11,7 +11,7 @@ pub mod toggle;
 use topcoat::{
     Result,
     context::Cx,
-    router::{href, module_param, page, path_param},
+    router::{href, module_param, page},
     view::{View, view},
 };
 
@@ -22,9 +22,9 @@ use crate::flash;
 use crate::state::app_state;
 use crate::views::flash_banner;
 
-// URL の {id} を NoteId に変換する。`Id` という型ができ、path_param::<Id>(cx) で読める。
+// URL の {id} を NoteId に変換する。同じ名前の関数 `id` ができ、id(cx) で読める。
 // 変換に失敗したら NotFoundError（404）になる。
-module_param!(pub id: NoteId, error = not_found);
+module_param!(pub id: NoteId else not_found);
 
 /// 自分のノートを探す。無い・他人のノートなら AppError::NotFound（404）
 pub async fn find_own_note(cx: &Cx, owner: UserId, id: NoteId) -> Result<Note, AppError> {
@@ -38,7 +38,7 @@ pub async fn find_own_note(cx: &Cx, owner: UserId, id: NoteId) -> Result<Note, A
 #[page]
 pub async fn show(cx: &Cx) -> Result<impl View> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     let note = find_own_note(cx, user.id, id).await?;
     let flash = flash::take(cx);
 
@@ -60,8 +60,8 @@ pub async fn show(cx: &Cx) -> Result<impl View> {
         </article>
 
         <div class="note-actions">
-            <a class="button" href=(href!(edit::edit_page, Id(id)))>"編集"</a>
-            <form method="post" action=(href!(toggle::toggle, Id(id)))>
+            <a class="button" href=(href!(edit::edit_page, id: id))>"編集"</a>
+            <form method="post" action=(href!(toggle::toggle, id: id))>
                 <button type="submit" class="secondary">
                     if note.done {
                         "未完了に戻す"
@@ -70,7 +70,7 @@ pub async fn show(cx: &Cx) -> Result<impl View> {
                     }
                 </button>
             </form>
-            <form method="post" action=(href!(delete::delete, Id(id)))>
+            <form method="post" action=(href!(delete::delete, id: id))>
                 <button type="submit" class="danger">"削除"</button>
             </form>
         </div>
