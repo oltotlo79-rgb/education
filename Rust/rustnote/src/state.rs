@@ -1,12 +1,12 @@
 //! アプリ全体で共有する状態（AppState）。
 //!
-//! ルーターに `.app_context(state)` で登録しておくと、どのページの処理からでも
+//! ルーターに `.with(state)` で登録しておくと、どのページの処理からでも
 //! `app_state(cx)` で借りられる。保存先は `Arc<dyn ... + Send + Sync>` で持つので、
 //! テストで別の実装に差し替えることもできる。
 
 use std::sync::Arc;
 
-use topcoat::context::{Cx, app_context};
+use topcoat::context::{Cx, context};
 
 use crate::db::Db;
 use crate::repository::{
@@ -38,5 +38,5 @@ impl AppState {
 
 /// リクエストの処理の中から AppState を借りる
 pub fn app_state(cx: &Cx) -> &AppState {
-    app_context::<AppState>(cx)
+    context::<AppState>(cx)
 }

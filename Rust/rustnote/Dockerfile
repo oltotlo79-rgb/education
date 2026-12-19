@@ -9,11 +9,11 @@
 
 # ---- 1. builder ----
 # builder と実行用は、同じ Debian 13（trixie）にそろえる（実行ファイルが使う glibc の版を合わせるため）
-FROM rust:1.99.1-trixie AS builder
+FROM rust:1.100.1-trixie AS builder
 WORKDIR /app
 
-# アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.11.0）
-RUN cargo install topcoat-cli --version 0.11.0 --locked
+# アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.12.1）
+RUN cargo install topcoat-cli --version 0.12.1 --locked
 
 # ソースをコピーしてビルドする（Cargo.lock の版をそのまま使う）
 COPY . .

@@ -4,10 +4,10 @@
 use topcoat::{
     Result,
     context::Cx,
-    router::{error::see_other, href, page, path_param},
+    router::{error::see_other, href, page},
 };
 
-use super::Id;
+use super::id;
 use crate::auth::require_user;
 use crate::error::AppError;
 use crate::flash::{self, Flash};
@@ -17,7 +17,7 @@ use crate::state::app_state;
 #[page(POST)]
 pub async fn toggle(cx: &Cx) -> Result<()> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     // 見つからなければ RepoError::NotFound → AppError::NotFound（404）
     app_state(cx)
         .notes
@@ -25,5 +25,5 @@ pub async fn toggle(cx: &Cx) -> Result<()> {
         .await
         .map_err(AppError::from)?;
     flash::set(cx, Flash::NoteToggled);
-    Err(see_other(href!(super::show, Id(id)).resolve(cx)).into())
+    Err(see_other(href!(super::show, id: id).resolve(cx)).into())
 }

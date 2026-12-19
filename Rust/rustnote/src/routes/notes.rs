@@ -88,7 +88,7 @@ async fn notes_index(
                 #[key(note.id.get())]
                 for note in page.notes.clone() {
                     <li class=(class!("note-item", "done" if note.done))>
-                        <a href=(href!(id::show, id::Id(note.id)))>(note.title)</a>
+                        <a href=(href!(id::show, id: note.id))>(note.title)</a>
                         if note.done {
                             <span class="badge">"完了"</span>
                         }
@@ -131,7 +131,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
                 .map_err(AppError::from)?;
             flash::set(cx, Flash::NoteCreated);
             // PRG: 作成できたら 303 で詳細ページ（GET）へ
-            return Err(see_other(href!(id::show, id::Id(note.id)).resolve(cx)).into());
+            return Err(see_other(href!(id::show, id: note.id).resolve(cx)).into());
         }
         Err(errors) => errors,
     };

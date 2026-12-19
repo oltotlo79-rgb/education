@@ -4,10 +4,10 @@
 use topcoat::{
     Result,
     context::Cx,
-    router::{error::see_other, href, page, path_param},
+    router::{error::see_other, href, page},
 };
 
-use super::Id;
+use super::id;
 use crate::auth::require_user;
 use crate::error::AppError;
 use crate::flash::{self, Flash};
@@ -16,7 +16,7 @@ use crate::state::app_state;
 #[page(POST)]
 pub async fn delete(cx: &Cx) -> Result<()> {
     let user = require_user(cx).await?;
-    let id = *path_param::<Id>(cx)?;
+    let id = *id(cx)?;
     app_state(cx)
         .notes
         .delete(user.id, id)

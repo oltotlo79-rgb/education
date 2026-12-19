@@ -27,7 +27,7 @@ pub struct LoginForm {
 }
 
 #[component]
-async fn login_form(email: String, error: Option<String>) -> Result<impl View> {
+async fn login_form(cx: &Cx, email: String, error: Option<String>) -> Result<impl View> {
     Ok(view! {
         <h1>"ログイン"</h1>
         <form method="post" action=(href!(login)) class="auth-form">

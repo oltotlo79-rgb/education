@@ -11,7 +11,7 @@
 
 use topcoat::{
     context::Cx,
-    cookie::{Cookie, Cookies, cookie, cookies, time::Duration},
+    cookie::{Cookie, Cookies, SameSite, cookies, time::Duration},
 };
 
 /// クッキーの名前
@@ -85,13 +85,13 @@ impl Flash {
 
 /// 次の画面で出すメッセージを予約する
 pub fn set(cx: &Cx, flash: Flash) {
-    cookies(cx).add(cookie! {
-        "flash" = flash.code();
-        Path = "/";
-        HttpOnly;
-        SameSite = Lax;
-        MaxAge = Duration::minutes(5)
-    });
+    cookies(cx).add(
+        Cookie::build((COOKIE_NAME, flash.code()))
+            .path("/")
+            .http_only(true)
+            .same_site(SameSite::Lax)
+            .max_age(Duration::minutes(5)),
+    );
 }
 
 /// 予約されたメッセージを取り出し、クッキーを消す（一度だけ表示するため）

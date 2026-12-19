@@ -48,7 +48,7 @@ enum SignupOutcome {
 }
 
 #[component]
-async fn signup_form(form: SignupFormState) -> Result<impl View> {
+async fn signup_form(cx: &Cx, form: SignupFormState) -> Result<impl View> {
     Ok(view! {
         <h1>"新規登録"</h1>
         <form method="post" action=(href!(signup)) class="auth-form">
