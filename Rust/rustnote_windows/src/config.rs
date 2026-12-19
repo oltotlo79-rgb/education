@@ -143,8 +143,9 @@ impl Config {
             return Err(ConfigError::PasswordInUrl);
         }
         // ログインのクッキー（__Host-session）には Secure の印が付く。ブラウザは Secure のクッキーを
-        // https:// か、このパソコン自身（localhost）の http:// でしか保存しない。
-        // だから、ほかのパソコンから使うのに HTTP のままだと、ログインしても次の画面で忘れられてしまう
+        // ほかのパソコンの http:// では保存しない（このパソコン自身の http://localhost で保存するかは、
+        // ブラウザによって違う）。だから、ほかのパソコンから使うのに HTTP のままだと、
+        // ログインしても次の画面で忘れられてしまう。HTTP で動かせるのは、このパソコンの中での試しだけ
         if tls.is_none() && !listen.ip().is_loopback() {
             return Err(ConfigError::HttpsRequired(listen.ip().to_string()));
         }
