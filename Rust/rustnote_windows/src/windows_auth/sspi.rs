@@ -43,6 +43,7 @@ impl SspiError {
             0x8009_0322 => "サーバーの名前（SPN）が違います（SEC_E_WRONG_PRINCIPAL）",
             0x8009_0324 => "サーバーと PC の時計がずれています（SEC_E_TIME_SKEW）",
             0x8009_0305 => "Negotiate の仕組みが見つかりません（SEC_E_SECPKG_NOT_FOUND）",
+            0x8009_030E => "名乗るための資格情報がありません（SEC_E_NO_CREDENTIALS）",
             0x8007_0534 => "その名前のアカウントやグループが見つかりません（ERROR_NONE_MAPPED）",
             _ => "Windows の認証の関数が失敗しました",
         }
@@ -400,4 +401,21 @@ fn last_error() -> i32 {
     let code = std::io::Error::last_os_error().raw_os_error().unwrap_or(0);
     // HRESULT_FROM_WIN32: 0x8007xxxx の形
     if code <= 0 { code } else { ((code as u32 & 0xFFFF) | 0x8007_0000) as i32 }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// よく出る失敗には、番号の名前と日本語の説明が付く
+    #[test]
+    fn common_codes_have_japanese_meanings() {
+        let no_credentials = SspiError {
+            function: "InitializeSecurityContextW",
+            code: 0x8009_030E_u32 as i32,
+        };
+        let text = no_credentials.to_string();
+        assert!(text.contains("SEC_E_NO_CREDENTIALS"), "{text}");
+        assert!(text.contains("0x8009030E"), "{text}");
+    }
 }
