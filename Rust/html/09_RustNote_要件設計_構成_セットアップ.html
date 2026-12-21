@@ -466,6 +466,9 @@ li, tr { page-break-inside: avoid; }
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分だけ <code>...</code> に置き換えています）。</p>
+<blockquote>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。次の所の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。「練習用プロジェクトを用意する」の最初の <code>cargo test</code>、UNIT 01 のエラー1・エラー4、UNIT 03 のエラー2、UNIT 04 のエラー2と寄り道、UNIT 06 と UNIT 07 の実行結果、UNIT 08 の問の解答、UNIT 10 の実行結果（例10-1 のテストを除く）。これらの枠では、<code>Running</code> の行のテスト用の実行ファイルの場所が、前の環境の <code>target\debug\deps\…</code>（Rust 1.100 からは <code>target\debug\build\…\out\…</code>）になっています。コードは、どれも 0.12.1 の書き方に直してあります。</p>
+</blockquote>
 <table>
 <thead>
 <tr>
@@ -480,7 +483,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（<code>aarch64-pc-windows-msvc</code>）</td>
+<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（<code>aarch64-pc-windows-msvc</code>）</td>
 </tr>
 <tr>
 <td>edition</td>
@@ -492,7 +495,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>topcoat</td>
-<td>0.11.0（Web フレームワーク）</td>
+<td>0.12.1（Web フレームワーク）</td>
 </tr>
 <tr>
 <td>libsql</td>
@@ -500,15 +503,15 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>tokio</td>
-<td>1.54.1（<code>rt-multi-thread</code> と <code>macros</code> の機能だけ）</td>
+<td>1.54.2（<code>rt-multi-thread</code> と <code>macros</code> の機能だけ）</td>
 </tr>
 <tr>
 <td>argon2 / thiserror / anyhow</td>
-<td>0.6.0 / 2.0.21 / 1.0.104</td>
+<td>0.6.0 / 2.0.21 / 1.0.105</td>
 </tr>
 <tr>
 <td>async-trait / serde / dotenvy</td>
-<td>0.1.92 / 1.0.229 / 0.15.7</td>
+<td>0.1.92 / 1.0.230 / 0.15.7</td>
 </tr>
 <tr>
 <td>tempfile</td>
@@ -516,7 +519,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>topcoat-cli</td>
-<td>0.11.0（<code>topcoat dev</code> などのコマンド。アプリをブラウザで動かす単元で使います。UNIT 01〜04 では使いません）</td>
+<td>0.12.1（<code>topcoat dev</code> などのコマンド。アプリをブラウザで動かす単元で使います。UNIT 01〜04 では使いません）</td>
 </tr>
 </tbody>
 </table>
@@ -531,14 +534,14 @@ li, tr { page-break-inside: avoid; }
 <span class="n">rustup</span> <span class="n">show</span> <span class="n">active-toolchain</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.99.1-aarch64-pc-windows-msvc (overridden by &#39;...\rustnote\rust-toolchain.toml&#39;)
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.100.1-aarch64-pc-windows-msvc (overridden by &#39;...\rustnote\rust-toolchain.toml&#39;)
 </code></pre></div></div>
 
 <ul>
-<li>RustNote のフォルダには <code>rust-toolchain.toml</code> というファイルがあり、中に <code>channel = "1.99.1"</code> と書いてあります。このフォルダの中で <code>cargo</code> を実行すると、PC の既定の版に関係なく、Rust 1.99.1 が使われます。<code>overridden by ...</code>（…で上書きされています）の表示が、そのことを示しています。</li>
-<li>1.99.1 がまだ入っていない PC では、次のコマンドで追加します。既定の版は変わりません。</li>
+<li>RustNote のフォルダには <code>rust-toolchain.toml</code> というファイルがあり、中に <code>channel = "1.100.1"</code> と書いてあります。このフォルダの中で <code>cargo</code> を実行すると、PC の既定の版に関係なく、Rust 1.100.1 が使われます。<code>overridden by ...</code>（…で上書きされています）の表示が、そのことを示しています。</li>
+<li>1.100.1 がまだ入っていない PC では、次のコマンドで追加します。既定の版は変わりません。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">rustup</span> <span class="n">toolchain</span> <span class="n">install</span> <span class="n">1</span><span class="p">.</span><span class="n">99</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-profile</span> <span class="n">minimal</span> <span class="p">-</span><span class="n">-component</span> <span class="n">rustfmt</span><span class="p">,</span><span class="n">clippy</span>
+<div class="codehilite"><div class="code-wrap" id="code-4"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">rustup</span> <span class="n">toolchain</span> <span class="n">install</span> <span class="n">1</span><span class="p">.</span><span class="n">100</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-profile</span> <span class="n">minimal</span> <span class="p">-</span><span class="n">-component</span> <span class="n">rustfmt</span><span class="p">,</span><span class="n">clippy</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -961,13 +964,13 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.05s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 18.31s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 1 test
 test ac08_logged_in_user_skips_login_and_signup ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 </code></pre></div></div>
 
 <p><code>ok</code> が出ました。完成した RustNote は、AC-08 を満たしています。</p>
@@ -1028,8 +1031,8 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.33s
-     Running tests\http.rs (target\debug\deps\http-9c37f549b35c0170.exe)
+<div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.82s
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
 create_note_follows_prg_and_escapes_html: test
 cross_site_post_is_403: test
 edit_with_stale_version_is_409: test
@@ -1189,14 +1192,14 @@ top_page_shows_links_when_logged_out: test
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.25s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 22.41s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 2 tests
 test ac08_logged_in_user_skips_login_and_signup ... ok
 test ac02_logged_out_user_is_sent_to_login ... ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
 </code></pre></div></div>
 
 <p>2つとも <code>ok</code> です。テストは同時に動くので、表示の順番はファイルに書いた順と違うことがあります。</p>
@@ -1598,13 +1601,13 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; fini
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-42"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.17s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.18s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 1 test
 test ac10_old_cookie_cannot_open_note_after_logout ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.53s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.85s
 </code></pre></div></div>
 
 <ul>
@@ -2010,31 +2013,31 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; fini
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-45"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.67s
-     Running tests\screens.rs (target\debug\deps\screens-a0a0ab1b6a58860c.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.70s
+     Running tests\screens.rs (target\debug\build\rustnote/4a635e45f4b5da8b\out\screens-4a635e45f4b5da8b.exe)
 
 running 1 test
-GET / -&gt; 200 OK (1.377ms)
+GET / -&gt; 200 OK (1.5819ms)
 [トップ] GET / -&gt; 200 見出し「RustNote」
-GET /signup -&gt; 200 OK (432.8µs)
+GET /signup -&gt; 200 OK (288.3µs)
 [登録] GET /signup -&gt; 200 見出し「新規登録」
-GET /login -&gt; 200 OK (206µs)
+GET /login -&gt; 200 OK (159µs)
 [ログイン] GET /login -&gt; 200 見出し「ログイン」
-POST /signup -&gt; 303 See Other (445.6532ms)
-GET /notes -&gt; 200 OK (3.8955ms)
+POST /signup -&gt; 303 See Other (405.6147ms)
+GET /notes -&gt; 200 OK (2.1607ms)
 [一覧（空）] GET /notes -&gt; 200 見出し「ノート」
-POST /notes -&gt; 400 Bad Request (2.5227ms)
+POST /notes -&gt; 400 Bad Request (1.8504ms)
 [作成（失敗）] POST /notes -&gt; 400 見出し「ノート」
-POST /notes -&gt; 303 See Other (4.1806ms)
-GET /notes/1 -&gt; 200 OK (3.1275ms)
+POST /notes -&gt; 303 See Other (5.2497ms)
+GET /notes/1 -&gt; 200 OK (2.5091ms)
 [詳細] GET /notes/1 -&gt; 200 見出し「牛乳を買う」
-GET /notes/1/edit -&gt; 200 OK (1.8396ms)
+GET /notes/1/edit -&gt; 200 OK (2.0644ms)
 [編集] GET /notes/1/edit -&gt; 200 見出し「ノートを編集」
-GET /nope -&gt; 404 Not Found (1.2528ms)
+GET /nope -&gt; 404 Not Found (1.2442ms)
 [エラー] GET /nope -&gt; 404 見出し「404 Not Found」
 test walk_all_screens ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 </code></pre></div></div>
 
 <p><code>[ ]</code> で始まる行が、このテストの表示です。その1行上の <code>GET / -&gt; 200 OK (1.377ms)</code> のような行は、RustNote 自身のアクセスログです。</p>
@@ -2141,25 +2144,25 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.05s
-     Running tests\flow.rs (target\debug\deps\flow-4a51733f40431b48.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.99s
+     Running tests\flow.rs (target\debug\build\rustnote/ad33a803a5a9ae63\out\flow-ad33a803a5a9ae63.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (576.4574ms)
-POST /notes -&gt; 303 See Other (5.8182ms)
+POST /signup -&gt; 303 See Other (416.4534ms)
+POST /notes -&gt; 303 See Other (5.6394ms)
 1) POST /notes -&gt; 303 See Other
    Location: /notes/1
    Set-Cookie: flash=note_created; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-GET /notes/1 -&gt; 200 OK (3.6119ms)
+GET /notes/1 -&gt; 200 OK (2.9819ms)
 2) GET /notes/1 -&gt; 200 OK
-   Set-Cookie: flash=; Path=/; Max-Age=0; Expires=Fri, 24 Oct 2025 04:28:10 GMT
+   Set-Cookie: flash=; Path=/; Max-Age=0; Expires=Fri, 19 Dec 2025 04:12:41 GMT
    「ノートを作成しました」が出た: はい
-GET /notes/1 -&gt; 200 OK (2.8042ms)
+GET /notes/1 -&gt; 200 OK (2.0907ms)
 3) GET /notes/1 -&gt; 200 OK
    「ノートを作成しました」が出た: いいえ
 test create_note_with_prg ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 </code></pre></div></div>
 
 <p>PRG の図の ①〜④ と、再読み込みの場面が、そのまま表示されています。</p>
@@ -2312,28 +2315,28 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-56"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.33s
-     Running tests\states.rs (target\debug\deps\states-a9e2e08f16d176d0.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 23.29s
+     Running tests\states.rs (target\debug\build\rustnote/a364cf263564b63c\out\states-a364cf263564b63c.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (418.421ms)
-GET /notes -&gt; 200 OK (2.5087ms)
+POST /signup -&gt; 303 See Other (435.7641ms)
+GET /notes -&gt; 200 OK (2.5049ms)
 [空] 200
     あり: まだノートがありません。
-POST /notes -&gt; 400 Bad Request (2.5551ms)
+POST /notes -&gt; 400 Bad Request (2.3891ms)
 [入力エラー] 400
     あり: タイトルを入力してください
     あり: &gt;memo&lt;/textarea&gt;
-GET /notes -&gt; 200 OK (2.8296ms)
+GET /notes -&gt; 200 OK (5.4075ms)
 [2ページある] 200
     あり: 1 / 2 ページ（全21件）
     あり: 次へ →
-GET /notes -&gt; 200 OK (1.9618ms)
+GET /notes -&gt; 200 OK (4.351ms)
 [検索0件] 200
     あり: 条件に合うノートはありません。
 test list_page_states ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
 </code></pre></div></div>
 
 <p>4つの状態のすべてで、表に書いた文が「あり」になりました。</p>
@@ -2453,18 +2456,18 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-61"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.38s
-     Running tests\mistakes.rs (target\debug\deps\mistakes-4b9f6b7878cdffc1.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.81s
+     Running tests\mistakes.rs (target\debug\build\rustnote/14616db8325ccf94\out\mistakes-14616db8325ccf94.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (424.5596ms)
-POST /notes -&gt; 303 See Other (5.5717ms)
+POST /signup -&gt; 303 See Other (480.8313ms)
+POST /notes -&gt; 303 See Other (5.5584ms)
 GET /notes/1/toggle -&gt; 405 Method Not Allowed
     allow: POST
     本文: 0 バイト
 test toggle_by_link ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.45s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.51s
 </code></pre></div></div>
 
 <ul>
@@ -2477,19 +2480,19 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-62"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">mistakes</span> <span class="n">wrong_action</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-63"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
-     Running tests\mistakes.rs (target\debug\deps\mistakes-4b9f6b7878cdffc1.exe)
+<div class="codehilite"><div class="code-wrap" id="code-63"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.99s
+     Running tests\mistakes.rs (target\debug\build\rustnote/14616db8325ccf94\out\mistakes-14616db8325ccf94.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (396.6173ms)
-POST /note -&gt; 404 Not Found (2.0998ms)
+POST /signup -&gt; 303 See Other (412.9876ms)
+POST /note -&gt; 404 Not Found (1.4084ms)
 POST /note -&gt; 404 Not Found
     本文: 692 バイト
     見出し: 404 Not Found
     説明: ページが見つかりません
 test wrong_action ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.41s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.44s
 </code></pre></div></div>
 
 <ul>
@@ -2501,24 +2504,24 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-64"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">mistakes</span> <span class="n">unreadable_input</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-65"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
-     Running tests\mistakes.rs (target\debug\deps\mistakes-4b9f6b7878cdffc1.exe)
+<div class="codehilite"><div class="code-wrap" id="code-65"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.61s
+     Running tests\mistakes.rs (target\debug\build\rustnote/14616db8325ccf94\out\mistakes-14616db8325ccf94.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (481.16ms)
-POST /notes -&gt; 400 Bad Request (2.411ms)
+POST /signup -&gt; 303 See Other (429.6168ms)
+POST /notes -&gt; 400 Bad Request (4.9967ms)
 POST /notes（body なし） -&gt; 400 Bad Request
     本文: 715 バイト
     見出し: 400 Bad Request
     説明: 送信された内容を読み取れませんでした
-GET /notes -&gt; 400 Bad Request (2.0836ms)
+GET /notes -&gt; 400 Bad Request (3.8227ms)
 GET /notes?page=abc -&gt; 400 Bad Request
     本文: 715 バイト
     見出し: 400 Bad Request
     説明: 送信された内容を読み取れませんでした
 test unreadable_input ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.53s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.48s
 </code></pre></div></div>
 
 <ul>
@@ -2556,7 +2559,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 <span class="w">                </span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">AppError</span><span class="p">::</span><span class="n">from</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">            </span><span class="n">flash</span><span class="p">::</span><span class="n">set</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">::</span><span class="n">NoteCreated</span><span class="p">);</span>
 <span class="w">            </span><span class="c1">// PRG: 作成できたら 303 で詳細ページ（GET）へ</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">id</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">::</span><span class="n">Id</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">());</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">id</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">note</span><span class="p">.</span><span class="n">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">());</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="nb">Err</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">errors</span><span class="p">,</span>
 <span class="w">    </span><span class="p">};</span>
@@ -2584,14 +2587,14 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 
 <ul>
 <li>最初の <code>require_user(cx)</code> が、ログインしていなければ 303 でログイン画面へ送ります（UNIT 01 の AC-02）。</li>
-<li>検査に合格したら保存し、<code>flash::set</code> でお知らせを予約して、<code>see_other(...)</code> で 303 を返します。移動先の URL は、<code>href!(id::show, id::Id(note.id))</code> のように、<strong>詳細の画面の処理（<code>show</code>）の名前</strong>から作っています。URL を文字列で手書きしないので、エラー2のような書き間違いが起きにくく、URL を変えたときもリンクがずれません。</li>
+<li>検査に合格したら保存し、<code>flash::set</code> でお知らせを予約して、<code>see_other(...)</code> で 303 を返します。移動先の URL は、<code>href!(id::show, id: note.id)</code> のように、<strong>詳細の画面の処理（<code>show</code>）の名前</strong>から作っています。URL を文字列で手書きしないので、エラー2のような書き間違いが起きにくく、URL を変えたときもリンクがずれません。</li>
 <li>検査に失敗したら、<code>NoteFormState::from_input</code> で入力した内容を残し、<code>(StatusCode::BAD_REQUEST)</code> を付けて、一覧の画面を出し直しています。</li>
 <li>Topcoat のページの処理は、成功の値（<code>Ok</code>）が「画面」なので、リダイレクトは <code>Err(...)</code> の側から返します。少し不思議に見えますが、「画面を返さずに、ここで処理を打ち切って移動させる」という意味だと読むと分かりやすいでしょう。</li>
 </ul>
 <p>詳細の画面（<code>src/routes/notes/id.rs</code> の <code>show</code>）の操作のボタンは、どれも <code>method="post"</code> のフォームです（抜き出しています）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-68"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="o">&lt;</span><span class="n">div</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;note-actions&quot;</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;button&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">edit</span><span class="p">::</span><span class="n">edit_page</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span><span class="s">&quot;編集&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">toggle</span><span class="p">::</span><span class="n">toggle</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;button&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">edit</span><span class="p">::</span><span class="n">edit_page</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span><span class="s">&quot;編集&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">toggle</span><span class="p">::</span><span class="n">toggle</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span>
 <span class="w">                </span><span class="o">&lt;</span><span class="n">button</span><span class="w"> </span><span class="k">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;secondary&quot;</span><span class="o">&gt;</span>
 <span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">done</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="s">&quot;未完了に戻す&quot;</span>
@@ -2600,7 +2603,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">                </span><span class="o">&lt;/</span><span class="n">button</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;/</span><span class="n">form</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">delete</span><span class="p">::</span><span class="n">delete</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">delete</span><span class="p">::</span><span class="n">delete</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span>
 <span class="w">                </span><span class="o">&lt;</span><span class="n">button</span><span class="w"> </span><span class="k">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;danger&quot;</span><span class="o">&gt;</span><span class="s">&quot;削除&quot;</span><span class="o">&lt;/</span><span class="n">button</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;/</span><span class="n">form</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="o">&lt;/</span><span class="n">div</span><span class="o">&gt;</span>
@@ -2687,23 +2690,23 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; fini
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.34s
-     Running tests\flow.rs (target\debug\deps\flow-4a51733f40431b48.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 27.11s
+     Running tests\flow.rs (target\debug\build\rustnote/ad33a803a5a9ae63\out\flow-ad33a803a5a9ae63.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (468.4094ms)
-POST /notes -&gt; 303 See Other (8.3214ms)
-POST /notes/1/delete -&gt; 303 See Other (6.691ms)
+POST /signup -&gt; 303 See Other (742.0479ms)
+POST /notes -&gt; 303 See Other (6.1599ms)
+POST /notes/1/delete -&gt; 303 See Other (4.8719ms)
 1) POST /notes/1/delete -&gt; 303 See Other
    Location: /notes
    Set-Cookie: flash=note_deleted; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-GET /notes -&gt; 200 OK (5.2852ms)
+GET /notes -&gt; 200 OK (3.4522ms)
 2) GET /notes -&gt; 200 OK
    「ノートを削除しました」が出た: はい
    「牛乳を買う」が残っている: いいえ
 test delete_note_with_prg ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.50s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.79s
 </code></pre></div></div>
 
 <ul>
@@ -4555,17 +4558,17 @@ routes ⇄ views
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-111"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.75s
-     Running tests\architecture.rs (target\debug\deps\architecture-9dc89633c9b57438.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.42s
+     Running tests\architecture.rs (target\debug\build\rustnote/aaedd690f6191f7e\out\architecture-aaedd690f6191f7e.exe)
 
 running 5 tests
-test r1_domain_stands_alone ... ok
-test r2_only_the_db_side_uses_libsql ... ok
 test r3_repository_does_not_know_screens ... ok
+test r1_domain_stands_alone ... ok
 test r4_routes_go_through_repositories ... ok
+test r2_only_the_db_side_uses_libsql ... ok
 test r5_only_auth_hashes_passwords ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 </code></pre></div></div>
 
 <ul>
@@ -4905,7 +4908,7 @@ package `app v0.1.0 (...\cycle_ws\app)`
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 27.36s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 34s
 </code></pre></div></div>
 
 <p>エラーも警告も出ません。持ち主の条件（<code>user_id = ?1</code>）も、bind（<code>?1</code> に値を別に渡す）も、ちゃんと書いてあります。コンパイラから見れば、正しいプログラムです。次に、例4-2のテストを実行します。</p>
@@ -4913,21 +4916,21 @@ package `app v0.1.0 (...\cycle_ws\app)`
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-131"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.01s
-     Running tests\architecture.rs (target\debug\deps\architecture-9dc89633c9b57438.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.06s
+     Running tests\architecture.rs (target\debug\build\rustnote/aaedd690f6191f7e\out\architecture-aaedd690f6191f7e.exe)
 
 running 5 tests
 test r1_domain_stands_alone ... ok
 test r3_repository_does_not_know_screens ... ok
+test r4_routes_go_through_repositories ... ok
 test r2_only_the_db_side_uses_libsql ... FAILED
 test r5_only_auth_hashes_passwords ... ok
-test r4_routes_go_through_repositories ... ok
 
 failures:
 
 ---- r2_only_the_db_side_uses_libsql stdout ----
 
-thread &#39;r2_only_the_db_side_uses_libsql&#39; (80420) panicked at tests\architecture.rs:122:9:
+thread &#39;r2_only_the_db_side_uses_libsql&#39; (31080) panicked at tests\architecture.rs:122:9:
 routes が libsql を使っています。SQL は repository に書きます
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 
@@ -4935,7 +4938,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     r2_only_the_db_side_uses_libsql
 
-test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
 error: test failed, to rerun pass `--test architecture`
 </code></pre></div></div>
@@ -5052,7 +5055,7 @@ error: test failed, to rerun pass `--test architecture`
 <tr>
 <td>② URL</td>
 <td>書き足す: <code>src/routes/notes/id.rs</code></td>
-<td><code>pub mod duplicate;</code> と、詳細の画面の「複製」ボタン（<code>href!(duplicate::duplicate, Id(id))</code> へ送るフォーム）</td>
+<td><code>pub mod duplicate;</code> と、詳細の画面の「複製」ボタン（<code>href!(duplicate::duplicate, id: id)</code> へ送るフォーム）</td>
 </tr>
 <tr>
 <td>テスト</td>
@@ -5071,10 +5074,10 @@ error: test failed, to rerun pass `--test architecture`
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="n">path_param</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">},</span>
 <span class="p">};</span>
 
-<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">find_own_note</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">auth</span><span class="p">::</span><span class="n">require_user</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">domain</span><span class="p">::</span><span class="n">NewNote</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">AppError</span><span class="p">;</span>
@@ -5084,7 +5087,7 @@ error: test failed, to rerun pass `--test architecture`
 <span class="cp">#[page(POST)]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">duplicate</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// 他人のノートなら、ここで 404 になる</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// DB から読んだタイトルと本文も、型の検査を通してから保存する。</span>
@@ -5097,12 +5100,12 @@ error: test failed, to rerun pass `--test architecture`
 <span class="w">        </span><span class="p">.</span><span class="k">await</span>
 <span class="w">        </span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">AppError</span><span class="p">::</span><span class="n">from</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="n">flash</span><span class="p">::</span><span class="n">set</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">::</span><span class="n">NoteCreated</span><span class="p">);</span>
-<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">created</span><span class="p">.</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">())</span>
+<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">created</span><span class="p">.</span><span class="n">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">())</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
 <p><code>src/routes/notes/id.rs</code> には、<code>pub mod delete;</code> の次の行に <code>pub mod duplicate;</code> を足し、詳細の画面の「削除」のフォームの前に、次のフォームを足しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">duplicate</span><span class="p">::</span><span class="n">duplicate</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span>
+<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">duplicate</span><span class="p">::</span><span class="n">duplicate</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span>
 <span class="w">                </span><span class="o">&lt;</span><span class="n">button</span><span class="w"> </span><span class="k">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;secondary&quot;</span><span class="o">&gt;</span><span class="s">&quot;複製&quot;</span><span class="o">&lt;/</span><span class="n">button</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;/</span><span class="n">form</span><span class="o">&gt;</span>
 </code></pre></div></div>
@@ -5146,21 +5149,21 @@ error: test failed, to rerun pass `--test architecture`
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-138"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 24.00s
-     Running tests\u04_q1.rs (target\debug\deps\u04_q1-ccef48e3c297e2c3.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 42s
+     Running tests\u04_q1.rs (target\debug\build\rustnote/85c4e166b6b5253f\out\u04_q1-85c4e166b6b5253f.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (1.1754532s)
-POST /signup -&gt; 303 See Other (919.9202ms)
-POST /notes -&gt; 303 See Other (10.9971ms)
-POST /notes/1/duplicate -&gt; 303 See Other (11.0977ms)
+POST /signup -&gt; 303 See Other (400.5534ms)
+POST /signup -&gt; 303 See Other (452.2567ms)
+POST /notes -&gt; 303 See Other (9.2863ms)
+POST /notes/1/duplicate -&gt; 303 See Other (9.9552ms)
 /notes/1 を複製 → /notes/2
-GET /notes/2 -&gt; 200 OK (4.8731ms)
-POST /notes/1/duplicate -&gt; 404 Not Found (3.6771ms)
+GET /notes/2 -&gt; 200 OK (7.1964ms)
+POST /notes/1/duplicate -&gt; 404 Not Found (4.5389ms)
 bob が /notes/1 を複製 → 404 Not Found
 test duplicate_copies_own_note_only ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.23s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
 </code></pre></div></div>
 
 <ul>
@@ -5188,13 +5191,13 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.91s
-     Running tests\architecture.rs (target\debug\deps\architecture-9dc89633c9b57438.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 17.29s
+     Running tests\architecture.rs (target\debug\build\rustnote/aaedd690f6191f7e\out\architecture-aaedd690f6191f7e.exe)
 
 running 1 test
 test r6_views_only_show_given_values ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.01s
 </code></pre></div></div>
 
 <ul>
@@ -5300,17 +5303,17 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; fini
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.02s
-     Running tests\u04_q3.rs (target\debug\deps\u04_q3-cff0dfd965faafec.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 21.40s
+     Running tests\u04_q3.rs (target\debug\build\rustnote/88c7ae7e091a07f7\out\u04_q3-88c7ae7e091a07f7.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (1.2898044s)
+POST /signup -&gt; 303 See Other (402.5665ms)
 [error] サーバーの中でエラーが起きました &lt;- DB の値を読み取れません: insert に失敗（テストのための失敗）
-POST /notes -&gt; 500 Internal Server Error (2.4386ms)
+POST /notes -&gt; 500 Internal Server Error (1.3556ms)
 呼ばれたメソッド: [&quot;insert&quot;]
 test creating_a_note_is_500_when_note_storage_is_broken ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.33s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
 </code></pre></div></div>
 
 <ul>
@@ -5356,7 +5359,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <ul>
 <li>RustNote の <code>Cargo.toml</code> の、直接使うクレートの版を <code>=</code> で固定する理由と、<code>Cargo.lock</code> が間接のクレートの版まで記録する役目を説明できる</li>
 <li><code>cargo tree</code> で、依存の木・features（機能）・同じクレートの2つの版を確かめ、<strong>features は依存の間でまとめられる</strong>ことを、tokio の例で説明できる</li>
-<li>版を上げるときの手順（調べる → <code>Cargo.toml</code> を直す → <code>cargo update -p</code> → テスト）を、RustNote を Topcoat 0.10.0 から 0.11.0 に上げた実際の記録で説明できる</li>
+<li>版を上げるときの手順（調べる → <code>Cargo.toml</code> を直す → <code>cargo update -p</code> → テスト）を、RustNote を Topcoat 0.11.0 から 0.12.1 に上げた実際の記録で説明できる</li>
 <li>古い Rust で動かしたとき（<code>rust-version</code>）・版がぶつかったとき・<code>--locked</code> で止められたとき・取り下げられた版を指定したときのエラーを読める</li>
 </ul>
 <h3 id="_46">たとえ話でつかむ</h3>
@@ -5378,7 +5381,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <tbody>
 <tr>
 <td>銘柄まで書いたレシピ</td>
-<td><code>Cargo.toml</code> の <code>topcoat = "=0.11.0"</code>（直接使うクレートの版を固定）</td>
+<td><code>Cargo.toml</code> の <code>topcoat = "=0.12.1"</code>（直接使うクレートの版を固定）</td>
 </tr>
 <tr>
 <td>仕入れの記録</td>
@@ -5421,8 +5424,8 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <rect x="20" y="20" width="300" height="230" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="170" y="44" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">Cargo.toml（人が書く）</text>
 <text x="40" y="72" font-size="12" fill="#0f172a" font-family="Consolas, monospace">rust-version = "1.99"</text>
-<text x="40" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">topcoat = "=0.11.0"</text>
-<text x="40" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">tokio = { version = "=1.54.1",</text>
+<text x="40" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">topcoat = "=0.12.1"</text>
+<text x="40" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">tokio = { version = "=1.54.2",</text>
 <text x="40" y="140" font-size="12" fill="#0f172a" font-family="Consolas, monospace">  features = ["rt-multi-thread",</text>
 <text x="40" y="160" font-size="12" fill="#0f172a" font-family="Consolas, monospace">              "macros"] }</text>
 <text x="40" y="190" font-size="11" fill="#475569">直接使う 9 個（と、テスト用の 1 個）の</text>
@@ -5430,7 +5433,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <rect x="400" y="20" width="300" height="230" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="550" y="44" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">Cargo.lock（Cargo が書く）</text>
 <text x="420" y="72" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "hyper"  version = "0.14.32"</text>
-<text x="420" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "hyper"  version = "1.12.0"</text>
+<text x="420" y="96" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "hyper"  version = "1.13.1"</text>
 <text x="420" y="120" font-size="12" fill="#0f172a" font-family="Consolas, monospace">name = "generic-array"</text>
 <text x="420" y="140" font-size="12" fill="#0f172a" font-family="Consolas, monospace">  version = "0.14.7"</text>
 <text x="420" y="160" font-size="12" fill="#0f172a">… ほか全部</text>
@@ -5459,7 +5462,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <text x="120" y="178" font-size="12" font-weight="700" fill="#b91c1c" text-anchor="middle">libsql_replication</text>
 <text x="120" y="198" font-size="11" fill="#0f172a" text-anchor="middle">full（全部）</text>
 <rect x="420" y="70" width="280" height="96" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="560" y="96" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">ビルドされる tokio 1.54.1 は1つ</text>
+<text x="560" y="96" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">ビルドされる tokio 1.54.2 は1つ</text>
 <text x="560" y="120" font-size="11" fill="#0f172a" text-anchor="middle">機能は、頼まれたものを全部まとめた形</text>
 <text x="560" y="140" font-size="11" fill="#0f172a" text-anchor="middle">（full・macros・net・fs・time・signal …）</text>
 <line x1="220" y1="48" x2="416" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#ar-09-0502)"/>
@@ -5476,7 +5479,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rustnote&quot;</span>
 <span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
 <span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2024&quot;</span>
-<span class="c1"># Topcoat 0.11 は Rust 1.99 以上が必要（動作確認は 1.99.1）</span>
+<span class="c1"># Topcoat 0.12 は Rust 1.99 以上が必要（動作確認は 1.100.1）</span>
 <span class="n">rust-version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99&quot;</span>
 <span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;RustNote: Topcoat + libSQL で作るログイン付きメモアプリ（教材のサンプル）&quot;</span>
 <span class="n">publish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
@@ -5486,7 +5489,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="c1"># 間接的に使われるクレートの版は Cargo.lock で固定される。</span>
 <span class="k">[dependencies]</span>
 <span class="c1"># アプリの入口（main）でエラーに文脈を付けて表示する</span>
-<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=1.0.104&quot;</span>
+<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=1.0.105&quot;</span>
 <span class="c1"># パスワードのハッシュ化（Argon2id）</span>
 <span class="n">argon2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.6.0&quot;</span>
 <span class="c1"># trait に async fn を書き、dyn（Arc&lt;dyn NoteRepository + Send + Sync&gt;）で使えるようにする</span>
@@ -5496,13 +5499,13 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="c1"># Turso / libSQL のクライアント（ローカルファイルとリモートの両方）</span>
 <span class="n">libsql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.10.0&quot;</span>
 <span class="c1"># フォームや JSON を構造体に変換する</span>
-<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.0.229&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.0.230&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="c1"># エラー型を短く書く</span>
 <span class="n">thiserror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=2.0.21&quot;</span>
 <span class="c1"># 非同期ランタイム</span>
-<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="c1"># Web フレームワーク</span>
-<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.11.0&quot;</span>
+<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.12.1&quot;</span>
 
 <span class="k">[dev-dependencies]</span>
 <span class="c1"># テストごとに使い捨ての一時フォルダ（DB ファイル置き場）を作る</span>
@@ -5542,15 +5545,15 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <div class="codehilite"><div class="code-wrap" id="code-148"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree --depth 1
 rustnote v0.1.0 (...\rustnote)
-|-- anyhow v1.0.104
+|-- anyhow v1.0.105
 |-- argon2 v0.6.0
 |-- async-trait v0.1.92 (proc-macro)
 |-- dotenvy v0.15.7
 |-- libsql v0.10.0
-|-- serde v1.0.229
+|-- serde v1.0.230
 |-- thiserror v2.0.21
-|-- tokio v1.54.1
-`-- topcoat v0.11.0
+|-- tokio v1.54.2
+`-- topcoat v0.12.1
 [dev-dependencies]
 `-- tempfile v3.27.0
 </code></pre></div></div>
@@ -5558,14 +5561,14 @@ rustnote v0.1.0 (...\rustnote)
 <h4 id="1_17">▼ コードを1つずつ分解して解説</h4>
 <h5 id="1_18">解説1: = は「この版だけ」という意味</h5>
 <ul>
-<li><code>topcoat = "=0.11.0"</code> の <code>=</code> は、「0.11.0 だけを使う」という意味です。<code>=</code> を付けずに <code>topcoat = "0.11.0"</code> と書くと、Cargo は「0.11.0 以上、0.12.0 未満」のうち、いちばん新しい版を選びます（<code>^0.11.0</code> と同じ意味です）。</li>
-<li>RustNote は教材なので、<strong>読む人の PC でも、この本と同じ結果になる</strong>ように、直接使うクレートを全部 <code>=</code> で固定しています。0.11 の間でも、小さな版（0.11.1 など）で表示や動きが変わることがあるからです。</li>
+<li><code>topcoat = "=0.12.1"</code> の <code>=</code> は、「0.12.1 だけを使う」という意味です。<code>=</code> を付けずに <code>topcoat = "0.12.1"</code> と書くと、Cargo は「0.12.1 以上、0.13.0 未満」のうち、いちばん新しい版を選びます（<code>^0.12.1</code> と同じ意味です）。</li>
+<li>RustNote は教材なので、<strong>読む人の PC でも、この本と同じ結果になる</strong>ように、直接使うクレートを全部 <code>=</code> で固定しています。0.12 の間でも、小さな版（0.12.2 など）で表示や動きが変わることがあるからです。</li>
 <li><code>cargo tree --depth 1</code> の木は、<code>Cargo.toml</code> に書いた 9 個と、テストだけで使う <code>tempfile</code>（<code>[dev-dependencies]</code>）を、<code>Cargo.lock</code> で決まった版で表示しています。</li>
 </ul>
 <h5 id="2-rust-version-rust">解説2: rust-version は、使える Rust の下限</h5>
 <ul>
-<li><code>rust-version = "1.99"</code> は、「このクレートは Rust 1.99 以上で使ってください」という印です。Topcoat 0.11 が 1.99 以上を求めるので、RustNote も 1.99 にしています。古い Rust で動かすと、ビルドの前に止まります（エラー1）。</li>
-<li>実際に使う版は、<code>rust-toolchain.toml</code> の <code>channel = "1.99.1"</code> で決めています（第1巻・この巻の巻頭）。「下限」と「実際に使う版」は別のファイルです。</li>
+<li><code>rust-version = "1.99"</code> は、「このクレートは Rust 1.99 以上で使ってください」という印です。Topcoat 0.12 が 1.99 以上を求めるので、RustNote も 1.99 にしています。古い Rust で動かすと、ビルドの前に止まります（エラー1）。</li>
+<li>実際に使う版は、<code>rust-toolchain.toml</code> の <code>channel = "1.100.1"</code> で決めています（第1巻・この巻の巻頭）。「下限」と「実際に使う版」は別のファイルです。</li>
 </ul>
 <h5 id="3-features">解説3: features で、使う機能を選ぶ</h5>
 <ul>
@@ -5573,10 +5576,34 @@ rustnote v0.1.0 (...\rustnote)
 <li><code>serde</code> の <code>features = ["derive"]</code> は、<code>#[derive(Deserialize)]</code> を使うための機能です（第6巻 UNIT 06）。</li>
 </ul>
 <h3 id="_49">もう一歩: 実務に近い形</h3>
-<h4 id="5-2-topcoat-0100-0110">例5-2: Topcoat を 0.10.0 から 0.11.0 に上げる</h4>
-<p>この教材は、2026 年 10 月に、RustNote を Topcoat 0.10.0 から 0.11.0 に上げました。そのときの手順を、0.10.0 のころの <code>Cargo.toml</code> と <code>Cargo.lock</code> に戻したコピーで、もう一度たどります。</p>
+<h4 id="5-2-topcoat-0110-0121">例5-2: Topcoat を 0.11.0 から 0.12.1 に上げる</h4>
+<p>この教材は、2026 年 12 月に、RustNote を Topcoat 0.11.0 から 0.12.1 に上げました。そのときの手順を、0.11.0 のころの RustNote（<code>Cargo.toml</code>・<code>Cargo.lock</code>・<code>rust-toolchain.toml</code>・<code>src</code>・<code>tests</code> を、そのころのものに戻したコピー）で、もう一度たどります。</p>
+<p>0.11 に上げたとき（2026 年 10 月）は、コードを1行も直さずに済みました。0.12 は違います。<strong>コードを直さないと動かない上げ方</strong>です。手順の流れは同じで、「直す」の段が増えます。</p>
+<p><strong>⓪ 先に、Rust だけを上げる。</strong> <code>rust-toolchain.toml</code> の <code>channel = "1.99.1"</code> を <code>"1.100.1"</code> に変えて、テストを全部動かします。Topcoat と一緒に上げると、壊れたときに「Rust のせいか、Topcoat のせいか」が分からないからです。版を上げるのも、<strong>1つずつ</strong>です。</p>
+<div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8m 25s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6551f2e217fe07ad\out\rustnote-6551f2e217fe07ad.exe)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (target\debug\build\rustnote/a39843e8eb2be7f4\out\rustnote-a39843e8eb2be7f4.exe)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\http.rs (target\debug\build\rustnote/084900f1a8993510\out\http-084900f1a8993510.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.00s
+     Running tests\repository.rs (target\debug\build\rustnote/58ef08d92f4a9ca0\out\repository-58ef08d92f4a9ca0.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+   Doc-tests rustnote
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+</code></pre></div></div>
+
+<ul>
+<li>全部 <code>ok</code> でした。Rust を 1.100.1 にしても、0.11 のままの RustNote は困らないと分かりました。8 分 25 秒かかったのは、版が変わった Rust で、使う部品を全部作り直したからです（2回目からは速くなります）。</li>
+<li><code>Running</code> の行の括弧の中（テスト用の実行ファイルの置き場所）が <code>target\debug\build\…\out\</code> になっているのは、Rust 1.100 からの変更です（第1巻）。</li>
+</ul>
 <p><strong>① 新しい版を調べる。</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">search</span> <span class="n">topcoat</span> <span class="p">-</span><span class="n">-limit</span> <span class="n">1</span>
+<div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">search</span> <span class="n">topcoat</span> <span class="p">-</span><span class="n">-limit</span> <span class="n">1</span>
 <span class="n">cargo</span> <span class="n">search</span> <span class="n">tokio</span> <span class="p">-</span><span class="n">-limit</span> <span class="n">1</span>
 </code></pre></div></div>
 
@@ -5591,19 +5618,19 @@ rustnote v0.1.0 (...\rustnote)
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo search topcoat --limit 1
-topcoat = &quot;0.11.0&quot;    # A modular, batteries-included Rust web framework for server-rendered apps.
-... and 84 crates more (use --limit N to see more)
+<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo search topcoat --limit 1
+topcoat = &quot;0.12.1&quot;    # A modular, batteries-included Rust web framework for server-rendered apps.
+... and 92 crates more (use --limit N to see more)
 note: to learn more about a package, run `cargo info &lt;name&gt;`
 ### cargo search tokio --limit 1
-tokio = &quot;1.54.1&quot;    # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications. 
-... and 27402 crates more (use --limit N to see more)
+tokio = &quot;1.54.2&quot;    # An event-driven, non-blocking I/O platform for writing asynchronous I/O backed applications. 
+... and 31883 crates more (use --limit N to see more)
 note: to learn more about a package, run `cargo info &lt;name&gt;`
 </code></pre></div></div>
 
-<p><strong>② <code>Cargo.toml</code> を直す。</strong> <code>topcoat = "=0.11.0"</code>・<code>tokio = { version = "=1.54.1", … }</code> に書き換え、Topcoat 0.11 が Rust 1.99 以上を求めるので、<code>rust-version = "1.99"</code> にします（変更点の説明は、Topcoat の <code>CHANGELOG.md</code> で読みます）。</p>
+<p><strong>② <code>Cargo.toml</code> を直す。</strong> <code>topcoat = "=0.12.1"</code>・<code>tokio = { version = "=1.54.2", … }</code> に書き換えます。Topcoat 0.12 も Rust 1.99 以上を求めるので、<code>rust-version = "1.99"</code> は、そのままです（上のコメントの行だけ「Topcoat 0.12 は…（動作確認は 1.100.1）」に直します）。</p>
 <p><strong>③ その2つだけを上げる。</strong> <code>-p</code> で、上げるクレートを選びます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="n">-p</span> <span class="n">topcoat</span> <span class="n">-p</span> <span class="n">tokio</span>
+<div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="n">-p</span> <span class="n">topcoat</span> <span class="n">-p</span> <span class="n">tokio</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5617,47 +5644,60 @@ note: to learn more about a package, run `cargo info &lt;name&gt;`
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update -p topcoat -p tokio
+<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update -p topcoat -p tokio
     Updating crates.io index
-     Locking 29 packages to highest Rust 1.99 compatible versions
-      Adding icu_locale v2.3.1 (available: v2.4.0)
-      Adding icu_locale_data v2.3.0 (available: v2.4.0)
-      Adding icu_locale_fallback v2.3.0 (available: v2.4.0)
-      Adding icu_locale_fallback_data v2.3.0 (available: v2.4.0)
-    Updating tokio v1.53.3 -&gt; v1.54.1
-    Updating topcoat v0.10.0 -&gt; v0.11.0
-    Updating topcoat-asset v0.10.0 -&gt; v0.11.0
-    Updating topcoat-cookie v0.10.0 -&gt; v0.11.0
-    Updating topcoat-core v0.10.0 -&gt; v0.11.0
-    Updating topcoat-core-grammar v0.10.0 -&gt; v0.11.0
-    Updating topcoat-core-macro v0.10.0 -&gt; v0.11.0
-    Updating topcoat-font v0.10.0 -&gt; v0.11.0
-    Updating topcoat-font-grammar v0.10.0 -&gt; v0.11.0
-    Updating topcoat-font-macro v0.10.0 -&gt; v0.11.0
-    Updating topcoat-icon v0.10.0 -&gt; v0.11.0
-    Updating topcoat-icon-grammar v0.10.0 -&gt; v0.11.0
-    Updating topcoat-icon-macro v0.10.0 -&gt; v0.11.0
-      Adding topcoat-l10n v0.11.0
-    Updating topcoat-mail v0.10.0 -&gt; v0.11.0
-    Updating topcoat-router v0.10.0 -&gt; v0.11.0
-    Updating topcoat-router-grammar v0.10.0 -&gt; v0.11.0
-    Updating topcoat-router-macro v0.10.0 -&gt; v0.11.0
-    Updating topcoat-runtime v0.10.0 -&gt; v0.11.0
-    Updating topcoat-runtime-grammar v0.10.0 -&gt; v0.11.0
-    Updating topcoat-runtime-macro v0.10.0 -&gt; v0.11.0
-    Updating topcoat-session v0.10.0 -&gt; v0.11.0
-    Updating topcoat-view v0.10.0 -&gt; v0.11.0
-    Updating topcoat-view-grammar v0.10.0 -&gt; v0.11.0
-    Updating topcoat-view-macro v0.10.0 -&gt; v0.11.0
-note: pass `--verbose` to see 31 unchanged dependencies behind latest
+     Locking 27 packages to highest Rust 1.99 compatible versions
+    Removing anymap3 v1.1.0
+    Removing base64 v0.23.1
+    Removing email-encoding v0.4.2
+    Removing email_address v0.2.9
+    Removing hostname v0.4.2
+    Removing icu_normalizer v2.4.0
+    Removing icu_normalizer_data v2.4.0
+    Removing icu_properties v2.4.0
+    Removing icu_properties_data v2.4.0
+    Removing idna v1.1.0
+    Removing idna_adapter v1.2.2
+    Removing lettre v0.11.23
+    Removing nom v8.0.0
+    Removing quoted_printable v0.5.2
+    Updating tokio v1.54.1 -&gt; v1.54.2
+    Updating topcoat v0.11.0 -&gt; v0.12.1
+    Updating topcoat-asset v0.11.0 -&gt; v0.12.1
+      Adding topcoat-asset-grammar v0.12.1
+      Adding topcoat-asset-macro v0.12.1
+    Updating topcoat-cookie v0.11.0 -&gt; v0.12.1
+    Updating topcoat-core v0.11.0 -&gt; v0.12.1
+    Updating topcoat-core-grammar v0.11.0 -&gt; v0.12.1
+    Updating topcoat-core-macro v0.11.0 -&gt; v0.12.1
+    Updating topcoat-font v0.11.0 -&gt; v0.12.1
+    Updating topcoat-font-grammar v0.11.0 -&gt; v0.12.1
+    Updating topcoat-font-macro v0.11.0 -&gt; v0.12.1
+    Updating topcoat-icon v0.11.0 -&gt; v0.12.1
+    Updating topcoat-icon-grammar v0.11.0 -&gt; v0.12.1
+    Updating topcoat-icon-macro v0.11.0 -&gt; v0.12.1
+    Updating topcoat-l10n v0.11.0 -&gt; v0.12.1
+    Removing topcoat-mail v0.11.0
+      Adding topcoat-metadata v0.12.1
+    Updating topcoat-router v0.11.0 -&gt; v0.12.1
+    Updating topcoat-router-grammar v0.11.0 -&gt; v0.12.1
+    Updating topcoat-router-macro v0.11.0 -&gt; v0.12.1
+    Updating topcoat-runtime v0.11.0 -&gt; v0.12.1
+    Updating topcoat-runtime-grammar v0.11.0 -&gt; v0.12.1
+    Updating topcoat-runtime-macro v0.11.0 -&gt; v0.12.1
+    Updating topcoat-session v0.11.0 -&gt; v0.12.1
+    Updating topcoat-view v0.11.0 -&gt; v0.12.1
+    Updating topcoat-view-grammar v0.11.0 -&gt; v0.12.1
+    Updating topcoat-view-macro v0.11.0 -&gt; v0.12.1
+note: pass `--verbose` to see 78 unchanged dependencies behind latest
 </code></pre></div></div>
 
 <ul>
-<li><code>Updating topcoat v0.10.0 -&gt; v0.11.0</code> のように、Topcoat の部品（<code>topcoat-router</code> など）がまとめて上がり、新しい部品 <code>topcoat-l10n</code> が足されました（0.11 で入った、言葉の切り替えの部品）。<code>-p</code> で選んだクレートと、それが使うものだけが変わり、ほかのクレートの版はそのままです。</li>
-<li>最後の <code>31 unchanged dependencies behind latest</code> は、「新しい版が出ているのに、上げていない間接のクレートが 31 個あります」という意味です。</li>
+<li><code>Updating topcoat v0.11.0 -&gt; v0.12.1</code> のように、Topcoat の部品（<code>topcoat-router</code> など）がまとめて上がりました。<code>Adding</code> は新しく足された部品（<code>topcoat-metadata</code> など）、<code>Removing</code> は外れた部品です。0.12 で、メールの部品（<code>topcoat-mail</code>）と、それが使っていた部品（<code>lettre</code> など）が、RustNote の依存から外れました。</li>
+<li>最後の <code>78 unchanged dependencies behind latest</code> は、「新しい版が出ているのに、上げていない間接のクレートが 78 個あります」という意味です。</li>
 </ul>
 <p><strong>④ ほかの間接のクレートも上げるかを決める。</strong> <code>--dry-run</code> で、何が変わるかを先に見ます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="p">-</span><span class="n">-dry-run</span>
+<div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="p">-</span><span class="n">-dry-run</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5670,79 +5710,254 @@ note: pass `--verbose` to see 31 unchanged dependencies behind latest
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update --dry-run
+<div class="codehilite"><div class="code-wrap" id="code-156"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update --dry-run
     Updating crates.io index
-     Locking 35 packages to highest Rust 1.99 compatible versions
-    Updating async-compression v0.4.50 -&gt; v0.4.51
-    Updating brotli v9.0.0 -&gt; v9.1.1
-    Updating brotli-decompressor v6.0.1 -&gt; v6.2.0
-    Updating cc v1.8.0 -&gt; v1.10.0
-    Updating compression-codecs v0.4.45 -&gt; v0.4.46
-    Updating compression-core v0.4.33 -&gt; v0.4.34
-    Updating crc32fast v1.5.2 -&gt; v1.5.3
-    Updating ctutils v0.4.3 -&gt; v0.4.7
+error: failed to select a version for the requirement `serde = &quot;=1.0.229&quot;`
+  version 1.0.229 is yanked
+location searched: crates.io index
+required by package `rustnote v0.1.0 (...\rustnote)`
+</code></pre></div></div>
+
+<ul>
+<li>止まりました。「<code>serde = "=1.0.229"</code> の版を選べません。1.0.229 は<strong>取り下げられています</strong>（<code>yanked</code>）」という意味です。</li>
+<li><strong>取り下げ</strong>（yank）は、問題が見つかった版を、作った人が「新しくは選ばせない」ようにする仕組みです。すでに <code>Cargo.lock</code> に書いてある版は、そのまま使えます。だから、③の <code>-p topcoat -p tokio</code>（serde の版は <code>Cargo.lock</code> のまま）は通り、<code>Cargo.lock</code> を作り直す④で、初めて止まりました。</li>
+<li>RustNote は serde を <code>=1.0.229</code> と<strong>固定</strong>しているので、ほかの版を選ぶこともできません。固定した版が取り下げられたら、<code>Cargo.toml</code> を直します。</li>
+</ul>
+<p>直接使う 9 個のクレートを、<code>cargo search</code> で1つずつ調べました。新しい版が出ていたのは、<code>serde</code> と <code>anyhow</code> の2つでした（残りの 7 個は、今の版がいちばん新しい版でした）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo search serde --limit 1
+serde = &quot;1.0.230&quot;    # A generic serialization/deserialization framework
+... and 29011 crates more (use --limit N to see more)
+note: to learn more about a package, run `cargo info &lt;name&gt;`
+### cargo search anyhow --limit 1
+anyhow = &quot;1.0.105&quot;    # Flexible concrete Error type built on std::error::Error
+... and 5304 crates more (use --limit N to see more)
+note: to learn more about a package, run `cargo info &lt;name&gt;`
+</code></pre></div></div>
+
+<p><code>Cargo.toml</code> を <code>serde = { version = "=1.0.230", … }</code>・<code>anyhow = "=1.0.105"</code> に直して、その2つを上げます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-158"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="n">-p</span> <span class="n">serde</span> <span class="n">-p</span> <span class="n">anyhow</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-159"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update -p serde -p anyhow
+    Updating crates.io index
+     Locking 4 packages to highest Rust 1.99 compatible versions
+    Updating anyhow v1.0.104 -&gt; v1.0.105
+    Updating serde v1.0.229 -&gt; v1.0.230
+    Updating serde_core v1.0.229 -&gt; v1.0.230
+    Updating serde_derive v1.0.229 -&gt; v1.0.230
+note: pass `--verbose` to see 74 unchanged dependencies behind latest
+</code></pre></div></div>
+
+<ul>
+<li><code>serde</code> と一緒に、<code>serde_core</code>・<code>serde_derive</code>（serde の中で使う部品）も上がりました。</li>
+</ul>
+<p>もう一度、<code>--dry-run</code> で見ます。</p>
+<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update --dry-run
+    Updating crates.io index
+     Locking 74 packages to highest Rust 1.99 compatible versions
+    Updating ahash v0.8.12 -&gt; v0.8.17
+    Updating allocator-api2 v0.2.21 -&gt; v0.2.22
+    Updating android_system_properties v0.1.6 -&gt; v0.1.7
+    Updating async-compression v0.4.51 -&gt; v0.4.54
+    Updating autocfg v1.5.1 -&gt; v1.5.2
 ...
-    Updating zerovec-derive v0.11.6 -&gt; v0.11.7
+    Updating zlib-rs v0.6.8 -&gt; v0.6.10
 note: pass `--verbose` to see 1 unchanged dependencies behind latest
 warning: not updating lockfile due to dry run
 </code></pre></div></div>
 
 <ul>
-<li>34 個の間接のクレートが少しずつ新しい版に上がり、1 個が足される予定です（どれも、それぞれの版の決まりの範囲の中の上げ方です）。<code>warning: not updating lockfile due to dry run</code> は「試しなので、<code>Cargo.lock</code> は書き換えていません」という意味です。</li>
+<li>今度は止まりません。74 個の間接のクレートが、少しずつ新しい版に上がる予定です（どれも、それぞれの版の決まりの範囲の中の上げ方です）。<code>warning: not updating lockfile due to dry run</code> は「試しなので、<code>Cargo.lock</code> は書き換えていません」という意味です。</li>
 </ul>
-<p><strong>⑤ 上げて、テストを全部動かす。</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span>
-<span class="n">cargo</span> <span class="n">test</span>
+<p><strong>⑤ 上げて、ビルドする。</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span>
+<span class="n">cargo</span> <span class="n">build</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-156"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test
-     Running unittests src\lib.rs (target\debug\deps\rustnote-3362d64f31691c01.exe)
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-aab0d4cdcb7ba0dd.exe)
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-7e57b687bb4ce5c0.exe)
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.24s
-     Running tests\architecture.rs (target\debug\deps\architecture-9e2c7c88949b2897.exe)
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-     Running tests\flow.rs (target\debug\deps\flow-d30b5ca8952d0870.exe)
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
-     Running tests\http.rs (target\debug\deps\http-06e4ca3bd7dea34b.exe)
+<div class="codehilite"><div class="code-wrap" id="code-162"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo update
+    Updating crates.io index
+     Locking 74 packages to highest Rust 1.99 compatible versions
+    Updating ahash v0.8.12 -&gt; v0.8.17
+    Updating allocator-api2 v0.2.21 -&gt; v0.2.22
+...
+    Updating zlib-rs v0.6.8 -&gt; v0.6.10
+note: pass `--verbose` to see 1 unchanged dependencies behind latest
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-163"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build（最初の 2 つのエラーと、最後の行）
+...
+   Compiling rustnote v0.1.0 (...\rustnote)
+error: expected `cx: &amp;Cx` as the first parameter
+  --&gt; src\routes\login.rs:30:21
+   |
+30 | async fn login_form(email: String, error: Option&lt;String&gt;) -&gt; Result&lt;impl View&gt; {
+   |                     ^^^^^
+
+error: expected one of `)`, `,`, `.`, `?`, or an operator, found `::`
+  --&gt; src\routes\notes\id\edit.rs:52:21
+   |
+52 |             action: href!(update, Id(id)).resolve(cx),
+   |                     ^^^^^^^^^^^^^^^^^^^^-
+   |                     |                   |
+   |                     |                   help: missing `,`
+   |                     expected one of `)`, `,`, `.`, `?`, or an operator
+   |
+   = note: this error originates in the macro `href` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+...
+warning: `rustnote` (lib) generated 8 warnings
+error: could not compile `rustnote` (lib) due to 47 previous errors; 8 warnings emitted
 </code></pre></div></div>
 
 <ul>
-<li>テストは全部通りました（一部だけを載せています）。RustNote のコードは、1行も直さずに 0.11 で動きました。こうして作った <code>Cargo.lock</code> は、教材の RustNote の <code>Cargo.lock</code> と、1文字も違わない同じものになりました。</li>
-<li>大事なのは、<strong>版を上げる作業と、機能を足す作業を混ぜない</strong>ことです。上げたあとで何かが壊れたとき、原因が「版」なのか「自分の変更」なのか、すぐに分かるからです。</li>
+<li><strong>47 個のエラー</strong>で止まりました。1つ目は「<code>cx: &amp;Cx</code> が、最初の引数として要ります」（<code>login_form</code> という画面の部品）、2つ目は「<code>href!(update, Id(id))</code> の <code>::</code> の所で、<code>)</code> や <code>,</code> を期待していました」です。</li>
+<li>エラーが多くても、慌てなくてかまいません。<strong>種類ごとに数える</strong>と、直す所は数種類しかありません。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>エラー（数）</th>
+<th>書いてある場所の例</th>
+<th>直し方（第6巻の付録の表）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>expected `cx: &amp;Cx` as the first parameter</code>（7）</td>
+<td><code>views.rs</code> の <code>site_header</code> など、<code>#[component]</code> の関数</td>
+<td>最初の引数に <code>cx: &amp;Cx</code> を足す</td>
+</tr>
+<tr>
+<td><code>expected one of … found ::</code>・<code>expected an expression</code>・<code>cannot find crate `__href`</code>（30）</td>
+<td><code>href!(update, Id(id))</code></td>
+<td><code>href!(update, id: id)</code>（名前付きの引数）</td>
+</tr>
+<tr>
+<td><code>cannot find function `path_param`</code>（4、E0423）</td>
+<td><code>*path_param::&lt;Id&gt;(cx)?</code></td>
+<td><code>*id(cx)?</code>（<code>module_param!</code> が作る関数）</td>
+</tr>
+<tr>
+<td><code>unexpected token</code>（1）</td>
+<td><code>module_param!(pub id: NoteId, error = not_found)</code></td>
+<td><code>module_param!(pub id: NoteId else not_found)</code></td>
+</tr>
+<tr>
+<td><code>expected view node</code>（1）</td>
+<td><code>view! { cx =&gt; … }</code></td>
+<td><code>cx =&gt;</code> を消す</td>
+</tr>
+<tr>
+<td><code>unresolved import `topcoat::cookie::cookie`</code>（1、E0432）</td>
+<td><code>flash.rs</code> の <code>cookie!</code></td>
+<td><code>Cookie::build((名前, 値)).path("/")…</code></td>
+</tr>
+<tr>
+<td><code>RouterBuilderCookieExt</code>・<code>RouterBuilderSessionExt</code>・<code>SessionConfig</code> が無い（1、E0432）と、<code>cookies</code> というメソッドが無い（1、E0599）</td>
+<td><code>routes.rs</code> の <code>.cookies()</code>・<code>.sessions(SessionConfig::default())</code></td>
+<td><code>.layer(CookieLayer::new())</code> にして、<code>.sessions(…)</code> は消す</td>
+</tr>
+<tr>
+<td><code>unresolved import `topcoat::context::app_context`</code>（1、E0432）</td>
+<td><code>state.rs</code></td>
+<td><code>context::&lt;AppState&gt;(cx)</code>、ルーターでは <code>.with(state)</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>⑥ 変更点を読んで、直す。</strong> なぜ書き方が変わったのかは、Topcoat の <code>CHANGELOG.md</code>（変更の記録）に書いてあります。⑤の <code>cargo build</code> で取ってきた部品は、PC の中の <code>.cargo\registry\src\</code> の下に置かれているので、その中の <code>CHANGELOG.md</code> から、<code>breaking</code>（前の書き方が使えなくなる変更）の印の付いた行を探します。</p>
+<div class="codehilite"><div class="code-wrap" id="code-164"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$log</span> <span class="p">=</span> <span class="nb">Get-ChildItem</span> <span class="s2">&quot;$env:USERPROFILE\.cargo\registry\src\*\topcoat-0.12.1\CHANGELOG.md&quot;</span>
+<span class="p">(</span><span class="nb">Select-String</span> <span class="n">-Path</span> <span class="nv">$log</span> <span class="n">-Pattern</span> <span class="s2">&quot;breaking&quot;</span> <span class="p">|</span> <span class="nb">Select-Object</span> <span class="n">-First</span> <span class="n">15</span><span class="p">).</span><span class="n">Line</span>
+</code></pre></div></div>
+
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>$env:USERPROFILE</code></strong>（PowerShell）: 今の利用者のフォルダ（<code>C:\Users\ユーザー名</code>）が入った環境変数です。<code>.cargo</code> のフォルダは、この中にあります。</li>
+<li><strong><code>Select-String</code></strong>（PowerShell）: ファイルの中から、決めた文字を含む行を探すコマンドです。</li>
+<li><strong><code>Select-String -Path</code></strong>（PowerShell）: <code>-Path ファイル</code> で、探すファイルを決めます。</li>
+<li><strong><code>Select-String -Pattern</code></strong>（PowerShell）: <code>-Pattern "文字"</code> で、探す文字を決めます。</li>
+<li><strong><code>(…).Line</code></strong>（PowerShell）: <code>Select-String</code> の結果から、見つかった行の文字だけを取り出します（ファイルの名前や行の番号は付けません）。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>- *(router)* [**breaking**] add named path parameter accessors and href arguments ([#594](https://github.com/tokio-rs/topcoat/pull/594))
+- [**breaking**] remove `mail!` and `cookie!` macros ([#585](https://github.com/tokio-rs/topcoat/pull/585))
+- [**breaking**] require leading `cx: &amp;Cx` and capture context in view macros ([#581](https://github.com/tokio-rs/topcoat/pull/581))
+- [**breaking**] lenient macros ([#580](https://github.com/tokio-rs/topcoat/pull/580))
+- [**breaking**] add formatting with `topcoat fmt` for all topcoat macros ([#579](https://github.com/tokio-rs/topcoat/pull/579))
+- *(core)* [**breaking**] unify `app_context` and `request_context` into one `context` ([#562](https://github.com/tokio-rs/topcoat/pull/562))
+- [**breaking**] unify macro field parsing and use explicit mail views ([#583](https://github.com/tokio-rs/topcoat/pull/583))
+- [**breaking**] unify macro syntax ([#571](https://github.com/tokio-rs/topcoat/pull/571))
+- [**breaking**] simpler metadata builders ([#586](https://github.com/tokio-rs/topcoat/pull/586))
+- *(router)* [**breaking**] move more router features into the route context ([#588](https://github.com/tokio-rs/topcoat/pull/588))
+- *(view)* [**breaking**] remove `RouterSuspenseExt` ([#597](https://github.com/tokio-rs/topcoat/pull/597))
+- [**breaking**] move more things into request context ([#593](https://github.com/tokio-rs/topcoat/pull/593))
+- *(mail)* [**breaking**] simplify mail crate ([#592](https://github.com/tokio-rs/topcoat/pull/592))
+- [**breaking**] context-based origin policy ([#587](https://github.com/tokio-rs/topcoat/pull/587))
+- *(router)* [**breaking**] rename `Compression::off` to `Compression::disable` ([#598](https://github.com/tokio-rs/topcoat/pull/598))
+</code></pre></div></div>
+
+<ul>
+<li>新しい順に書いてあるので、最初の 15 行が 0.12.0 の分です（0.12.1 の変更は、新しい機能を足しただけで、<code>breaking</code> はありません）。</li>
+<li>⑤のエラーの多くは、この中の行で説明できます。<code>cx: &amp;Cx</code> と <code>view!</code> は <code>require leading cx: &amp;Cx and capture context in view macros</code>（#581）、<code>href!</code> と <code>path_param</code> は <code>add named path parameter accessors and href arguments</code>（#594）、<code>cookie!</code> は <code>remove mail! and cookie! macros</code>（#585）、<code>app_context</code> は <code>unify app_context and request_context into one context</code>（#562）です。<code>.cookies()</code> や <code>module_param!</code> の <code>error =</code> のように、どの行の変更かを1つに決めにくいものもあります。そのときは、第6巻の付録の表（「0.11 の書き方」と「0.12 の書き方」）で直し方を確かめます。</li>
+<li>直したのは、<code>src</code> の 11 個のファイル（足した行 50・消した行 52）です。<code>tests</code> のファイルは、直す必要がありませんでした。直したあとのコードが、教材の今の <code>Rust/rustnote/</code> です。</li>
+</ul>
+<p><strong>⑦ テストを全部動かす。</strong></p>
+<div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-167"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2m 16s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.95s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+   Doc-tests rustnote
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+</code></pre></div></div>
+
+<ul>
+<li>テストは全部通りました。こうして作った <code>Cargo.toml</code> と <code>Cargo.lock</code> は、教材の RustNote のものと、1文字も違わない同じものになりました。</li>
+<li>大事なのは、<strong>版を上げる作業と、機能を足す作業を混ぜない</strong>ことです。上げたあとで何かが壊れたとき、原因が「版」なのか「自分の変更」なのか、すぐに分かるからです。0.12 のように直す所が多い上げ方では、なおさらです。</li>
 </ul>
 <h3 id="_50">よくあるエラーと読み方</h3>
 <h4 id="1-rust-rust-version">エラー1: 古い Rust で動かした（rust-version）</h4>
 <p>PC に入っている古い Rust（1.90.0）で、RustNote をビルドしようとした場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="p">+</span><span class="n">1</span><span class="p">.</span><span class="n">90</span><span class="p">.</span><span class="n">0</span> <span class="n">check</span>
+<div class="codehilite"><div class="code-wrap" id="code-168"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="p">+</span><span class="n">1</span><span class="p">.</span><span class="n">90</span><span class="p">.</span><span class="n">0</span> <span class="n">check</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-158"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo +1.90.0 check
+<div class="codehilite"><div class="code-wrap" id="code-169"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo +1.90.0 check
 error: rustc 1.90.0 is not supported by the following packages:
   rustnote@0.1.0 requires rustc 1.99
   rustnote@0.1.0 requires rustc 1.99
-  topcoat@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
-  topcoat-cookie@0.11.0 requires rustc 1.99
+  topcoat@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
+  topcoat-asset-grammar@0.12.1 requires rustc 1.99
 ...
 </code></pre></div></div>
 
 <ul>
 <li><strong>何が起きたか:</strong> 「rustc 1.90.0 は、次のパッケージに対応していません」というエラーで、<code>rustnote@0.1.0 requires rustc 1.99</code>（rustnote は rustc 1.99 を求めます）のあとに、Topcoat の部品が並びました。コンパイルを始める<strong>前に</strong>、<code>rust-version</code> を見て止めています。</li>
-<li><strong>直し方:</strong> <code>cargo +1.90.0</code> を付けずに、<code>rust-toolchain.toml</code> の版（1.99.1）で動かします。<code>rustup toolchain list</code> で、入っている版を確かめられます。</li>
+<li><strong>直し方:</strong> <code>cargo +1.90.0</code> を付けずに、<code>rust-toolchain.toml</code> の版（1.100.1）で動かします。<code>rustup toolchain list</code> で、入っている版を確かめられます。</li>
 </ul>
 <h4 id="2_10">エラー2: 版が、ほかのクレートの求めとぶつかった</h4>
 <p><code>serde</code> の版を、<code>=1.0.100</code> に下げて固定してしまった場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-159"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build
+<div class="codehilite"><div class="code-wrap" id="code-170"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build
     Updating crates.io index
 error: failed to select a version for `serde`.
     ... required by package `libsql_replication v0.10.0`
     ... which satisfies dependency `libsql_replication = &quot;^0.10.0&quot;` of package `libsql v0.10.0`
     ... which satisfies dependency `libsql = &quot;=0.10.0&quot;` of package `rustnote v0.1.0 (...\rustnote)`
-versions that meet the requirements `^1.0.189` are: 1.0.229, 1.0.228, 1.0.227, 1.0.226, 1.0.225, 1.0.224, 1.0.223, 1.0.222, 1.0.221, 1.0.220, 1.0.219, 1.0.218, 1.0.217, 1.0.216, 1.0.215, 1.0.214, 1.0.213, 1.0.212, 1.0.211, 1.0.210, 1.0.209, 1.0.208, 1.0.207, 1.0.206, 1.0.205, 1.0.204, 1.0.203, 1.0.202, 1.0.201, 1.0.200, 1.0.199, 1.0.198, 1.0.197, 1.0.196, 1.0.195, 1.0.194, 1.0.193, 1.0.192, 1.0.191, 1.0.190, 1.0.189
+versions that meet the requirements `^1.0.189` are: 1.0.230, 1.0.228, 1.0.227, 1.0.226, 1.0.225, 1.0.224, 1.0.223, 1.0.222, 1.0.221, 1.0.220, 1.0.219, 1.0.218, 1.0.217, 1.0.216, 1.0.215, 1.0.214, 1.0.213, 1.0.212, 1.0.211, 1.0.210, 1.0.209, 1.0.208, 1.0.207, 1.0.206, 1.0.205, 1.0.204, 1.0.203, 1.0.202, 1.0.201, 1.0.200, 1.0.199, 1.0.198, 1.0.197, 1.0.196, 1.0.195, 1.0.194, 1.0.193, 1.0.192, 1.0.191, 1.0.190, 1.0.189
 
 all possible versions conflict with previously selected packages
 
@@ -5754,11 +5969,11 @@ failed to select a version for `serde` which could resolve this conflict
 
 <ul>
 <li><strong>何が起きたか:</strong> 「<code>serde</code> の版を選べません」というエラーです。<code>... required by package libsql_replication v0.10.0</code> から下は、「libsql_replication が、<code>^1.0.189</code>（1.0.189 以上）を求めています」という、求めのつながりです。RustNote が <code>=1.0.100</code> と固定したので、両方を満たす版がありません（<code>all possible versions conflict</code>）。</li>
-<li><strong>直し方:</strong> <code>=</code> で固定する版は、ほかのクレートの求めを満たす版にします。たいていは、<code>cargo update</code> で選ばれた版（RustNote なら 1.0.229）をそのまま固定します。</li>
+<li><strong>直し方:</strong> <code>=</code> で固定する版は、ほかのクレートの求めを満たす版にします。たいていは、<code>cargo update</code> で選ばれた版（RustNote なら 1.0.230）をそのまま固定します。</li>
 </ul>
 <h4 id="3-locked-cargolock">エラー3: --locked で、Cargo.lock の書き換えを止められた</h4>
 <p><code>anyhow</code> の版を <code>Cargo.toml</code> で変えたのに、<code>Cargo.lock</code> を作り直さずに、<code>--locked</code> でビルドした場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build --locked
+<div class="codehilite"><div class="code-wrap" id="code-171"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build --locked
     Updating crates.io index
 error: cannot update the lock file ...\rustnote\Cargo.lock because --locked was passed to prevent this
 help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
@@ -5771,16 +5986,16 @@ help: to generate the lock file without accessing the network, remove the --lock
 </ul>
 <h4 id="4-cargotoml">エラー4（エラーが出ない間違い）: 使っている機能を、Cargo.toml に書いていない</h4>
 <p>RustNote の <code>tokio</code> の features から、<code>"macros"</code> を消してしまった場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （tokio の features から &quot;macros&quot; を消して）cargo build
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.92s
+<div class="codehilite"><div class="code-wrap" id="code-172"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （tokio の features から &quot;macros&quot; を消して）cargo build
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 8.04s
 </code></pre></div></div>
 
 <ul>
 <li><strong>何が起きたか:</strong> <code>#[tokio::main]</code> と <code>#[tokio::test]</code> を使っているのに、<strong>ビルドは通りました</strong>。<code>cargo tree</code> で、tokio の <code>macros</code> を誰が頼んでいるかを見ると、Topcoat が頼んでいました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-162"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （&quot;macros&quot; を消したまま）cargo tree --charset ascii -e features -i tokio --depth 3 の一部
+<div class="codehilite"><div class="code-wrap" id="code-173"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （&quot;macros&quot; を消したまま）cargo tree --charset ascii -e features -i tokio --depth 3 の一部
 |-- tokio feature &quot;macros&quot;
-|   `-- topcoat v0.11.0 (*)
+|   `-- topcoat v0.12.1 (*)
 |   |-- tokio feature &quot;full&quot; (*)
 |   `-- topcoat-router feature &quot;serve&quot; (*)
 ...
@@ -5794,12 +6009,13 @@ help: to generate the lock file without accessing the network, remove the --lock
 <li><code>macros</code> は、<code>topcoat</code>・<code>tokio</code> の <code>full</code>・<code>topcoat-router</code> の <code>serve</code> から頼まれていました（<code>full</code> は、<code>libsql_replication</code> が頼んでいます）。features はまとめられるので、RustNote が書かなくても入ったのです。</li>
 <li>ところが、同じ書き方を、Topcoat を使わない小さなクレートですると、止まります。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-163"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[dependencies]</span>
-<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<div class="codehilite"><div class="code-wrap" id="code-174"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[dependencies]</span>
+<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-164"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build
-   Compiling tokio v1.54.1
+<div class="codehilite"><div class="code-wrap" id="code-175"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build
+   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.54.2
    Compiling tokio_lab v0.1.0 (...\tokio_lab)
 error[E0433]: cannot find `main` in `tokio`
  --&gt; src\main.rs:2:10
@@ -5835,28 +6051,28 @@ error: could not compile `tokio_lab` (bin &quot;tokio_lab&quot;) due to 2 previo
 <p><strong>問3:</strong> <code>tokio</code> を、<code>=1.54.0</code> に固定しようとすると、どうなるでしょうか。</p>
 <h3 id="_52">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree -d --depth 0 の結果を、版が2つ以上あるクレートだけ、クレートごとにまとめたもの
+<div class="codehilite"><div class="code-wrap" id="code-176"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree -d --depth 0 の結果を、版が2つ以上あるクレートだけ、クレートごとにまとめたもの
 base64: v0.21.7 / v0.22.1
 bitflags: v1.3.2 / v2.13.2
-block-buffer: v0.10.4 / v0.12.1
-cpufeatures: v0.2.17 / v0.3.1
+block-buffer: v0.10.4 / v0.12.3
+cpufeatures: v0.2.17 / v0.3.2
 crypto-common: v0.1.7 / v0.2.2
 digest: v0.10.7 / v0.11.3
 fallible-iterator: v0.2.0 / v0.3.0
-getrandom: v0.2.17 / v0.3.4 / v0.4.3
-h2: v0.3.27 / v0.4.20
-hashbrown: v0.12.3 / v0.14.5 / v0.17.1
-http: v0.2.12 / v1.5.0
+getrandom: v0.2.17 / v0.3.4 / v0.4.4
+h2: v0.3.27 / v0.4.21
+hashbrown: v0.12.3 / v0.14.5 / v0.17.2
+http: v0.2.12 / v1.6.0
 http-body: v0.4.6 / v1.1.0
-hyper: v0.14.32 / v1.12.0
-indexmap: v1.9.3 / v2.14.2
+hyper: v0.14.32 / v1.13.1
+indexmap: v1.9.3 / v2.15.0
 …（版が2つ以上あるのは、合わせて 30 種類）
 </code></pre></div></div>
 
 <ul>
-<li>版が2つ以上あるクレートが、30 種類ありました。<code>hyper</code> は 0.14.32 と 1.12.0 です。それぞれ、誰が使っているかを <code>-i</code>（逆向きの木）で見ます。</li>
+<li>版が2つ以上あるクレートが、30 種類ありました。<code>hyper</code> は 0.14.32 と 1.13.1 です。それぞれ、誰が使っているかを <code>-i</code>（逆向きの木）で見ます。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree -i hyper@0.14.32 --depth 3
+<div class="codehilite"><div class="code-wrap" id="code-177"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree -i hyper@0.14.32 --depth 3
 hyper v0.14.32
 |-- axum v0.6.20
 |   `-- tonic v0.11.0
@@ -5870,18 +6086,18 @@ hyper v0.14.32
 |-- libsql v0.10.0 (*)
 |-- tonic v0.11.0 (*)
 `-- tonic-web v0.11.0 (*)
-### cargo tree -i hyper@1.12.0 --depth 1
-hyper v1.12.0
-|-- hyper-util v0.1.21
-`-- topcoat-router v0.11.0
+### cargo tree -i hyper@1.13.1 --depth 1
+hyper v1.13.1
+|-- hyper-util v0.1.22
+`-- topcoat-router v0.12.1
 </code></pre></div></div>
 
 <ul>
-<li>古い <code>hyper 0.14</code> は、<code>libsql</code> が使う <code>tonic 0.11</code>（通信の部品）が使っています。新しい <code>hyper 1.12</code> は、Topcoat（<code>topcoat-router</code>）が使っています。版の大きな番号（0.14 と 1）が違うと、Cargo は1つにまとめられないので、両方を入れます。</li>
+<li>古い <code>hyper 0.14</code> は、<code>libsql</code> が使う <code>tonic 0.11</code>（通信の部品）が使っています。新しい <code>hyper 1.13</code> は、Topcoat（<code>topcoat-router</code>）が使っています。版の大きな番号（0.14 と 1）が違うと、Cargo は1つにまとめられないので、両方を入れます。</li>
 <li>同じクレートが2つ入ると、ビルドの時間と実行ファイルの大きさが増えます。自分では直せないことが多いですが、<code>cargo tree -d</code> で、何が2つ入っているかを知っておくと、版を上げるときの判断に使えます。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-167"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree -i generic-array --depth 1
+<div class="codehilite"><div class="code-wrap" id="code-178"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo tree -i generic-array --depth 1
 generic-array v0.14.7
 |-- aead v0.5.2
 |-- block-buffer v0.10.4
@@ -5894,7 +6110,7 @@ generic-array v0.14.7
 <li><code>crypto-common</code> などが使っています。第6巻 UNIT 02 で確かめたとおり、<code>crypto-common</code> が <code>generic-array</code> を <code>=0.14.7</code> と<strong>固定</strong>しているので、Cargo は 0.14.9 を選べません。間接のクレートの固定は、自分の <code>Cargo.toml</code> では変えられません。</li>
 </ul>
 <p><strong>問3の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-168"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build --locked
+<div class="codehilite"><div class="code-wrap" id="code-179"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo build --locked
     Updating crates.io index
 error: failed to select a version for the requirement `tokio = &quot;=1.54.0&quot;`
   version 1.54.0 is yanked
@@ -5904,7 +6120,7 @@ required by package `rustnote v0.1.0 (...\rustnote)`
 
 <ul>
 <li><code>version 1.54.0 is yanked</code>（1.54.0 は取り下げられています）で、選べませんでした。<strong>取り下げ</strong>（yank）は、問題が見つかった版を、作った人が「新しく使わないでください」と印を付けることです。すでにその版を記録している <code>Cargo.lock</code> はそのまま使えますが、新しく選ぶことはできません。</li>
-<li>版を固定するときは、<code>cargo search</code> や crates.io で、取り下げられていない新しい版（ここでは 1.54.1）を選びます。</li>
+<li>版を固定するときは、<code>cargo search</code> や crates.io で、取り下げられていない新しい版（ここでは 1.54.2）を選びます。</li>
 </ul>
 <h3 id="_53">まとめ</h3>
 <ul>
@@ -6054,13 +6270,13 @@ required by package `rustnote v0.1.0 (...\rustnote)`
 <h3 id="_57">まず動かす最小コード</h3>
 <h4 id="6-1-db">例6-1: 新しい DB で起動し、もう一度起動する</h4>
 <p>コピーした <code>rustnote</code> フォルダで、アセットの束を作ってから（第6巻 UNIT 08）、新しい DB のファイル <code>first.db</code> を指定して起動します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-169"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span>
+<div class="codehilite"><div class="code-wrap" id="code-180"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span>
 <span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;first.db&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-170"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;first.db&quot;; cargo run
+<div class="codehilite"><div class="code-wrap" id="code-181"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;first.db&quot;; cargo run
 マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
@@ -6070,7 +6286,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 </code></pre></div></div>
 
 <p>一度止めて（Ctrl+C）、同じ DB で、もう一度起動します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-171"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （止めてから、同じ DB でもう一度）cargo run
+<div class="codehilite"><div class="code-wrap" id="code-182"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （止めてから、同じ DB でもう一度）cargo run
 RustNote を起動しました: http://127.0.0.1:3000
 </code></pre></div></div>
 
@@ -6092,7 +6308,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> 環境変数から <code>Config</code> を作り、<code>{:?}</code> で表示します。リモートの DB か（<code>is_remote()</code>）と、待ち受ける場所（<code>listen_address()</code>）も表示します。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>examples</code> フォルダに、<code>u06_config.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo run --example u06_config</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-172"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 06: 環境変数から Config を作り、{:?} で表示する（トークンは表示されない）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-183"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 06: 環境変数から Config を作り、{:?} で表示する（トークンは表示されない）。</span>
 <span class="sd">//! 実行: cargo run --example u06_config</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">config</span><span class="p">::{</span><span class="n">Config</span><span class="p">,</span><span class="w"> </span><span class="n">listen_address</span><span class="p">};</span>
@@ -6110,7 +6326,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 </code></pre></div></div>
 
 <p>3通りの環境変数で動かします（2つ目のトークンは、説明のための作り物です）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-173"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo run --example u06_config（環境変数なし）
+<div class="codehilite"><div class="code-wrap" id="code-184"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo run --example u06_config（環境変数なし）
 設定: Config { database_url: &quot;rustnote.db&quot;, database_auth_token: None }
 リモートの DB か: false
 待ち受け: 127.0.0.1:3000
@@ -6131,7 +6347,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 </ul>
 <h3 id="_59">よくあるエラーと読み方</h3>
 <h4 id="1-turso-url">エラー1: Turso の URL なのに、トークンが無い</h4>
-<div class="codehilite"><div class="code-wrap" id="code-174"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;libsql://example.turso.io&quot;; cargo run
+<div class="codehilite"><div class="code-wrap" id="code-185"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;libsql://example.turso.io&quot;; cargo run
 Error: 設定を読み込めませんでした
 
 Caused by:
@@ -6144,7 +6360,7 @@ Caused by:
 <li><strong>学べること:</strong> 設定の間違いは、<strong>DB にも、ネットワークにも触る前に</strong>見つけています。トークンが無いまま Turso に接続しに行って、時間がかかってから分かりにくいエラーになるより、ずっと分かりやすくなります。</li>
 </ul>
 <h4 id="2-db_1">エラー2: DB のファイルを、無いフォルダの中に指定した</h4>
-<div class="codehilite"><div class="code-wrap" id="code-175"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;no_such_dir\first.db&quot;; cargo run
+<div class="codehilite"><div class="code-wrap" id="code-186"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;no_such_dir\first.db&quot;; cargo run
 Error: DB（no_such_dir\first.db）を開けませんでした
 
 Caused by:
@@ -6156,7 +6372,7 @@ Caused by:
 <li><strong>直し方:</strong> フォルダを先に作る（<code>New-Item -ItemType Directory no_such_dir</code>）か、場所を直します。Fly.io では、<code>/data</code> のフォルダを Dockerfile で作り、そこに DB を置きます（第12巻 UNIT 02）。</li>
 </ul>
 <h4 id="3_7">エラー3: アセットの束が無い</h4>
-<div class="codehilite"><div class="code-wrap" id="code-176"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset clean のあとで $env:DATABASE_URL = &quot;nobundle.db&quot;; cargo run
+<div class="codehilite"><div class="code-wrap" id="code-187"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset clean のあとで $env:DATABASE_URL = &quot;nobundle.db&quot;; cargo run
 Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
@@ -6172,7 +6388,7 @@ False
 </ul>
 <h3 id="rustnote_6">RustNote ではここで使う</h3>
 <p>起動の順番は、<code>src/main.rs</code> の <code>main</code> そのものです（抜き出しています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-177"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="cp">#[tokio::main]</span>
+<div class="codehilite"><div class="code-wrap" id="code-188"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="cp">#[tokio::main]</span>
 <span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">anyhow</span><span class="p">::</span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// .env が無くてもエラーにしない（本番では環境変数を直接設定する）</span>
 <span class="w">    </span><span class="n">dotenvy</span><span class="p">::</span><span class="n">dotenv</span><span class="p">().</span><span class="n">ok</span><span class="p">();</span>
@@ -6198,7 +6414,7 @@ False
 <li><code>dotenvy::dotenv().ok()</code> の <code>.ok()</code> は、「<code>.env</code> が無いのは失敗ではない」という意味です。本番には <code>.env</code> を置かず、環境変数を直接設定します。</li>
 </ul>
 <p><code>src/config.rs</code> の <code>Secret</code> は、<code>Debug</code> を自分で書き、<code>Display</code> は書いていません（抜き出しています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-178"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// {:?} で表示されても中身を出さない</span>
+<div class="codehilite"><div class="code-wrap" id="code-189"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// {:?} で表示されても中身を出さない</span>
 <span class="k">impl</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Debug</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">Secret</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">fmt</span><span class="p">(</span><span class="o">&amp;</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">f</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">mut</span><span class="w"> </span><span class="n">fmt</span><span class="p">::</span><span class="n">Formatter</span><span class="o">&lt;&#39;</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">fmt</span><span class="p">::</span><span class="nb">Result</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">f</span><span class="p">.</span><span class="n">write_str</span><span class="p">(</span><span class="s">&quot;Secret(********)&quot;</span><span class="p">)</span>
@@ -6215,11 +6431,11 @@ False
 <p><strong>問3:</strong> 秘密の値を、<code>println!("トークン: {token}")</code> と <code>{}</code> で表示しようとすると、どうなるでしょうか。</p>
 <h3 id="_61">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-179"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### .env に PORT=3010 を書いて cargo run
+<div class="codehilite"><div class="code-wrap" id="code-190"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### .env に PORT=3010 を書いて cargo run
 RustNote を起動しました: http://127.0.0.1:3010
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-180"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### .env はそのままで、$env:PORT = &quot;3011&quot;; cargo run
+<div class="codehilite"><div class="code-wrap" id="code-191"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### .env はそのままで、$env:PORT = &quot;3011&quot;; cargo run
 RustNote を起動しました: http://127.0.0.1:3011
 </code></pre></div></div>
 
@@ -6228,7 +6444,7 @@ RustNote を起動しました: http://127.0.0.1:3011
 <li>だから、開発用の値は <code>.env</code> に書いておき、その場だけ変えたいときは <code>$env:</code> で上書きできます。本番では、Fly.io が環境変数を設定するので、<code>.env</code> が紛れ込んでも、本番の値が勝ちます（そもそも <code>.dockerignore</code> で <code>.env</code> をイメージに入れません。第12巻 UNIT 02）。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-181"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （1つ目が動いている間に、2つ目の窓で）cargo run
+<div class="codehilite"><div class="code-wrap" id="code-192"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （1つ目が動いている間に、2つ目の窓で）cargo run
 RustNote を起動しました: http://127.0.0.1:3000
 Error: サーバーを起動できませんでした（HOST / PORT を確認してください）
 
@@ -6242,7 +6458,7 @@ Caused by:
 </ul>
 <p><strong>問3の解答:</strong></p>
 <p><code>errs06/e06_display.rs</code> を <code>examples</code> に置いてビルドしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-182"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 秘密の値（Secret）を、{} でそのまま表示しようとした</span>
+<div class="codehilite"><div class="code-wrap" id="code-193"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 秘密の値（Secret）を、{} でそのまま表示しようとした</span>
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">config</span><span class="p">::</span><span class="n">Config</span><span class="p">;</span>
 
 <span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -6253,7 +6469,7 @@ Caused by:
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-183"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+<div class="codehilite"><div class="code-wrap" id="code-194"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
 error[E0277]: `Secret` doesn&#39;t implement `std::fmt::Display`
  --&gt; examples\e06_display.rs:7:25
   |
@@ -6404,7 +6620,7 @@ error: could not compile `rustnote` (example &quot;e06_display&quot;) due to 1 p
 <h3 id="_66">まず動かす最小コード</h3>
 <h4 id="7-1">例7-1: マイグレーションの状態を見て、見本のデータを入れる</h4>
 <p>2つの小さなプログラムを、コピーした <code>rustnote</code> の <code>examples</code> に置きます。1つ目は、アプリが持つマイグレーションと、DB に記録された適用済みの版を並べて表示します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-184"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 07: アプリが持つマイグレーションと、DB に記録された適用済みの版を並べて表示する。</span>
+<div class="codehilite"><div class="code-wrap" id="code-195"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 07: アプリが持つマイグレーションと、DB に記録された適用済みの版を並べて表示する。</span>
 <span class="sd">//! 実行: $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example u07_status</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::{</span>
@@ -6451,7 +6667,7 @@ error: could not compile `rustnote` (example &quot;e06_display&quot;) due to 1 p
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> 設定を読み、リモートの DB なら止めます。DB を開き、本番と同じ <code>db::migrate</code> で表を作ります。alice と bob を、アプリと同じ <code>hash_password</code> でパスワードをハッシュにしてから、リポジトリの <code>create</code> で作り、それぞれの見本のノートを <code>insert</code> で入れます。もういるユーザーは飛ばします。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>examples</code> フォルダに、<code>u07_seed.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>$env:DATABASE_URL = "dev.db"; cargo run --example u07_seed</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-185"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 07: 開発用の見本のデータ（seed）を入れる。本番の DB には入れない。</span>
+<div class="codehilite"><div class="code-wrap" id="code-196"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 07: 開発用の見本のデータ（seed）を入れる。本番の DB には入れない。</span>
 <span class="sd">//! 実行: $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example u07_seed</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::{</span>
@@ -6523,7 +6739,7 @@ error: could not compile `rustnote` (example &quot;e06_display&quot;) due to 1 p
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-186"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example u07_status（まだ何もない）
+<div class="codehilite"><div class="code-wrap" id="code-197"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example u07_status（まだ何もない）
 dev.db
   0001_users  まだ
   0002_notes  まだ
@@ -6551,11 +6767,11 @@ dev.db
 <li>パスワードは <code>hash_password</code> で Argon2id のハッシュにし、ユーザーは <code>users.create</code>、ノートは <code>notes.insert</code> で入れています。アプリの登録や作成と、まったく同じ道を通るので、<code>NewNote::parse</code> の決まり（1〜80 文字）も、<code>Email::parse</code> の決まり（小文字にそろえる）も、そのまま効きます（エラー1）。</li>
 <li>入れた見本で、アプリを触れます。<code>dev.db</code> で起動し、alice でログインして一覧を開きます。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-187"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;dev.db&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-198"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;dev.db&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-188"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### curl.exe -i -d &quot;email=alice%40example.com&amp;password=correct+horse+battery&quot; http://127.0.0.1:3000/login
+<div class="codehilite"><div class="code-wrap" id="code-199"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### curl.exe -i -d &quot;email=alice%40example.com&amp;password=correct+horse+battery&quot; http://127.0.0.1:3000/login
 HTTP/1.1 303 See Other
 location: /notes
 set-cookie: flash=logged_in; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
@@ -6574,12 +6790,12 @@ content-length: 0
 <h3 id="_67">もう一歩: 実務に近い形</h3>
 <h4 id="7-2-db-db">例7-2: テストの DB は、開発の DB に触らない</h4>
 <p>テストは、<code>tests/common/mod.rs</code> の <code>test_db()</code> で、テストごとに一時フォルダの DB を作ります（第11巻 UNIT 02）。本当に開発の <code>dev.db</code> に触らないかを、ファイルのハッシュ（中身から計算した値。中身が1バイトでも変われば変わる）で確かめます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-189"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">dev</span><span class="p">.</span><span class="n">db</span><span class="p">).</span><span class="n">Hash</span>
+<div class="codehilite"><div class="code-wrap" id="code-200"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">dev</span><span class="p">.</span><span class="n">db</span><span class="p">).</span><span class="n">Hash</span>
 <span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">repository</span>
 <span class="p">(</span><span class="nb">Get-FileHash</span> <span class="n">dev</span><span class="p">.</span><span class="n">db</span><span class="p">).</span><span class="n">Hash</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-190"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### (Get-FileHash dev.db).Hash（テストの前）
+<div class="codehilite"><div class="code-wrap" id="code-201"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### (Get-FileHash dev.db).Hash（テストの前）
 F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
 ### cargo test --test repository
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
@@ -6594,7 +6810,7 @@ F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
 <h3 id="_68">よくあるエラーと読み方</h3>
 <h4 id="1-sql">エラー1（エラーが出ない間違い）: 見本のユーザーを、SQL で直接入れた</h4>
 <p>seed を早く書きたくて、<code>INSERT INTO users</code> の SQL で、パスワードをそのまま入れてしまった場合です（<code>errs07/e07_rawsql.rs</code>）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-191"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 見本のユーザーを、SQL で直接入れてしまった（パスワードをそのまま書いた）</span>
+<div class="codehilite"><div class="code-wrap" id="code-202"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 見本のユーザーを、SQL で直接入れてしまった（パスワードをそのまま書いた）</span>
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::{</span><span class="n">config</span><span class="p">::</span><span class="n">Config</span><span class="p">,</span><span class="w"> </span><span class="n">db</span><span class="p">::{</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">Db</span><span class="p">}};</span>
 
 <span class="cp">#[tokio::main]</span>
@@ -6613,7 +6829,7 @@ F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
 </code></pre></div></div>
 
 <p>seed は成功します。そのあとで、carol でログインしようとすると、こうなります。</p>
-<div class="codehilite"><div class="code-wrap" id="code-192"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example e07_rawsql
+<div class="codehilite"><div class="code-wrap" id="code-203"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example e07_rawsql
 carol@example.com を入れました
 ### curl.exe -i -d &quot;email=carol%40example.com&amp;password=correct+horse+battery&quot; http://127.0.0.1:3000/login
 HTTP/1.1 500 Internal Server Error
@@ -6623,7 +6839,7 @@ content-length: 615
 </code></pre></div></div>
 
 <p><strong>▼ サーバーの窓の表示</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-193"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>RustNote を起動しました: http://127.0.0.1:3000
+<div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>RustNote を起動しました: http://127.0.0.1:3000
 [error] サーバーの中でエラーが起きました &lt;- invalid encoding
 POST /login -&gt; 500 Internal Server Error (18.0418ms)
 </code></pre></div></div>
@@ -6634,12 +6850,12 @@ POST /login -&gt; 500 Internal Server Error (18.0418ms)
 </ul>
 <h4 id="2_12">エラー2: マイグレーションを呼ばずに、見本を入れようとした</h4>
 <p>新しい DB に、<code>db::migrate</code> を呼ばずに、ユーザーを作ろうとした場合です（<code>errs07/e07_nomigrate.rs</code>。抜き出しています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-194"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Db</span><span class="p">::</span><span class="n">open</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Config</span><span class="p">::</span><span class="n">from_env</span><span class="p">()</span><span class="o">?</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
+<div class="codehilite"><div class="code-wrap" id="code-205"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">db</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Db</span><span class="p">::</span><span class="n">open</span><span class="p">(</span><span class="o">&amp;</span><span class="n">Config</span><span class="p">::</span><span class="n">from_env</span><span class="p">()</span><span class="o">?</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// db::migrate(&amp;db).await?; を書き忘れた</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">users</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LibsqlUserRepository</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="n">db</span><span class="p">.</span><span class="n">clone</span><span class="p">());</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-195"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;empty.db&quot;（新しい DB）; cargo run --example e07_nomigrate
+<div class="codehilite"><div class="code-wrap" id="code-206"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;empty.db&quot;（新しい DB）; cargo run --example e07_nomigrate
 Error: DB の操作に失敗しました
 
 Caused by:
@@ -6662,7 +6878,7 @@ Caused by:
 <p><strong>問3:</strong> 例7-2で、テストが <code>dev.db</code> に触らないことを確かめました。もし、テストが <code>DATABASE_URL</code> を読んで、そこの DB を使う作りだったら、何が困るでしょうか。</p>
 <h3 id="_70">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-196"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （もう一度）cargo run --example u07_seed
+<div class="codehilite"><div class="code-wrap" id="code-207"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （もう一度）cargo run --example u07_seed
 適用したマイグレーション: []
 alice@example.com はもういるので、飛ばします
 bob@example.com はもういるので、飛ばします
@@ -6673,7 +6889,7 @@ bob@example.com はもういるので、飛ばします
 <li>何度動かしても同じ状態になる（冪等）ので、「入れたかどうか分からない」ときも、気軽に動かせます。見本を入れ直したいときは、<code>dev.db</code> を消してから動かします（開発の DB なので、消してよいものです）。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-197"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;libsql://rustnote-example.turso.io&quot;; $env:DATABASE_AUTH_TOKEN = &quot;dummy&quot;; cargo run --example u07_seed
+<div class="codehilite"><div class="code-wrap" id="code-208"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;libsql://rustnote-example.turso.io&quot;; $env:DATABASE_AUTH_TOKEN = &quot;dummy&quot;; cargo run --example u07_seed
 Error: libsql://rustnote-example.turso.io はリモートの DB です。見本のデータは、手元の DB にだけ入れます
 </code></pre></div></div>
 
@@ -6813,7 +7029,7 @@ Error: libsql://rustnote-example.turso.io はリモートの DB です。見本�
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> alice と bob を登録し、alice のノートを1件（<code>/notes/1</code>）作ります。表の1行は「メソッド・URL・送る本文・誰として送るか・期待する状態コード・303 の移り先」です。20 行の表を上から順に、本物のルーター（<code>app.router.handle</code>）に送り、結果が表と合えば <code>ok</code>、違えば <code>NG</code> と表示し、最後に <code>NG</code> が0行であることを確かめます。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u08_routes.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u08_routes -- --nocapture</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-198"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 08: ルートの一覧（メソッド・URL・誰が・期待する返事）を表にし、本物のルーターで1行ずつ確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-209"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 08: ルートの一覧（メソッド・URL・誰が・期待する返事）を表にし、本物のルーターで1行ずつ確かめる。</span>
 <span class="sd">//! 実行: cargo test --test u08_routes -- --nocapture</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -6974,11 +7190,11 @@ Error: libsql://rustnote-example.turso.io はリモートの DB です。見本�
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-199"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_routes</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
+<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_routes</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（アクセスログの行は省いています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-200"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ok GET    /                  alice      → 303 /notes
+<div class="codehilite"><div class="code-wrap" id="code-211"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ok GET    /                  alice      → 303 /notes
 ok GET    /                  未ログイン      → 200 
 ok GET    /health            未ログイン      → 200 
 ok GET    /signup            未ログイン      → 200 
@@ -7019,8 +7235,8 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_76">もう一歩: 実務に近い形</h3>
 <h4 id="8-2-url">例8-2: 表から、新しい URL を足す（ノートを文字だけで書き出す）</h4>
 <p>ノートを、文字だけ（<code>text/plain</code>）で書き出す <code>GET /notes/{id}/export</code> を足します。作業用にもう1つコピーした RustNote（<code>u08work</code>）で進めます。</p>
-<p><strong>① 先に、表に3行を足す。</strong> 持ち主は 200、ほかの人は 404、未ログインはログイン画面へ、という約束です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-201"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="c1">// 足した3行: ノートを文字だけで書き出す</span>
+<p><strong>① 先に、表に3行を足す。</strong> 持ち主は 200、ほかの人は 404、未ログインはログイン画面へ、という約束です。足す場所は、表の最後の <code>POST /logout</code> の行の<strong>前</strong>です（ログアウトの行より後ろに足すと、bob がログアウトしたあとで確かめることになり、bob の行がログイン画面への 303 になります）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-212"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">        </span><span class="c1">// 足した3行: ノートを文字だけで書き出す</span>
 <span class="w">        </span><span class="n">row</span><span class="p">(</span><span class="n">Method</span><span class="p">::</span><span class="n">GET</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/notes/1/export&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Who</span><span class="p">::</span><span class="n">Alice</span><span class="p">,</span><span class="w"> </span><span class="mi">200</span><span class="p">),</span>
 <span class="w">        </span><span class="n">row</span><span class="p">(</span><span class="n">Method</span><span class="p">::</span><span class="n">GET</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;/notes/1/export&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">Who</span><span class="p">::</span><span class="n">Bob</span><span class="p">,</span><span class="w"> </span><span class="mi">404</span><span class="p">),</span>
 <span class="w">        </span><span class="n">Row</span><span class="w"> </span><span class="p">{</span>
@@ -7029,45 +7245,45 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="w">        </span><span class="p">},</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-202"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （表に3行を足しただけで）cargo test --test u08_routes -- --nocapture
-NG GET    /notes/1/export    alice      → 404 
-ok GET    /notes/1/export    bob        → 404 
-NG GET    /notes/1/export    未ログイン      → 404 
+<div class="codehilite"><div class="code-wrap" id="code-213"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （表に3行を足しただけで）cargo test --test u08_routes -- --nocapture
+NG GET    /notes/1/export    alice      → 404
+ok GET    /notes/1/export    bob        → 404
+NG GET    /notes/1/export    未ログイン      → 404
 assertion `left == right` failed: 表と違う行が 2 行あります
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.49s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.34s
 </code></pre></div></div>
 
 <ul>
 <li>まだ作っていないので、赤です。alice と未ログインが <code>404</code>（その URL が無い）で <code>NG</code> になりました。bob の行が <code>ok</code> なのは、<strong>たまたま</strong>です（無い URL も 404 なので）。赤を見ておくと、「作ったから通った」のか「たまたま通った」のかを、区別できます。</li>
 </ul>
 <p><strong>② 作る。</strong> <code>src/routes/notes/id/export.rs</code> を書き、<code>src/routes/notes/id.rs</code> に <code>pub mod export;</code> を足します（ファイルを作っても、<code>pub mod</code> が無ければコンパイルされず、①と同じ 404 のままです。第6巻 UNIT 03）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-203"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /notes/{id}/export : ノートを、文字だけ（text/plain）で書き出す。</span>
+<div class="codehilite"><div class="code-wrap" id="code-214"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /notes/{id}/export : ノートを、文字だけ（text/plain）で書き出す。</span>
 <span class="sd">//! 他人のノート・存在しないノートは 404、ログインしていなければ 303 でログイン画面へ。</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">path_param</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::</span><span class="n">route</span><span class="p">,</span>
 <span class="p">};</span>
 
-<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">find_own_note</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">auth</span><span class="p">::</span><span class="n">require_user</span><span class="p">;</span>
 
 <span class="cp">#[route(GET)]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="fm">format!</span><span class="p">(</span><span class="s">&quot;{}</span><span class="se">\n\n</span><span class="s">{}</span><span class="se">\n</span><span class="s">&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">title</span><span class="p">,</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">body</span><span class="p">))</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （export.rs を書き、id.rs に pub mod export; を足して）cargo test --test u08_routes -- --nocapture
-ok GET    /notes/1/export    alice      → 200 
-NG GET    /notes/1/export    bob        → 500 
+<div class="codehilite"><div class="code-wrap" id="code-215"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （export.rs を書き、id.rs に pub mod export; を足して）cargo test --test u08_routes -- --nocapture
+ok GET    /notes/1/export    alice      → 200
+NG GET    /notes/1/export    bob        → 500
 ok GET    /notes/1/export    未ログイン      → 303 /login
 assertion `left == right` failed: 表と違う行が 1 行あります
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.37s
 </code></pre></div></div>
 
 <ul>
@@ -7075,23 +7291,23 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <li>表に「bob は 404」と書いていなければ、この 500 は見過ごされていました。</li>
 </ul>
 <p><strong>③ 直す。</strong> <code>#[route]</code> の中では、404 を Topcoat の <code>not_found()</code> で返します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-205"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /notes/{id}/export : ノートを、文字だけ（text/plain）で書き出す。</span>
+<div class="codehilite"><div class="code-wrap" id="code-216"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /notes/{id}/export : ノートを、文字だけ（text/plain）で書き出す。</span>
 <span class="sd">//! 他人のノート・存在しないノートは 404、ログインしていなければ 303 でログイン画面へ。</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">not_found</span><span class="p">,</span><span class="w"> </span><span class="n">path_param</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">not_found</span><span class="p">,</span><span class="w"> </span><span class="n">route</span><span class="p">},</span>
 <span class="p">};</span>
 
-<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">find_own_note</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">auth</span><span class="p">::</span><span class="n">require_user</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">AppError</span><span class="p">;</span>
 
 <span class="cp">#[route(GET)]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">export</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">match</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nb">Ok</span><span class="p">(</span><span class="n">note</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">note</span><span class="p">,</span>
 <span class="w">        </span><span class="c1">// #[route] はレイアウトの error_page を通らないので、404 は Topcoat の not_found() で返す</span>
@@ -7102,11 +7318,11 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-206"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （404 を not_found() で返すように直して）cargo test --test u08_routes -- --nocapture
-ok GET    /notes/1/export    alice      → 200 
-ok GET    /notes/1/export    bob        → 404 
+<div class="codehilite"><div class="code-wrap" id="code-217"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （404 を not_found() で返すように直して）cargo test --test u08_routes -- --nocapture
+ok GET    /notes/1/export    alice      → 200
+ok GET    /notes/1/export    bob        → 404
 ok GET    /notes/1/export    未ログイン      → 303 /login
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.35s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.27s
 </code></pre></div></div>
 
 <ul>
@@ -7116,15 +7332,15 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_77">よくあるエラーと読み方</h3>
 <h4 id="1-url2">エラー1: 同じ URL・同じメソッドのページを、2つ書いた</h4>
 <p>書き出しを、<code>export.rs</code> に分けずに、<code>id.rs</code> に <code>#[page]</code> でもう1つ書いてしまった場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-207"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// GET /notes/{id}: 書き出しを、id.rs に書いてしまった（show と同じ URL・同じ GET）</span>
+<div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// GET /notes/{id}: 書き出しを、id.rs に書いてしまった（show と同じ URL・同じ GET）</span>
 <span class="cp">#[page]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">export_here</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-208"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （id.rs に、もう1つ #[page] を書いて）cargo test --test u08_routes
-thread &#39;route_table&#39; (213484) panicked at src\routes.rs:60:10:
+<div class="codehilite"><div class="code-wrap" id="code-219"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （id.rs に、もう1つ #[page] を書いて）cargo test --test u08_routes
+thread &#39;route_table&#39; (20176) panicked at src\routes.rs:58:10:
 duplicate route registered for `GET /notes/{id}`
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 error: test failed, to rerun pass `--test u08_routes`
 </code></pre></div></div>
 
@@ -7150,7 +7366,7 @@ error: test failed, to rerun pass `--test u08_routes`
 <p><strong>問3:</strong> 「ほかのサイトのページから、alice のブラウザで <code>POST /notes</code> を送らせる」行は、何番にするでしょうか。送る要求には、<code>Origin: https://evil.example</code> と <code>Sec-Fetch-Site: cross-site</code> が付きます。</p>
 <h3 id="_79">解答と解説</h3>
 <p>3つとも、<code>tests/u08_q.rs</code> で、実際に送って確かめました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-209"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 問1〜3の解答: ルートの表に足したい3行を、1つずつ確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-220"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 問1〜3の解答: ルートの表に足したい3行を、1つずつ確かめる。</span>
 <span class="sd">//! 実行: cargo test --test u08_q -- --nocapture</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -7209,7 +7425,7 @@ error: test failed, to rerun pass `--test u08_routes`
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u08_q -- --nocapture
+<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u08_q -- --nocapture
 問1 GET  /notes?page=abc（alice）        → 400 Bad Request
 問2 HEAD /health（未ログイン）            → 200 OK
 問3 POST /notes（alice・ほかのサイトから） → 403 Forbidden
@@ -7340,7 +7556,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_84">まず動かす最小コード</h3>
 <h4 id="9-1">例9-1: 色の組み合わせのコントラスト比を計算する</h4>
 <p>RustNote の色は、<code>assets/style.css</code> の最初に、変数としてまとめてあります（抜き出しています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-211"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
+<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="p">:</span><span class="nd">root</span><span class="w"> </span><span class="p">{</span>
 <span class="w">  </span><span class="nv">--color-text</span><span class="p">:</span><span class="w"> </span><span class="mh">#0f172a</span><span class="p">;</span>
 <span class="w">  </span><span class="nv">--color-muted</span><span class="p">:</span><span class="w"> </span><span class="mh">#64748b</span><span class="p">;</span>
 <span class="w">  </span><span class="nv">--color-border</span><span class="p">:</span><span class="w"> </span><span class="mh">#e2e8f0</span><span class="p">;</span>
@@ -7382,7 +7598,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>style.css</code> から <code>--color-…</code> の変数を読み出し、WCAG の計算式で、色ごとの相対輝度（明るさ）を出します。RustNote で実際に使っている、文字と背景の9つの組み合わせについて、コントラスト比を計算し、4.5 以上なら <code>ok</code> と表示します。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-212"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">&quot;&quot;&quot;RustNote の style.css の色の組み合わせの、コントラスト比（WCAG 2）を計算する。</span>
+<div class="codehilite"><div class="code-wrap" id="code-223"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">&quot;&quot;&quot;RustNote の style.css の色の組み合わせの、コントラスト比（WCAG 2）を計算する。</span>
 <span class="sd">使い方: python contrast.py rustnote/assets/style.css</span>
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -7470,7 +7686,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <!-- /first-use -->
 
 <p>コピーした <code>rustnote</code> の1つ上のフォルダで、Python で動かします（Python が無ければ、表示の結果だけを読んでもかまいません）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-213"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### python contrast.py rustnote/assets/style.css
+<div class="codehilite"><div class="code-wrap" id="code-224"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### python contrast.py rustnote/assets/style.css
 組み合わせ                              比     AA（4.5 以上）
 本文の文字            #0f172a / #f8fafc  17.06  ok
 日時などの薄い文字        #64748b / #f8fafc   4.55  ok
@@ -7500,7 +7716,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> alice を登録してノートを1件作り、6つのページ（トップ・登録・ログイン・一覧・詳細・編集）の HTML を取ります。それぞれについて、<code>&lt;html lang="ja"&gt;</code> があるか、<code>&lt;h1&gt;</code> がちょうど1つか、hidden 以外の入力欄に <code>&lt;label for="id"&gt;</code> か <code>aria-label</code> があるか、ボタンに文字があるかを確かめ、ページごとの <code>&lt;title&gt;</code> と、見つかった問題を表示します。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u09_a11y.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u09_a11y -- --nocapture</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-214"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 09: どのページも、アクセシビリティの最低限の決まりを守っているかを、HTML から確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-225"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 09: どのページも、アクセシビリティの最低限の決まりを守っているかを、HTML から確かめる。</span>
 <span class="sd">//! - &lt;html lang=&quot;ja&quot;&gt; がある</span>
 <span class="sd">//! - &lt;h1&gt; がちょうど1つ</span>
 <span class="sd">//! - 入力欄（hidden 以外の input・textarea）には、&lt;label for=&quot;id&quot;&gt; か aria-label がある</span>
@@ -7605,10 +7821,10 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-215"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u09_a11y</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
+<div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u09_a11y</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-216"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u09_a11y -- --nocapture
+<div class="codehilite"><div class="code-wrap" id="code-227"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u09_a11y -- --nocapture
 /              &lt;title&gt;RustNote&lt;/title&gt;  ok
 /signup        &lt;title&gt;RustNote&lt;/title&gt;  ok
 /login         &lt;title&gt;RustNote&lt;/title&gt;  ok
@@ -7630,7 +7846,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_86">よくあるエラーと読み方</h3>
 <h4 id="1-for-id">エラー1（エラーが出ない間違い）: ラベルの for と、入力欄の id がずれた</h4>
 <p>作成と編集のフォーム（<code>src/views.rs</code> の <code>note_form</code>）で、<code>&lt;label for="title"&gt;</code> を <code>&lt;label for="note-title"&gt;</code> に変えてしまった場合です。入力欄の <code>id="title"</code> は、そのままです。</p>
-<div class="codehilite"><div class="code-wrap" id="code-217"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （views.rs の &lt;label for=&quot;title&quot;&gt; を &lt;label for=&quot;note-title&quot;&gt; にして）cargo test --test u09_a11y -- --nocapture
+<div class="codehilite"><div class="code-wrap" id="code-228"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （views.rs の &lt;label for=&quot;title&quot;&gt; を &lt;label for=&quot;note-title&quot;&gt; にして）cargo test --test u09_a11y -- --nocapture
 /              &lt;title&gt;RustNote&lt;/title&gt;  ok
 /signup        &lt;title&gt;RustNote&lt;/title&gt;  ok
 /login         &lt;title&gt;RustNote&lt;/title&gt;  ok
@@ -7638,7 +7854,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 /notes/1       &lt;title&gt;RustNote&lt;/title&gt;  ok
 /notes/1/edit  &lt;title&gt;RustNote&lt;/title&gt;  ラベルの無い入力欄（name=title）
 見つかった問題: 3 個
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 </code></pre></div></div>
 
 <ul>
@@ -7648,7 +7864,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h4 id="2_15">エラー2（エラーが出ない間違い）: 薄い文字を、もっと薄くした</h4>
 <p>デザインの都合で、<code>--color-muted</code> を、もう少し明るい <code>#94a3b8</code> に変えた場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （--color-muted を #94a3b8 にした CSS で）python contrast.py style_light.css
+<div class="codehilite"><div class="code-wrap" id="code-229"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （--color-muted を #94a3b8 にした CSS で）python contrast.py style_light.css
 組み合わせ                              比     AA（4.5 以上）
 本文の文字            #0f172a / #f8fafc  17.06  ok
 日時などの薄い文字        #94a3b8 / #f8fafc   2.45  NG
@@ -7678,7 +7894,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p><strong>問3:</strong> どのページの <code>&lt;title&gt;</code> も <code>RustNote</code> でした。ページごとに <code>&lt;title&gt;</code> を変えるには、どうすればよいでしょうか。</p>
 <h3 id="_88">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-219"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### マウスを乗せたときのボタン（白い文字 / --color-primary-dark）
+<div class="codehilite"><div class="code-wrap" id="code-230"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### マウスを乗せたときのボタン（白い文字 / --color-primary-dark）
 #ffffff / #9a3412  7.31
 </code></pre></div></div>
 
@@ -7687,7 +7903,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <p><strong>問2の解答:</strong></p>
 <p>検索の入力欄に、<code>aria-label="キーワードで検索"</code> を足します（<code>src/routes/notes.rs</code> の <code>notes_index</code>。作業用のコピーで変えた所だけを抜き出しています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-220"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">            </span><span class="o">&lt;</span><span class="n">input</span>
+<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">            </span><span class="o">&lt;</span><span class="n">input</span>
 <span class="w">                </span><span class="n">name</span><span class="o">=</span><span class="s">&quot;q&quot;</span>
 <span class="w">                </span><span class="k">type</span><span class="o">=</span><span class="s">&quot;search&quot;</span>
 <span class="w">                </span><span class="n">aria</span><span class="o">-</span><span class="n">label</span><span class="o">=</span><span class="s">&quot;キーワードで検索&quot;</span>
@@ -7696,10 +7912,10 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="w">            </span><span class="o">&gt;</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （検索の入力欄に aria-label を足して）cargo test --test u09_a11y -- --nocapture
+<div class="codehilite"><div class="code-wrap" id="code-232"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （検索の入力欄に aria-label を足して）cargo test --test u09_a11y -- --nocapture
 /notes         &lt;title&gt;RustNote&lt;/title&gt;  ok
 見つかった問題: 0 個
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 </code></pre></div></div>
 
 <ul>
@@ -7852,7 +8068,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_93">まず動かす最小コード</h3>
 <h4 id="10-1-health-db">例10-1: /health が、DB に届くかどうかで答えを変えるか確かめる</h4>
 <p>RustNote の <code>src/routes/health.rs</code> です（全部です）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /health : 動いているかの確認（Fly.io のヘルスチェックが使う）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-233"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /health : 動いているかの確認（Fly.io のヘルスチェックが使う）。</span>
 <span class="sd">//!</span>
 <span class="sd">//! DB に `SELECT 1` を問い合わせ、成功なら 200 {&quot;status&quot;:&quot;ok&quot;}、</span>
 <span class="sd">//! 失敗なら 503 {&quot;status&quot;:&quot;unavailable&quot;} を返す。</span>
@@ -7892,7 +8108,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> テスト用の DB で RustNote のルーターを作り、<code>GET /health</code> を送って、状態コードと本文を表示します。次に、何も待ち受けていない <code>http://127.0.0.1:9</code> を DB の場所にしたルーターを作り、同じように <code>GET /health</code> を送ります。1つ目は 200、2つ目は 503 になることを、<code>assert_eq!</code> でも確かめます。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u10_health.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u10_health -- --nocapture</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-223"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 10: GET /health が、DB に届くときは 200、届かないときは 503 を返すかを確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 10: GET /health が、DB に届くときは 200、届かないときは 503 を返すかを確かめる。</span>
 <span class="sd">//! 実行: cargo test --test u10_health -- --nocapture</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -7927,21 +8143,22 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-224"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u10_health</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
+<div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u10_health</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-225"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_health -- --nocapture
+<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_health -- --nocapture
 
 running 1 test
 ふつうの DB      → 200 OK {&quot;status&quot;:&quot;ok&quot;}
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
 届かない DB      → 503 Service Unavailable {&quot;status&quot;:&quot;unavailable&quot;}
-.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
+test health_reports_the_database ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
 </code></pre></div></div>
 
 <p>本物のサーバーでも確かめます。<code>cargo run</code> で RustNote を起動し、別の窓から送ります。</p>
-<div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### curl.exe -i http://127.0.0.1:3000/health
+<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### curl.exe -i http://127.0.0.1:3000/health
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
@@ -7968,7 +8185,7 @@ date: Fri, 30 Oct 2026 13:21:44 GMT
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>.env</code> と環境変数から設定を作り、①設定 ②アセットの束 ③DB を開く ④DB に届く（<code>ping</code>）⑤マイグレーションがいくつ適用済みか ⑥待ち受ける場所（<code>HOST:PORT</code>）を押さえられるか、を順に確かめます。1つごとに <code>✓</code>（通った）か <code>✗</code>（だめ。直し方のヒント付き）を表示し、1つでも <code>✗</code> があれば、終了コード 1 で終わります。設定が作れないときだけは、そのあとを確かめられないので、そこで終わります。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-227"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 10: 起動に要るものを、起動の順番どおりに1つずつ確かめて、どこでつまずくかを表示する。</span>
+<div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 10: 起動に要るものを、起動の順番どおりに1つずつ確かめて、どこでつまずくかを表示する。</span>
 <span class="sd">//! 実行: cargo run --example u10_doctor</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::{</span>
@@ -8102,11 +8319,11 @@ date: Fri, 30 Oct 2026 13:21:44 GMT
 <!-- /first-use -->
 
 <p><code>examples/</code> に置いたファイルは、<code>cargo run --example 名前</code> で動かせる、アプリとは別の小さな実行ファイルになります（<code>rustnote</code> の <code>lib.rs</code> の公開された部品を、そのまま使えます）。ふだんの <code>dev.db</code> で動かします。</p>
-<div class="codehilite"><div class="code-wrap" id="code-228"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;dev.db&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-239"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;dev.db&quot;</span>
 <span class="n">cargo</span> <span class="n">run</span> <span class="p">-</span><span class="n">-example</span> <span class="n">u10_doctor</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-229"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example u10_doctor
+<div class="codehilite"><div class="code-wrap" id="code-240"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;dev.db&quot;; cargo run --example u10_doctor
 ✓ 設定: DATABASE_URL = dev.db
 ✓ アセットの束: ある
 ✓ DB を開く: 開けた
@@ -8116,7 +8333,7 @@ date: Fri, 30 Oct 2026 13:21:44 GMT
 </code></pre></div></div>
 
 <p>次に、<strong>2つ同時に壊します</strong>。アセットの束を消し（<code>topcoat asset clean</code>）、DB の場所を、無いフォルダの中にします。まず、ふつうの <code>cargo run</code>、次に診断です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-230"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset clean のあとで $env:DATABASE_URL = &quot;nofolder/dev.db&quot;; cargo run
+<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset clean のあとで $env:DATABASE_URL = &quot;nofolder/dev.db&quot;; cargo run
 Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
@@ -8181,14 +8398,14 @@ exit=1
 <ol>
 <li>アセットの束を作る</li>
 </ol>
-<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset bundle
+<div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset bundle
 bundled assets into target\debug\assets
 </code></pre></div></div>
 
 <ol start="2">
 <li>起動の前に、診断を動かす</li>
 </ol>
-<div class="codehilite"><div class="code-wrap" id="code-232"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;first.db&quot;; cargo run --example u10_doctor
+<div class="codehilite"><div class="code-wrap" id="code-243"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;first.db&quot;; cargo run --example u10_doctor
 ✓ 設定: DATABASE_URL = first.db
 ✓ アセットの束: ある
 ✓ DB を開く: 開けた
@@ -8203,7 +8420,7 @@ True
 <ol start="3">
 <li>別の窓で <code>cargo run</code> を実行して起動し、そのままにしておく（あとで止めたときまでの表示です）</li>
 </ol>
-<div class="codehilite"><div class="code-wrap" id="code-233"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （RustNote の窓に出た表示。Ctrl+C で止めるまで）
+<div class="codehilite"><div class="code-wrap" id="code-244"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### （RustNote の窓に出た表示。Ctrl+C で止めるまで）
 マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
@@ -8228,14 +8445,14 @@ GET /login -&gt; 200 OK (602.9µs)
 <h3 id="_95">よくあるエラーと読み方</h3>
 <h4 id="1-db-health">エラー1（エラーが出ない間違い）: DB に問い合わせない /health</h4>
 <p><code>/health</code> を「サーバーが返事をすればよい」と考えて、DB に触らずに、いつも <code>ok</code> を返すように書いた場合です（作業用のコピーで、<code>health</code> の中身だけを変えています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="cp">#[route(GET)]</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">health</span><span class="p">(</span><span class="n">_cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="n">StatusCode</span><span class="p">,</span><span class="w"> </span><span class="n">Json</span><span class="o">&lt;</span><span class="n">Health</span><span class="o">&gt;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<div class="codehilite"><div class="code-wrap" id="code-245"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="cp">#[route(GET)]</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">health</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">(</span><span class="n">StatusCode</span><span class="p">,</span><span class="w"> </span><span class="n">Json</span><span class="o">&lt;</span><span class="n">Health</span><span class="o">&gt;</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="c1">// DB には問い合わせず、いつも ok と答える</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">((</span><span class="n">StatusCode</span><span class="p">::</span><span class="n">OK</span><span class="p">,</span><span class="w"> </span><span class="n">Json</span><span class="p">(</span><span class="n">Health</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">status</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;ok&quot;</span><span class="w"> </span><span class="p">})))</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_health -- --nocapture   # health.rs を、DB に問い合わせない版にした
+<div class="codehilite"><div class="code-wrap" id="code-246"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_health -- --nocapture   # health.rs を、DB に問い合わせない版にした
 
 running 1 test
 ふつうの DB      → 200 OK {&quot;status&quot;:&quot;ok&quot;}
@@ -8265,7 +8482,7 @@ error: test failed, to rerun pass `--test u10_health`
 </ul>
 <h4 id="2-flytoml-path-healthz">エラー2（エラーが出ない間違い）: fly.toml の path を /healthz と書いた</h4>
 <p>ヘルスチェックの URL を、ほかのアプリの習慣で <code>/healthz</code> と書いてしまった場合です。Fly.io の本物のアカウントでは動かさず、Fly.io が送るのと同じリクエストを、手元で送って確かめます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="k">[[http_service.checks]]</span>
+<div class="codehilite"><div class="code-wrap" id="code-247"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="k">[[http_service.checks]]</span>
 <span class="w">    </span><span class="n">grace_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10s&quot;</span>
 <span class="w">    </span><span class="n">interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;30s&quot;</span>
 <span class="w">    </span><span class="n">method</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;GET&quot;</span>
@@ -8288,7 +8505,7 @@ error: test failed, to rerun pass `--test u10_health`
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### curl.exe -s -o NUL -w &quot;%{http_code}\n&quot; http://127.0.0.1:3000/healthz
+<div class="codehilite"><div class="code-wrap" id="code-248"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### curl.exe -s -o NUL -w &quot;%{http_code}\n&quot; http://127.0.0.1:3000/healthz
 404
 </code></pre></div></div>
 
@@ -8299,7 +8516,7 @@ error: test failed, to rerun pass `--test u10_health`
 </ul>
 <h4 id="3-rustnote">エラー3（読み違え）: 動いている RustNote の横で、診断を動かした</h4>
 <p>例10-3の3で RustNote を動かしたまま、もう1つの窓で診断を動かした場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;first.db&quot;; cargo run --example u10_doctor   # RustNote を動かしたまま
+<div class="codehilite"><div class="code-wrap" id="code-249"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:DATABASE_URL = &quot;first.db&quot;; cargo run --example u10_doctor   # RustNote を動かしたまま
 ✓ 設定: DATABASE_URL = first.db
 ✓ アセットの束: ある
 ✓ DB を開く: 開けた
@@ -8312,7 +8529,7 @@ error: test failed, to rerun pass `--test u10_health`
 <li><strong>何が起きたか:</strong> <code>✗ 待ち受ける場所</code> です。<code>os error 10048</code> は、「そのアドレスは、もう使われています」です。使っているのは、隣の窓の RustNote 自身です。<strong>これは問題ではありません。</strong></li>
 <li><strong>読み方:</strong> 診断の <code>✗</code> は「このまま、もう1つ起動すると、ここで止まる」という意味です。今動いている RustNote を止めるか、別のポートで確かめます。同じ窓のまま（<code>DATABASE_URL</code> は <code>first.db</code> のまま）、<code>PORT</code> だけを変えると、<code>✓</code> になります。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-239"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:PORT = &quot;3001&quot;; cargo run --example u10_doctor
+<div class="codehilite"><div class="code-wrap" id="code-250"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### $env:PORT = &quot;3001&quot;; cargo run --example u10_doctor
 ✓ 設定: DATABASE_URL = first.db
 ✓ アセットの束: ある
 ✓ DB を開く: 開けた
@@ -8329,7 +8546,7 @@ error: test failed, to rerun pass `--test u10_health`
 <li><code>GET /health</code> は <code>src/routes/health.rs</code> です（例10-1）。<code>AppState</code> が <code>db</code> を持っているのは、このためです（<code>src/state.rs</code> のコメント「DB そのもの（GET /health の確認に使う）」）。</li>
 <li>アクセスログ（<code>src/routes.rs</code> の <code>access_log</code>）は、<code>/health</code> だけを書きません。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-240"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// アクセスログ: 「GET /notes -&gt; 200 OK (1.2ms)」のように標準エラー出力へ書く</span>
+<div class="codehilite"><div class="code-wrap" id="code-251"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">/// アクセスログ: 「GET /notes -&gt; 200 OK (1.2ms)」のように標準エラー出力へ書く</span>
 <span class="cp">#[layer]</span>
 <span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">access_log</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">body</span><span class="p">:</span><span class="w"> </span><span class="nc">Body</span><span class="p">,</span><span class="w"> </span><span class="n">next</span><span class="p">:</span><span class="w"> </span><span class="nc">Next</span><span class="o">&lt;&#39;</span><span class="nb">_</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Response</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">started</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">time</span><span class="p">::</span><span class="n">Instant</span><span class="p">::</span><span class="n">now</span><span class="p">();</span>
@@ -8345,7 +8562,7 @@ error: test failed, to rerun pass `--test u10_health`
 <ul>
 <li><code>fly.toml</code> のヘルスチェックは、次のとおりです。<code>grace_period = "10s"</code> は、マシンが起動してから最初に確かめるまで待つ時間です。マイグレーションを流している間に、不合格にされないための余裕です。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="c1"># ヘルスチェック: GET /health が 200 を返せば正常</span>
+<div class="codehilite"><div class="code-wrap" id="code-252"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">  </span><span class="c1"># ヘルスチェック: GET /health が 200 を返せば正常</span>
 <span class="w">  </span><span class="k">[[http_service.checks]]</span>
 <span class="w">    </span><span class="n">grace_period</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;10s&quot;</span>
 <span class="w">    </span><span class="n">interval</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;30s&quot;</span>
@@ -8364,7 +8581,7 @@ error: test failed, to rerun pass `--test u10_health`
 <p><strong>問3:</strong> Fly.io は、30 秒ごとに <code>/health</code> を送ります。アクセスログが <code>/health</code> を書かないことで、マシン1台あたり、1日に何行が減るでしょうか。また、書かないことで、困ることはないでしょうか。</p>
 <h3 id="_97">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 10 問題: DB に届かないとき、/health 以外の URL は何を返すか。</span>
+<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第9巻 UNIT 10 問題: DB に届かないとき、/health 以外の URL は何を返すか。</span>
 <span class="sd">//! 実行: cargo test --test u10_q -- --nocapture</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -8395,7 +8612,7 @@ error: test failed, to rerun pass `--test u10_health`
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-243"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_q -- --nocapture
+<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_q -- --nocapture
 
 running 1 test
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
@@ -8427,7 +8644,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>1日は 86,400 秒なので、86,400 ÷ 30 = <strong>2,880 行</strong>です（マシンが動いている間。ヘルスチェック1つあたり）。台数が増えれば、その分だけ増えます。ほかのリクエストの行が、ヘルスチェックの行に埋もれてしまいます。</li>
 <li>手元でも確かめました。<code>/health</code> を5回送ってから、ログイン画面を1回開きました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-244"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### 1..5 | ForEach-Object { curl.exe -s http://127.0.0.1:3000/health }; curl.exe -s -o NUL http://127.0.0.1:3000/login
+<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### 1..5 | ForEach-Object { curl.exe -s http://127.0.0.1:3000/health }; curl.exe -s -o NUL http://127.0.0.1:3000/login
 {&quot;status&quot;:&quot;ok&quot;}
 {&quot;status&quot;:&quot;ok&quot;}
 {&quot;status&quot;:&quot;ok&quot;}
@@ -8487,7 +8704,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <p><strong>UNIT 05: Cargo.toml・版の固定・features</strong></p>
 <ul>
-<li>☐ <code>=</code> で版を固定する理由と、<code>=</code> を付けないときに選ばれる版の範囲（<code>^0.11.0</code>）を説明できる</li>
+<li>☐ <code>=</code> で版を固定する理由と、<code>=</code> を付けないときに選ばれる版の範囲（<code>^0.12.1</code>）を説明できる</li>
 <li>☐ <code>Cargo.toml</code>（人が書く、直接使うクレート）と <code>Cargo.lock</code>（全部のクレートの正確な版）の役目の違いと、<code>Cargo.lock</code> を Git に入れる理由を言える</li>
 <li>☐ <code>cargo tree</code>（<code>--depth 1</code>・<code>-e features -i</code>・<code>-d</code>・<code>-i</code>）で、依存の木・機能・2つの版を確かめられる</li>
 <li>☐ features が依存の間でまとめられることと、自分が使う機能は自分の <code>Cargo.toml</code> に書く理由を、tokio の <code>macros</code> の例で説明できる</li>
@@ -8755,11 +8972,11 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 <tr>
 <td><code>=</code> での固定</td>
-<td><code>topcoat = "=0.11.0"</code> のように、その版だけを使わせる書き方</td>
+<td><code>topcoat = "=0.12.1"</code> のように、その版だけを使わせる書き方</td>
 </tr>
 <tr>
 <td><code>^</code>（キャレット）</td>
-<td><code>=</code> を付けないときの決まり。<code>"0.11.0"</code> は 0.11.0 以上 0.12.0 未満</td>
+<td><code>=</code> を付けないときの決まり。<code>"0.12.1"</code> は 0.12.1 以上 0.13.0 未満</td>
 </tr>
 <tr>
 <td>MSRV / <code>rust-version</code></td>

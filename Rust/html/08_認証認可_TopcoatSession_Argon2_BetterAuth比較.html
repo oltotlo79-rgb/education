@@ -4514,6 +4514,17 @@ For more information about this error, try `rustc --explain E0599`.
 error: could not compile `rustnote` (lib) due to 1 previous error
 </code></pre></div></div>
 
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>.same_site()</code></strong>（クッキー）: <code>Cookie::build(…)</code> に続けて書き、クッキーの <code>SameSite</code>（ほかのサイトから来た頼みに、このクッキーを付けるか）の決まりを選ぶメソッド。<code>.same_site(SameSite::Lax)</code> のように、種類を1つ渡します（クッキーの作り方の全体は第10巻 UNIT 09）。</li>
+<li><strong><code>SameSite::Lax</code></strong>（クッキー）: <code>SameSite</code> の3つの種類（<code>Strict</code>・<code>Lax</code>・<code>None</code>）の1つ。ほかのサイトからのリンクでの移動にはクッキーを付け、ほかのサイトからのフォームの送信（POST）には付けません。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
 <ul>
 <li><strong>何が起きたか:</strong> 「<code>SameSite</code> という enum（第2巻）に、<code>Loose</code> という種類はありません」というエラーです。<code>SameSite</code> には、<code>Strict</code>・<code>Lax</code>・<code>None</code> の3つの種類だけがあります。決まりに無い名前は、コンパイルで止まります。E0599 は、第2巻のメソッド名のつづり間違いと同じ番号で、「その名前は、その型に無い」という意味です。</li>
 <li><code>Strict</code> にすると、ほかのサイトのリンクから開いたときにも、クッキーを付けません（例6-2の4が、ログインしていない画面になります）。<code>None</code> にすると、ほかのサイトからの POST にもクッキーを付けるので、OriginPolicy だけが頼りになります（<code>None</code> のときは <code>Secure</code> も必要です）。</li>
