@@ -139,7 +139,7 @@
 
 > **ヒント:** この巻の実行結果には、かかった時間（`1m 25s` や `20.25ms` など）や、ファイルの指紋（SHA-256 の長い英数字）が出てきます。時間は PC の速さで、指紋は作った PC と時刻で変わります。何がなぜ変わるのかは、UNIT 01 で確かめます。
 
-> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも、`rust:1.100.1-trixie` で取り直しました）。UNIT 04〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・`rust:1.99.1-trixie`）で取ったものです。教材の `Rust/rustnote/` の `Dockerfile`・`rust-toolchain.toml`・`Cargo.toml` は、すでに 0.12.1・1.100.1 に直してあります。
+> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜06 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも `rust:1.100.1-trixie` で、UNIT 06 の sqld も 2026-12 の時点の新しいイメージで取り直しました。UNIT 04・05 は、前と同じ結果でした）。UNIT 07〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・`rust:1.99.1-trixie`）で取ったものです。教材の `Rust/rustnote/` の `Dockerfile`・`rust-toolchain.toml`・`Cargo.toml` は、すでに 0.12.1・1.100.1 に直してあります。
 
 ### 使うツールと版
 
@@ -2676,7 +2676,7 @@ DB が止まったときと、DB が無いまま起動したときの流れで�
 <path d="M415,184 V208 H235 V188" fill="none" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ar-12-0601)"/>
 <text x="250" y="224" font-size="10" fill="#c2410c">もう一度起動</text>
 <rect x="20" y="240" width="680" height="48" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
-<text x="34" y="260" font-size="12" fill="#1d4ed8">起動から /health が 200 になるまで、手元では約 1.1 秒。grace_period = "10s" は十分に長い</text>
+<text x="34" y="260" font-size="12" fill="#1d4ed8">起動から /health が 200 になるまで、手元では約 0.9 秒。grace_period = "10s" は十分に長い</text>
 <text x="34" y="280" font-size="12" fill="#1d4ed8">（Turso までの距離・マイグレーションの数が増えると長くなるので、測ってから決める）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-11: ヘルスチェックと起動の順番。動いている間の DB の故障は「振り分けを止める」、起動の時の故障は「プロセスが終わって動かし直す」で扱われる</div>
@@ -2707,7 +2707,7 @@ sqld のイメージ: arm64・latest
 ```
 
 ```text
-起動してから /health が 200 になるまで: 約 1.1 秒
+起動してから /health が 200 になるまで: 約 0.9 秒
 /health: 200 {"status":"ok"}
 --- RustNote のログ
 マイグレーションを適用しました: 0001_users
@@ -2722,7 +2722,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 
 - `src/routes/health.rs` の `health` は、`app_state(cx).db.ping()` で、DB に `SELECT 1` を送ります。答えが返れば `200 {"status":"ok"}`、返らなければ、ログに `[error] ヘルスチェックで DB に接続できません: …` と書いて、`503 {"status":"unavailable"}` を返します（第13巻 UNIT 07）。
 - 「プロセスが動いているか」だけでなく、「DB まで届くか」まで確かめるので、DB が止まったときも、ヘルスチェックで分かります。
-- 起動してから 200 になるまでは、約 1.1 秒でした（0.1 秒おきに `/health` を開いて測った）。マイグレーションの3つも、この中に入っています。
+- 起動してから 200 になるまでは、約 0.9 秒でした（0.1 秒おきに `/health` を開いて測った）。マイグレーションの3つも、この中に入っています。
 
 ### もう一歩: 実務に近い形
 
@@ -2742,11 +2742,11 @@ RustNote を起動しました: http://0.0.0.0:8080
 --- sqld を動かし直したあと
 /health: 200 {"status":"ok"}
 --- RustNote のログ（最後の5行）
+RustNote を起動しました: http://0.0.0.0:8080
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: dns error: failed to lookup address information: Name or service not known``
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: dns error: failed to lookup address information: Name or service not known``
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: dns error: failed to lookup address information: Name or service not known``
-[error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: dns error: failed to lookup address information: Name or service not known``
-GET / -> 200 OK (4.069134ms)
+GET / -> 200 OK (18.253476ms)
 ```
 
 - DB を止めると、`/health` は 503 になりました。ログには、DB の名前（`sqld`）が引けない（`dns error`）という原因が書かれました。止めたコンテナは、ネットワークから消えるからです。
@@ -2798,13 +2798,8 @@ docker start sqld
 
 ```text
 /health: 200 {"status":"ok"}
-動かし直した回数: 2
+動かし直した回数: 1
 --- RustNote のログ
-Error: マイグレーションに失敗しました
-
-Caused by:
-    0: schema_migrations を準備できません
-    1: Hrana: `http error: `error trying to connect: dns error: failed to lookup address information: Name or service not known``
 Error: マイグレーションに失敗しました
 
 Caused by:
@@ -2813,12 +2808,12 @@ Caused by:
 RustNote を起動しました: http://0.0.0.0:8080
 ```
 
-- 2回失敗して動かし直されたあと、3回目の起動で sqld に届き、起動しました。マイグレーションのログが無いのは、例6-1で、もう適用してあったからです。
+- 1回失敗して動かし直されたあと、2回目の起動で sqld に届き、起動しました（何回動かし直されるかは、そのときの時間の具合で変わります。前の版で試したときは2回でした）。マイグレーションのログが無いのは、例6-1で、もう適用してあったからです。
 - **直し方:** DB が先に動いていることを確かめてから、アプリを出します。Turso はいつも動いている前提ですが、トークンの入れ替え（UNIT 05）や、Turso の障害のときには、この形になります。
 
 ### RustNote ではここで使う
 
-- **fly.toml:** `grace_period = "10s"`・`interval = "30s"`・`timeout = "5s"`・`path = "/health"` です（UNIT 04）。手元の起動は約 1.1 秒なので、10 秒の待ちは十分です。
+- **fly.toml:** `grace_period = "10s"`・`interval = "30s"`・`timeout = "5s"`・`path = "/health"` です（UNIT 04）。手元の起動は約 0.9 秒なので、10 秒の待ちは十分です。
 - **起動の順番:** 設定・束の失敗は DB に触る前に止まり（第13巻 UNIT 03・本巻 UNIT 01）、DB の失敗はマイグレーションで止まります。どれも終了コード 1 なので、Fly.io の restart policy に任されます。
 - **改善点:** `PORT` がおかしいときは、DB を作ってから止まります（第13巻 UNIT 03。直し方は第13巻の総合演習2）。
 
@@ -2840,7 +2835,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 **問2の解答:**
 
 - 起動の途中の 10 秒の時点で、最初のチェックが送られ、まだ待ち受けていないので失敗します。失敗したマシンには振り分けられないので、起動が終わってチェックが通るまで、そのマシンは使われません。deploy の確かめ方によっては、新しい版が「元気でない」とみなされ、公開が止まることもあります。
-- `grace_period` は、測った起動の時間に、余裕を足して決めます。RustNote は約 1.1 秒でしたが、Turso までの距離やマイグレーションの数で変わるので、公開したあとのログ（`fly logs`。UNIT 08）でも確かめます。
+- `grace_period` は、測った起動の時間に、余裕を足して決めます。RustNote は約 0.9 秒でしたが、Turso までの距離やマイグレーションの数で変わるので、公開したあとのログ（`fly logs`。UNIT 08）でも確かめます。
 
 **問3の解答（例）:**
 
@@ -2849,7 +2844,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 
 ### まとめ
 
-- RustNote の `/health` は、DB に `SELECT 1` をして、届けば 200、届かなければ 503 とログ。手元の sqld で試すと、起動から 200 まで約 1.1 秒、DB を止めると 503（トップページは 200 のまま）、DB を戻すと、動かし直さずに 200 に戻った。
+- RustNote の `/health` は、DB に `SELECT 1` をして、届けば 200、届かなければ 503 とログ。手元の sqld で試すと、起動から 200 まで約 0.9 秒、DB を止めると 503（トップページは 200 のまま）、DB を戻すと、動かし直さずに 200 に戻った。
 - Fly.io は、ヘルスチェックに失敗したマシンには振り分けないが、動かし直しはしない。プロセスが終了コード 1 で終わったときは、restart policy（`on-fail`。5 分で最大 10 回）で動かし直す。
 - DB が無いまま起動すると、マイグレーションで止まって終了コード 1。`--restart on-failure` では、DB が来たところで起動できた。`grace_period` は、測った起動の時間に余裕を足して決める。
 
@@ -3815,7 +3810,7 @@ $env:DATABASE_URL = "http://127.0.0.1:28181"
 
 #### 台数の決め方
 
-- **止める／動かすの1台（`min_machines_running = 0`）:** 使われていない間は0台になり、費用が少なくて済みます。そのかわり、止まったあとの最初のリクエストは、マシンの起動と RustNote の起動（UNIT 06 では約 1.1 秒）を待ちます。
+- **止める／動かすの1台（`min_machines_running = 0`）:** 使われていない間は0台になり、費用が少なくて済みます。そのかわり、止まったあとの最初のリクエストは、マシンの起動と RustNote の起動（UNIT 06 では約 0.9 秒）を待ちます。
 - **いつも1台（`min_machines_running = 1`）:** 最初のリクエストも待たせませんが、いつも動いている分の費用がかかります。
 - **2台以上:** 1台が止まったり入れ替わったりしても、もう1台が答えられます（UNIT 06・08）。ただし RustNote は起動のたびにマイグレーションをかけるので、同時の起動でぶつからないよう、release command（UNIT 07）を用意します。DB がマシンの中のファイル（`/data`）だと、マシンごとに別の DB になってしまいます。2台以上なら、共通の DB（Turso）が前提です。
 - **マシンの大きさ:** Argon2 は1回に 19 MiB 使うので、同時のログインが多いと、512MB では足りなくなることがあります。第11巻 UNIT 09 では、同時に 48 のログインを送るとメモリが 654 MiB まで増え、整理券（同時の数の上限）を付けると 218 MiB に収まりました。
