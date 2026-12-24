@@ -391,7 +391,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
 <blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。コードは、どれも 0.12.1 の書き方に直してあります。次の所の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。各 UNIT の「よくあるエラーと読み方」（UNIT 03 のエラー3を除く）、UNIT 06 の問の解答の最後の枠（<code>Select-String</code>）、UNIT 10 の例10-2（本物のブラウザで確かめた結果）と問の解答。これらの枠では、<code>Running</code> の行のテスト用の実行ファイルの場所が、前の環境の <code>target\debug\deps\…</code>（Rust 1.100 からは <code>target\debug\build\…\out\…</code>）になっていることがあります。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻のコードと実行結果は、Topcoat 0.12.1・Rust 1.100.1 で取り直しました。ただし、UNIT 10 の、本物のブラウザ（Chrome）で確かめた結果（例10-2、よくあるエラーのエラー1・エラー2、問1の解答）だけは、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。CSS は前と同じで、画面の HTML も書き方を 0.12.1 に直しただけなので、同じ結果になるはずですが、まだ確かめていません。</p>
 </blockquote>
 <table>
 <thead>
@@ -874,7 +874,7 @@ error[E0382]: use of partially moved value
     |                          ^^^^ value used here after partial move
     |
 note: the `for` loop is desugared into a call to `std::iter::IntoIterator::into_iter`, which takes ownership of the receiver `self`, which moves value
-   --&gt; /rustc/58cf8f9c35b355199727627d07ae34a4e2846d67/library\core\src\iter\traits\collect.rs:312:17
+   --&gt; /rustc/20ddd01716a87c0fcf06ae4752d85a4abc15bcdf/library/core\src\iter\traits\collect.rs:312:17
     = note: partial move occurs because value has type `std::vec::Vec&lt;Note&gt;`, which does not implement the `Copy` trait
 help: consider iterating over a slice of the `std::vec::Vec&lt;Note&gt;`&#39;s content to avoid moving into the `for` loop
     |
@@ -3173,25 +3173,26 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_40">よくあるエラーと読み方</h3>
 <h4 id="1-update-version">エラー1（エラーが出ない間違い）: UPDATE から version の条件を外した</h4>
 <p><code>src/repository/notes.rs</code> の <code>update</code> の SQL を、<code>WHERE id = ?3 AND user_id = ?4</code> にした場合です（練習用のコピーで書き換え、確かめたら元に戻します）。例4-2のテストを、そのまま動かします。</p>
-<div class="codehilite"><div class="code-wrap" id="code-76"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.96s
-     Running tests\u04_conflict.rs (target\debug\deps\u04_conflict-bde64e3ea3b6ed00.exe)
+<div class="codehilite"><div class="code-wrap" id="code-76"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.60s
+     Running tests\u04_conflict.rs (target\debug\build\rustnote/a8bba5fd6d1698ed\out\u04_conflict-a8bba5fd6d1698ed.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (503.1721ms)
-POST /notes -&gt; 303 See Other (7.2834ms)
-GET /notes/1/edit -&gt; 200 OK (4.5631ms)
-GET /notes/1/edit -&gt; 200 OK (6.1256ms)
+POST /signup -&gt; 303 See Other (975.9491ms)
+POST /notes -&gt; 303 See Other (73.0997ms)
+GET /notes/1/edit -&gt; 200 OK (9.9936ms)
+GET /notes/1/edit -&gt; 200 OK (6.1958ms)
 1. タブ A の version=Some(&quot;1&quot;)、タブ B の version=Some(&quot;1&quot;)
-POST /notes/1/edit -&gt; 303 See Other (8.8616ms)
+POST /notes/1/edit -&gt; 303 See Other (9.7372ms)
 2. タブ A の保存: 303 See Other
-   DB: title=&quot;牛乳を2本買う&quot; body=&quot;1本&quot; version=2 updated_at=2026-10-30 13:53:12
-POST /notes/1/edit -&gt; 303 See Other (8.568ms)
+   DB: title=&quot;牛乳を2本買う&quot; body=&quot;1本&quot; version=2 updated_at=2026-12-24 11:24:43
+POST /notes/1/edit -&gt; 303 See Other (10.222ms)
 3. タブ B の保存: 303 See Other
-   DB: title=&quot;牛乳と卵を買う&quot; body=&quot;1本&quot; version=3 updated_at=2026-10-30 13:53:12
+   DB: title=&quot;牛乳と卵を買う&quot; body=&quot;1本&quot; version=3 updated_at=2026-12-24 11:24:43
 （409 にならなかったので、ここで終わり）
 test two_tabs ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
 </code></pre></div></div>
 
 <ul>
@@ -3201,22 +3202,23 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h4 id="2-hidden-version-400">エラー2: フォームから hidden の version を外した（400）</h4>
 <p><code>note_form</code> から、<code>if let Some(version) = form.version { … }</code> の3行を消した場合です。例4-1のテストを動かします（フォームから読み取れた値だけを送ります）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-77"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.64s
-     Running tests\u04_edit.rs (target\debug\deps\u04_edit-de707e459482dd3a.exe)
+<div class="codehilite"><div class="code-wrap" id="code-77"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.48s
+     Running tests\u04_edit.rs (target\debug\build\rustnote/2abff55321aa2305\out\u04_edit-2abff55321aa2305.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (449.5027ms)
-POST /notes -&gt; 303 See Other (6.1036ms)
-1. 作った直後の DB: title=&quot;牛乳を買う&quot; body=&quot;1本&quot; version=1 updated_at=2026-10-30 13:53:22
-GET /notes/1/edit -&gt; 200 OK (3.0533ms)
+POST /signup -&gt; 303 See Other (812.4562ms)
+POST /notes -&gt; 303 See Other (6.1259ms)
+1. 作った直後の DB: title=&quot;牛乳を買う&quot; body=&quot;1本&quot; version=1 updated_at=2026-12-24 11:24:56
+GET /notes/1/edit -&gt; 200 OK (3.809ms)
 2. 編集フォームの値: version=None title=&quot;牛乳を買う&quot; body=&quot;1本&quot;
-POST /notes/1/edit -&gt; 400 Bad Request (11.3186ms)
+POST /notes/1/edit -&gt; 400 Bad Request (8.1857ms)
 3. 保存の POST: 400 Bad Request（Location: （なし））
    画面: &lt;h1&gt;400 Bad Request&lt;/h1&gt;&lt;p&gt;送信された内容を読み取れませんでした&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/&quot;&gt;トップページへ戻る&lt;/a&gt;&lt;/p&gt;
-4. 保存したあとの DB: title=&quot;牛乳を買う&quot; body=&quot;1本&quot; version=1 updated_at=2026-10-30 13:53:22
+4. 保存したあとの DB: title=&quot;牛乳を買う&quot; body=&quot;1本&quot; version=1 updated_at=2026-12-24 11:24:56
 test edit_and_save ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.62s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.97s
 </code></pre></div></div>
 
 <ul>
@@ -3241,6 +3243,9 @@ help: try wrapping the expression in `Some`
    |
 90 |                     form.version = Some(latest.version);
    |                                    +++++              +
+
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rustnote` (lib) due to 1 previous error
 </code></pre></div></div>
 
 <ul>
@@ -3810,13 +3815,13 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h4 id="2-done-1-check-constraint-failed">エラー2: done + 1 と書いた（CHECK constraint failed）</h4>
 <p><code>SET done = 1 - done</code> を <code>SET done = done + 1</code> と書いた場合です。例5-1のテストを動かします。</p>
 <div class="codehilite"><div class="code-wrap" id="code-91"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>作った直後の DB: done=0 version=1
-POST /notes/1/toggle -&gt; 303 See Other (13.079ms)
+POST /notes/1/toggle -&gt; 303 See Other (9.2958ms)
 1 回目の POST: 303 See Other（Location: /notes/1・flash=note_toggled）
-GET /notes/1 -&gt; 200 OK (5.078ms)
+GET /notes/1 -&gt; 200 OK (6.1558ms)
    詳細の画面: 完了の印=true・ボタン「未完了に戻す」・お知らせ=true
    DB: done=1 version=2
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `CHECK constraint failed: done IN (0, 1)`
-POST /notes/1/toggle -&gt; 500 Internal Server Error (3.2547ms)
+POST /notes/1/toggle -&gt; 500 Internal Server Error (5.5467ms)
 2 回目の POST: 500 Internal Server Error
    DB: done=1 version=2
 </code></pre></div></div>
@@ -3831,11 +3836,11 @@ POST /notes/1/toggle -&gt; 500 Internal Server Error (3.2547ms)
 <p>Rust の書き方につられて、<code>SET done = !done</code> と書いた場合です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-92"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>作った直後の DB: done=0 version=1
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `unrecognized token: &quot;!&quot;`
-POST /notes/1/toggle -&gt; 500 Internal Server Error (2.139ms)
+POST /notes/1/toggle -&gt; 500 Internal Server Error (2.411ms)
 1 回目の POST: 500 Internal Server Error
    DB: done=0 version=1
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `unrecognized token: &quot;!&quot;`
-POST /notes/1/toggle -&gt; 500 Internal Server Error (1.584ms)
+POST /notes/1/toggle -&gt; 500 Internal Server Error (2.1487ms)
 2 回目の POST: 500 Internal Server Error
    DB: done=0 version=1
 </code></pre></div></div>
@@ -4433,6 +4438,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <ul>
 <li><strong>何が起きたか:</strong> 5の bob のボタンが <code>303 See Other</code> になりました。ノートは<strong>残っています</strong>（SQL の持ち主の条件は残っているので、0 行の削除です）。それでも、<code>delete</code> が <code>Ok(())</code> を返すので、画面は一覧へ移り、コードのとおり「ノートを削除しました」のお知らせまで予約されます。</li>
+<li><strong>気づき方:</strong> ビルドのときに、<code>warning: unused variable:</code>deleted<code>`（変数</code>deleted` を使っていない）という<strong>警告</strong>が1つ出ます。消した行の数を受け取ったのに、何にも使っていない、という手がかりです。警告はエラーではないので、テストは動いてしまいます。警告が出たら、読み飛ばさずに理由を確かめます。</li>
 <li><strong>困ること:</strong> 消していないのに「削除しました」と言うのは、嘘のお知らせです。自分のノートを、別のタブで先に消していた場合も、2回目に「削除しました」と出て、何が起きたのか分からなくなります。UNIT 05 の切り替えで <code>RETURNING</code> を見ていたのと同じく、<strong>「何行変わったか」を確かめて</strong>、0 行なら 404 にします。</li>
 </ul>
 <h4 id="3-pagedelete-405">エラー3: #[page(DELETE)] にした（405）</h4>
@@ -5731,18 +5737,18 @@ GET /notes?q=ノート&amp;page=2: 5 件（ノート05 〜 ノート01）
 <li><strong>何が起きたか:</strong> 1ページ目に、ノート25〜06 が出ました。<strong>最新の 20 件（ノート45〜26）が、どのページにも出ません</strong>。3ページ目は 0 件です。画面にも状態コードにもエラーは無く、「1 / 3 ページ（全55件）」の行もそれらしく見えます。</li>
 <li><strong>見つけ方:</strong> RustNote の <code>cargo test --lib</code>（<code>src/</code> の中のユニットテスト）が、この間違いを見つけます。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test domain::tests::note_title_counts_characters_not_bytes ... ok
-test domain::tests::email_rejects_bad_forms ... ok
-test domain::tests::note_id_parses_only_positive_numbers ... ok
-test domain::tests::email_is_normalized ... ok
+<div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test domain::tests::email_is_normalized ... ok
 test domain::tests::new_note_collects_all_errors ... ok
-test domain::tests::note_page_counts_pages ... ok
 test domain::tests::note_body_normalizes_newlines_and_limits_length ... ok
+test domain::tests::note_page_counts_pages ... ok
+test domain::tests::note_id_parses_only_positive_numbers ... ok
+test domain::tests::email_rejects_bad_forms ... ok
+test domain::tests::note_query_defaults_and_offset ... FAILED
+test domain::tests::note_title_counts_characters_not_bytes ... ok
 test domain::tests::note_title_is_trimmed ... ok
 test domain::tests::note_title_rejects_empty_and_spaces ... ok
 test domain::tests::password_length_is_checked_and_hidden_in_debug ... ok
-test domain::tests::note_query_defaults_and_offset ... FAILED
-thread &#39;domain::tests::note_query_defaults_and_offset&#39; (216476) panicked at src\domain.rs:494:9:
+thread &#39;domain::tests::note_query_defaults_and_offset&#39; (11620) panicked at src\domain.rs:494:9:
 assertion `left == right` failed
   left: 20
 test result: FAILED. 18 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -7202,7 +7208,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 ✓ 5. 詳細では、タイトルの &lt; &gt; が文字として出る
 ✓ 6. 検索は、% をただの文字として探す
 ✓ 7. 編集を保存すると 303
-thread &#39;whole_journey&#39; (212604) panicked at tests\u10_journey.rs:81:5:
+thread &#39;whole_journey&#39; (20408) panicked at tests\u10_journey.rs:81:5:
 assertion `left == right` failed: 8. 古い version の保存は 409 のはず
   left: 303
  right: 409
@@ -7218,7 +7224,7 @@ assertion `left == right` failed: 8. 古い version の保存は 409 のはず
 ✓ 7. 編集を保存すると 303
 ✓ 8. 古い version で保存すると 409
 ✓ 9. 完了を切り替えると、ボタンが「未完了に戻す」になる
-thread &#39;whole_journey&#39; (217256) panicked at tests\u10_journey.rs:96:5:
+thread &#39;whole_journey&#39; (11484) panicked at tests\u10_journey.rs:96:5:
 assertion `left == right` failed: 10. bob には alice のノートが 404 のはず
   left: 200
  right: 404
