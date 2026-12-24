@@ -387,7 +387,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
 <blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。0.12.1 で動かして実行結果を取り直したのは、UNIT 01〜03 の 12 個の枠（<code>u01_counts</code>・<code>u01_q1</code>〜<code>u01_q3</code>・<code>u02_contract</code>・<code>u02_q1</code>〜<code>u02_q3</code>・<code>u03_parts</code>・<code>u03_helpers</code>・<code>e03_moved</code>・<code>u03_q1</code> の実行結果）だけです。ほかの実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったもので、<code>Running</code> の行のテスト用の実行ファイルの場所が、前の環境の <code>target\debug\deps\…</code>（Rust 1.100 からは <code>target\debug\build\…\out\…</code>）になっています。表の道具（scraper・proptest・Playwright・cargo-fuzz・cargo-mutants・tracing・criterion）の版も、まだ確かめ直していません。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。0.12.1 で動かして実行結果を取り直したのは、15 個の枠（<code>u01_counts</code>・<code>u01_q1</code>〜<code>u01_q3</code>・<code>u02_contract</code>・<code>u02_q1</code>〜<code>u02_q3</code>・<code>u03_parts</code>・<code>u03_helpers</code>・<code>e03_moved</code>・<code>u03_q1</code>・<code>u04_http_prop</code>・<code>u08_login_parts</code>・<code>u08_memory</code> の実行結果）と、<code>cargo add</code> の表示の3つ（scraper・proptest・criterion。前と同じでした）だけです。ほかの実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったもので、<code>Running</code> の行のテスト用の実行ファイルの場所が、前の環境の <code>target\debug\deps\…</code>（Rust 1.100 からは <code>target\debug\build\…\out\…</code>）になっています。表の道具（scraper・proptest・Playwright・cargo-fuzz・cargo-mutants・tracing・criterion）の版も、まだ確かめ直していません（2026-12 の時点で、<code>tracing</code> は 0.1.45、<code>tracing-subscriber</code> は 0.3.24 が出ています）。</p>
 </blockquote>
 <table>
 <thead>
@@ -3518,12 +3518,12 @@ test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /notes → 200 OK: 127 回
-GET /notes → 400 Bad Request: 178 回
-POST /notes → 303 See Other: 155 回
+<div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /notes → 200 OK: 111 回
+GET /notes → 400 Bad Request: 118 回
+POST /notes → 303 See Other: 74 回
 POST /notes → 400 Bad Request: 3 回
-POST /notes → 500 Internal Server Error: 147 回
-thread &#39;random_inputs_never_give_500&#39; (218344) panicked at tests\u04_http_prop.rs:75:12:
+POST /notes → 500 Internal Server Error: 152 回
+thread &#39;random_inputs_never_give_500&#39; (18672) panicked at tests\u04_http_prop.rs:75:12:
 called `Result::unwrap()` on an `Err` value: Fail(Reason(&quot;title=%00&amp;body= → 500 Internal Server Error at tests\\u04_http_prop.rs:65&quot;), ([], &quot;0&quot;, [0], []))
 test random_inputs_never_give_500 ... FAILED
 </code></pre></div></div>
@@ -6455,10 +6455,10 @@ Found 16 outliers among 100 measurements (16.00%)
 
 <p><strong>▼ 実行結果（debug）</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-214"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- debug ビルド（5回のうち、いちばん短い時間）
-DB でユーザーを探す :     1.43ms
-パスワードの照合   :   386.72ms
-POST /login 全体   :   450.69ms
-照合が全体に占める割合: 86%
+DB でユーザーを探す :     1.41ms
+パスワードの照合   :   720.01ms
+POST /login 全体   :   770.65ms
+照合が全体に占める割合: 93%
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -6591,7 +6591,7 @@ POST /login 全体   :    35.12ms
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /notes（20 件・本文 3537 バイト）: 借りた回数 529 回・ピーク +0.07 MiB
+<div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /notes（20 件・本文 3537 バイト）: 借りた回数 523 回・ピーク +0.07 MiB
 パスワードのハッシュ（Argon2id）: 借りた回数 8 回・ピーク +19.00 MiB
 パスワードの照合（Argon2id）: 借りた回数 4 回・ピーク +19.00 MiB
 </code></pre></div></div>
