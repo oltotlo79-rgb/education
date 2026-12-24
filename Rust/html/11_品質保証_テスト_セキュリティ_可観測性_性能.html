@@ -386,6 +386,9 @@ li, tr { page-break-inside: avoid; }
 </ol>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
+<blockquote>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。0.12.1 で動かして実行結果を取り直したのは、UNIT 01〜03 の 12 個の枠（<code>u01_counts</code>・<code>u01_q1</code>〜<code>u01_q3</code>・<code>u02_contract</code>・<code>u02_q1</code>〜<code>u02_q3</code>・<code>u03_parts</code>・<code>u03_helpers</code>・<code>e03_moved</code>・<code>u03_q1</code> の実行結果）だけです。ほかの実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったもので、<code>Running</code> の行のテスト用の実行ファイルの場所が、前の環境の <code>target\debug\deps\…</code>（Rust 1.100 からは <code>target\debug\build\…\out\…</code>）になっています。表の道具（scraper・proptest・Playwright・cargo-fuzz・cargo-mutants・tracing・criterion）の版も、まだ確かめ直していません。</p>
+</blockquote>
 <table>
 <thead>
 <tr>
@@ -400,7 +403,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（<code>aarch64-pc-windows-msvc</code>）</td>
+<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（<code>aarch64-pc-windows-msvc</code>）</td>
 </tr>
 <tr>
 <td>RustNote</td>
@@ -457,7 +460,7 @@ li, tr { page-break-inside: avoid; }
 <div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 教材の rustnote フォルダを、中身ごと（-Recurse）作業用のフォルダへコピーする</span>
 <span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="s2">&quot;教材のフォルダ\Rust\rustnote&quot;</span> <span class="p">.\</span><span class="n">rustnote</span>
 <span class="nb">cd </span><span class="n">rustnote</span>
-<span class="c"># このフォルダで使われる Rust の版を確かめる（1.99.1 になる）</span>
+<span class="c"># このフォルダで使われる Rust の版を確かめる（1.100.1 になる）</span>
 <span class="n">rustup</span> <span class="n">show</span> <span class="n">active-toolchain</span>
 </code></pre></div></div>
 
@@ -1117,8 +1120,9 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u01_q1</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
-     Running tests\u01_q1.rs (target\debug\deps\u01_q1-bce08f7bd283041f.exe)
+<div class="codehilite"><div class="code-wrap" id="code-21"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.28s
+     Running tests\u01_q1.rs (target\debug\build\rustnote/04835dd6777c7a16\out\u01_q1-04835dd6777c7a16.exe)
 
 running 1 test
 ok ふつう → Ok(&quot;alice@example.com&quot;)
@@ -1178,8 +1182,9 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-23"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u01_q2</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.61s
-     Running tests\u01_q2.rs (target\debug\deps\u01_q2-07596b0af0a888f4.exe)
+<div class="codehilite"><div class="code-wrap" id="code-24"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running tests\u01_q2.rs (target\debug\build\rustnote/4df7a7fbe668d1a5\out\u01_q2-4df7a7fbe668d1a5.exe)
 
 running 1 test
 &quot;1&quot; → Ok(1)
@@ -1232,8 +1237,9 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u01_q3</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.60s
-     Running tests\u01_q3.rs (target\debug\deps\u01_q3-ead5ae5e7277cf12.exe)
+<div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.17s
+     Running tests\u01_q3.rs (target\debug\build\rustnote/433244e81f9717e6\out\u01_q3-433244e81f9717e6.exe)
 
 running 1 test
 7文字（下の端 - 1） → Err(パスワードは8文字以上にしてください)
@@ -1482,8 +1488,9 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.62s
-     Running tests\u02_contract.rs (target\debug\deps\u02_contract-28783a9a9988e5a0.exe)
+<div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.67s
+     Running tests\u02_contract.rs (target\debug\build\rustnote/c8b603caa92cf63d\out\u02_contract-c8b603caa92cf63d.exe)
 
 running 1 test
 insert（alice）             → Ok（id=1 version=1 done=false title=&quot;初版&quot;）
@@ -1500,7 +1507,7 @@ delete（alice）             → Ok(())
 delete（alice, もう一度）   → Err(NotFound)
 test note_repository_contract ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 </code></pre></div></div>
 
 <h4 id="1_1">▼ コードを1つずつ分解して解説</h4>
@@ -1983,7 +1990,6 @@ sqlite   → 1 件
 Äpfel    → 1 件
 äpfel    → 0 件
 test like_and_letter_case ... ok
-
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 </code></pre></div></div>
 
@@ -2070,8 +2076,7 @@ find_user（T + 1秒）→ 見つかる: false
 delete_expired（T - 1秒）→ 0 件消した
 delete_expired（T ちょうど）→ 1 件消した
 test session_expiry_boundary ... ok
-
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 </code></pre></div></div>
 
 <ul>
@@ -2163,7 +2168,6 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 users から 1 行消した
 消した後: users=1 notes=2 sessions=1
 test deleting_a_user_cascades ... ok
-
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 </code></pre></div></div>
 
@@ -2372,17 +2376,18 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-62"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.83s
-     Running tests\u03_parts.rs (target\debug\deps\u03_parts-76b358a1ad142f58.exe)
+<div class="codehilite"><div class="code-wrap" id="code-62"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.59s
+     Running tests\u03_parts.rs (target\debug\build\rustnote/2e72641eca87ddf0\out\u03_parts-2e72641eca87ddf0.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (511.5942ms)
+POST /signup -&gt; 303 See Other (693.7057ms)
 --- POST /signup
 状態コード: 303 See Other
 location: /notes
+set-cookie: __Host-session=yj55tS…（46 文字）; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 set-cookie: flash=signed_up; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-set-cookie: __Host-session=Vr9LDo…（46 文字）; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
-GET /notes -&gt; 200 OK (9.328ms)
+GET /notes -&gt; 200 OK (3.6119ms)
 --- GET /notes
 状態コード: 200 OK
 content-type: text/html; charset=utf-8
@@ -2393,7 +2398,7 @@ vary: accept-encoding
 本文の &lt;h1&gt;: ノート
 test four_parts_of_a_response ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
 </code></pre></div></div>
 
 <h4 id="1_2">▼ コードを1つずつ分解して解説</h4>
@@ -2524,11 +2529,16 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-65"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 3 tests
+<div class="codehilite"><div class="code-wrap" id="code-65"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.53s
+     Running tests\u03_helpers.rs (target\debug\build\rustnote/19cd55b881445ccd\out\u03_helpers-19cd55b881445ccd.exe)
+
+running 3 tests
 test html_pages_say_utf8 ... ok
 test pages_for_members_send_guests_to_login ... ok
 test signup_sets_two_cookies_and_redirects ... ok
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
 </code></pre></div></div>
 
 <ul>
@@ -5800,7 +5810,7 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <span class="p">}</span>
 
 <span class="cp">#[route(GET)]</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">_cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">metrics</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">METRICS</span><span class="p">.</span><span class="n">render</span><span class="p">())</span>
 <span class="p">}</span>
 </code></pre></div></div>
@@ -7364,10 +7374,10 @@ domain=#HttpOnly_127.0.0.1 secure=TRUE name=__Host-session value=KugU8H…
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v7</span>
 
-<span class="w">      </span><span class="c1"># rust-toolchain.toml と同じ 1.99.1 を入れる</span>
+<span class="w">      </span><span class="c1"># rust-toolchain.toml と同じ 1.100.1 を入れる</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dtolnay/rust-toolchain@master</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.99.1</span>
+<span class="w">          </span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.100.1</span>
 <span class="w">          </span><span class="nt">components</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rustfmt, clippy</span>
 
 <span class="w">      </span><span class="c1"># 依存クレートのビルド結果をキャッシュして、2 回目から速くする</span>
@@ -7413,7 +7423,7 @@ domain=#HttpOnly_127.0.0.1 secure=TRUE name=__Host-session value=KugU8H…
 <li><strong><code>steps:</code></strong>（GitHub Actions）: <code>steps:</code> の下に、その仕事の手順を、上から順に <code>-</code> で並べます。</li>
 <li><strong><code>uses:</code></strong>（GitHub Actions）: <code>uses: actions/checkout@v7</code> は、ほかの人が作った決まった手順（アクション）を使う指定です。<code>actions/checkout</code> は、リポジトリのファイルを取ってくる手順、<code>@v7</code> はその版です。</li>
 <li><strong><code>with:</code></strong>（GitHub Actions）: <code>with:</code> は、<code>uses:</code> で使うアクションに渡す設定です。</li>
-<li><strong><code>toolchain:</code></strong>（GitHub Actions）: Rust を入れるアクションの <code>toolchain: 1.99.1</code> は、入れる Rust の版です。</li>
+<li><strong><code>toolchain:</code></strong>（GitHub Actions）: Rust を入れるアクションの <code>toolchain: 1.100.1</code> は、入れる Rust の版です。</li>
 <li><strong><code>components:</code></strong>（GitHub Actions）: <code>components: rustfmt, clippy</code> は、Rust と一緒に入れる部品です。</li>
 <li><strong><code>workspaces:</code></strong>（GitHub Actions）: <code>workspaces: Rust</code> は、翻訳した物を取っておく（キャッシュ）アクションに、どのフォルダの <code>target</code> を取っておくかを伝える設定です。</li>
 <li><strong><code>docker:</code></strong>（GitHub Actions）: <code>jobs:</code> の下の <code>docker:</code> は、仕事（ジョブ）に付けた名前です（自分で決めます）。ここでは、イメージを作れるかを確かめる仕事です。</li>
