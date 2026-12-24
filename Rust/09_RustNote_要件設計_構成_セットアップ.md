@@ -218,8 +218,6 @@ cargo test
 
 この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分だけ `...` に置き換えています）。
 
-> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。次の所の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。「練習用プロジェクトを用意する」の最初の `cargo test`、UNIT 01 のエラー1・エラー4、UNIT 03 のエラー2、UNIT 04 のエラー2と寄り道、UNIT 06 と UNIT 07 の実行結果、UNIT 08 の問の解答、UNIT 10 の実行結果（例10-1 のテストを除く）。これらの枠では、`Running` の行のテスト用の実行ファイルの場所が、前の環境の `target\debug\deps\…`（Rust 1.100 からは `target\debug\build\…\out\…`）になっています。コードは、どれも 0.12.1 の書き方に直してあります。
-
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
@@ -290,15 +288,15 @@ cargo test
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 11s
-     Running unittests src\lib.rs (target\debug\deps\rustnote-5cafc6c87c537344.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 00s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-f46d7aa1268a13dc.exe)
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\http.rs (target\debug\deps\http-9c37f549b35c0170.exe)
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s
-     Running tests\repository.rs (target\debug\deps\repository-411ae9b50fa8c3de.exe)
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.34s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
    Doc-tests rustnote
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
@@ -819,8 +817,8 @@ async fn ac05_other_users_note_is_forbidden() {
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.92s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.71s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 3 tests
 test ac08_logged_in_user_skips_login_and_signup ... ok
@@ -830,12 +828,12 @@ test ac05_other_users_note_is_forbidden ... FAILED
 failures:
 
 ---- ac05_other_users_note_is_forbidden stdout ----
-POST /signup -> 303 See Other (394.9415ms)
-POST /signup -> 303 See Other (438.6321ms)
-POST /notes -> 303 See Other (4.4981ms)
-GET /notes/1 -> 404 Not Found (2.862ms)
+POST /signup -> 303 See Other (776.7891ms)
+POST /signup -> 303 See Other (763.1022ms)
+POST /notes -> 303 See Other (5.3578ms)
+GET /notes/1 -> 404 Not Found (4.6856ms)
 
-thread 'ac05_other_users_note_is_forbidden' (68436) panicked at tests\acceptance.rs:64:5:
+thread 'ac05_other_users_note_is_forbidden' (17904) panicked at tests\acceptance.rs:64:5:
 assertion `left == right` failed
   left: 404
  right: 403
@@ -845,7 +843,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     ac05_other_users_note_is_forbidden
 
-test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
 
 error: test failed, to rerun pass `--test acceptance`
 ```
@@ -876,15 +874,15 @@ async fn ac05_other_users_note_is_not_found() {
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.10s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.81s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 3 tests
 test ac08_logged_in_user_skips_login_and_signup ... ok
 test ac02_logged_out_user_is_sent_to_login ... ok
 test ac05_other_users_note_is_not_found ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
 ```
 
 > **注意:** テストが失敗したとき、テストの期待する値を、実際の値に**黙って**合わせてはいけません。それでは、本当にコードが間違っていたときも、テストを通してしまいます。このエラー1のように、「なぜその値が正しいのか」を受入条件の段階で説明できたときだけ、受入条件とテストを直します。
@@ -1001,8 +999,8 @@ cargo test --test acceptance ac99
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 0 tests
 
@@ -2892,6 +2890,8 @@ help: there is a file with the same name in a different directory
   |
 2 | const USERS_SQL: &str = include_str!("../migrations/0001_users.sql");
   |                                       +++
+
+error: could not compile `rustnote` (example "e03_path") due to 1 previous error
 ```
 
 - **何が起きたか:** `include_str!` のパスは、プロジェクトのフォルダからではなく、**`include_str!` を書いたファイルがあるフォルダ**から数えます。`examples/e03_path.rs` から見た `migrations/0001_users.sql` は `examples\migrations/0001_users.sql` なので、そんなファイルはありません。
@@ -3984,16 +3984,17 @@ cargo test --test swap -- --nocapture
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.46s
-     Running tests\swap.rs (target\debug\deps\swap-62514f9b5e31f478.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.64s
+     Running tests\swap.rs (target\debug\build\rustnote/d5ea8e3dd403f44e\out\swap-d5ea8e3dd403f44e.exe)
 
 running 1 test
-POST /signup -> 303 See Other (1.1952706s)
+POST /signup -> 303 See Other (793.9231ms)
 [error] サーバーの中でエラーが起きました <- DB の値を読み取れません: ディスクが壊れました（テストのための失敗）
-GET /notes -> 500 Internal Server Error (2.832ms)
+GET /notes -> 500 Internal Server Error (2.3017ms)
 test notes_page_is_500_when_note_storage_is_broken ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -4619,20 +4620,20 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.31s
-     Running tests\u04_panic.rs (target\debug\deps\u04_panic-be1d0970f9a0d880.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.62s
+     Running tests\u04_panic.rs (target\debug\build\rustnote/06c5d3998d1f92a0\out\u04_panic-06c5d3998d1f92a0.exe)
 
 running 1 test
-POST /signup -> 303 See Other (665.5233ms)
+POST /signup -> 303 See Other (780.2384ms)
 
-thread 'panic_in_a_page_becomes_plain_500' (75824) panicked at tests\u04_panic.rs:30:9:
+thread 'panic_in_a_page_becomes_plain_500' (18108) panicked at tests\u04_panic.rs:28:9:
 internal error: entered unreachable code: search は呼ばれないはず
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 状態コード: 500 Internal Server Error
 本文: "internal server error"
 test panic_in_a_page_becomes_plain_500 ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
 ```
 
 - panic のメッセージは出ていますが、テストは `ok` です。Topcoat のルーター（`Router::handle`）は、ページの処理の中で起きた panic を受け止めて、500 の返事に変えるからです。1つのリクエストの panic で、サーバー全体が止まらないようにするためです。
@@ -5645,7 +5646,7 @@ Caused by:
 Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
-    no asset bundle at target\debug\assets
+    no asset bundle at ...\rustnote\target\debug\assets
 exit=1
 ### Test-Path nobundle.db
 False
@@ -6016,9 +6017,9 @@ alice@example.com を作り、ノートを 3 件入れました
 bob@example.com を作り、ノートを 1 件入れました
 ### cargo run --example u07_status
 dev.db
-  0001_users  適用済み（2026-10-30 12:51:39）
-  0002_notes  適用済み（2026-10-30 12:51:39）
-  0003_sessions  適用済み（2026-10-30 12:51:39）
+  0001_users  適用済み（2026-12-24 11:08:42）
+  0002_notes  適用済み（2026-12-24 11:08:42）
+  0003_sessions  適用済み（2026-12-24 11:08:42）
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -6045,6 +6046,7 @@ HTTP/1.1 303 See Other
 location: /notes
 set-cookie: flash=logged_in; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
 content-length: 0
+date: Thu, 24 Dec 2026 11:08:46 GMT
 （set-cookie: __Host-session=… は省いています）
 
 ### curl.exe -s -H "Cookie: （ログインで受け取った __Host-session=…）" http://127.0.0.1:3000/notes の、ノートの行
@@ -6069,11 +6071,11 @@ cargo test --test repository
 
 ```text
 ### (Get-FileHash dev.db).Hash（テストの前）
-F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
+D1C9CCEE82AF45F78D1123B66DA5ECFA350A377CCBD118573768508C2918436F
 ### cargo test --test repository
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
 ### (Get-FileHash dev.db).Hash（テストのあと）
-F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
+D1C9CCEE82AF45F78D1123B66DA5ECFA350A377CCBD118573768508C2918436F
 ```
 
 - テストの前とあとで、`dev.db` のハッシュは同じでした。8つのテストは、それぞれ自分の一時的な DB で、ユーザーやノートを作っては消していましたが、`dev.db` には1バイトも触っていません。
@@ -6111,9 +6113,13 @@ seed は成功します。そのあとで、carol でログインしようとす
 carol@example.com を入れました
 ### curl.exe -i -d "email=carol%40example.com&password=correct+horse+battery" http://127.0.0.1:3000/login
 HTTP/1.1 500 Internal Server Error
+content-type: text/html; charset=utf-8
+vary: Accept
+vary: accept-encoding
 content-length: 615
+date: Thu, 24 Dec 2026 11:08:52 GMT
 
-<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RustNote</title><link rel="stylesheet" href="/_topcoat/assets/style-e9b983efabcfc6c3.css"></head><body><header class="site-header"><a class="brand" href="/">RustNote</a><nav><a href="/login">ログイン</a><a href="/signup">新規登録</a></nav></header><main class="container"><section class="error-page"><h1>500 Internal Server Error</h1><p>時間をおいてもう一度お試しください</p><p><a href="/">トップページへ戻る</a></p></section></main></body></html>
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RustNote</title><link rel="stylesheet" href="/_topcoat/assets/style-ce2f1f09a578ef1e.css"></head><body><header class="site-header"><a class="brand" href="/">RustNote</a><nav><a href="/login">ログイン</a><a href="/signup">新規登録</a></nav></header><main class="container"><section class="error-page"><h1>500 Internal Server Error</h1><p>時間をおいてもう一度お試しください</p><p><a href="/">トップページへ戻る</a></p></section></main></body></html>
 ```
 
 **▼ サーバーの窓の表示**
@@ -6121,7 +6127,7 @@ content-length: 615
 ```text
 RustNote を起動しました: http://127.0.0.1:3000
 [error] サーバーの中でエラーが起きました <- invalid encoding
-POST /login -> 500 Internal Server Error (18.0418ms)
+POST /login -> 500 Internal Server Error (4.4547ms)
 ```
 
 - **何が起きたか:** ログインが **500** になり、窓には `invalid encoding` が出ました。`password_hash` の列に、Argon2id の PHC 文字列ではなく、パスワードそのものが入っているので、照合のときに読めなかったのです（第8巻 UNIT 02 のエラー2と同じです）。
@@ -6724,7 +6730,7 @@ async fn more_rows() {
 問1 GET  /notes?page=abc（alice）        → 400 Bad Request
 問2 HEAD /health（未ログイン）            → 200 OK
 問3 POST /notes（alice・ほかのサイトから） → 403 Forbidden
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
 ```
 
 **問1の解答:** 400 です。`?page=` を読む `NotesParams` が `#[query_params(error = bad_request)]` なので、数でないページの番号は 400 になります。ページ自体はあるので、404 ではありません。
@@ -7454,7 +7460,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Fri, 30 Oct 2026 13:21:44 GMT
+date: Thu, 24 Dec 2026 11:09:01 GMT
 
 {"status":"ok"}
 ```
@@ -7636,7 +7642,7 @@ cargo run --example u10_doctor
 Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
-    no asset bundle at target\debug\assets
+    no asset bundle at ...\rustnote\target\debug\assets
 exit=1
 
 ### 同じ状態で cargo run --example u10_doctor
@@ -7676,7 +7682,7 @@ exit=1
 
 ```text
 ### topcoat asset bundle
-bundled assets into target\debug\assets
+bundled assets into ...\rustnote\target\debug\assets
 ```
 
 2. 起動の前に、診断を動かす
@@ -7702,8 +7708,8 @@ True
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3000
-GET /healthz -> 404 Not Found (557.8µs)
-GET /login -> 200 OK (602.9µs)
+GET /healthz -> 404 Not Found (510.2µs)
+GET /login -> 200 OK (485µs)
 ```
 
 4. もう1つの窓から、外から確かめる（例10-1と同じ `curl.exe -i http://127.0.0.1:3000/health` で、`200 OK` と `{"status":"ok"}`）
@@ -7730,29 +7736,38 @@ pub async fn health(cx: &Cx) -> Result<(StatusCode, Json<Health>)> {
 
 ```text
 ### cargo test --test u10_health -- --nocapture   # health.rs を、DB に問い合わせない版にした
+warning: unused import: `crate::state::app_state`
+  --> src\routes\health.rs:13:5
+   |
+13 | use crate::state::app_state;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rustnote` (lib) generated 1 warning (run `cargo fix --lib -p rustnote` to apply 1 suggestion)
 
 running 1 test
 ふつうの DB      → 200 OK {"status":"ok"}
 届かない DB      → 200 OK {"status":"ok"}
 
-thread 'health_reports_the_database' (215536) panicked at tests\u10_health.rs:32:5:
+thread 'health_reports_the_database' (7216) panicked at tests\u10_health.rs:32:5:
 assertion `left == right` failed
   left: 200
  right: 503
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-health_reports_the_database --- FAILED
+test health_reports_the_database ... FAILED
 
 failures:
 
 failures:
     health_reports_the_database
 
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 
 error: test failed, to rerun pass `--test u10_health`
 ```
 
-- **何が起きたか:** コンパイルは、問題なく通ります。届かない DB でも `200 OK {"status":"ok"}` でした。気づけたのは、例10-1のテストに `assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE)` があったからです（`left: 200` が実際の値、`right: 503` が期待した値）。`println!` だけのテストなら、このテストも「ok」で通ってしまいます。
+- **何が起きたか:** コンパイルは通ります。出るのは、`warning: unused import`（使っていない `use` がある）という**警告**が1つだけです。`app_state` は DB を取り出すための関数なので、これが「使われていない」ということは、`/health` が DB を見ていないという手がかりになります。ただし、警告はエラーではないので、見落とすと、そのまま動いてしまいます。届かない DB でも `200 OK {"status":"ok"}` でした。気づけたのは、例10-1のテストに `assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE)` があったからです（`left: 200` が実際の値、`right: 503` が期待した値）。`println!` だけのテストなら、このテストも「ok」で通ってしまいます。
 - **困ること:** Fly.io は、DB が使えないマシンにも「合格」として、リクエストを送り続けます。使う人には、ログインのボタンを押したときに 500 が返ります（問1）。脈を測るふりをして、腕に触っていない状態です。
 - **直し方:** `/health` では、アプリが仕事をするのに**欠かせない物**（RustNote では DB）に、軽く問い合わせます。重い処理（全部のノートを数えるなど）は入れません。30 秒ごとに呼ばれるからです。
 
@@ -7904,15 +7919,16 @@ async fn pages_without_the_database() {
 running 1 test
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
 GET  /health  → 503 Service Unavailable
-GET /login -> 200 OK (934.2µs)
+GET /login -> 200 OK (2.7087ms)
 GET  /login   → 200 OK
-GET /notes -> 303 See Other (88.7µs)
+GET /notes -> 303 See Other (426µs)
 GET  /notes   → 303 See Other
 [error] サーバーの中でエラーが起きました <- DB の操作に失敗しました <- Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
-POST /login -> 500 Internal Server Error (2.0383978s)
+POST /login -> 500 Internal Server Error (2.0346948s)
 POST /login    → 500 Internal Server Error
-.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.12s
+test pages_without_the_database ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.13s
 ```
 
 - `GET /login` は **200**、`GET /notes` は **303**（ログイン画面へ）でした。どちらも、DB に問い合わせずに答えられるからです。`src/auth.rs` の `load_current_user` は、クッキーのトークンが無ければ、DB に問い合わせずに「ログインしていない」と答えます。

@@ -466,9 +466,6 @@ li, tr { page-break-inside: avoid; }
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分だけ <code>...</code> に置き換えています）。</p>
-<blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。次の所の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。「練習用プロジェクトを用意する」の最初の <code>cargo test</code>、UNIT 01 のエラー1・エラー4、UNIT 03 のエラー2、UNIT 04 のエラー2と寄り道、UNIT 06 と UNIT 07 の実行結果、UNIT 08 の問の解答、UNIT 10 の実行結果（例10-1 のテストを除く）。これらの枠では、<code>Running</code> の行のテスト用の実行ファイルの場所が、前の環境の <code>target\debug\deps\…</code>（Rust 1.100 からは <code>target\debug\build\…\out\…</code>）になっています。コードは、どれも 0.12.1 の書き方に直してあります。</p>
-</blockquote>
 <table>
 <thead>
 <tr>
@@ -572,15 +569,15 @@ error: failed to run custom build command for `ring v0.17.14`
 
 <p>最初の1回は、RustNote が使うクレート（全部で約290個）をコンパイルするので、時間がかかります（この PC では約1分でした）。次の出力は、最後の部分から、テストの区切りと結果の行を抜き出したものです。</p>
 <div class="codehilite"><div class="code-wrap" id="code-7"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 11s
-     Running unittests src\lib.rs (target\debug\deps\rustnote-5cafc6c87c537344.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1m 00s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-f46d7aa1268a13dc.exe)
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\http.rs (target\debug\deps\http-9c37f549b35c0170.exe)
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.77s
-     Running tests\repository.rs (target\debug\deps\repository-411ae9b50fa8c3de.exe)
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.34s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
    Doc-tests rustnote
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
@@ -1255,8 +1252,8 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-26"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.92s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.71s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 3 tests
 test ac08_logged_in_user_skips_login_and_signup ... ok
@@ -1266,12 +1263,12 @@ test ac05_other_users_note_is_forbidden ... FAILED
 failures:
 
 ---- ac05_other_users_note_is_forbidden stdout ----
-POST /signup -&gt; 303 See Other (394.9415ms)
-POST /signup -&gt; 303 See Other (438.6321ms)
-POST /notes -&gt; 303 See Other (4.4981ms)
-GET /notes/1 -&gt; 404 Not Found (2.862ms)
+POST /signup -&gt; 303 See Other (776.7891ms)
+POST /signup -&gt; 303 See Other (763.1022ms)
+POST /notes -&gt; 303 See Other (5.3578ms)
+GET /notes/1 -&gt; 404 Not Found (4.6856ms)
 
-thread &#39;ac05_other_users_note_is_forbidden&#39; (68436) panicked at tests\acceptance.rs:64:5:
+thread &#39;ac05_other_users_note_is_forbidden&#39; (17904) panicked at tests\acceptance.rs:64:5:
 assertion `left == right` failed
   left: 404
  right: 403
@@ -1281,7 +1278,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
     ac05_other_users_note_is_forbidden
 
-test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
 
 error: test failed, to rerun pass `--test acceptance`
 </code></pre></div></div>
@@ -1310,15 +1307,15 @@ error: test failed, to rerun pass `--test acceptance`
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.10s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.81s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 3 tests
 test ac08_logged_in_user_skips_login_and_signup ... ok
 test ac02_logged_out_user_is_sent_to_login ... ok
 test ac05_other_users_note_is_not_found ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.58s
 </code></pre></div></div>
 
 <blockquote>
@@ -1423,8 +1420,8 @@ error: could not compile `rustnote` (test &quot;e01_no_mod&quot;) due to 1 previ
 <div class="codehilite"><div class="code-wrap" id="code-36"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">acceptance</span> <span class="n">ac99</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
-     Running tests\acceptance.rs (target\debug\deps\acceptance-0f2d784d56c401b2.exe)
+<div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running tests\acceptance.rs (target\debug\build\rustnote/40d807183132baf8\out\acceptance-40d807183132baf8.exe)
 
 running 0 tests
 
@@ -3547,6 +3544,8 @@ help: there is a file with the same name in a different directory
   |
 2 | const USERS_SQL: &amp;str = include_str!(&quot;../migrations/0001_users.sql&quot;);
   |                                       +++
+
+error: could not compile `rustnote` (example &quot;e03_path&quot;) due to 1 previous error
 </code></pre></div></div>
 
 <ul>
@@ -4708,16 +4707,17 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-114"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.46s
-     Running tests\swap.rs (target\debug\deps\swap-62514f9b5e31f478.exe)
+<div class="codehilite"><div class="code-wrap" id="code-114"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.64s
+     Running tests\swap.rs (target\debug\build\rustnote/d5ea8e3dd403f44e\out\swap-d5ea8e3dd403f44e.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (1.1952706s)
+POST /signup -&gt; 303 See Other (793.9231ms)
 [error] サーバーの中でエラーが起きました &lt;- DB の値を読み取れません: ディスクが壊れました（テストのための失敗）
-GET /notes -&gt; 500 Internal Server Error (2.832ms)
+GET /notes -&gt; 500 Internal Server Error (2.3017ms)
 test notes_page_is_500_when_note_storage_is_broken ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.25s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
 </code></pre></div></div>
 
 <h4 id="1_16">▼ コードを1つずつ分解して解説</h4>
@@ -5325,20 +5325,20 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h4 id="unreachable">寄り道: 呼ばれないはずのメソッドに unreachable! を書くと</h4>
 <p>記録を取る代わりに、呼ばれないはずのメソッドに <code>unreachable!("search は呼ばれないはず")</code> と書きたくなるかもしれません。ところが、ページの処理の中で起きた panic は、テストの失敗にはなりません。<code>search</code> を呼ぶ一覧のページ（<code>GET /notes</code>）を、すべてのメソッドに <code>unreachable!</code> を書いた保存先で開いてみた結果です（<code>tests/u04_panic.rs</code>。コードは例4-3と同じ形なので省きます）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-145"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 26.31s
-     Running tests\u04_panic.rs (target\debug\deps\u04_panic-be1d0970f9a0d880.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.62s
+     Running tests\u04_panic.rs (target\debug\build\rustnote/06c5d3998d1f92a0\out\u04_panic-06c5d3998d1f92a0.exe)
 
 running 1 test
-POST /signup -&gt; 303 See Other (665.5233ms)
+POST /signup -&gt; 303 See Other (780.2384ms)
 
-thread &#39;panic_in_a_page_becomes_plain_500&#39; (75824) panicked at tests\u04_panic.rs:30:9:
+thread &#39;panic_in_a_page_becomes_plain_500&#39; (18108) panicked at tests\u04_panic.rs:28:9:
 internal error: entered unreachable code: search は呼ばれないはず
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 状態コード: 500 Internal Server Error
 本文: &quot;internal server error&quot;
 test panic_in_a_page_becomes_plain_500 ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.73s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.81s
 </code></pre></div></div>
 
 <ul>
@@ -6376,7 +6376,7 @@ Caused by:
 Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
-    no asset bundle at target\debug\assets
+    no asset bundle at ...\rustnote\target\debug\assets
 exit=1
 ### Test-Path nobundle.db
 False
@@ -6750,9 +6750,9 @@ alice@example.com を作り、ノートを 3 件入れました
 bob@example.com を作り、ノートを 1 件入れました
 ### cargo run --example u07_status
 dev.db
-  0001_users  適用済み（2026-10-30 12:51:39）
-  0002_notes  適用済み（2026-10-30 12:51:39）
-  0003_sessions  適用済み（2026-10-30 12:51:39）
+  0001_users  適用済み（2026-12-24 11:08:42）
+  0002_notes  適用済み（2026-12-24 11:08:42）
+  0003_sessions  適用済み（2026-12-24 11:08:42）
 </code></pre></div></div>
 
 <h4 id="1_20">▼ コードを1つずつ分解して解説</h4>
@@ -6776,6 +6776,7 @@ HTTP/1.1 303 See Other
 location: /notes
 set-cookie: flash=logged_in; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
 content-length: 0
+date: Thu, 24 Dec 2026 11:08:46 GMT
 （set-cookie: __Host-session=… は省いています）
 
 ### curl.exe -s -H &quot;Cookie: （ログインで受け取った __Host-session=…）&quot; http://127.0.0.1:3000/notes の、ノートの行
@@ -6796,11 +6797,11 @@ content-length: 0
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-201"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### (Get-FileHash dev.db).Hash（テストの前）
-F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
+D1C9CCEE82AF45F78D1123B66DA5ECFA350A377CCBD118573768508C2918436F
 ### cargo test --test repository
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
 ### (Get-FileHash dev.db).Hash（テストのあと）
-F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
+D1C9CCEE82AF45F78D1123B66DA5ECFA350A377CCBD118573768508C2918436F
 </code></pre></div></div>
 
 <ul>
@@ -6833,15 +6834,19 @@ F8D8455C9DD32B27E663F05DF2E7E1A8534B063458F8736B02391B1F4618C7D4
 carol@example.com を入れました
 ### curl.exe -i -d &quot;email=carol%40example.com&amp;password=correct+horse+battery&quot; http://127.0.0.1:3000/login
 HTTP/1.1 500 Internal Server Error
+content-type: text/html; charset=utf-8
+vary: Accept
+vary: accept-encoding
 content-length: 615
+date: Thu, 24 Dec 2026 11:08:52 GMT
 
-&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;RustNote&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/_topcoat/assets/style-e9b983efabcfc6c3.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;site-header&quot;&gt;&lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;RustNote&lt;/a&gt;&lt;nav&gt;&lt;a href=&quot;/login&quot;&gt;ログイン&lt;/a&gt;&lt;a href=&quot;/signup&quot;&gt;新規登録&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;main class=&quot;container&quot;&gt;&lt;section class=&quot;error-page&quot;&gt;&lt;h1&gt;500 Internal Server Error&lt;/h1&gt;&lt;p&gt;時間をおいてもう一度お試しください&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/&quot;&gt;トップページへ戻る&lt;/a&gt;&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
+&lt;!DOCTYPE html&gt;&lt;html lang=&quot;ja&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;&lt;title&gt;RustNote&lt;/title&gt;&lt;link rel=&quot;stylesheet&quot; href=&quot;/_topcoat/assets/style-ce2f1f09a578ef1e.css&quot;&gt;&lt;/head&gt;&lt;body&gt;&lt;header class=&quot;site-header&quot;&gt;&lt;a class=&quot;brand&quot; href=&quot;/&quot;&gt;RustNote&lt;/a&gt;&lt;nav&gt;&lt;a href=&quot;/login&quot;&gt;ログイン&lt;/a&gt;&lt;a href=&quot;/signup&quot;&gt;新規登録&lt;/a&gt;&lt;/nav&gt;&lt;/header&gt;&lt;main class=&quot;container&quot;&gt;&lt;section class=&quot;error-page&quot;&gt;&lt;h1&gt;500 Internal Server Error&lt;/h1&gt;&lt;p&gt;時間をおいてもう一度お試しください&lt;/p&gt;&lt;p&gt;&lt;a href=&quot;/&quot;&gt;トップページへ戻る&lt;/a&gt;&lt;/p&gt;&lt;/section&gt;&lt;/main&gt;&lt;/body&gt;&lt;/html&gt;
 </code></pre></div></div>
 
 <p><strong>▼ サーバーの窓の表示</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>RustNote を起動しました: http://127.0.0.1:3000
 [error] サーバーの中でエラーが起きました &lt;- invalid encoding
-POST /login -&gt; 500 Internal Server Error (18.0418ms)
+POST /login -&gt; 500 Internal Server Error (4.4547ms)
 </code></pre></div></div>
 
 <ul>
@@ -7429,7 +7434,7 @@ error: test failed, to rerun pass `--test u08_routes`
 問1 GET  /notes?page=abc（alice）        → 400 Bad Request
 問2 HEAD /health（未ログイン）            → 200 OK
 問3 POST /notes（alice・ほかのサイトから） → 403 Forbidden
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.95s
 </code></pre></div></div>
 
 <p><strong>問1の解答:</strong> 400 です。<code>?page=</code> を読む <code>NotesParams</code> が <code>#[query_params(error = bad_request)]</code> なので、数でないページの番号は 400 になります。ページ自体はあるので、404 ではありません。</p>
@@ -8162,7 +8167,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Fri, 30 Oct 2026 13:21:44 GMT
+date: Thu, 24 Dec 2026 11:09:01 GMT
 
 {&quot;status&quot;:&quot;ok&quot;}
 </code></pre></div></div>
@@ -8337,7 +8342,7 @@ date: Fri, 30 Oct 2026 13:21:44 GMT
 Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
-    no asset bundle at target\debug\assets
+    no asset bundle at ...\rustnote\target\debug\assets
 exit=1
 
 ### 同じ状態で cargo run --example u10_doctor
@@ -8399,7 +8404,7 @@ exit=1
 <li>アセットの束を作る</li>
 </ol>
 <div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### topcoat asset bundle
-bundled assets into target\debug\assets
+bundled assets into ...\rustnote\target\debug\assets
 </code></pre></div></div>
 
 <ol start="2">
@@ -8425,8 +8430,8 @@ True
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3000
-GET /healthz -&gt; 404 Not Found (557.8µs)
-GET /login -&gt; 200 OK (602.9µs)
+GET /healthz -&gt; 404 Not Found (510.2µs)
+GET /login -&gt; 200 OK (485µs)
 </code></pre></div></div>
 
 <ol start="4">
@@ -8453,30 +8458,39 @@ GET /login -&gt; 200 OK (602.9µs)
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-246"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>### cargo test --test u10_health -- --nocapture   # health.rs を、DB に問い合わせない版にした
+warning: unused import: `crate::state::app_state`
+  --&gt; src\routes\health.rs:13:5
+   |
+13 | use crate::state::app_state;
+   |     ^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: `rustnote` (lib) generated 1 warning (run `cargo fix --lib -p rustnote` to apply 1 suggestion)
 
 running 1 test
 ふつうの DB      → 200 OK {&quot;status&quot;:&quot;ok&quot;}
 届かない DB      → 200 OK {&quot;status&quot;:&quot;ok&quot;}
 
-thread &#39;health_reports_the_database&#39; (215536) panicked at tests\u10_health.rs:32:5:
+thread &#39;health_reports_the_database&#39; (7216) panicked at tests\u10_health.rs:32:5:
 assertion `left == right` failed
   left: 200
  right: 503
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-health_reports_the_database --- FAILED
+test health_reports_the_database ... FAILED
 
 failures:
 
 failures:
     health_reports_the_database
 
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 
 error: test failed, to rerun pass `--test u10_health`
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> コンパイルは、問題なく通ります。届かない DB でも <code>200 OK {"status":"ok"}</code> でした。気づけたのは、例10-1のテストに <code>assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE)</code> があったからです（<code>left: 200</code> が実際の値、<code>right: 503</code> が期待した値）。<code>println!</code> だけのテストなら、このテストも「ok」で通ってしまいます。</li>
+<li><strong>何が起きたか:</strong> コンパイルは通ります。出るのは、<code>warning: unused import</code>（使っていない <code>use</code> がある）という<strong>警告</strong>が1つだけです。<code>app_state</code> は DB を取り出すための関数なので、これが「使われていない」ということは、<code>/health</code> が DB を見ていないという手がかりになります。ただし、警告はエラーではないので、見落とすと、そのまま動いてしまいます。届かない DB でも <code>200 OK {"status":"ok"}</code> でした。気づけたのは、例10-1のテストに <code>assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE)</code> があったからです（<code>left: 200</code> が実際の値、<code>right: 503</code> が期待した値）。<code>println!</code> だけのテストなら、このテストも「ok」で通ってしまいます。</li>
 <li><strong>困ること:</strong> Fly.io は、DB が使えないマシンにも「合格」として、リクエストを送り続けます。使う人には、ログインのボタンを押したときに 500 が返ります（問1）。脈を測るふりをして、腕に触っていない状態です。</li>
 <li><strong>直し方:</strong> <code>/health</code> では、アプリが仕事をするのに<strong>欠かせない物</strong>（RustNote では DB）に、軽く問い合わせます。重い処理（全部のノートを数えるなど）は入れません。30 秒ごとに呼ばれるからです。</li>
 </ul>
@@ -8617,15 +8631,16 @@ error: test failed, to rerun pass `--test u10_health`
 running 1 test
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
 GET  /health  → 503 Service Unavailable
-GET /login -&gt; 200 OK (934.2µs)
+GET /login -&gt; 200 OK (2.7087ms)
 GET  /login   → 200 OK
-GET /notes -&gt; 303 See Other (88.7µs)
+GET /notes -&gt; 303 See Other (426µs)
 GET  /notes   → 303 See Other
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- Hrana: `http error: `error trying to connect: tcp connect error: 対象のコンピューターによって拒否されたため、接続できませんでした。 (os error 10061)``
-POST /login -&gt; 500 Internal Server Error (2.0383978s)
+POST /login -&gt; 500 Internal Server Error (2.0346948s)
 POST /login    → 500 Internal Server Error
-.
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.12s
+test pages_without_the_database ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.13s
 </code></pre></div></div>
 
 <ul>
