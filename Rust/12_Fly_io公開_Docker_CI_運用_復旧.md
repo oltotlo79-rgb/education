@@ -139,6 +139,8 @@
 
 > **ヒント:** この巻の実行結果には、かかった時間（`1m 25s` や `20.25ms` など）や、ファイルの指紋（SHA-256 の長い英数字）が出てきます。時間は PC の速さで、指紋は作った PC と時刻で変わります。何がなぜ変わるのかは、UNIT 01 で確かめます。
 
+> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも、`rust:1.100.1-trixie` で取り直しました）。UNIT 04〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・`rust:1.99.1-trixie`）で取ったものです。教材の `Rust/rustnote/` の `Dockerfile`・`rust-toolchain.toml`・`Cargo.toml` は、すでに 0.12.1・1.100.1 に直してあります。
+
 ### 使うツールと版
 
 この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は `...` に置き換えています）。
@@ -146,10 +148,10 @@
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
-| Rust | **1.99 以上**（Topcoat 0.11 の必要条件）。動作確認は rustc 1.99.1 / cargo 1.99.1（`aarch64-pc-windows-msvc`） |
+| Rust | **1.99 以上**（Topcoat 0.12 の必要条件）。動作確認は rustc 1.100.1 / cargo 1.100.1（`aarch64-pc-windows-msvc`） |
 | RustNote | 教材の `Rust/rustnote/`（`rustnote` 0.1.0）。この巻では `src/` を変えずに使う |
-| topcoat-cli | 0.11.0（`topcoat asset bundle` で CSS の束を作る。RustNote の topcoat と同じ版） |
-| Docker | 29.3.1（Docker Desktop。中は linux/arm64。UNIT 02 から使います。イメージは `rust:1.99.1-trixie` と `debian:trixie-slim`） |
+| topcoat-cli | 0.12.1（`topcoat asset bundle` で CSS の束を作る。RustNote の topcoat と同じ版） |
+| Docker | 29.3.1（Docker Desktop。中は linux/arm64。UNIT 02 から使います。イメージは `rust:1.100.1-trixie` と `debian:trixie-slim`） |
 | flyctl | v0.5.1（Fly.io のコマンド。Windows 用の公式の配布は x86_64 版だけで、この PC（ARM64）でも `windows/amd64` 版が動きます。UNIT 04 から使います。アカウントへのログインはしません） |
 
 ### 練習用のフォルダを用意する
@@ -160,19 +162,19 @@
 # 教材の rustnote フォルダを、中身ごと（-Recurse）作業用のフォルダへコピーする
 Copy-Item -Recurse "教材のフォルダ\Rust\rustnote" .\rustnote
 cd rustnote
-# このフォルダで使われる Rust の版を確かめる（1.99.1 になる）
+# このフォルダで使われる Rust の版を確かめる（1.100.1 になる）
 rustup show active-toolchain
 ```
 
 topcoat CLI がまだ入っていなければ、ここで入れておきます。RustNote の `Dockerfile` と同じ版・同じ書き方です（ダウンロードとコンパイルをするので、数分かかることがあります）。
 
 ```powershell
-cargo install topcoat-cli --version 0.11.0 --locked
+cargo install topcoat-cli --version 0.12.1 --locked
 topcoat --version
 ```
 
 ```text
-topcoat 0.11.0
+topcoat 0.12.1
 ```
 
 ## UNIT 01: release ビルドと再現性
@@ -230,15 +232,15 @@ RustNote の公開の準備も、同じ形をしています。
 <text x="575" y="45" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">release（cargo build --release）</text>
 <text x="30" y="96" font-size="12" font-weight="700" fill="#0f172a">実行ファイルの大きさ</text>
 <rect x="200" y="82" width="230" height="20" rx="4" fill="#fed7aa"/>
-<text x="315" y="120" font-size="12" fill="#0f172a" text-anchor="middle">21,751,808 バイト（約 21.8 MB）</text>
-<rect x="460" y="82" width="125" height="20" rx="4" fill="#a7f3d0"/>
-<text x="575" y="120" font-size="12" fill="#0f172a" text-anchor="middle">11,732,480 バイト（約 11.7 MB）</text>
+<text x="315" y="120" font-size="12" fill="#0f172a" text-anchor="middle">22,122,496 バイト（約 22.1 MB）</text>
+<rect x="460" y="82" width="123" height="20" rx="4" fill="#a7f3d0"/>
+<text x="575" y="120" font-size="12" fill="#0f172a" text-anchor="middle">11,794,944 バイト（約 11.8 MB）</text>
 <text x="30" y="166" font-size="12" font-weight="700" fill="#0f172a">パスワードの</text>
 <text x="30" y="184" font-size="12" font-weight="700" fill="#0f172a">ハッシュ化 1回</text>
 <rect x="200" y="152" width="230" height="20" rx="4" fill="#fed7aa"/>
-<text x="315" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 400 ms</text>
-<rect x="460" y="152" width="12" height="20" rx="4" fill="#a7f3d0"/>
-<text x="575" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 20 ms（約 20 倍速い）</text>
+<text x="315" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 740 ms</text>
+<rect x="460" y="152" width="11" height="20" rx="4" fill="#a7f3d0"/>
+<text x="575" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 35 ms（約 20 倍速い）</text>
 <text x="30" y="236" font-size="12" font-weight="700" fill="#0f172a">255u8 + 1</text>
 <text x="30" y="254" font-size="11" fill="#475569">（整数があふれる）</text>
 <text x="315" y="242" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">panic で止まる</text>
@@ -278,7 +280,7 @@ RustNote の公開の準備も、同じ形をしています。
 <text x="460" y="70" font-size="12" fill="#0f172a">rustnote.exe（実行ファイル）</text>
 <text x="460" y="94" font-size="12" fill="#0f172a" font-family="Consolas, monospace">assets\</text>
 <text x="480" y="114" font-size="11" fill="#0f172a">manifest.toml（目録）</text>
-<text x="480" y="134" font-size="11" fill="#0f172a">style-e9b983efabcfc6c3.css</text>
+<text x="480" y="134" font-size="11" fill="#0f172a">style-ce2f1f09a578ef1e.css</text>
 <line x1="170" y1="62" x2="211" y2="55" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0101)"/>
 <line x1="170" y1="104" x2="211" y2="114" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0101)"/>
 <line x1="395" y1="52" x2="436" y2="66" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0101)"/>
@@ -314,11 +316,11 @@ topcoat asset bundle --release
 .\target\release\rustnote.exe
 ```
 
-**▼ 実行結果**（`cargo build` は `Compiling` の行が 289 行続くので、最後の2行だけを載せています。クレートをまだダウンロードしていない PC では、その表示も加わります）
+**▼ 実行結果**（`cargo build` は `Compiling` の行が 291 行続くので、最後の2行だけを載せています。クレートをまだダウンロードしていない PC では、その表示も加わります）
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `release` profile [optimized] target(s) in 1m 26s
+    Finished `release` profile [optimized] target(s) in 1m 46s
 ```
 
 ```text
@@ -342,7 +344,7 @@ curl.exe -i http://127.0.0.1:3000/health
 HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Fri, 30 Oct 2026 22:19:10 GMT
+date: Thu, 24 Dec 2026 21:47:45 GMT
 
 {"status":"ok"}
 ```
@@ -352,7 +354,7 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 ##### 解説1: release は `target\release` にできる
 
 - `Finished release profile [optimized]` の `optimized` は「最適化した」という意味です。debug ビルドのときは `Finished dev profile [unoptimized + debuginfo]`（最適化なし・デバッグ用の情報付き）と表示されます。
-- debug ビルドは `target\debug\`、release ビルドは `target\release\` と、別のフォルダにできます。2つは混ざりません。この PC では、何もない状態からの release ビルドに 1 分 26 秒かかりました。debug ビルドは 1 分 6 秒でした。release は、最適化に時間を使うぶん遅くなります。
+- debug ビルドは `target\debug\`、release ビルドは `target\release\` と、別のフォルダにできます。2つは混ざりません。この PC では、何もない状態からの release ビルドに 1 分 46 秒かかりました。debug ビルドは 1 分 34 秒でした。release は、最適化に時間を使うぶん遅くなります。
 
 ##### 解説2: bundle は「実行ファイルの隣」に作る
 
@@ -416,16 +418,16 @@ cargo run -q --release --example u01_hash_speed
 
 ```text
 ビルドの種類: debug
-1回目: ハッシュ化 401.18ms・照合 445.38ms（一致: true）
-2回目: ハッシュ化 409.09ms・照合 412.93ms（一致: true）
-3回目: ハッシュ化 396.51ms・照合 409.86ms（一致: true）
+1回目: ハッシュ化 746.98ms・照合 737.89ms（一致: true）
+2回目: ハッシュ化 727.90ms・照合 696.64ms（一致: true）
+3回目: ハッシュ化 741.35ms・照合 743.17ms（一致: true）
 ```
 
 ```text
 ビルドの種類: release
-1回目: ハッシュ化 19.66ms・照合 24.79ms（一致: true）
-2回目: ハッシュ化 20.01ms・照合 20.61ms（一致: true）
-3回目: ハッシュ化 21.73ms・照合 19.39ms（一致: true）
+1回目: ハッシュ化 40.86ms・照合 37.67ms（一致: true）
+2回目: ハッシュ化 30.75ms・照合 34.65ms（一致: true）
+3回目: ハッシュ化 34.41ms・照合 34.58ms（一致: true）
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -436,12 +438,12 @@ cargo run -q --release --example u01_hash_speed
 
 ##### 解説2: 約 20 倍の差は、ログインの待ち時間の差
 
-- ハッシュ化は、debug で約 400 ms、release で約 20 ms でした。Argon2id は、わざと計算を重くして、パスワードを総当たりで試されにくくする仕組みです（第8巻）。重い計算なので、最適化の効き目がとても大きく出ます。
-- debug のままの実行ファイルを公開すると、ログインと登録のたびに、利用者を 0.4 秒近く余計に待たせることになります。しかも、そのあいだ CPU を使い続けるので、同時にログインする人が増えると、もっと遅くなります。**公開するのは release ビルド**です。
+- ハッシュ化は、debug で約 740 ms、release で約 35 ms でした（どちらも3回の平均。約 21 倍）。Argon2id は、わざと計算を重くして、パスワードを総当たりで試されにくくする仕組みです（第8巻）。重い計算なので、最適化の効き目がとても大きく出ます。
+- debug のままの実行ファイルを公開すると、ログインと登録のたびに、利用者を 0.7 秒近く余計に待たせることになります。しかも、そのあいだ CPU を使い続けるので、同時にログインする人が増えると、もっと遅くなります。**公開するのは release ビルド**です。
 
-##### 解説3: 1回目だけ少し遅い
+##### 解説3: 1回目だけ少し遅いことがある
 
-- debug の1回目の照合（445.38 ms）は、2回目以降（410 ms ほど）より少し遅くなりました。最初の1回は、計算に使うメモリを用意したり、`spawn_blocking` 用のスレッドを作ったりする分が加わることがあるからだと考えられます。ただし、ハッシュ化のほうは、1回目と2回目以降でほとんど差がありませんでした。速さを比べるときは、1回だけで決めず、何回か測ります。
+- release の1回目のハッシュ化（40.86 ms）は、2回目以降（31〜34 ms ほど）より少し遅くなりました。最初の1回は、計算に使うメモリを用意したり、`spawn_blocking` 用のスレッドを作ったりする分が加わることがあるからだと考えられます。ただし、debug のほうは、1回目と2回目以降でほとんど差がありませんでした。同じ PC でも、測るたびに数ミリ秒〜数十ミリ秒はぶれます。前に Topcoat 0.11.0・Rust 1.99.1 で測ったときは、debug が約 400 ms、release が約 20 ms で、今回はどちらも約 2 倍かかりました（なぜ遅くなったのかは、確かめていません）。それでも、debug と release の**割合**は、どちらのときも約 20 倍でした。速さを比べるときは、1回だけで決めず、同じときに何回か測って、比べる2つの割合を見ます。
 
 ### もう一歩: 実務に近い形
 
@@ -541,16 +543,16 @@ cargo run -q --example u01_exe_report -- builds/build1.exe builds/build2.exe
 
 ```text
 [builds/build1.exe]
-    大きさ: 11732480 バイト
-    リンクした時刻（UNIX 秒）: 1793398680
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 1798148843
+    ユーザーフォルダの場所が入っている数: 1803 か所
 [builds/build2.exe]
-    大きさ: 11732480 バイト
-    リンクした時刻（UNIX 秒）: 1793398806
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 1798149036
+    ユーザーフォルダの場所が入っている数: 1803 か所
 --- 2つを比べる
     大きさが同じ: true
-    違うバイトの数: 24
+    違うバイトの数: 23
 ```
 
 <!-- first-use -->
@@ -565,10 +567,10 @@ cargo run -q --example u01_exe_report -- builds/build1.exe builds/build2.exe
 
 #### ▼ コードを1つずつ分解して解説
 
-##### 解説1: 同じソースなのに、24 バイト違った
+##### 解説1: 同じソースなのに、23 バイト違った
 
-- 2つの実行ファイルは、大きさは同じですが、中身が 24 バイト違いました。SHA-256 の指紋（`Get-FileHash` で表示できる）も、まったく別の値になります。
-- 違いは、**リンクした時刻**でした。1793398680 と 1793398806 の差は 126 秒で、この PC で2回のビルドの間にたった時間です。Windows の実行ファイル（PE 形式）の見出しには、作った時刻が入ります。違う 24 バイトの場所を1つずつ調べると、見出しの時刻（2 バイト）、デバッグ情報の目次に入っている同じ時刻（2 バイトずつ3か所）、デバッグ情報のファイル（`rustnote.pdb`）と組み合わせるための識別番号（16 バイト）でした。プログラムの命令の部分は、1 バイトも違いませんでした。
+- 2つの実行ファイルは、大きさは同じですが、中身が 23 バイト違いました。SHA-256 の指紋（`Get-FileHash` で表示できる）も、まったく別の値になります。
+- 違いは、**リンクした時刻**でした。1798148843 と 1798149036 の差は 193 秒で、この PC で2回のビルドの間にたった時間です。Windows の実行ファイル（PE 形式）の見出しには、作った時刻が入ります。違う 23 バイトの場所を1つずつ調べると、見出しの時刻（2 バイト）、デバッグ情報の目次に入っている同じ時刻（2 バイトずつ3か所）、デバッグ情報のファイル（`rustnote.pdb`）と組み合わせるための識別番号（16 バイトのうち 15 バイト。残りの 1 バイトは、たまたま同じ値でした）でした。プログラムの命令の部分は、1 バイトも違いませんでした。
 - つまり、**コードは同じでも、作るたびに指紋が変わる**ということです。これでは、「公開した実行ファイルが、本当にこのソースから作った物か」を、もう一度作って指紋を比べる方法で確かめられません。
 
 ##### 解説2: /Brepro を付けると、同じ中身になる
@@ -598,23 +600,23 @@ cargo run -q --example u01_exe_report -- builds/brepro1.exe builds/brepro2.exe
 
 ```text
 [builds/brepro1.exe]
-    大きさ: 11731968 バイト
-    リンクした時刻（UNIX 秒）: 2520511643
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 473951628
+    ユーザーフォルダの場所が入っている数: 1803 か所
 [builds/brepro2.exe]
-    大きさ: 11731968 バイト
-    リンクした時刻（UNIX 秒）: 2520511643
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 473951628
+    ユーザーフォルダの場所が入っている数: 1803 か所
 --- 2つを比べる
     大きさが同じ: true
     違うバイトの数: 0
 ```
 
-- 違うバイトの数が 0 になりました。「リンクした時刻」は、本当の時刻ではなく、中身から計算した値（2520511643。日付にすると 2049 年になる、ありえない値）になっています。これで、同じソースから作れば同じ指紋になりました。
+- 違うバイトの数が 0 になりました。「リンクした時刻」は、本当の時刻ではなく、中身から計算した値（473951628。日付にすると 1985 年になる、ありえない値）になっています。これで、同じソースから作れば同じ指紋になりました。
 
 ##### 解説3: 実行ファイルに、自分のフォルダの場所が残っている
 
-- 「ユーザーフォルダの場所が入っている数」は、この PC では 1,811 か所でした。panic のメッセージに使う、ソースファイルの場所（`C:\Users\あなたの名前\.cargo\registry\...` など）が、実行ファイルの中に文字として残っているのです。この実行ファイルを人に渡すと、あなたのユーザー名も一緒に渡ることになります。
+- 「ユーザーフォルダの場所が入っている数」は、この PC では 1,803 か所でした。panic のメッセージに使う、ソースファイルの場所（`C:\Users\あなたの名前\.cargo\registry\...` など）が、実行ファイルの中に文字として残っているのです。この実行ファイルを人に渡すと、あなたのユーザー名も一緒に渡ることになります。
 - `--remap-path-prefix` を使うと、実行ファイルに入れる場所の文字を、別の文字に置き換えられます。
 
 ```powershell
@@ -627,13 +629,13 @@ cargo run -q --example u01_exe_report -- builds/remap.exe
 
 ```text
 [builds/remap.exe]
-    大きさ: 11708416 バイト
-    リンクした時刻（UNIX 秒）: 2255404590
+    大きさ: 11771392 バイト
+    リンクした時刻（UNIX 秒）: 3226348566
     ユーザーフォルダの場所が入っている数: 1 か所
 ```
 
-- 1,811 か所が 1 か所に減りました。残った1か所は、RustNote のフォルダの場所です。Topcoat の `asset!` マクロは、`assets/style.css` のような場所を、あとで topcoat CLI が見つけられるように、**クレートのフォルダの場所**（`CARGO_MANIFEST_DIR`）を実行ファイルに書き込みます（topcoat-asset 0.11.0 の `asset!` のソースで確かめました）。これは、アセットの束を作るために必要な情報です。
-- この単元の実験で分かったのは、**作る場所（フォルダの場所・ユーザー名・時刻）が、実行ファイルの中身に入り込む**ということです。そこで、本番用の実行ファイルは、自分の PC ではなく、**いつも同じ場所・同じ道具で作る**ようにします。RustNote の `Dockerfile` が、`rust:1.99.1-trixie` のイメージの中の `/app` フォルダでビルドしているのは、このためです（UNIT 02）。
+- 1,803 か所が 1 か所に減りました。残った1か所は、CSS のファイル（RustNote のフォルダの `assets\style.css`）の場所です。Topcoat の `asset!` マクロは、あとで topcoat CLI が CSS を見つけられるように、**ファイルの場所**を、`TOPCOAT_ASSET` という目印と一緒に、実行ファイルに書き込みます（Topcoat 0.12.1 でできた実行ファイルの中を調べて確かめました）。これは、アセットの束を作るために必要な情報です。
+- この単元の実験で分かったのは、**作る場所（フォルダの場所・ユーザー名・時刻）が、実行ファイルの中身に入り込む**ということです。そこで、本番用の実行ファイルは、自分の PC ではなく、**いつも同じ場所・同じ道具で作る**ようにします。RustNote の `Dockerfile` が、`rust:1.100.1-trixie` のイメージの中の `/app` フォルダでビルドしているのは、このためです（UNIT 02）。
 
 <div style="max-width:720px;margin:18px auto;text-align:center;">
 <svg viewBox="0 0 720 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
@@ -642,10 +644,10 @@ cargo run -q --example u01_exe_report -- builds/remap.exe
 </defs>
 <rect x="20" y="20" width="200" height="190" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="120" y="46" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">ふつうの release</text>
-<text x="120" y="76" font-size="12" fill="#0f172a" text-anchor="middle">2回作ると 24 バイト違う</text>
+<text x="120" y="76" font-size="12" fill="#0f172a" text-anchor="middle">2回作ると 23 バイト違う</text>
 <text x="120" y="98" font-size="11" fill="#475569" text-anchor="middle">（リンクした時刻など）</text>
 <text x="120" y="136" font-size="12" fill="#0f172a" text-anchor="middle">ユーザーフォルダの場所</text>
-<text x="120" y="158" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">1,811 か所</text>
+<text x="120" y="158" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">1,803 か所</text>
 <rect x="260" y="20" width="200" height="190" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="360" y="46" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">/Brepro と</text>
 <text x="360" y="64" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">--remap-path-prefix</text>
@@ -743,7 +745,7 @@ cargo run -q --release --example u01_overflow
 ```text
 count = 255
 
-thread 'main' (6484) panicked at examples\u01_overflow.rs:11:16:
+thread 'main' (14456) panicked at examples\u01_overflow.rs:11:16:
 attempt to add with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -777,7 +779,7 @@ overflow-checks = true
 ```text
 count = 255
 
-thread 'main' (43852) panicked at examples\u01_overflow.rs:11:16:
+thread 'main' (26788) panicked at examples\u01_overflow.rs:11:16:
 attempt to add with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -788,11 +790,11 @@ RustNote の `Dockerfile` の「1. builder」の部分は、この単元の手�
 
 ```dockerfile
 # builder と実行用は、同じ Debian 13（trixie）にそろえる（実行ファイルが使う glibc の版を合わせるため）
-FROM rust:1.99.1-trixie AS builder
+FROM rust:1.100.1-trixie AS builder
 WORKDIR /app
 
-# アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.11.0）
-RUN cargo install topcoat-cli --version 0.11.0 --locked
+# アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.12.1）
+RUN cargo install topcoat-cli --version 0.12.1 --locked
 
 # ソースをコピーしてビルドする（Cargo.lock の版をそのまま使う）
 COPY . .
@@ -807,7 +809,7 @@ RUN topcoat asset bundle --release
 > **▶ ここで初めて出てくるコード**
 >
 > - **`#`**（Docker）: Dockerfile では、`#` で始まる行がコメントです。
-> - **`FROM`**（Docker）: `FROM rust:1.99.1-trixie` は、「どのイメージ（ひな形）から作り始めるか」です。Dockerfile は、いつも `FROM` から始めます。
+> - **`FROM`**（Docker）: `FROM rust:1.100.1-trixie` は、「どのイメージ（ひな形）から作り始めるか」です。Dockerfile は、いつも `FROM` から始めます。
 > - **`FROM … AS 名前`**（Docker）: `FROM … AS builder` の `AS builder` は、その段に名前を付ける書き方です。1 つの Dockerfile に段をいくつも書き（multi-stage）、後の段で `COPY --from=builder` と書いて、前の段で作った物だけを持ってこられます。作るための道具を、最後のイメージに入れずに済みます。
 > - **`WORKDIR`**（Docker）: `WORKDIR /app` は、イメージの中の「今いるフォルダ」を決めます（無ければ作ります）。後の `COPY`・`RUN` は、このフォルダで動きます。
 > - **`RUN`**（Docker）: `RUN コマンド` は、イメージを作る途中で、そのコマンドを動かします（部品を入れる・翻訳する、など）。結果は、イメージの 1 つの層として残ります。
@@ -815,7 +817,7 @@ RUN topcoat asset bundle --release
 
 <!-- /first-use -->
 
-- Rust の版（1.99.1）と、作るフォルダ（`/app`）が、いつも同じです。例1-3で見た「作る場所が中身に入り込む」問題が、毎回同じ形になります。
+- Rust の版（1.100.1）と、作るフォルダ（`/app`）が、いつも同じです。例1-3で見た「作る場所が中身に入り込む」問題が、毎回同じ形になります。
 - `cargo build --release --locked` → `topcoat asset bundle --release` の順番も、例1-1と同じです。
 
 整数のあふれについても、RustNote は気をつけて書いてあります。`src/domain.rs` の `NoteQuery` です（抜き出しています）。
@@ -950,7 +952,7 @@ cargo run -q --release --example u01_q2
 u64 に広げて計算: 4294967300
 u32 のまま checked_mul: None
 
-thread 'main' (219748) panicked at examples\u01_q2.rs:25:18:
+thread 'main' (25752) panicked at examples\u01_q2.rs:25:18:
 attempt to multiply with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
@@ -981,15 +983,15 @@ Get-Content release-record.txt
 ```
 
 ```text
-commit:     6b40498
-rustc:      rustc 1.99.1 (58cf8f9c3 2026-10-13)
-Cargo.lock: FC84B1A4DFA47B85BD2C49F52BF522EBDC3E0B948846FA2862050904E9B000E0
-rustnote:   36E406CFEF0D4AC42BB6D25F2007C6A05860BDBF875CE0E2C8C2CEB2F0CD9C1E
-built at:   2026-10-30 22:20:06Z
+commit:     96b513a
+rustc:      rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo.lock: 28AE65F8001C747A203F6B1DDE7EBAD2573B18C8E55FE58A37E4E81487FCC122
+rustnote:   2467CC60D548ABFA02411FBCA8DB8CF6E82E5E25E9E4F39A6895F19DE8A4F467
+built at:   2026-12-24 21:50:36Z
 ```
 
-- `git rev-parse --short HEAD` は、今のコミットの短い名前です。`rustc --version` は、このフォルダで使われる Rust の版（`rust-toolchain.toml` の 1.99.1）です。`Get-FileHash` は、ファイルの SHA-256 の指紋を計算します。
-- `built at` は、実行ファイルを最後に書き換えた時刻（UTC）です。この例では、例1-3で調べた2回目のビルドの「リンクした時刻」（1793398806 秒）と同じ、2026-10-30 22:20:06（UTC）になりました。
+- `git rev-parse --short HEAD` は、今のコミットの短い名前です。`rustc --version` は、このフォルダで使われる Rust の版（`rust-toolchain.toml` の 1.100.1）です。`Get-FileHash` は、ファイルの SHA-256 の指紋を計算します。
+- `built at` は、実行ファイルを最後に書き換えた時刻（UTC）です。この例では、例1-3で調べた2回目のビルドの「リンクした時刻」（1798149036 秒）と同じ、2026-12-24 21:50:36（UTC）になりました。
 - この記録があれば、本番で問題が起きたとき、「このコミットを、この Rust と、この `Cargo.lock` で作った物」とたどれます。`/Brepro` などで再現できるように作ってあれば、同じコミットからもう一度作って、`rustnote` の指紋が一致するかで確かめることもできます。
 - 記録のファイルは、Git に入れるより、実行ファイルと一緒に保管するほうが向いています（コミットの名前を、そのコミットの中に書くことはできないからです）。
 
@@ -1022,7 +1024,7 @@ built at:   2026-10-30 22:20:06Z
 
 | パン屋さん | RustNote の `Dockerfile` |
 |---|---|
-| 工房 | `FROM rust:1.99.1-trixie AS builder`（Rust と topcoat CLI が入った大きな段） |
+| 工房 | `FROM rust:1.100.1-trixie AS builder`（Rust と topcoat CLI が入った大きな段） |
 | 焼き上がったパンと値札 | 実行ファイル `rustnote` と、CSS の束 `assets/` |
 | お店の棚 | `FROM debian:trixie-slim`（小さな Debian の段） |
 | 工房から棚へ運ぶ | `COPY --from=builder …`（要る物だけを運ぶ） |
@@ -1050,9 +1052,9 @@ built at:   2026-10-30 22:20:06Z
 <marker id="ar-12-0201" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
 </defs>
 <rect x="20" y="20" width="300" height="200" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-<text x="170" y="44" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">① builder（rust:1.99.1-trixie・2.22GB）</text>
+<text x="170" y="44" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">① builder（rust:1.100.1-trixie・2.24GB）</text>
 <text x="36" y="72" font-size="11" fill="#0f172a">cargo・rustc（Rust の道具）</text>
-<text x="36" y="94" font-size="11" fill="#0f172a">topcoat CLI 0.11.0</text>
+<text x="36" y="94" font-size="11" fill="#0f172a">topcoat CLI 0.12.1</text>
 <text x="36" y="116" font-size="11" fill="#0f172a">ソース（/app/src など）</text>
 <text x="36" y="138" font-size="11" fill="#0f172a">target/（途中の成果物）</text>
 <text x="36" y="166" font-size="11" fill="#047857">target/release/rustnote</text>
@@ -1060,15 +1062,15 @@ built at:   2026-10-30 22:20:06Z
 <rect x="420" y="20" width="280" height="200" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="560" y="44" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">② 実行用（debian:trixie-slim）</text>
 <text x="436" y="72" font-size="11" fill="#0f172a">Debian の土台: 110MB</text>
-<text x="436" y="94" font-size="11" fill="#0f172a">ca-certificates: 4.66MB</text>
+<text x="436" y="94" font-size="11" fill="#0f172a">ca-certificates: 4.67MB</text>
 <text x="436" y="116" font-size="11" fill="#0f172a">利用者 app・/data: 73.7kB</text>
-<text x="436" y="138" font-size="11" fill="#047857">/app/rustnote: 17.1MB</text>
+<text x="436" y="138" font-size="11" fill="#047857">/app/rustnote: 17.3MB</text>
 <text x="436" y="160" font-size="11" fill="#047857">/app/assets/: 24.6kB</text>
 <text x="436" y="196" font-size="12" font-weight="700" fill="#047857">できたイメージ: 170MB</text>
 <line x1="320" y1="176" x2="416" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0201)"/>
 <text x="368" y="146" font-size="10" fill="#475569" text-anchor="middle">COPY --from</text>
 <rect x="20" y="240" width="680" height="48" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-<text x="34" y="260" font-size="12" fill="#b91c1c">比べるための1段だけの Dockerfile: イメージは 3.98GB、root で動き、cargo・rustc・ソース・target/ が</text>
+<text x="34" y="260" font-size="12" fill="#b91c1c">比べるための1段だけの Dockerfile: イメージは 4.02GB、root で動き、cargo・rustc・ソース・target/ が</text>
 <text x="34" y="278" font-size="12" fill="#b91c1c">全部入ったまま（例2-2）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-6: 2つの段。大きな builder の段で作り、実行用の段には、実行ファイルと assets/ の2つだけを運ぶ。数は docker history と docker image ls の結果</div>
@@ -1092,16 +1094,16 @@ built at:   2026-10-30 22:20:06Z
 <text x="415" y="56" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">変わった</text>
 <rect x="490" y="20" width="210" height="44" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
 <text x="595" y="38" font-size="11" fill="#b91c1c" text-anchor="middle">cargo build --release --locked</text>
-<text x="595" y="56" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">全部やり直し 101 秒</text>
+<text x="595" y="56" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">全部やり直し 88 秒</text>
 <line x1="160" y1="42" x2="176" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0202)"/>
 <line x1="340" y1="42" x2="356" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0202)"/>
 <line x1="470" y1="42" x2="486" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0202)"/>
 <text x="20" y="96" font-size="12" fill="#0f172a">COPY より前の段は、材料が同じなので使い回す。COPY で材料が変わると、そのあとの段は全部やり直し。</text>
-<text x="20" y="118" font-size="12" fill="#0f172a">cargo build は、まっさらな target/ から始まるので、依存クレートも含めた 286 個を、もう一度コンパイルする。</text>
+<text x="20" y="118" font-size="12" fill="#0f172a">cargo build は、まっさらな target/ から始まるので、依存クレートも含めた 288 個を、もう一度コンパイルする。</text>
 <rect x="20" y="140" width="680" height="84" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
 <text x="34" y="164" font-size="12" font-weight="700" fill="#1d4ed8">キャッシュのマウント（問2）</text>
 <text x="34" y="186" font-size="12" fill="#1d4ed8">RUN --mount=type=cache,…,target=/app/target で、target/ をビルドをまたいで取っておく。</text>
-<text x="34" y="208" font-size="12" fill="#1d4ed8">ソースを1行変えたときの cargo build: 14.1 秒（依存クレートはコンパイルし直さない）</text>
+<text x="34" y="208" font-size="12" fill="#1d4ed8">ソースを1行変えたときの cargo build: 18.8 秒（依存クレートはコンパイルし直さない）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-7: Docker のキャッシュは段ごと。材料（COPY）が変わった段から下は全部やり直しになる。target/ をキャッシュのマウントで残すと、Rust のビルドは変わった所だけで済む</div>
 </div>
@@ -1110,7 +1112,7 @@ built at:   2026-10-30 22:20:06Z
 
 #### 例2-1: 教材の Dockerfile でイメージを作る
 
-> **▼ このファイルがやること（先に日本語で）:** builder の段で、Rust 1.99.1 の入った Debian 13 のイメージに topcoat CLI を入れ、ソースをコピーして release ビルドとアセットの束を作ります。実行用の段では、小さな Debian に証明書と利用者 `app` と `/data` を用意し、builder の段から実行ファイルと `assets/` だけをコピーして、`0.0.0.0:8080` で動かします。
+> **▼ このファイルがやること（先に日本語で）:** builder の段で、Rust 1.100.1 の入った Debian 13 のイメージに topcoat CLI を入れ、ソースをコピーして release ビルドとアセットの束を作ります。実行用の段では、小さな Debian に証明書と利用者 `app` と `/data` を用意し、builder の段から実行ファイルと `assets/` だけをコピーして、`0.0.0.0:8080` で動かします。
 
 ```dockerfile
 # RustNote のコンテナイメージ（Fly.io で動かす）
@@ -1124,11 +1126,11 @@ built at:   2026-10-30 22:20:06Z
 
 # ---- 1. builder ----
 # builder と実行用は、同じ Debian 13（trixie）にそろえる（実行ファイルが使う glibc の版を合わせるため）
-FROM rust:1.99.1-trixie AS builder
+FROM rust:1.100.1-trixie AS builder
 WORKDIR /app
 
-# アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.11.0）
-RUN cargo install topcoat-cli --version 0.11.0 --locked
+# アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.12.1）
+RUN cargo install topcoat-cli --version 0.12.1 --locked
 
 # ソースをコピーしてビルドする（Cargo.lock の版をそのまま使う）
 COPY . .
@@ -1205,49 +1207,46 @@ docker build --progress=plain -t rustnote:u02 .
 Docker 29.3.1（linux/arm64）
 ```
 
-```text
-
-```
+（`--progress=plain` の表示は 1,159 行あるので、手順の見出しと、終わった（`DONE`）行だけを載せています。手順の中で動いたコマンドの表示は省いています）
 
 ```text
 #1 [internal] load build definition from Dockerfile
-#1 DONE 0.0s
-#2 [internal] load metadata for docker.io/library/debian:trixie-slim
-#2 DONE 0.2s
-#3 [internal] load metadata for docker.io/library/rust:1.99.1-trixie
-#3 DONE 0.2s
+#1 DONE 0.2s
+#2 [internal] load metadata for docker.io/library/rust:1.100.1-trixie
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.4s
+#2 DONE 0.4s
 #4 [internal] load .dockerignore
-#4 transferring context: 143B done
-#4 DONE 0.0s
+#4 transferring context: 150B 0.0s done
+#4 DONE 0.1s
 #5 [internal] load build context
-#5 DONE 0.0s
-#6 [stage-1 1/6] FROM docker.io/library/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
-#6 DONE 0.1s
-#7 [builder 1/6] FROM docker.io/library/rust:1.99.1-trixie@sha256:09027f873d45b8ecd1dc86f1fa13b7a62b875c961f017a0e331267b350430137
-#7 DONE 0.1s
-#5 transferring context: 244.18kB 0.0s done
-#5 DONE 0.1s
-#8 [builder 2/6] WORKDIR /app
-#8 CACHED
-#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.11.0 --locked
-#9 CACHED
-#10 [builder 4/6] COPY . .
-#10 DONE 0.0s
-#11 [builder 5/6] RUN cargo build --release --locked
-#11 DONE 86.8s
-#12 [builder 6/6] RUN topcoat asset bundle --release
-#12 DONE 1.1s
-#13 [stage-1 5/6] COPY --from=builder /app/target/release/rustnote /app/rustnote
-#13 CACHED
-#14 [stage-1 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates     && rm -rf /var/lib/apt/lists/*
-#14 CACHED
-#15 [stage-1 3/6] RUN useradd --create-home --uid 10001 app     && mkdir -p /data     && chown app:app /data
-#15 CACHED
-#16 [stage-1 4/6] WORKDIR /app
-#16 CACHED
+#6 [stage-1 1/6] FROM docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+#7 [builder 1/6] FROM docker.io/library/rust:1.100.1-trixie@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f
+#6 DONE 0.4s
+#8 [stage-1 2/6] RUN apt-get update     && apt-get install -y --no-install-recommends ca-certificates     && rm -rf /var/lib/apt/lists/*
+#5 transferring context: 264.58kB 0.2s done
+#5 DONE 0.7s
+#7 DONE 1.1s
+#9 [builder 2/6] WORKDIR /app
+#9 DONE 0.2s
+#10 [builder 3/6] RUN cargo install topcoat-cli --version 0.12.1 --locked
+#8 DONE 14.9s
+#11 [stage-1 3/6] RUN useradd --create-home --uid 10001 app     && mkdir -p /data     && chown app:app /data
+#11 DONE 1.2s
+#12 [stage-1 4/6] WORKDIR /app
+#12 DONE 0.4s
+#10 DONE 50.1s
+#13 [builder 4/6] COPY . .
+#13 DONE 0.5s
+#14 [builder 5/6] RUN cargo build --release --locked
+#14 DONE 87.3s
+#15 [builder 6/6] RUN topcoat asset bundle --release
+#15 DONE 1.4s
+#16 [stage-1 5/6] COPY --from=builder /app/target/release/rustnote /app/rustnote
+#16 DONE 0.4s
 #17 [stage-1 6/6] COPY --from=builder /app/target/release/assets /app/assets
-#17 CACHED
-#18 DONE 0.2s
+#17 DONE 0.2s
+#18 DONE 3.3s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -1255,8 +1254,8 @@ Docker 29.3.1（linux/arm64）
 ##### 解説1: 2つの段は、並んで進む
 
 - 記録の `[builder 3/6]` は builder の段の3つ目の手順、`[stage-1 2/6]` は実行用の段（名前を付けていないので `stage-1`）の2つ目の手順です。2つの段は、互いに待たなくてよい所は、同時に進みます。実行用の段の `COPY --from=builder` だけは、builder の段が終わるのを待ちます。
-- `CACHED` は、前のビルド（第13巻 UNIT 10）の結果を、そのまま使ったという意味です。この PC では、`cargo install topcoat-cli` も、実行用の段の準備も、前に作ってあったので、やり直したのは `COPY . .` からあとだけでした。
-- `cargo build --release --locked` は 86.8 秒でした。そのあとの `COPY --from=builder … /app/rustnote` まで `CACHED` だったのは、できた実行ファイルが、前のビルドと**1バイトも違わなかった**からです（UNIT 01 で見た再現性。Docker の中では、作る場所と道具がいつも同じ）。
+- この PC で、Topcoat 0.12.1・Rust 1.100.1 のイメージを作るのは初めてだったので、どの手順も、はじめから動きました（`DONE`）。2回目からは、手順も材料も前と同じ所に `CACHED`（前の結果をそのまま使った）と出ます（例2-3）。
+- 時間がかかったのは、`cargo install topcoat-cli`（50.1 秒）と `cargo build --release --locked`（87.3 秒）でした。実行用の段の準備（`apt-get` の 14.9 秒など）は、builder の段の `cargo install` と同時に進んで、先に終わっています。
 
 ##### 解説2: 実行用の段の中身を見る
 
@@ -1282,20 +1281,20 @@ docker history rustnote:u02 --format "{{.Size}}`t{{.CreatedBy}}"
 0B	ENV HOST=0.0.0.0 PORT=8080 DATABASE_URL=/dat…
 0B	USER app
 24.6kB	COPY /app/target/release/assets /app/assets …
-17.1MB	COPY /app/target/release/rustnote /app/rustn…
+17.3MB	COPY /app/target/release/rustnote /app/rustn…
 8.19kB	WORKDIR /app
 73.7kB	RUN /bin/sh -c useradd --create-home --uid 1…
-4.66MB	RUN /bin/sh -c apt-get update     && apt-get…
+4.67MB	RUN /bin/sh -c apt-get update     && apt-get…
 110MB	# debian.sh --arch 'arm64' out/ 'trixie' '@1…
 ```
 
 ```text
 rustnote:u02 の大きさ: 170MB
-rust:1.99.1-trixie の大きさ: 2.22GB
+rust:1.100.1-trixie の大きさ: 2.24GB
 debian:trixie-slim の大きさ: 142MB
 ```
 
-- いちばん大きいのは、Debian の土台（110MB）です。RustNote の実行ファイルは 17.1MB、CSS の束は 24.6kB、証明書は 4.66MB でした。builder の段の 2GB 以上は、どこにも入っていません。
+- いちばん大きいのは、Debian の土台（110MB）です。RustNote の実行ファイルは 17.3MB、CSS の束は 24.6kB、証明書は 4.67MB でした。builder の段の 2GB 以上は、どこにも入っていません。
 - `docker image ls` の 170MB と、`docker history` の合計が少し違うのは、数え方（圧縮・メタデータ）の違いです。
 
 イメージの中で、だれとして動き、どこに書けるかを確かめました。
@@ -1307,16 +1306,16 @@ docker run --rm rustnote:u02 sh -c 'id; ls -la /app /data; touch /app/x; touch /
 ```text
 uid=10001(app) gid=10001(app) groups=10001(app)
 /app:
-total 16752
-drwxr-xr-x 1 root root     4096 Oct 30 21:40 .
-drwxr-xr-x 1 root root     4096 Oct 30 22:30 ..
-drwxr-xr-x 2 root root     4096 Oct 30 21:40 assets
--rwxr-xr-x 1 root root 17140968 Oct 30 21:40 rustnote
+total 16884
+drwxr-xr-x 1 root root     4096 Dec 24 22:02 .
+drwxr-xr-x 1 root root     4096 Dec 24 22:04 ..
+drwxr-xr-x 2 root root     4096 Dec 24 22:02 assets
+-rwxr-xr-x 1 root root 17275912 Dec 24 22:02 rustnote
 
 /data:
 total 8
-drwxr-xr-x 2 app  app  4096 Oct 30 21:37 .
-drwxr-xr-x 1 root root 4096 Oct 30 22:30 ..
+drwxr-xr-x 2 app  app  4096 Dec 24 22:00 .
+drwxr-xr-x 1 root root 4096 Dec 24 22:04 ..
 touch: cannot touch '/app/x': Permission denied
 /data に書けた
 ```
@@ -1328,32 +1327,42 @@ touch: cannot touch '/app/x': Permission denied
 
 #### 例2-2: 1段だけの Dockerfile と比べる
 
-比べるために、作る道具ごとそのまま動かす、1段だけの Dockerfile を書いて、ビルドしました。
+比べるために、作る道具ごとそのまま動かす、1段だけの Dockerfile を書き、`Dockerfile.single` という名前で RustNote のフォルダに保存して、`docker build -f Dockerfile.single -t rustnote:single .` でビルドしました（`-f` は、使う Dockerfile の名前を指定します）。
+
+<!-- first-use -->
+
+> **▶ ここで初めて出てくるコード**
+>
+> - **`docker build -f`**（Docker）: `docker build -f Dockerfile.single -t rustnote:single .` の `-f` は、使う Dockerfile のファイルの名前を指定します。付けないと、`Dockerfile` という名前のファイルを使います。
+
+<!-- /first-use -->
 
 ```dockerfile
 # 比べるための、1段だけの Dockerfile（作る道具ごと、そのまま動かす）
-FROM rust:1.99.1-trixie
+FROM rust:1.100.1-trixie
 WORKDIR /app
-RUN cargo install topcoat-cli --version 0.11.0 --locked
+RUN cargo install topcoat-cli --version 0.12.1 --locked
 COPY . .
 RUN cargo build --release --locked && topcoat asset bundle --release
 ENV HOST=0.0.0.0 PORT=8080 DATABASE_URL=/app/rustnote.db
 CMD ["/app/target/release/rustnote"]
 ```
 
-```text
-
-```
+できたイメージの大きさを見て、中で `id`・`which cargo rustc`・`ls /app` を動かしました。
 
 ```text
-rustnote:single の大きさ: 3.98GB
+rustnote:single の大きさ: 4.02GB
 uid=0(root) gid=0(root) groups=0(root)
 /usr/local/cargo/bin/cargo
 /usr/local/cargo/bin/rustc
 Cargo.lock
 Cargo.toml
 Dockerfile
+Dockerfile.single
+README.md
 assets
+ci.yml
+fly.toml
 migrations
 rust-toolchain.toml
 rustfmt.toml
@@ -1362,31 +1371,28 @@ target
 tests
 ```
 
-- イメージは **3.98GB** で、2段のイメージ（170MB）の 20 倍以上でした。Rust の道具（2.22GB）に、`target/` の途中の成果物まで、全部入っているからです。Fly.io に送るたび、起動するたびに、この大きさを運ぶことになります。
-- **root** で動き、`cargo` と `rustc` が入ったまま、`/app` にはソース・`tests`・`target` が残っています。万一、中に入り込まれたら、その場でプログラムを作って動かせてしまいます。
+- イメージは **4.02GB** で、2段のイメージ（170MB）の 20 倍以上でした。Rust の道具（2.24GB）に、`target/` の途中の成果物まで、全部入っているからです。Fly.io に送るたび、起動するたびに、この大きさを運ぶことになります。
+- **root** で動き、`cargo` と `rustc` が入ったまま、`/app` にはソース・`tests`・`target`（と、`Dockerfile.single` 自身）が残っています。万一、中に入り込まれたら、その場でプログラムを作って動かせてしまいます。
 
 #### 例2-3: ソースを1行変えて、ビルドし直す
 
-`src/routes/health.rs` の最後に、コメントを1行足して、教材の Dockerfile でビルドし直しました。
-
-```text
-
-```
+`src/routes/health.rs` の最後に、コメントを1行足して、教材の Dockerfile でビルドし直しました（`builder` の段の所だけを載せています）。
 
 ```text
 #8 [builder 2/6] WORKDIR /app
 #8 CACHED
-#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.11.0 --locked
+#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.12.1 --locked
 #9 CACHED
 #10 [builder 4/6] COPY . .
-#10 DONE 0.3s
+#10 DONE 0.2s
 #11 [builder 5/6] RUN cargo build --release --locked
-#11 DONE 101.1s
+#11 DONE 87.7s
 #12 [builder 6/6] RUN topcoat asset bundle --release
-#12 DONE 2.6s
+#12 DONE 1.2s
 ```
 
-- `COPY . .` より前（`WORKDIR`・`cargo install topcoat-cli`）は `CACHED` でした。`COPY . .` で材料が変わったので、そのあとの `cargo build` は、依存クレートを含めて全部やり直しになり、101.1 秒かかりました（`Compiling` の行が 286 行）。
+- `COPY . .` より前（`WORKDIR`・`cargo install topcoat-cli`）は `CACHED` でした。`COPY . .` で材料が変わったので、そのあとの `cargo build` は、依存クレートを含めて全部やり直しになり、87.7 秒かかりました（`Compiling` の行が 288 行）。
+- ただし、そのあとの実行用の段の `COPY --from=builder … /app/rustnote` は `CACHED` でした。足したのはコメントだけなので、できた実行ファイルが、前のビルドと**1バイトも違わなかった**からです（UNIT 01 で見た再現性。Docker の中では、作る場所と道具がいつも同じ）。
 - `cargo build` は、レイヤーの中で、まっさらな `target/` から始まるからです。手元の PC の `cargo build` なら、変わった RustNote の部分だけをコンパイルし直すので、数秒で終わります。
 - ビルドの記録には、`info: downloading 2 components` という行もありました。`rust-toolchain.toml` の `components = ["rustfmt", "clippy"]` のため、イメージに入っていない rustfmt と clippy を、ビルドのたびに取りに行っているのです。実行ファイルを作るだけなら要らない物です（改善点）。
 
@@ -1420,10 +1426,6 @@ tests
 ```
 
 ```text
-
-```
-
-```text
 exec /app/rustnote: no such file or directory
 （終了コード: 255）
 ```
@@ -1431,7 +1433,7 @@ exec /app/rustnote: no such file or directory
 - **何が起きたか:** ビルドは通りましたが、起動すると `exec /app/rustnote: no such file or directory`（そのファイルがありません）で止まりました。ところが、ファイルはあります。
 
 ```text
--rwxr-xr-x    1 root     root      17140968 Oct 30 23:02 /app/rustnote
+-rwxr-xr-x    1 root     root      17275912 Dec 24 22:10 /app/rustnote
 ls: /lib/ld-linux-aarch64.so.1: No such file or directory
 /lib/ld-musl-aarch64.so.1
 ```
@@ -1458,8 +1460,8 @@ RustNote を起動しました: http://0.0.0.0:8080
 実行用の段の `COPY --from=builder /app/target/release/rustnote` を、`/app/target/rustnote`（`release` が抜けた）にしてビルドしました。
 
 ```text
-#16 ERROR: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::pegkidym1va49ix7l4gdsfjk1: "/app/target/rustnote": not found
-ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::pegkidym1va49ix7l4gdsfjk1: "/app/target/rustnote": not found
+#16 ERROR: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::sv17mxmx9iq27toa2dwyzxuf1: "/app/target/rustnote": not found
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::sv17mxmx9iq27toa2dwyzxuf1: "/app/target/rustnote": not found
 ```
 
 - **何が起きたか:** ビルドの最後の段で、「`/app/target/rustnote` が見つかりません（not found）」と止まりました。builder の段の中に、その場所のファイルが無いからです。
@@ -1503,7 +1505,7 @@ Caused by:
 **問1の解答:**
 
 - Docker は、段を上から順に見て、「手順も材料も前と同じ」ならキャッシュを使います。1つでも変わると、そこから下は全部やり直しです。
-- `cargo install topcoat-cli` は、ソースと関係が無く、数分かかる手順です（第13巻 UNIT 10 の最初のビルドでは 98 秒）。`COPY . .` より前に置くと、ソースを変えても `CACHED` のままです（例2-3）。もし `COPY . .` のあとに置いていたら、ソースを1行変えるたびに、topcoat CLI のインストールからやり直しになります。
+- `cargo install topcoat-cli` は、ソースと関係が無く、1 分近くかかる手順です（例2-1の、何も無い所からのビルドでは 50.1 秒）。`COPY . .` より前に置くと、ソースを変えても `CACHED` のままです（例2-3）。もし `COPY . .` のあとに置いていたら、ソースを1行変えるたびに、topcoat CLI のインストールからやり直しになります。
 - 時間のかかる手順で、あまり変わらない物ほど、上に置きます。
 
 **問2の解答:**
@@ -1546,17 +1548,15 @@ Caused by:
 ```
 
 ```text
-
-```
-
-```text
-#11 [builder 5/5] RUN --mount=type=cache,id=rustnote-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=rustnote-target,target=/app/target     cargo build --release --locked     && topcoat asset bundle --release     && mkdir -p /out     && cp target/release/rustnote /out/rustnote     && cp -r target/release/assets /out/assets
+#14 [builder 5/5] RUN --mount=type=cache,id=rustnote-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=rustnote-target,target=/app/target     cargo build --release --locked     && topcoat asset bundle --release     && mkdir -p /out     && cp target/release/rustnote /out/rustnote     && cp -r target/release/assets /out/assets
+#14 DONE 92.2s
 ```
 
 ソースを1行変えて、もう一度ビルドしました。
 
 ```text
-
+#11 [builder 5/5] RUN --mount=type=cache,id=rustnote-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=rustnote-target,target=/app/target     cargo build --release --locked     && topcoat asset bundle --release     && mkdir -p /out     && cp target/release/rustnote /out/rustnote     && cp -r target/release/assets /out/assets
+#11 DONE 18.8s
 ```
 
 ```text
@@ -1564,7 +1564,7 @@ rustnote:cache2 の大きさ: 170MB
 /health: {"status":"ok"}
 ```
 
-- 1回目（キャッシュが空）は、`cargo build` の段が 95.0 秒（依存クレートを含めて全部）でした。ソースを1行変えた2回目は **14.1 秒**で、コンパイルしたのは RustNote の1つだけ（`Compiling` の行が1行）でした。ビルド全体も 100 秒 → 24 秒です。
+- 1回目（キャッシュが空）は、`cargo build` の段が 92.2 秒（依存クレートを含めて全部）でした。ソースを1行変えた2回目は **18.8 秒**で、コンパイルしたのは RustNote の1つだけ（`Compiling` の行が1行）でした。2回目は、ビルド全体でも 23 秒で終わりました（1回目は、試しの前に Docker のビルドのキャッシュを空にしたので、topcoat CLI のインストールからやり直して 152 秒でした）。
 - できたイメージは 170MB で、`/health` も 200 でした。キャッシュのマウントは、イメージの中身を変えずに、作る時間だけを短くします。
 - ただし、キャッシュのマウントは、ビルドする PC（や CI の機械）の中に残る物です。毎回まっさらな機械でビルドする CI では、効きません。その場合は、依存クレートだけを先にビルドする段を分ける（`cargo-chef` などの道具を使う）方法があります。
 
@@ -1575,8 +1575,8 @@ rustnote:cache2 の大きさ: 170MB
 
 ### まとめ
 
-- RustNote の `Dockerfile` は、builder の段（`rust:1.99.1-trixie`・2.22GB）で release ビルドとアセットの束を作り、実行用の段（`debian:trixie-slim`）に、実行ファイル（17.1MB）と `assets/`（24.6kB）だけを運ぶ。できたイメージは 170MB で、利用者 `app` が動かし、書けるのは `/data` だけ。1段だけだと 3.98GB・root・道具入り。
-- Docker のキャッシュは段ごと。`COPY . .` で材料が変わると、そのあとの `cargo build` は依存クレートから全部やり直し（101 秒）。時間がかかって変わらない手順は上に置き、`target/` はキャッシュのマウントで残せる。
+- RustNote の `Dockerfile` は、builder の段（`rust:1.100.1-trixie`・2.24GB）で release ビルドとアセットの束を作り、実行用の段（`debian:trixie-slim`）に、実行ファイル（17.3MB）と `assets/`（24.6kB）だけを運ぶ。できたイメージは 170MB で、利用者 `app` が動かし、書けるのは `/data` だけ。1段だけだと 4.02GB・root・道具入り。
+- Docker のキャッシュは段ごと。`COPY . .` で材料が変わると、そのあとの `cargo build` は依存クレートから全部やり直し（88 秒）。時間がかかって変わらない手順は上に置き、`target/` はキャッシュのマウントで残せる。
 - builder と実行用の Linux はそろえる。alpine（musl）では `exec … no such file or directory` で動かない。1つ古い Debian では今は動いたが、約束は無い。`COPY --from` の場所の書き間違いはビルドで止まり、`/data` を作り忘れると起動で止まる（SQLite の 14）。
 
 ## UNIT 03: アセットの束を本番用に作る
@@ -1604,7 +1604,7 @@ rustnote:cache2 の大きさ: 170MB
 |---|---|
 | 本部の印刷所 | `topcoat asset bundle --release` |
 | お店の商品の一覧 | 実行ファイルの中の `asset!("assets/style.css")` の印 |
-| 中身から作った番号 | `style-e9b983efabcfc6c3.css` の `e9b983efabcfc6c3` |
+| 中身から作った番号 | `style-ce2f1f09a578ef1e.css` の `ce2f1f09a578ef1e` |
 | 目録 | `assets/manifest.toml` |
 | 1年間、取り寄せ直さない | `cache-control: public, max-age=31536000, immutable` |
 | たたんで送る | `content-encoding: gzip`・`br` |
@@ -1633,8 +1633,8 @@ rustnote:cache2 の大きさ: 170MB
 <rect x="260" y="20" width="210" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="365" y="44" font-size="12" font-weight="700" fill="#047857" text-anchor="middle" font-family="Consolas, monospace">target\release\assets\</text>
 <text x="274" y="70" font-size="11" fill="#0f172a">manifest.toml（185 バイト）</text>
-<text x="274" y="92" font-size="11" fill="#0f172a">style-e9b983efabcfc6c3.css</text>
-<text x="274" y="112" font-size="11" fill="#0f172a">（4,659 バイト）</text>
+<text x="274" y="92" font-size="11" fill="#0f172a">style-ce2f1f09a578ef1e.css</text>
+<text x="274" y="112" font-size="11" fill="#0f172a">（4,949 バイト）</text>
 <rect x="510" y="20" width="190" height="110" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="605" y="44" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">rustnote.exe が配る</text>
 <text x="522" y="70" font-size="11" fill="#0f172a">/_topcoat/assets/style-…css</text>
@@ -1644,11 +1644,11 @@ rustnote:cache2 の大きさ: 170MB
 <line x1="470" y1="75" x2="506" y2="75" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0301)"/>
 <text x="20" y="166" font-size="12" font-weight="700" fill="#0f172a">ブラウザが受け取るバイト数（例3-2）</text>
 <rect x="20" y="180" width="466" height="22" rx="4" fill="#fed7aa"/>
-<text x="496" y="196" font-size="12" fill="#0f172a">圧縮なし 4,659</text>
-<rect x="20" y="210" width="144" height="22" rx="4" fill="#a7f3d0"/>
-<text x="174" y="226" font-size="12" fill="#0f172a">gzip 1,437</text>
-<rect x="20" y="240" width="143" height="22" rx="4" fill="#a7f3d0"/>
-<text x="174" y="256" font-size="12" fill="#0f172a">br 1,433（約 31%）</text>
+<text x="496" y="196" font-size="12" fill="#0f172a">圧縮なし 4,949</text>
+<rect x="20" y="210" width="137" height="22" rx="4" fill="#a7f3d0"/>
+<text x="174" y="226" font-size="12" fill="#0f172a">gzip 1,454</text>
+<rect x="20" y="240" width="135" height="22" rx="4" fill="#a7f3d0"/>
+<text x="174" y="256" font-size="12" fill="#0f172a">br 1,439（約 29%）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-8: アセットの束の作られ方と配られ方。束は実行ファイルの隣に置き、配るときはブラウザが読める方式で圧縮する</div>
 </div>
@@ -1665,23 +1665,23 @@ topcoat asset bundle --release
 ```
 
 ```text
-bundled assets into target\release\assets
+bundled assets into ...\rustnote\target-u03\release\assets
 ```
 
 ```text
 --- target-u03/release の中（実行ファイルと assets）
 drwxr-xr-x 0 assets
--rwxr-xr-x 11732480 rustnote.exe
+-rwxr-xr-x 11794944 rustnote.exe
 --- assets の中
-185 manifest.toml
-4659 style-e9b983efabcfc6c3.css
+184 manifest.toml
+4949 style-ce2f1f09a578ef1e.css
 --- manifest.toml
 version = 1
 
 [[assets]]
-id = 5717027304611933330
-file = "style-e9b983efabcfc6c3.css"
-hash = "e9b983efabcfc6c3bb07e46232ff126ef842195c4cb5e4796bade732afe34710"
+id = 164192118553196511
+file = "style-ce2f1f09a578ef1e.css"
+hash = "ce2f1f09a578ef1e838ba7c3b0254ebc47c5d5d91d4146bd51a5c60aa86d21c6"
 content_type = "text/css"
 ```
 
@@ -1695,8 +1695,8 @@ content_type = "text/css"
 ##### 解説2: 目録と、指紋付きの名前
 
 - `manifest.toml` は、目録です。`id` は `asset!` ごとの番号、`file` は束の中のファイルの名前、`hash` は中身の SHA-256 の指紋、`content_type` は配るときの種類です。
-- ファイルの名前の `e9b983efabcfc6c3` は、`hash` の先頭 16 文字です。CSS を1文字でも変えると、`hash` が変わり、名前も変わります（例3-3）。
-- `id` は、`asset!` を書いたファイルの名前（`file!()`）なども使って計算します。Windows で作ると `src\views.rs`、コンテナの中（Linux）で作ると `src/views.rs` なので、同じ CSS でも `id` が違いました（例3-2のあとのコンテナの束）。実行ファイルと束は、**同じビルドで作った組**で置く必要があります。
+- ファイルの名前の `ce2f1f09a578ef1e` は、`hash` の先頭 16 文字です。CSS を1文字でも変えると、`hash` が変わり、名前も変わります（例3-3）。
+- `id` は、実行ファイルの中の `asset!` の印と、束の中の CSS を結び付ける番号です。Topcoat 0.12.1 では、Windows で作っても、コンテナの中（Linux）で作っても、同じ `id` でした（例3-2のあとのコンテナの束）。前の版（Topcoat 0.11.0）では、`asset!` を書いたファイルの名前（Windows は `src\views.rs`、Linux は `src/views.rs`）も使って計算していたので、`id` が違っていました。どちらにしても、実行ファイルと束は、**同じビルドで作った組**で置きます（組が合わないと、エラー1のように配れません）。
 
 ### もう一歩: 実務に近い形
 
@@ -1705,32 +1705,32 @@ content_type = "text/css"
 例3-1の実行ファイルを起動し、HTML の `<link>` の URL の CSS を、`Accept-Encoding`（読める圧縮の方式）を変えて3回取りました。
 
 ```text
-HTML の <link>: /_topcoat/assets/style-e9b983efabcfc6c3.css
+HTML の <link>: /_topcoat/assets/style-ce2f1f09a578ef1e.css
 --- Accept-Encoding なし
 HTTP/1.1 200 OK
 content-type: text/css
 cache-control: public, max-age=31536000, immutable
 vary: accept-encoding
-content-length: 4659
-受け取ったバイト数: 4659
+content-length: 4949
+受け取ったバイト数: 4949
 --- Accept-Encoding: gzip
 HTTP/1.1 200 OK
 content-type: text/css
 cache-control: public, max-age=31536000, immutable
 vary: accept-encoding
 content-encoding: gzip
-受け取ったバイト数: 1437
+受け取ったバイト数: 1454
 --- Accept-Encoding: br
 HTTP/1.1 200 OK
 content-type: text/css
 cache-control: public, max-age=31536000, immutable
 vary: accept-encoding
 content-encoding: br
-受け取ったバイト数: 1433
+受け取ったバイト数: 1439
 ```
 
 - `cache-control: public, max-age=31536000, immutable` は、「だれが持ってもよい・1年間・中身は変わらない」です。名前に指紋が入っているので、中身が変われば URL が変わり、長くキャッシュさせても困りません（第13巻 UNIT 09）。
-- `Accept-Encoding: gzip` や `br` を付けると、RustNote（Topcoat）は、圧縮して送りました。4,659 バイトが、約 1,430 バイト（約 31%）になりました。今のブラウザは、どれも `Accept-Encoding` を付けて頼むので、ふつうは圧縮されて届きます。
+- `Accept-Encoding: gzip` や `br` を付けると、RustNote（Topcoat）は、圧縮して送りました。4,949 バイトが、約 1,450 バイト（約 29%）になりました。今のブラウザは、どれも `Accept-Encoding` を付けて頼むので、ふつうは圧縮されて届きます。
 - `vary: accept-encoding` は、「同じ URL でも、`Accept-Encoding` によって中身が違う」という印です。途中のキャッシュ（CDN など）が、圧縮した物を、圧縮を読めない相手に渡さないようにするためです。
 
 コンテナの中（UNIT 02 のイメージ）の束も見ました。
@@ -1741,63 +1741,80 @@ docker run --rm rustnote:u02 sh -c 'ls -l /app/assets; cat /app/assets/manifest.
 
 ```text
 total 12
--rw-r--r-- 1 root root  186 Oct 30 21:40 manifest.toml
--rw-r--r-- 1 root root 4659 Oct 30 21:40 style-e9b983efabcfc6c3.css
+-rw-r--r-- 1 root root  184 Dec 24 22:02 manifest.toml
+-rw-r--r-- 1 root root 4949 Dec 24 22:02 style-ce2f1f09a578ef1e.css
 version = 1
 
 [[assets]]
-id = 12436892214887874785
-file = "style-e9b983efabcfc6c3.css"
-hash = "e9b983efabcfc6c3bb07e46232ff126ef842195c4cb5e4796bade732afe34710"
+id = 164192118553196511
+file = "style-ce2f1f09a578ef1e.css"
+hash = "ce2f1f09a578ef1e838ba7c3b0254ebc47c5d5d91d4146bd51a5c60aa86d21c6"
 content_type = "text/css"
 ```
 
-- ファイルの名前（`style-e9b983efabcfc6c3.css`）と `hash` は、Windows で作った束と同じでした。CSS の中身が同じだからです。`id` だけが違うのは、解説2のとおりです。
+- ファイルの名前（`style-ce2f1f09a578ef1e.css`）と `hash` は、Windows で作った束と同じでした。CSS の中身が同じだからです。`id` も同じでした（解説2）。
 
 #### 例3-3: CSS を変えたのに、束を作り直し忘れた
 
-練習用のコピーの `assets/style.css` の最後に、トップページの見出しに線を引く規則を1つ足しました。そして、束を作り直さずに起動し、そのあと作り直して起動しました。
+練習用のコピーの `assets/style.css` の最後に、トップページの見出しに線を引く規則（`.hero h1 { border-top: 4px solid #2563eb; }`）を1つ足しました。そして、束を作り直さずに起動し、そのあと作り直して起動しました。
 
 ```text
 --- CSS を変えて、束を作り直さずに起動
-HTML の <link>: /_topcoat/assets/style-e9b983efabcfc6c3.css
-CSS の中に .hero の行があるか: 0 行
+HTML の <link>: /_topcoat/assets/style-ce2f1f09a578ef1e.css
+CSS の中に border-top: 4px の行があるか: 0 行
 --- topcoat asset bundle --release で作り直して起動
-HTML の <link>: /_topcoat/assets/style-de9c5d85919fa819.css
-CSS の中に .hero の行があるか: 1 行
+HTML の <link>: /_topcoat/assets/style-82a5d02824afdedf.css
+CSS の中に border-top: 4px の行があるか: 1 行
 前の URL: 404
 --- assets の中
 manifest.toml
-style-de9c5d85919fa819.css
+style-82a5d02824afdedf.css
 ```
 
 - 作り直す前は、`<link>` は前と同じ URL で、配られた CSS に、足した規則（`border-top: 4px`）はありませんでした。**エラーも警告も出ません**。束を作るのは topcoat CLI で、実行ファイルは、置いてある束をそのまま配るだけだからです。
-- 作り直すと、指紋が `de9c5d85919fa819` に変わり、足した規則が入りました。前の URL は 404 です。束の中には、新しい CSS だけがあります。
+- 作り直すと、指紋が `82a5d02824afdedf` に変わり、足した規則が入りました。前の URL は 404 です。束の中には、新しい CSS だけがあります。
 - だから、公開の手順（`Dockerfile`）では、`cargo build` のあとに、**必ず**束を作ります。CSS だけを直したときも、ビルドと束を、いつも一緒に作り直します。
 
 ### よくあるエラーと読み方
 
 #### エラー1（警告）: topcoat CLI の版が、RustNote の topcoat とちがう
 
-UNIT 01 で前に入れてあった topcoat CLI 0.10.0 で、topcoat 0.11.0 の RustNote の束を作りました。
+前の版の教材で使っていた topcoat CLI 0.11.0 で、topcoat 0.12.1 の RustNote の束を作り、起動しました（試すために、`cargo install topcoat-cli --version 0.11.0 --locked --root 別のフォルダ` で、いつもの topcoat とは別の場所に入れて動かしました。`--root` は、入れる場所を指定するオプションです）。
+
+<!-- first-use -->
+
+> **▶ ここで初めて出てくるコード**
+>
+> - **`cargo install --root`**（cargo のコマンド）: `cargo install … --root 別のフォルダ` の `--root` は、道具を入れる場所を指定します。付けないと、ホームフォルダの `.cargo\bin` に入れます。いつもの版を残したまま、別の版を試すときに使います（入れた道具は `別のフォルダ\bin` にできます）。
+
+<!-- /first-use -->
 
 ```text
-topcoat 0.10.0
+topcoat 0.11.0
 ```
 
 ```text
-warning: this project depends on topcoat 0.11.0, but the topcoat CLI is 0.10.0
-  install a matching CLI with `cargo install topcoat-cli@0.11 --locked`
-bundled assets into target\release\assets
+warning: this project depends on topcoat 0.12.1, but the topcoat CLI is 0.11.0
+  install a matching CLI with `cargo install topcoat-cli@0.12 --locked`
+bundled assets into ...\rustnote\target-u03\release\assets
 exit=0
---- 古い CLI（0.10.0）で作った束で起動
-HTML の <link>: /_topcoat/assets/style-e9b983efabcfc6c3.css
-その CSS: 200
+--- 古い CLI（0.11.0）で作った束の目録（manifest.toml）
+version = 1
+assets = []
+--- その束で起動して、トップページを開く
+HTTP/1.1 500 Internal Server Error
+--- サーバーの表示（起動の行と、最初の panic）
+RustNote を起動しました: http://127.0.0.1:3000
+
+thread 'tokio-rt-worker' (26772) panicked at C:\Users\...\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\topcoat-view-0.12.1\src\html\attribute.rs:68:28:
+failed to resolve asset Asset { id: AssetId(164192118553196511) } in the asset catalog
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
-- **何が起きたか:** 「このプロジェクトは topcoat 0.11.0 を使っていますが、topcoat CLI は 0.10.0 です」という警告と、「合う CLI を `cargo install topcoat-cli@0.11 --locked` で入れてください」という案内が出ました。topcoat CLI は、`Cargo.lock` を読んで、版を比べています。
-- **読み方:** この組み合わせでは、束は作れ、CSS も配れました（200）。ただし、版がずれていても動くという約束はありません。束の形が変わる版では、作れても配れないことがあり得ます。警告が出たら、案内のとおり、CLI を同じ版にそろえます。
-- **直し方:** `cargo install topcoat-cli --version 0.11.0 --locked`。RustNote の `Dockerfile` も、CLI の版を `Cargo.toml` の topcoat と同じ 0.11.0 に固定しています（第13巻 UNIT 01）。
+- **何が起きたか:** 「このプロジェクトは topcoat 0.12.1 を使っていますが、topcoat CLI は 0.11.0 です」という警告と、「合う CLI を `cargo install topcoat-cli@0.12 --locked` で入れてください」という案内が出ました。topcoat CLI は、`Cargo.lock` を読んで、版を比べています。
+- **読み方:** 束を作るコマンドは成功（`exit=0`）しましたが、目録（`manifest.toml`）は `assets = []`（中身が空）でした。0.11.0 の CLI は、0.12.1 で作った実行ファイルの中の `asset!` の印を読めなかったのです。RustNote は起動できますが、トップページを開くと 500 になり、サーバーには `failed to resolve asset … in the asset catalog`（目録に、その CSS が見つからない）という panic が出ました。ページを開くたびに、同じ panic が出ます。
+- 前の版（topcoat 0.11.0 の RustNote を、CLI 0.10.0 で束ねたとき）は、警告が出ても CSS を配れました。版がずれていても動くという約束は無く、今回のように、**作れても配れない**ことがあります。しかも、束を作る所ではエラーにならないので、警告を見落とすと、公開してから気づくことになります。警告が出たら、案内のとおり、CLI を同じ版にそろえます。
+- **直し方:** `cargo install topcoat-cli --version 0.12.1 --locked`。RustNote の `Dockerfile` も、CLI の版を `Cargo.toml` の topcoat と同じ 0.12.1 に固定しています（第13巻 UNIT 01）。
 
 #### エラー2: 束の場所がちがう（no asset bundle at …）
 
@@ -1815,14 +1832,14 @@ UNIT 01 のエラー1と問1で見たとおり、実行ファイルは「自分�
 
 **問2:** 例3-3のように、CSS だけを直して公開するとき、`Dockerfile` を使う場合と、自分の PC で作った実行ファイルを置く場合で、それぞれ何をすればよいでしょうか。
 
-**問3:** 圧縮で、CSS は約 31% の大きさになりました。RustNote の CSS は 4,659 バイトと小さいのに、なぜ圧縮が役に立つのでしょうか。
+**問3:** 圧縮で、CSS は約 29% の大きさになりました。RustNote の CSS は 4,949 バイトと小さいのに、なぜ圧縮が役に立つのでしょうか。
 
 ### 解答と解説
 
 **問1の解答:**
 
-- `hash` は `e9b983efabcfc6c3bb07e46232ff126ef842195c4cb5e4796bade732afe34710`、ファイルの名前は `style-e9b983efabcfc6c3.css` でした。元のファイルの名前（`style`）に、`hash` の先頭 16 文字を付けた名前です。
-- 例3-3で CSS を変えたあとは、`style-de9c5d85919fa819.css` になりました。中身が同じなら、いつ・どこで作っても同じ名前（コンテナの中でも同じ）、中身が変われば別の名前です。
+- `hash` は `ce2f1f09a578ef1e838ba7c3b0254ebc47c5d5d91d4146bd51a5c60aa86d21c6`、ファイルの名前は `style-ce2f1f09a578ef1e.css` でした。元のファイルの名前（`style`）に、`hash` の先頭 16 文字を付けた名前です。
+- 例3-3で CSS を変えたあとは、`style-82a5d02824afdedf.css` になりました。中身が同じなら、いつ・どこで作っても同じ名前（コンテナの中でも同じ）、中身が変われば別の名前です。
 
 **問2の解答:**
 
@@ -1831,14 +1848,14 @@ UNIT 01 のエラー1と問1で見たとおり、実行ファイルは「自分�
 
 **問3の解答:**
 
-- 1つのファイルは小さくても、CSS は、初めて開くすべてのページで読み込まれます。スマホの回線では、1回の往復と、受け取るバイト数の両方が待ち時間になります。約 3,200 バイト減れば、それだけ早く画面が整います。
+- 1つのファイルは小さくても、CSS は、初めて開くすべてのページで読み込まれます。スマホの回線では、1回の往復と、受け取るバイト数の両方が待ち時間になります。約 3,500 バイト減れば、それだけ早く画面が整います。
 - しかも、圧縮は、Topcoat が自動でしてくれるので、こちらの手間はありません。指紋付きの名前と1年間のキャッシュで、2回目からは取りにさえ来ないので、圧縮と合わせて、CSS の待ち時間は、ほとんど無くなります。
 
 ### まとめ
 
 - `topcoat asset bundle --release` は、中で `cargo build --release` をして、実行ファイルの `asset!` の印を読み、中身の SHA-256 の先頭 16 文字を付けた名前の CSS と、目録 `manifest.toml` を、実行ファイルの隣の `assets\` に作る。`--locked` は付かないので、先に `cargo build --release --locked` をしておく。
-- 束は `/_topcoat/assets/style-<指紋>.css` で、1年間 `immutable` のキャッシュと、gzip・br の圧縮（4,659 → 約 1,430 バイト）で配られる。
-- CSS を変えて束を作り直し忘れても、エラーは出ず、古い CSS のまま。ビルドと束は、いつも一緒に作り、実行ファイルと `assets\` を組で置く。CLI の版がずれると警告が出るので、CLI を同じ版にそろえる。
+- 束は `/_topcoat/assets/style-<指紋>.css` で、1年間 `immutable` のキャッシュと、gzip・br の圧縮（4,949 → 約 1,450 バイト）で配られる。
+- CSS を変えて束を作り直し忘れても、エラーは出ず、古い CSS のまま。ビルドと束は、いつも一緒に作り、実行ファイルと `assets\` を組で置く。CLI の版がずれると警告が出る（束は空になり、ページが 500 になることもある）ので、CLI を同じ版にそろえる。
 
 ## UNIT 04: fly launch・fly.toml・ポート
 
@@ -4511,7 +4528,7 @@ Cargo.toml:          rust-version = "1.99"
 
 **UNIT 01: release ビルドと再現性**
 
-- ☐ debug と release の違いを、大きさ（約 21.7 MB と 11.8 MB）・速さ（ハッシュ化 約 400 ms と 20 ms）・整数のあふれ（panic と折り返し）で説明できる
+- ☐ debug と release の違いを、大きさ（約 22.1 MB と 11.8 MB）・速さ（ハッシュ化 約 740 ms と 35 ms）・整数のあふれ（panic と折り返し）で説明できる
 - ☐ `cargo build --release --locked` → `topcoat asset bundle --release` の順で本番用の実行ファイルを作り、起動して `GET /health` で確かめられる
 - ☐ 実行ファイルは「自分の隣の `assets\`」を、DB は「今いるフォルダ」（または `DATABASE_URL`）を使うことを説明できる
 - ☐ `no asset bundle at ...` と `os error 10048` のエラーを読み、直し方を言える

@@ -213,7 +213,7 @@ li, tr { page-break-inside: avoid; }
 <img src="../assets/cover.jpg" alt="表紙" style="width: 100%; max-height: 175mm; object-fit: cover; border-radius: 10px;">
 <div style="margin-top: 14px; font-size: 11px; letter-spacing: 0.18em; color: #c2410c; font-weight: 700;">APPENDIX 2 / RUST BACKEND MASTERY</div>
 <div style="font-size: 26px; font-weight: 800; color: #0f172a; margin-top: 6px; line-height: 1.35;">付録 — 出てくるコードとコマンドの一覧</div>
-<div style="font-size: 13px; color: #475569; margin-top: 8px;">第0巻〜付録に出てくる 1936 個のコードの部品とコマンドを、機能ごとに、意味と初めて出てくる所つきで</div>
+<div style="font-size: 13px; color: #475569; margin-top: 8px;">第0巻〜付録に出てくる 1938 個のコードの部品とコマンドを、機能ごとに、意味と初めて出てくる所つきで</div>
 </div>
 
 <style>
@@ -227,7 +227,7 @@ table { page-break-inside: auto; }
 
 <h1 id="_1">付録: 出てくるコードとコマンドの一覧（機能ごと）</h1>
 <h2 id="_2">この一覧について</h2>
-<p>この本（第0巻〜第14巻）のコードに出てくる、<strong>キーワード・マクロ・関数・メソッド・型・コマンド・オプション・書式・記号・設定ファイル・SQL・HTML・CSS など 1936 個</strong>を、<strong>63 の分類</strong>に分けて、1 つずつ説明した一覧です。</p>
+<p>この本（第0巻〜第14巻）のコードに出てくる、<strong>キーワード・マクロ・関数・メソッド・型・コマンド・オプション・書式・記号・設定ファイル・SQL・HTML・CSS など 1938 個</strong>を、<strong>63 の分類</strong>に分けて、1 つずつ説明した一覧です。</p>
 <ul>
 <li><strong>本文との関係:</strong> どの部品も、本文の中で<strong>初めて出てくるコードのすぐ下</strong>に、「<strong>▶ ここで初めて出てくるコード</strong>」の箱で同じ説明を載せています。この一覧は、それを機能ごとに並べ直した物です。</li>
 <li><strong>使い方:</strong> 「この <code>.collect()</code> は何だっけ？」と思ったら、下の「分類の一覧」から分類を選んで探してください。HTML 版（<code>Rust\html</code>）なら、<code>Ctrl</code> ＋ <code>F</code> で、コードの名前で探すのがいちばん速いです。</li>
@@ -664,18 +664,23 @@ table { page-break-inside: auto; }
 </tr>
 <tr>
 <td><code>cargo install</code></td>
-<td>Rust で作られた道具（コマンド）を、パソコンに入れるコマンド。<code>cargo install topcoat-cli --version 0.11.0 --locked</code> は、Topcoat の道具 <code>topcoat</code> を、決まった版で入れます。</td>
+<td>Rust で作られた道具（コマンド）を、パソコンに入れるコマンド。<code>cargo install topcoat-cli --version 0.12.1 --locked</code> は、Topcoat の道具 <code>topcoat</code> を、決まった版で入れます。</td>
 <td>第1巻 UNIT 08</td>
 </tr>
 <tr>
 <td><code>cargo install --version</code></td>
-<td><code>cargo install topcoat-cli --version 0.11.0</code> の <code>--version</code> は、入れる道具の版を指定します。付けないと、いちばん新しい版を入れます。</td>
+<td><code>cargo install topcoat-cli --version 0.12.1</code> の <code>--version</code> は、入れる道具の版を指定します。付けないと、いちばん新しい版を入れます。</td>
 <td>第1巻 UNIT 08</td>
 </tr>
 <tr>
 <td><code>cargo install --locked</code></td>
 <td><code>--locked</code> は、道具を作る時に、道具に付いている <code>Cargo.lock</code> の版のまま作る指定です。部品の新しい版のせいで作れない、ということを防げます。</td>
 <td>第1巻 UNIT 08</td>
+</tr>
+<tr>
+<td><code>cargo install --root</code></td>
+<td><code>cargo install … --root 別のフォルダ</code> の <code>--root</code> は、道具を入れる場所を指定します。付けないと、ホームフォルダの <code>.cargo\bin</code> に入れます。いつもの版を残したまま、別の版を試すときに使います（入れた道具は <code>別のフォルダ\bin</code> にできます）。</td>
+<td>第12巻 UNIT 03</td>
 </tr>
 <tr>
 <td><code>cargo +1.90.0</code></td>
@@ -2970,7 +2975,7 @@ table { page-break-inside: auto; }
 </tr>
 <tr>
 <td><code>FROM</code></td>
-<td><code>FROM rust:1.99.1-trixie</code> は、「どのイメージ（ひな形）から作り始めるか」です。Dockerfile は、いつも <code>FROM</code> から始めます。</td>
+<td><code>FROM rust:1.100.1-trixie</code> は、「どのイメージ（ひな形）から作り始めるか」です。Dockerfile は、いつも <code>FROM</code> から始めます。</td>
 <td>第12巻 UNIT 01</td>
 </tr>
 <tr>
@@ -3031,6 +3036,11 @@ table { page-break-inside: auto; }
 <tr>
 <td><code>docker build --progress</code></td>
 <td><code>--progress=plain</code> は、組み立ての途中の表示を、まとめずに全部、1 行ずつそのまま出す指定です。どの段で何が起きたかを調べる時に使います。</td>
+<td>第12巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>docker build -f</code></td>
+<td><code>docker build -f Dockerfile.single -t rustnote:single .</code> の <code>-f</code> は、使う Dockerfile のファイルの名前を指定します。付けないと、<code>Dockerfile</code> という名前のファイルを使います。</td>
 <td>第12巻 UNIT 02</td>
 </tr>
 <tr>
