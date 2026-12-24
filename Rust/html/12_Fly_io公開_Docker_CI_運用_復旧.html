@@ -392,6 +392,7 @@ li, tr { page-break-inside: avoid; }
 </ol>
 <blockquote>
 <p><strong>ヒント:</strong> この巻の実行結果には、かかった時間（<code>1m 25s</code> や <code>20.25ms</code> など）や、ファイルの指紋（SHA-256 の長い英数字）が出てきます。時間は PC の速さで、指紋は作った PC と時刻で変わります。何がなぜ変わるのかは、UNIT 01 で確かめます。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも、<code>rust:1.100.1-trixie</code> で取り直しました）。UNIT 04〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・<code>rust:1.99.1-trixie</code>）で取ったものです。教材の <code>Rust/rustnote/</code> の <code>Dockerfile</code>・<code>rust-toolchain.toml</code>・<code>Cargo.toml</code> は、すでに 0.12.1・1.100.1 に直してあります。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -409,7 +410,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（Topcoat 0.11 の必要条件）。動作確認は rustc 1.99.1 / cargo 1.99.1（<code>aarch64-pc-windows-msvc</code>）</td>
+<td><strong>1.99 以上</strong>（Topcoat 0.12 の必要条件）。動作確認は rustc 1.100.1 / cargo 1.100.1（<code>aarch64-pc-windows-msvc</code>）</td>
 </tr>
 <tr>
 <td>RustNote</td>
@@ -417,11 +418,11 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>topcoat-cli</td>
-<td>0.11.0（<code>topcoat asset bundle</code> で CSS の束を作る。RustNote の topcoat と同じ版）</td>
+<td>0.12.1（<code>topcoat asset bundle</code> で CSS の束を作る。RustNote の topcoat と同じ版）</td>
 </tr>
 <tr>
 <td>Docker</td>
-<td>29.3.1（Docker Desktop。中は linux/arm64。UNIT 02 から使います。イメージは <code>rust:1.99.1-trixie</code> と <code>debian:trixie-slim</code>）</td>
+<td>29.3.1（Docker Desktop。中は linux/arm64。UNIT 02 から使います。イメージは <code>rust:1.100.1-trixie</code> と <code>debian:trixie-slim</code>）</td>
 </tr>
 <tr>
 <td>flyctl</td>
@@ -434,16 +435,16 @@ li, tr { page-break-inside: avoid; }
 <div class="codehilite"><div class="code-wrap" id="code-1"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 教材の rustnote フォルダを、中身ごと（-Recurse）作業用のフォルダへコピーする</span>
 <span class="nb">Copy-Item</span> <span class="n">-Recurse</span> <span class="s2">&quot;教材のフォルダ\Rust\rustnote&quot;</span> <span class="p">.\</span><span class="n">rustnote</span>
 <span class="nb">cd </span><span class="n">rustnote</span>
-<span class="c"># このフォルダで使われる Rust の版を確かめる（1.99.1 になる）</span>
+<span class="c"># このフォルダで使われる Rust の版を確かめる（1.100.1 になる）</span>
 <span class="n">rustup</span> <span class="n">show</span> <span class="n">active-toolchain</span>
 </code></pre></div></div>
 
 <p>topcoat CLI がまだ入っていなければ、ここで入れておきます。RustNote の <code>Dockerfile</code> と同じ版・同じ書き方です（ダウンロードとコンパイルをするので、数分かかることがあります）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">topcoat-cli</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">11</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
+<div class="codehilite"><div class="code-wrap" id="code-2"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">topcoat-cli</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">12</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-locked</span>
 <span class="n">topcoat</span> <span class="p">-</span><span class="n">-version</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>topcoat 0.11.0
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>topcoat 0.12.1
 </code></pre></div></div>
 
 <h2 id="unit-01-release">UNIT 01: release ビルドと再現性</h2>
@@ -520,15 +521,15 @@ li, tr { page-break-inside: avoid; }
 <text x="575" y="45" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">release（cargo build --release）</text>
 <text x="30" y="96" font-size="12" font-weight="700" fill="#0f172a">実行ファイルの大きさ</text>
 <rect x="200" y="82" width="230" height="20" rx="4" fill="#fed7aa"/>
-<text x="315" y="120" font-size="12" fill="#0f172a" text-anchor="middle">21,751,808 バイト（約 21.8 MB）</text>
-<rect x="460" y="82" width="125" height="20" rx="4" fill="#a7f3d0"/>
-<text x="575" y="120" font-size="12" fill="#0f172a" text-anchor="middle">11,732,480 バイト（約 11.7 MB）</text>
+<text x="315" y="120" font-size="12" fill="#0f172a" text-anchor="middle">22,122,496 バイト（約 22.1 MB）</text>
+<rect x="460" y="82" width="123" height="20" rx="4" fill="#a7f3d0"/>
+<text x="575" y="120" font-size="12" fill="#0f172a" text-anchor="middle">11,794,944 バイト（約 11.8 MB）</text>
 <text x="30" y="166" font-size="12" font-weight="700" fill="#0f172a">パスワードの</text>
 <text x="30" y="184" font-size="12" font-weight="700" fill="#0f172a">ハッシュ化 1回</text>
 <rect x="200" y="152" width="230" height="20" rx="4" fill="#fed7aa"/>
-<text x="315" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 400 ms</text>
-<rect x="460" y="152" width="12" height="20" rx="4" fill="#a7f3d0"/>
-<text x="575" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 20 ms（約 20 倍速い）</text>
+<text x="315" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 740 ms</text>
+<rect x="460" y="152" width="11" height="20" rx="4" fill="#a7f3d0"/>
+<text x="575" y="190" font-size="12" fill="#0f172a" text-anchor="middle">約 35 ms（約 20 倍速い）</text>
 <text x="30" y="236" font-size="12" font-weight="700" fill="#0f172a">255u8 + 1</text>
 <text x="30" y="254" font-size="11" fill="#475569">（整数があふれる）</text>
 <text x="315" y="242" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">panic で止まる</text>
@@ -568,7 +569,7 @@ li, tr { page-break-inside: avoid; }
 <text x="460" y="70" font-size="12" fill="#0f172a">rustnote.exe（実行ファイル）</text>
 <text x="460" y="94" font-size="12" fill="#0f172a" font-family="Consolas, monospace">assets\</text>
 <text x="480" y="114" font-size="11" fill="#0f172a">manifest.toml（目録）</text>
-<text x="480" y="134" font-size="11" fill="#0f172a">style-e9b983efabcfc6c3.css</text>
+<text x="480" y="134" font-size="11" fill="#0f172a">style-ce2f1f09a578ef1e.css</text>
 <line x1="170" y1="62" x2="211" y2="55" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0101)"/>
 <line x1="170" y1="104" x2="211" y2="114" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0101)"/>
 <line x1="395" y1="52" x2="436" y2="66" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0101)"/>
@@ -603,9 +604,9 @@ li, tr { page-break-inside: avoid; }
 <span class="p">.\</span><span class="n">target</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div></div>
 
-<p><strong>▼ 実行結果</strong>（<code>cargo build</code> は <code>Compiling</code> の行が 289 行続くので、最後の2行だけを載せています。クレートをまだダウンロードしていない PC では、その表示も加わります）</p>
+<p><strong>▼ 実行結果</strong>（<code>cargo build</code> は <code>Compiling</code> の行が 291 行続くので、最後の2行だけを載せています。クレートをまだダウンロードしていない PC では、その表示も加わります）</p>
 <div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `release` profile [optimized] target(s) in 1m 26s
+    Finished `release` profile [optimized] target(s) in 1m 46s
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-6"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>bundled assets into target\release\assets
@@ -624,7 +625,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 <div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
 content-type: application/json
 content-length: 15
-date: Fri, 30 Oct 2026 22:19:10 GMT
+date: Thu, 24 Dec 2026 21:47:45 GMT
 
 {&quot;status&quot;:&quot;ok&quot;}
 </code></pre></div></div>
@@ -633,7 +634,7 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 <h5 id="1-release-targetrelease">解説1: release は <code>target\release</code> にできる</h5>
 <ul>
 <li><code>Finished release profile [optimized]</code> の <code>optimized</code> は「最適化した」という意味です。debug ビルドのときは <code>Finished dev profile [unoptimized + debuginfo]</code>（最適化なし・デバッグ用の情報付き）と表示されます。</li>
-<li>debug ビルドは <code>target\debug\</code>、release ビルドは <code>target\release\</code> と、別のフォルダにできます。2つは混ざりません。この PC では、何もない状態からの release ビルドに 1 分 26 秒かかりました。debug ビルドは 1 分 6 秒でした。release は、最適化に時間を使うぶん遅くなります。</li>
+<li>debug ビルドは <code>target\debug\</code>、release ビルドは <code>target\release\</code> と、別のフォルダにできます。2つは混ざりません。この PC では、何もない状態からの release ビルドに 1 分 46 秒かかりました。debug ビルドは 1 分 34 秒でした。release は、最適化に時間を使うぶん遅くなります。</li>
 </ul>
 <h5 id="2-bundle">解説2: bundle は「実行ファイルの隣」に作る</h5>
 <ul>
@@ -692,15 +693,15 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-12"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ビルドの種類: debug
-1回目: ハッシュ化 401.18ms・照合 445.38ms（一致: true）
-2回目: ハッシュ化 409.09ms・照合 412.93ms（一致: true）
-3回目: ハッシュ化 396.51ms・照合 409.86ms（一致: true）
+1回目: ハッシュ化 746.98ms・照合 737.89ms（一致: true）
+2回目: ハッシュ化 727.90ms・照合 696.64ms（一致: true）
+3回目: ハッシュ化 741.35ms・照合 743.17ms（一致: true）
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ビルドの種類: release
-1回目: ハッシュ化 19.66ms・照合 24.79ms（一致: true）
-2回目: ハッシュ化 20.01ms・照合 20.61ms（一致: true）
-3回目: ハッシュ化 21.73ms・照合 19.39ms（一致: true）
+1回目: ハッシュ化 40.86ms・照合 37.67ms（一致: true）
+2回目: ハッシュ化 30.75ms・照合 34.65ms（一致: true）
+3回目: ハッシュ化 34.41ms・照合 34.58ms（一致: true）
 </code></pre></div></div>
 
 <h4 id="1_1">▼ コードを1つずつ分解して解説</h4>
@@ -710,12 +711,12 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 </ul>
 <h5 id="2-20">解説2: 約 20 倍の差は、ログインの待ち時間の差</h5>
 <ul>
-<li>ハッシュ化は、debug で約 400 ms、release で約 20 ms でした。Argon2id は、わざと計算を重くして、パスワードを総当たりで試されにくくする仕組みです（第8巻）。重い計算なので、最適化の効き目がとても大きく出ます。</li>
-<li>debug のままの実行ファイルを公開すると、ログインと登録のたびに、利用者を 0.4 秒近く余計に待たせることになります。しかも、そのあいだ CPU を使い続けるので、同時にログインする人が増えると、もっと遅くなります。<strong>公開するのは release ビルド</strong>です。</li>
+<li>ハッシュ化は、debug で約 740 ms、release で約 35 ms でした（どちらも3回の平均。約 21 倍）。Argon2id は、わざと計算を重くして、パスワードを総当たりで試されにくくする仕組みです（第8巻）。重い計算なので、最適化の効き目がとても大きく出ます。</li>
+<li>debug のままの実行ファイルを公開すると、ログインと登録のたびに、利用者を 0.7 秒近く余計に待たせることになります。しかも、そのあいだ CPU を使い続けるので、同時にログインする人が増えると、もっと遅くなります。<strong>公開するのは release ビルド</strong>です。</li>
 </ul>
-<h5 id="3-1">解説3: 1回目だけ少し遅い</h5>
+<h5 id="3-1">解説3: 1回目だけ少し遅いことがある</h5>
 <ul>
-<li>debug の1回目の照合（445.38 ms）は、2回目以降（410 ms ほど）より少し遅くなりました。最初の1回は、計算に使うメモリを用意したり、<code>spawn_blocking</code> 用のスレッドを作ったりする分が加わることがあるからだと考えられます。ただし、ハッシュ化のほうは、1回目と2回目以降でほとんど差がありませんでした。速さを比べるときは、1回だけで決めず、何回か測ります。</li>
+<li>release の1回目のハッシュ化（40.86 ms）は、2回目以降（31〜34 ms ほど）より少し遅くなりました。最初の1回は、計算に使うメモリを用意したり、<code>spawn_blocking</code> 用のスレッドを作ったりする分が加わることがあるからだと考えられます。ただし、debug のほうは、1回目と2回目以降でほとんど差がありませんでした。同じ PC でも、測るたびに数ミリ秒〜数十ミリ秒はぶれます。前に Topcoat 0.11.0・Rust 1.99.1 で測ったときは、debug が約 400 ms、release が約 20 ms で、今回はどちらも約 2 倍かかりました（なぜ遅くなったのかは、確かめていません）。それでも、debug と release の<strong>割合</strong>は、どちらのときも約 20 倍でした。速さを比べるときは、1回だけで決めず、同じときに何回か測って、比べる2つの割合を見ます。</li>
 </ul>
 <h3 id="_12">もう一歩: 実務に近い形</h3>
 <p>公開した実行ファイルについて、「これは、どのソースから作った物か」を後から確かめられることが大切です。同じソースから作れば、いつでも同じ実行ファイルになるのでしょうか。確かめるための小さな道具を作ります。</p>
@@ -809,16 +810,16 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[builds/build1.exe]
-    大きさ: 11732480 バイト
-    リンクした時刻（UNIX 秒）: 1793398680
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 1798148843
+    ユーザーフォルダの場所が入っている数: 1803 か所
 [builds/build2.exe]
-    大きさ: 11732480 バイト
-    リンクした時刻（UNIX 秒）: 1793398806
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 1798149036
+    ユーザーフォルダの場所が入っている数: 1803 か所
 --- 2つを比べる
     大きさが同じ: true
-    違うバイトの数: 24
+    違うバイトの数: 23
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -834,10 +835,10 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 <!-- /first-use -->
 
 <h4 id="1_2">▼ コードを1つずつ分解して解説</h4>
-<h5 id="1-24">解説1: 同じソースなのに、24 バイト違った</h5>
+<h5 id="1-23">解説1: 同じソースなのに、23 バイト違った</h5>
 <ul>
-<li>2つの実行ファイルは、大きさは同じですが、中身が 24 バイト違いました。SHA-256 の指紋（<code>Get-FileHash</code> で表示できる）も、まったく別の値になります。</li>
-<li>違いは、<strong>リンクした時刻</strong>でした。1793398680 と 1793398806 の差は 126 秒で、この PC で2回のビルドの間にたった時間です。Windows の実行ファイル（PE 形式）の見出しには、作った時刻が入ります。違う 24 バイトの場所を1つずつ調べると、見出しの時刻（2 バイト）、デバッグ情報の目次に入っている同じ時刻（2 バイトずつ3か所）、デバッグ情報のファイル（<code>rustnote.pdb</code>）と組み合わせるための識別番号（16 バイト）でした。プログラムの命令の部分は、1 バイトも違いませんでした。</li>
+<li>2つの実行ファイルは、大きさは同じですが、中身が 23 バイト違いました。SHA-256 の指紋（<code>Get-FileHash</code> で表示できる）も、まったく別の値になります。</li>
+<li>違いは、<strong>リンクした時刻</strong>でした。1798148843 と 1798149036 の差は 193 秒で、この PC で2回のビルドの間にたった時間です。Windows の実行ファイル（PE 形式）の見出しには、作った時刻が入ります。違う 23 バイトの場所を1つずつ調べると、見出しの時刻（2 バイト）、デバッグ情報の目次に入っている同じ時刻（2 バイトずつ3か所）、デバッグ情報のファイル（<code>rustnote.pdb</code>）と組み合わせるための識別番号（16 バイトのうち 15 バイト。残りの 1 バイトは、たまたま同じ値でした）でした。プログラムの命令の部分は、1 バイトも違いませんでした。</li>
 <li>つまり、<strong>コードは同じでも、作るたびに指紋が変わる</strong>ということです。これでは、「公開した実行ファイルが、本当にこのソースから作った物か」を、もう一度作って指紋を比べる方法で確かめられません。</li>
 </ul>
 <h5 id="2-brepro">解説2: /Brepro を付けると、同じ中身になる</h5>
@@ -867,24 +868,24 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 <!-- /first-use -->
 
 <div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[builds/brepro1.exe]
-    大きさ: 11731968 バイト
-    リンクした時刻（UNIX 秒）: 2520511643
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 473951628
+    ユーザーフォルダの場所が入っている数: 1803 か所
 [builds/brepro2.exe]
-    大きさ: 11731968 バイト
-    リンクした時刻（UNIX 秒）: 2520511643
-    ユーザーフォルダの場所が入っている数: 1811 か所
+    大きさ: 11794944 バイト
+    リンクした時刻（UNIX 秒）: 473951628
+    ユーザーフォルダの場所が入っている数: 1803 か所
 --- 2つを比べる
     大きさが同じ: true
     違うバイトの数: 0
 </code></pre></div></div>
 
 <ul>
-<li>違うバイトの数が 0 になりました。「リンクした時刻」は、本当の時刻ではなく、中身から計算した値（2520511643。日付にすると 2049 年になる、ありえない値）になっています。これで、同じソースから作れば同じ指紋になりました。</li>
+<li>違うバイトの数が 0 になりました。「リンクした時刻」は、本当の時刻ではなく、中身から計算した値（473951628。日付にすると 1985 年になる、ありえない値）になっています。これで、同じソースから作れば同じ指紋になりました。</li>
 </ul>
 <h5 id="3_1">解説3: 実行ファイルに、自分のフォルダの場所が残っている</h5>
 <ul>
-<li>「ユーザーフォルダの場所が入っている数」は、この PC では 1,811 か所でした。panic のメッセージに使う、ソースファイルの場所（<code>C:\Users\あなたの名前\.cargo\registry\...</code> など）が、実行ファイルの中に文字として残っているのです。この実行ファイルを人に渡すと、あなたのユーザー名も一緒に渡ることになります。</li>
+<li>「ユーザーフォルダの場所が入っている数」は、この PC では 1,803 か所でした。panic のメッセージに使う、ソースファイルの場所（<code>C:\Users\あなたの名前\.cargo\registry\...</code> など）が、実行ファイルの中に文字として残っているのです。この実行ファイルを人に渡すと、あなたのユーザー名も一緒に渡ることになります。</li>
 <li><code>--remap-path-prefix</code> を使うと、実行ファイルに入れる場所の文字を、別の文字に置き換えられます。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-19"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUSTFLAGS</span> <span class="p">=</span> <span class="s2">&quot;-C link-arg=/Brepro --remap-path-prefix=$env:USERPROFILE=~&quot;</span>
@@ -895,14 +896,14 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[builds/remap.exe]
-    大きさ: 11708416 バイト
-    リンクした時刻（UNIX 秒）: 2255404590
+    大きさ: 11771392 バイト
+    リンクした時刻（UNIX 秒）: 3226348566
     ユーザーフォルダの場所が入っている数: 1 か所
 </code></pre></div></div>
 
 <ul>
-<li>1,811 か所が 1 か所に減りました。残った1か所は、RustNote のフォルダの場所です。Topcoat の <code>asset!</code> マクロは、<code>assets/style.css</code> のような場所を、あとで topcoat CLI が見つけられるように、<strong>クレートのフォルダの場所</strong>（<code>CARGO_MANIFEST_DIR</code>）を実行ファイルに書き込みます（topcoat-asset 0.11.0 の <code>asset!</code> のソースで確かめました）。これは、アセットの束を作るために必要な情報です。</li>
-<li>この単元の実験で分かったのは、<strong>作る場所（フォルダの場所・ユーザー名・時刻）が、実行ファイルの中身に入り込む</strong>ということです。そこで、本番用の実行ファイルは、自分の PC ではなく、<strong>いつも同じ場所・同じ道具で作る</strong>ようにします。RustNote の <code>Dockerfile</code> が、<code>rust:1.99.1-trixie</code> のイメージの中の <code>/app</code> フォルダでビルドしているのは、このためです（UNIT 02）。</li>
+<li>1,803 か所が 1 か所に減りました。残った1か所は、CSS のファイル（RustNote のフォルダの <code>assets\style.css</code>）の場所です。Topcoat の <code>asset!</code> マクロは、あとで topcoat CLI が CSS を見つけられるように、<strong>ファイルの場所</strong>を、<code>TOPCOAT_ASSET</code> という目印と一緒に、実行ファイルに書き込みます（Topcoat 0.12.1 でできた実行ファイルの中を調べて確かめました）。これは、アセットの束を作るために必要な情報です。</li>
+<li>この単元の実験で分かったのは、<strong>作る場所（フォルダの場所・ユーザー名・時刻）が、実行ファイルの中身に入り込む</strong>ということです。そこで、本番用の実行ファイルは、自分の PC ではなく、<strong>いつも同じ場所・同じ道具で作る</strong>ようにします。RustNote の <code>Dockerfile</code> が、<code>rust:1.100.1-trixie</code> のイメージの中の <code>/app</code> フォルダでビルドしているのは、このためです（UNIT 02）。</li>
 </ul>
 <div style="max-width:720px;margin:18px auto;text-align:center;">
 <svg viewBox="0 0 720 230" width="100%" xmlns="http://www.w3.org/2000/svg" font-family="Yu Gothic UI, Yu Gothic, Meiryo, sans-serif">
@@ -911,10 +912,10 @@ date: Fri, 30 Oct 2026 22:19:10 GMT
 </defs>
 <rect x="20" y="20" width="200" height="190" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="120" y="46" font-size="13" font-weight="700" fill="#c2410c" text-anchor="middle">ふつうの release</text>
-<text x="120" y="76" font-size="12" fill="#0f172a" text-anchor="middle">2回作ると 24 バイト違う</text>
+<text x="120" y="76" font-size="12" fill="#0f172a" text-anchor="middle">2回作ると 23 バイト違う</text>
 <text x="120" y="98" font-size="11" fill="#475569" text-anchor="middle">（リンクした時刻など）</text>
 <text x="120" y="136" font-size="12" fill="#0f172a" text-anchor="middle">ユーザーフォルダの場所</text>
-<text x="120" y="158" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">1,811 か所</text>
+<text x="120" y="158" font-size="20" font-weight="800" fill="#c2410c" text-anchor="middle">1,803 か所</text>
 <rect x="260" y="20" width="200" height="190" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
 <text x="360" y="46" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">/Brepro と</text>
 <text x="360" y="64" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">--remap-path-prefix</text>
@@ -999,7 +1000,7 @@ Caused by:
 
 <div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>count = 255
 
-thread &#39;main&#39; (6484) panicked at examples\u01_overflow.rs:11:16:
+thread &#39;main&#39; (14456) panicked at examples\u01_overflow.rs:11:16:
 attempt to add with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre></div></div>
@@ -1032,7 +1033,7 @@ count + 1 = 0
 <p>この設定は、<code>Cargo.toml</code> を書き換えずに、環境変数 <code>CARGO_PROFILE_RELEASE_OVERFLOW_CHECKS=true</code> で試すこともできます。試すと、release でも debug と同じ panic になりました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-31"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>count = 255
 
-thread &#39;main&#39; (43852) panicked at examples\u01_overflow.rs:11:16:
+thread &#39;main&#39; (26788) panicked at examples\u01_overflow.rs:11:16:
 attempt to add with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre></div></div>
@@ -1040,11 +1041,11 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <h3 id="rustnote">RustNote ではここで使う</h3>
 <p>RustNote の <code>Dockerfile</code> の「1. builder」の部分は、この単元の手順を、そのまま並べた形です（抜き出しています）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-32"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># builder と実行用は、同じ Debian 13（trixie）にそろえる（実行ファイルが使う glibc の版を合わせるため）</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.99.1-trixie</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.100.1-trixie</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
 
-<span class="c"># アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.11.0）</span>
-<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.11.0<span class="w"> </span>--locked
+<span class="c"># アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.12.1）</span>
+<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.12.1<span class="w"> </span>--locked
 
 <span class="c"># ソースをコピーしてビルドする（Cargo.lock の版をそのまま使う）</span>
 <span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
@@ -1060,7 +1061,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <p><strong>▶ ここで初めて出てくるコード</strong></p>
 <ul>
 <li><strong><code>#</code></strong>（Docker）: Dockerfile では、<code>#</code> で始まる行がコメントです。</li>
-<li><strong><code>FROM</code></strong>（Docker）: <code>FROM rust:1.99.1-trixie</code> は、「どのイメージ（ひな形）から作り始めるか」です。Dockerfile は、いつも <code>FROM</code> から始めます。</li>
+<li><strong><code>FROM</code></strong>（Docker）: <code>FROM rust:1.100.1-trixie</code> は、「どのイメージ（ひな形）から作り始めるか」です。Dockerfile は、いつも <code>FROM</code> から始めます。</li>
 <li><strong><code>FROM … AS 名前</code></strong>（Docker）: <code>FROM … AS builder</code> の <code>AS builder</code> は、その段に名前を付ける書き方です。1 つの Dockerfile に段をいくつも書き（multi-stage）、後の段で <code>COPY --from=builder</code> と書いて、前の段で作った物だけを持ってこられます。作るための道具を、最後のイメージに入れずに済みます。</li>
 <li><strong><code>WORKDIR</code></strong>（Docker）: <code>WORKDIR /app</code> は、イメージの中の「今いるフォルダ」を決めます（無ければ作ります）。後の <code>COPY</code>・<code>RUN</code> は、このフォルダで動きます。</li>
 <li><strong><code>RUN</code></strong>（Docker）: <code>RUN コマンド</code> は、イメージを作る途中で、そのコマンドを動かします（部品を入れる・翻訳する、など）。結果は、イメージの 1 つの層として残ります。</li>
@@ -1070,7 +1071,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <!-- /first-use -->
 
 <ul>
-<li>Rust の版（1.99.1）と、作るフォルダ（<code>/app</code>）が、いつも同じです。例1-3で見た「作る場所が中身に入り込む」問題が、毎回同じ形になります。</li>
+<li>Rust の版（1.100.1）と、作るフォルダ（<code>/app</code>）が、いつも同じです。例1-3で見た「作る場所が中身に入り込む」問題が、毎回同じ形になります。</li>
 <li><code>cargo build --release --locked</code> → <code>topcoat asset bundle --release</code> の順番も、例1-1と同じです。</li>
 </ul>
 <p>整数のあふれについても、RustNote は気をつけて書いてあります。<code>src/domain.rs</code> の <code>NoteQuery</code> です（抜き出しています）。</p>
@@ -1192,7 +1193,7 @@ RustNote を起動しました: http://127.0.0.1:3000
 <div class="codehilite"><div class="code-wrap" id="code-40"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>u64 に広げて計算: 4294967300
 u32 のまま checked_mul: None
 
-thread &#39;main&#39; (219748) panicked at examples\u01_q2.rs:25:18:
+thread &#39;main&#39; (25752) panicked at examples\u01_q2.rs:25:18:
 attempt to multiply with overflow
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre></div></div>
@@ -1220,16 +1221,16 @@ u32 のまま *: 4
 <span class="nb">Get-Content</span> <span class="n">release-record</span><span class="p">.</span><span class="n">txt</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>commit:     6b40498
-rustc:      rustc 1.99.1 (58cf8f9c3 2026-10-13)
-Cargo.lock: FC84B1A4DFA47B85BD2C49F52BF522EBDC3E0B948846FA2862050904E9B000E0
-rustnote:   36E406CFEF0D4AC42BB6D25F2007C6A05860BDBF875CE0E2C8C2CEB2F0CD9C1E
-built at:   2026-10-30 22:20:06Z
+<div class="codehilite"><div class="code-wrap" id="code-43"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>commit:     96b513a
+rustc:      rustc 1.100.1 (20ddd0171 2026-11-25)
+Cargo.lock: 28AE65F8001C747A203F6B1DDE7EBAD2573B18C8E55FE58A37E4E81487FCC122
+rustnote:   2467CC60D548ABFA02411FBCA8DB8CF6E82E5E25E9E4F39A6895F19DE8A4F467
+built at:   2026-12-24 21:50:36Z
 </code></pre></div></div>
 
 <ul>
-<li><code>git rev-parse --short HEAD</code> は、今のコミットの短い名前です。<code>rustc --version</code> は、このフォルダで使われる Rust の版（<code>rust-toolchain.toml</code> の 1.99.1）です。<code>Get-FileHash</code> は、ファイルの SHA-256 の指紋を計算します。</li>
-<li><code>built at</code> は、実行ファイルを最後に書き換えた時刻（UTC）です。この例では、例1-3で調べた2回目のビルドの「リンクした時刻」（1793398806 秒）と同じ、2026-10-30 22:20:06（UTC）になりました。</li>
+<li><code>git rev-parse --short HEAD</code> は、今のコミットの短い名前です。<code>rustc --version</code> は、このフォルダで使われる Rust の版（<code>rust-toolchain.toml</code> の 1.100.1）です。<code>Get-FileHash</code> は、ファイルの SHA-256 の指紋を計算します。</li>
+<li><code>built at</code> は、実行ファイルを最後に書き換えた時刻（UTC）です。この例では、例1-3で調べた2回目のビルドの「リンクした時刻」（1798149036 秒）と同じ、2026-12-24 21:50:36（UTC）になりました。</li>
 <li>この記録があれば、本番で問題が起きたとき、「このコミットを、この Rust と、この <code>Cargo.lock</code> で作った物」とたどれます。<code>/Brepro</code> などで再現できるように作ってあれば、同じコミットからもう一度作って、<code>rustnote</code> の指紋が一致するかで確かめることもできます。</li>
 <li>記録のファイルは、Git に入れるより、実行ファイルと一緒に保管するほうが向いています（コミットの名前を、そのコミットの中に書くことはできないからです）。</li>
 </ul>
@@ -1267,7 +1268,7 @@ built at:   2026-10-30 22:20:06Z
 <tbody>
 <tr>
 <td>工房</td>
-<td><code>FROM rust:1.99.1-trixie AS builder</code>（Rust と topcoat CLI が入った大きな段）</td>
+<td><code>FROM rust:1.100.1-trixie AS builder</code>（Rust と topcoat CLI が入った大きな段）</td>
 </tr>
 <tr>
 <td>焼き上がったパンと値札</td>
@@ -1316,9 +1317,9 @@ built at:   2026-10-30 22:20:06Z
 <marker id="ar-12-0201" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
 </defs>
 <rect x="20" y="20" width="300" height="200" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-<text x="170" y="44" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">① builder（rust:1.99.1-trixie・2.22GB）</text>
+<text x="170" y="44" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">① builder（rust:1.100.1-trixie・2.24GB）</text>
 <text x="36" y="72" font-size="11" fill="#0f172a">cargo・rustc（Rust の道具）</text>
-<text x="36" y="94" font-size="11" fill="#0f172a">topcoat CLI 0.11.0</text>
+<text x="36" y="94" font-size="11" fill="#0f172a">topcoat CLI 0.12.1</text>
 <text x="36" y="116" font-size="11" fill="#0f172a">ソース（/app/src など）</text>
 <text x="36" y="138" font-size="11" fill="#0f172a">target/（途中の成果物）</text>
 <text x="36" y="166" font-size="11" fill="#047857">target/release/rustnote</text>
@@ -1326,15 +1327,15 @@ built at:   2026-10-30 22:20:06Z
 <rect x="420" y="20" width="280" height="200" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="560" y="44" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">② 実行用（debian:trixie-slim）</text>
 <text x="436" y="72" font-size="11" fill="#0f172a">Debian の土台: 110MB</text>
-<text x="436" y="94" font-size="11" fill="#0f172a">ca-certificates: 4.66MB</text>
+<text x="436" y="94" font-size="11" fill="#0f172a">ca-certificates: 4.67MB</text>
 <text x="436" y="116" font-size="11" fill="#0f172a">利用者 app・/data: 73.7kB</text>
-<text x="436" y="138" font-size="11" fill="#047857">/app/rustnote: 17.1MB</text>
+<text x="436" y="138" font-size="11" fill="#047857">/app/rustnote: 17.3MB</text>
 <text x="436" y="160" font-size="11" fill="#047857">/app/assets/: 24.6kB</text>
 <text x="436" y="196" font-size="12" font-weight="700" fill="#047857">できたイメージ: 170MB</text>
 <line x1="320" y1="176" x2="416" y2="150" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0201)"/>
 <text x="368" y="146" font-size="10" fill="#475569" text-anchor="middle">COPY --from</text>
 <rect x="20" y="240" width="680" height="48" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="1.5"/>
-<text x="34" y="260" font-size="12" fill="#b91c1c">比べるための1段だけの Dockerfile: イメージは 3.98GB、root で動き、cargo・rustc・ソース・target/ が</text>
+<text x="34" y="260" font-size="12" fill="#b91c1c">比べるための1段だけの Dockerfile: イメージは 4.02GB、root で動き、cargo・rustc・ソース・target/ が</text>
 <text x="34" y="278" font-size="12" fill="#b91c1c">全部入ったまま（例2-2）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-6: 2つの段。大きな builder の段で作り、実行用の段には、実行ファイルと assets/ の2つだけを運ぶ。数は docker history と docker image ls の結果</div>
@@ -1357,16 +1358,16 @@ built at:   2026-10-30 22:20:06Z
 <text x="415" y="56" font-size="11" font-weight="700" fill="#c2410c" text-anchor="middle">変わった</text>
 <rect x="490" y="20" width="210" height="44" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
 <text x="595" y="38" font-size="11" fill="#b91c1c" text-anchor="middle">cargo build --release --locked</text>
-<text x="595" y="56" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">全部やり直し 101 秒</text>
+<text x="595" y="56" font-size="11" font-weight="700" fill="#b91c1c" text-anchor="middle">全部やり直し 88 秒</text>
 <line x1="160" y1="42" x2="176" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0202)"/>
 <line x1="340" y1="42" x2="356" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0202)"/>
 <line x1="470" y1="42" x2="486" y2="42" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0202)"/>
 <text x="20" y="96" font-size="12" fill="#0f172a">COPY より前の段は、材料が同じなので使い回す。COPY で材料が変わると、そのあとの段は全部やり直し。</text>
-<text x="20" y="118" font-size="12" fill="#0f172a">cargo build は、まっさらな target/ から始まるので、依存クレートも含めた 286 個を、もう一度コンパイルする。</text>
+<text x="20" y="118" font-size="12" fill="#0f172a">cargo build は、まっさらな target/ から始まるので、依存クレートも含めた 288 個を、もう一度コンパイルする。</text>
 <rect x="20" y="140" width="680" height="84" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
 <text x="34" y="164" font-size="12" font-weight="700" fill="#1d4ed8">キャッシュのマウント（問2）</text>
 <text x="34" y="186" font-size="12" fill="#1d4ed8">RUN --mount=type=cache,…,target=/app/target で、target/ をビルドをまたいで取っておく。</text>
-<text x="34" y="208" font-size="12" fill="#1d4ed8">ソースを1行変えたときの cargo build: 14.1 秒（依存クレートはコンパイルし直さない）</text>
+<text x="34" y="208" font-size="12" fill="#1d4ed8">ソースを1行変えたときの cargo build: 18.8 秒（依存クレートはコンパイルし直さない）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-7: Docker のキャッシュは段ごと。材料（COPY）が変わった段から下は全部やり直しになる。target/ をキャッシュのマウントで残すと、Rust のビルドは変わった所だけで済む</div>
 </div>
@@ -1374,7 +1375,7 @@ built at:   2026-10-30 22:20:06Z
 <h3 id="_20">まず動かす最小コード</h3>
 <h4 id="2-1-dockerfile">例2-1: 教材の Dockerfile でイメージを作る</h4>
 <blockquote>
-<p><strong>▼ このファイルがやること（先に日本語で）:</strong> builder の段で、Rust 1.99.1 の入った Debian 13 のイメージに topcoat CLI を入れ、ソースをコピーして release ビルドとアセットの束を作ります。実行用の段では、小さな Debian に証明書と利用者 <code>app</code> と <code>/data</code> を用意し、builder の段から実行ファイルと <code>assets/</code> だけをコピーして、<code>0.0.0.0:8080</code> で動かします。</p>
+<p><strong>▼ このファイルがやること（先に日本語で）:</strong> builder の段で、Rust 1.100.1 の入った Debian 13 のイメージに topcoat CLI を入れ、ソースをコピーして release ビルドとアセットの束を作ります。実行用の段では、小さな Debian に証明書と利用者 <code>app</code> と <code>/data</code> を用意し、builder の段から実行ファイルと <code>assets/</code> だけをコピーして、<code>0.0.0.0:8080</code> で動かします。</p>
 </blockquote>
 <div class="codehilite"><div class="code-wrap" id="code-44"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のコンテナイメージ（Fly.io で動かす）</span>
 <span class="c">#</span>
@@ -1387,11 +1388,11 @@ built at:   2026-10-30 22:20:06Z
 
 <span class="c"># ---- 1. builder ----</span>
 <span class="c"># builder と実行用は、同じ Debian 13（trixie）にそろえる（実行ファイルが使う glibc の版を合わせるため）</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.99.1-trixie</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.100.1-trixie</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
 
-<span class="c"># アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.11.0）</span>
-<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.11.0<span class="w"> </span>--locked
+<span class="c"># アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.12.1）</span>
+<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.12.1<span class="w"> </span>--locked
 
 <span class="c"># ソースをコピーしてビルドする（Cargo.lock の版をそのまま使う）</span>
 <span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
@@ -1469,59 +1470,56 @@ built at:   2026-10-30 22:20:06Z
 <div class="codehilite"><div class="code-wrap" id="code-46"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Docker 29.3.1（linux/arm64）
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-47"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
-</code></pre></div></div>
-
-<div class="codehilite"><div class="code-wrap" id="code-48"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#1 [internal] load build definition from Dockerfile
-#1 DONE 0.0s
-#2 [internal] load metadata for docker.io/library/debian:trixie-slim
-#2 DONE 0.2s
-#3 [internal] load metadata for docker.io/library/rust:1.99.1-trixie
-#3 DONE 0.2s
+<p>（<code>--progress=plain</code> の表示は 1,159 行あるので、手順の見出しと、終わった（<code>DONE</code>）行だけを載せています。手順の中で動いたコマンドの表示は省いています）</p>
+<div class="codehilite"><div class="code-wrap" id="code-47"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#1 [internal] load build definition from Dockerfile
+#1 DONE 0.2s
+#2 [internal] load metadata for docker.io/library/rust:1.100.1-trixie
+#3 [internal] load metadata for docker.io/library/debian:trixie-slim
+#3 DONE 0.4s
+#2 DONE 0.4s
 #4 [internal] load .dockerignore
-#4 transferring context: 143B done
-#4 DONE 0.0s
+#4 transferring context: 150B 0.0s done
+#4 DONE 0.1s
 #5 [internal] load build context
-#5 DONE 0.0s
-#6 [stage-1 1/6] FROM docker.io/library/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
-#6 DONE 0.1s
-#7 [builder 1/6] FROM docker.io/library/rust:1.99.1-trixie@sha256:09027f873d45b8ecd1dc86f1fa13b7a62b875c961f017a0e331267b350430137
-#7 DONE 0.1s
-#5 transferring context: 244.18kB 0.0s done
-#5 DONE 0.1s
-#8 [builder 2/6] WORKDIR /app
-#8 CACHED
-#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.11.0 --locked
-#9 CACHED
-#10 [builder 4/6] COPY . .
-#10 DONE 0.0s
-#11 [builder 5/6] RUN cargo build --release --locked
-#11 DONE 86.8s
-#12 [builder 6/6] RUN topcoat asset bundle --release
-#12 DONE 1.1s
-#13 [stage-1 5/6] COPY --from=builder /app/target/release/rustnote /app/rustnote
-#13 CACHED
-#14 [stage-1 2/6] RUN apt-get update     &amp;&amp; apt-get install -y --no-install-recommends ca-certificates     &amp;&amp; rm -rf /var/lib/apt/lists/*
-#14 CACHED
-#15 [stage-1 3/6] RUN useradd --create-home --uid 10001 app     &amp;&amp; mkdir -p /data     &amp;&amp; chown app:app /data
-#15 CACHED
-#16 [stage-1 4/6] WORKDIR /app
-#16 CACHED
+#6 [stage-1 1/6] FROM docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+#7 [builder 1/6] FROM docker.io/library/rust:1.100.1-trixie@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f
+#6 DONE 0.4s
+#8 [stage-1 2/6] RUN apt-get update     &amp;&amp; apt-get install -y --no-install-recommends ca-certificates     &amp;&amp; rm -rf /var/lib/apt/lists/*
+#5 transferring context: 264.58kB 0.2s done
+#5 DONE 0.7s
+#7 DONE 1.1s
+#9 [builder 2/6] WORKDIR /app
+#9 DONE 0.2s
+#10 [builder 3/6] RUN cargo install topcoat-cli --version 0.12.1 --locked
+#8 DONE 14.9s
+#11 [stage-1 3/6] RUN useradd --create-home --uid 10001 app     &amp;&amp; mkdir -p /data     &amp;&amp; chown app:app /data
+#11 DONE 1.2s
+#12 [stage-1 4/6] WORKDIR /app
+#12 DONE 0.4s
+#10 DONE 50.1s
+#13 [builder 4/6] COPY . .
+#13 DONE 0.5s
+#14 [builder 5/6] RUN cargo build --release --locked
+#14 DONE 87.3s
+#15 [builder 6/6] RUN topcoat asset bundle --release
+#15 DONE 1.4s
+#16 [stage-1 5/6] COPY --from=builder /app/target/release/rustnote /app/rustnote
+#16 DONE 0.4s
 #17 [stage-1 6/6] COPY --from=builder /app/target/release/assets /app/assets
-#17 CACHED
-#18 DONE 0.2s
+#17 DONE 0.2s
+#18 DONE 3.3s
 </code></pre></div></div>
 
 <h4 id="1_3">▼ コードを1つずつ分解して解説</h4>
 <h5 id="1-2">解説1: 2つの段は、並んで進む</h5>
 <ul>
 <li>記録の <code>[builder 3/6]</code> は builder の段の3つ目の手順、<code>[stage-1 2/6]</code> は実行用の段（名前を付けていないので <code>stage-1</code>）の2つ目の手順です。2つの段は、互いに待たなくてよい所は、同時に進みます。実行用の段の <code>COPY --from=builder</code> だけは、builder の段が終わるのを待ちます。</li>
-<li><code>CACHED</code> は、前のビルド（第13巻 UNIT 10）の結果を、そのまま使ったという意味です。この PC では、<code>cargo install topcoat-cli</code> も、実行用の段の準備も、前に作ってあったので、やり直したのは <code>COPY . .</code> からあとだけでした。</li>
-<li><code>cargo build --release --locked</code> は 86.8 秒でした。そのあとの <code>COPY --from=builder … /app/rustnote</code> まで <code>CACHED</code> だったのは、できた実行ファイルが、前のビルドと<strong>1バイトも違わなかった</strong>からです（UNIT 01 で見た再現性。Docker の中では、作る場所と道具がいつも同じ）。</li>
+<li>この PC で、Topcoat 0.12.1・Rust 1.100.1 のイメージを作るのは初めてだったので、どの手順も、はじめから動きました（<code>DONE</code>）。2回目からは、手順も材料も前と同じ所に <code>CACHED</code>（前の結果をそのまま使った）と出ます（例2-3）。</li>
+<li>時間がかかったのは、<code>cargo install topcoat-cli</code>（50.1 秒）と <code>cargo build --release --locked</code>（87.3 秒）でした。実行用の段の準備（<code>apt-get</code> の 14.9 秒など）は、builder の段の <code>cargo install</code> と同時に進んで、先に終わっています。</li>
 </ul>
 <h5 id="2">解説2: 実行用の段の中身を見る</h5>
 <p><code>docker history</code> で、できたイメージのレイヤーと大きさを、上（新しい）から並べました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="nb">history </span><span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="p">-</span><span class="n">-format</span> <span class="s2">&quot;{{.Size}}</span><span class="se">`t</span><span class="s2">{{.CreatedBy}}&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-48"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="nb">history </span><span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="p">-</span><span class="n">-format</span> <span class="s2">&quot;{{.Size}}</span><span class="se">`t</span><span class="s2">{{.CreatedBy}}&quot;</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -1536,43 +1534,43 @@ built at:   2026-10-30 22:20:06Z
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-50"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>0B  CMD [&quot;/app/rustnote&quot;]
+<div class="codehilite"><div class="code-wrap" id="code-49"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>0B  CMD [&quot;/app/rustnote&quot;]
 0B  EXPOSE [8080/tcp]
 0B  ENV HOST=0.0.0.0 PORT=8080 DATABASE_URL=/dat…
 0B  USER app
 24.6kB  COPY /app/target/release/assets /app/assets …
-17.1MB  COPY /app/target/release/rustnote /app/rustn…
+17.3MB  COPY /app/target/release/rustnote /app/rustn…
 8.19kB  WORKDIR /app
 73.7kB  RUN /bin/sh -c useradd --create-home --uid 1…
-4.66MB  RUN /bin/sh -c apt-get update     &amp;&amp; apt-get…
+4.67MB  RUN /bin/sh -c apt-get update     &amp;&amp; apt-get…
 110MB   # debian.sh --arch &#39;arm64&#39; out/ &#39;trixie&#39; &#39;@1…
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:u02 の大きさ: 170MB
-rust:1.99.1-trixie の大きさ: 2.22GB
+<div class="codehilite"><div class="code-wrap" id="code-50"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:u02 の大きさ: 170MB
+rust:1.100.1-trixie の大きさ: 2.24GB
 debian:trixie-slim の大きさ: 142MB
 </code></pre></div></div>
 
 <ul>
-<li>いちばん大きいのは、Debian の土台（110MB）です。RustNote の実行ファイルは 17.1MB、CSS の束は 24.6kB、証明書は 4.66MB でした。builder の段の 2GB 以上は、どこにも入っていません。</li>
+<li>いちばん大きいのは、Debian の土台（110MB）です。RustNote の実行ファイルは 17.3MB、CSS の束は 24.6kB、証明書は 4.67MB でした。builder の段の 2GB 以上は、どこにも入っていません。</li>
 <li><code>docker image ls</code> の 170MB と、<code>docker history</code> の合計が少し違うのは、数え方（圧縮・メタデータ）の違いです。</li>
 </ul>
 <p>イメージの中で、だれとして動き、どこに書けるかを確かめました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-52"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="n">sh</span> <span class="n">-c</span> <span class="s1">&#39;id; ls -la /app /data; touch /app/x; touch /data/x &amp;&amp; echo &quot;/data に書けた&quot;&#39;</span>
+<div class="codehilite"><div class="code-wrap" id="code-51"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="n">sh</span> <span class="n">-c</span> <span class="s1">&#39;id; ls -la /app /data; touch /app/x; touch /data/x &amp;&amp; echo &quot;/data に書けた&quot;&#39;</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-53"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>uid=10001(app) gid=10001(app) groups=10001(app)
+<div class="codehilite"><div class="code-wrap" id="code-52"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>uid=10001(app) gid=10001(app) groups=10001(app)
 /app:
-total 16752
-drwxr-xr-x 1 root root     4096 Oct 30 21:40 .
-drwxr-xr-x 1 root root     4096 Oct 30 22:30 ..
-drwxr-xr-x 2 root root     4096 Oct 30 21:40 assets
--rwxr-xr-x 1 root root 17140968 Oct 30 21:40 rustnote
+total 16884
+drwxr-xr-x 1 root root     4096 Dec 24 22:02 .
+drwxr-xr-x 1 root root     4096 Dec 24 22:04 ..
+drwxr-xr-x 2 root root     4096 Dec 24 22:02 assets
+-rwxr-xr-x 1 root root 17275912 Dec 24 22:02 rustnote
 
 /data:
 total 8
-drwxr-xr-x 2 app  app  4096 Oct 30 21:37 .
-drwxr-xr-x 1 root root 4096 Oct 30 22:30 ..
+drwxr-xr-x 2 app  app  4096 Dec 24 22:00 .
+drwxr-xr-x 1 root root 4096 Dec 24 22:04 ..
 touch: cannot touch &#39;/app/x&#39;: Permission denied
 /data に書けた
 </code></pre></div></div>
@@ -1583,28 +1581,40 @@ touch: cannot touch &#39;/app/x&#39;: Permission denied
 </ul>
 <h3 id="_21">もう一歩: 実務に近い形</h3>
 <h4 id="2-2-1-dockerfile">例2-2: 1段だけの Dockerfile と比べる</h4>
-<p>比べるために、作る道具ごとそのまま動かす、1段だけの Dockerfile を書いて、ビルドしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 比べるための、1段だけの Dockerfile（作る道具ごと、そのまま動かす）</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.99.1-trixie</span>
+<p>比べるために、作る道具ごとそのまま動かす、1段だけの Dockerfile を書き、<code>Dockerfile.single</code> という名前で RustNote のフォルダに保存して、<code>docker build -f Dockerfile.single -t rustnote:single .</code> でビルドしました（<code>-f</code> は、使う Dockerfile の名前を指定します）。</p>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>docker build -f</code></strong>（Docker）: <code>docker build -f Dockerfile.single -t rustnote:single .</code> の <code>-f</code> は、使う Dockerfile のファイルの名前を指定します。付けないと、<code>Dockerfile</code> という名前のファイルを使います。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<div class="codehilite"><div class="code-wrap" id="code-53"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 比べるための、1段だけの Dockerfile（作る道具ごと、そのまま動かす）</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.100.1-trixie</span>
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
-<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.11.0<span class="w"> </span>--locked
+<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.12.1<span class="w"> </span>--locked
 <span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
 <span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>build<span class="w"> </span>--release<span class="w"> </span>--locked<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>topcoat<span class="w"> </span>asset<span class="w"> </span>bundle<span class="w"> </span>--release
 <span class="k">ENV</span><span class="w"> </span><span class="nv">HOST</span><span class="o">=</span><span class="m">0</span>.0.0.0<span class="w"> </span><span class="nv">PORT</span><span class="o">=</span><span class="m">8080</span><span class="w"> </span><span class="nv">DATABASE_URL</span><span class="o">=</span>/app/rustnote.db
 <span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;/app/target/release/rustnote&quot;</span><span class="p">]</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-55"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
-</code></pre></div></div>
-
-<div class="codehilite"><div class="code-wrap" id="code-56"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:single の大きさ: 3.98GB
+<p>できたイメージの大きさを見て、中で <code>id</code>・<code>which cargo rustc</code>・<code>ls /app</code> を動かしました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-54"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:single の大きさ: 4.02GB
 uid=0(root) gid=0(root) groups=0(root)
 /usr/local/cargo/bin/cargo
 /usr/local/cargo/bin/rustc
 Cargo.lock
 Cargo.toml
 Dockerfile
+Dockerfile.single
+README.md
 assets
+ci.yml
+fly.toml
 migrations
 rust-toolchain.toml
 rustfmt.toml
@@ -1614,35 +1624,33 @@ tests
 </code></pre></div></div>
 
 <ul>
-<li>イメージは <strong>3.98GB</strong> で、2段のイメージ（170MB）の 20 倍以上でした。Rust の道具（2.22GB）に、<code>target/</code> の途中の成果物まで、全部入っているからです。Fly.io に送るたび、起動するたびに、この大きさを運ぶことになります。</li>
-<li><strong>root</strong> で動き、<code>cargo</code> と <code>rustc</code> が入ったまま、<code>/app</code> にはソース・<code>tests</code>・<code>target</code> が残っています。万一、中に入り込まれたら、その場でプログラムを作って動かせてしまいます。</li>
+<li>イメージは <strong>4.02GB</strong> で、2段のイメージ（170MB）の 20 倍以上でした。Rust の道具（2.24GB）に、<code>target/</code> の途中の成果物まで、全部入っているからです。Fly.io に送るたび、起動するたびに、この大きさを運ぶことになります。</li>
+<li><strong>root</strong> で動き、<code>cargo</code> と <code>rustc</code> が入ったまま、<code>/app</code> にはソース・<code>tests</code>・<code>target</code>（と、<code>Dockerfile.single</code> 自身）が残っています。万一、中に入り込まれたら、その場でプログラムを作って動かせてしまいます。</li>
 </ul>
 <h4 id="2-3-1">例2-3: ソースを1行変えて、ビルドし直す</h4>
-<p><code>src/routes/health.rs</code> の最後に、コメントを1行足して、教材の Dockerfile でビルドし直しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-57"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
-</code></pre></div></div>
-
-<div class="codehilite"><div class="code-wrap" id="code-58"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#8 [builder 2/6] WORKDIR /app
+<p><code>src/routes/health.rs</code> の最後に、コメントを1行足して、教材の Dockerfile でビルドし直しました（<code>builder</code> の段の所だけを載せています）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-55"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#8 [builder 2/6] WORKDIR /app
 #8 CACHED
-#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.11.0 --locked
+#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.12.1 --locked
 #9 CACHED
 #10 [builder 4/6] COPY . .
-#10 DONE 0.3s
+#10 DONE 0.2s
 #11 [builder 5/6] RUN cargo build --release --locked
-#11 DONE 101.1s
+#11 DONE 87.7s
 #12 [builder 6/6] RUN topcoat asset bundle --release
-#12 DONE 2.6s
+#12 DONE 1.2s
 </code></pre></div></div>
 
 <ul>
-<li><code>COPY . .</code> より前（<code>WORKDIR</code>・<code>cargo install topcoat-cli</code>）は <code>CACHED</code> でした。<code>COPY . .</code> で材料が変わったので、そのあとの <code>cargo build</code> は、依存クレートを含めて全部やり直しになり、101.1 秒かかりました（<code>Compiling</code> の行が 286 行）。</li>
+<li><code>COPY . .</code> より前（<code>WORKDIR</code>・<code>cargo install topcoat-cli</code>）は <code>CACHED</code> でした。<code>COPY . .</code> で材料が変わったので、そのあとの <code>cargo build</code> は、依存クレートを含めて全部やり直しになり、87.7 秒かかりました（<code>Compiling</code> の行が 288 行）。</li>
+<li>ただし、そのあとの実行用の段の <code>COPY --from=builder … /app/rustnote</code> は <code>CACHED</code> でした。足したのはコメントだけなので、できた実行ファイルが、前のビルドと<strong>1バイトも違わなかった</strong>からです（UNIT 01 で見た再現性。Docker の中では、作る場所と道具がいつも同じ）。</li>
 <li><code>cargo build</code> は、レイヤーの中で、まっさらな <code>target/</code> から始まるからです。手元の PC の <code>cargo build</code> なら、変わった RustNote の部分だけをコンパイルし直すので、数秒で終わります。</li>
 <li>ビルドの記録には、<code>info: downloading 2 components</code> という行もありました。<code>rust-toolchain.toml</code> の <code>components = ["rustfmt", "clippy"]</code> のため、イメージに入っていない rustfmt と clippy を、ビルドのたびに取りに行っているのです。実行ファイルを作るだけなら要らない物です（改善点）。</li>
 </ul>
 <h3 id="_22">よくあるエラーと読み方</h3>
 <h4 id="1-alpine-exec-no-such-file-or-directory">エラー1: 実行用の段を alpine にした（exec … no such file or directory）</h4>
 <p>小さなイメージとしてよく使われる alpine を、実行用の段に使ってみました（alpine には <code>useradd</code> が無いので、利用者を作る行も alpine の書き方に直しました）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-59"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/Dockerfile</span>
+<div class="codehilite"><div class="code-wrap" id="code-56"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/Dockerfile</span>
 <span class="gi">+++ b/Dockerfile</span>
 <span class="gu">@@ -23,15 +23,13 @@</span>
 <span class="w"> </span>RUN topcoat asset bundle --release
@@ -1664,17 +1672,14 @@ tests
 <span class="w"> </span>    &amp;&amp; chown app:app /data
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-60"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
-</code></pre></div></div>
-
-<div class="codehilite"><div class="code-wrap" id="code-61"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>exec /app/rustnote: no such file or directory
+<div class="codehilite"><div class="code-wrap" id="code-57"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>exec /app/rustnote: no such file or directory
 （終了コード: 255）
 </code></pre></div></div>
 
 <ul>
 <li><strong>何が起きたか:</strong> ビルドは通りましたが、起動すると <code>exec /app/rustnote: no such file or directory</code>（そのファイルがありません）で止まりました。ところが、ファイルはあります。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-62"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>-rwxr-xr-x    1 root     root      17140968 Oct 30 23:02 /app/rustnote
+<div class="codehilite"><div class="code-wrap" id="code-58"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>-rwxr-xr-x    1 root     root      17275912 Dec 24 22:10 /app/rustnote
 ls: /lib/ld-linux-aarch64.so.1: No such file or directory
 /lib/ld-musl-aarch64.so.1
 </code></pre></div></div>
@@ -1684,7 +1689,7 @@ ls: /lib/ld-linux-aarch64.so.1: No such file or directory
 <li><strong>直し方:</strong> 実行用の段は、builder の段と同じ Debian（<code>debian:trixie-slim</code>）にします。どうしても alpine にしたいなら、builder の段も musl 向け（この PC の Docker なら <code>aarch64-unknown-linux-musl</code> のターゲット）で作ります。</li>
 </ul>
 <p>比べるために、実行用の段だけを1つ古い Debian 12（<code>debian:bookworm-slim</code>。glibc 2.36）にしたイメージも作りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-63"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>実行用の段: ldd (Debian GLIBC 2.36-9+deb12u14) 2.36
+<div class="codehilite"><div class="code-wrap" id="code-59"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>実行用の段: ldd (Debian GLIBC 2.36-9+deb12u14) 2.36
 /health: {&quot;status&quot;:&quot;ok&quot;}
 --- ログ
 マイグレーションを適用しました: 0001_users
@@ -1698,8 +1703,8 @@ RustNote を起動しました: http://0.0.0.0:8080
 </ul>
 <h4 id="2-copy-from">エラー2: <code>COPY --from</code> の場所を間違えた</h4>
 <p>実行用の段の <code>COPY --from=builder /app/target/release/rustnote</code> を、<code>/app/target/rustnote</code>（<code>release</code> が抜けた）にしてビルドしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-64"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#16 ERROR: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::pegkidym1va49ix7l4gdsfjk1: &quot;/app/target/rustnote&quot;: not found
-ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::pegkidym1va49ix7l4gdsfjk1: &quot;/app/target/rustnote&quot;: not found
+<div class="codehilite"><div class="code-wrap" id="code-60"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#16 ERROR: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::sv17mxmx9iq27toa2dwyzxuf1: &quot;/app/target/rustnote&quot;: not found
+ERROR: failed to build: failed to solve: failed to compute cache key: failed to calculate checksum of ref dh3liq5heezeb2pggtmsep689::sv17mxmx9iq27toa2dwyzxuf1: &quot;/app/target/rustnote&quot;: not found
 </code></pre></div></div>
 
 <ul>
@@ -1709,7 +1714,7 @@ ERROR: failed to build: failed to solve: failed to compute cache key: failed to 
 </ul>
 <h4 id="3-data-root">エラー3: <code>/data</code> を作らずに、root でない利用者で動かした</h4>
 <p>実行用の段の <code>RUN useradd … &amp;&amp; mkdir -p /data &amp;&amp; chown app:app /data</code> から、<code>/data</code> を作る部分を消してビルドし、起動しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-65"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: DB（/data/rustnote.db）を開けませんでした
+<div class="codehilite"><div class="code-wrap" id="code-61"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: DB（/data/rustnote.db）を開けませんでした
 
 Caused by:
     Failed to connect to database: `Unable to open connection to local database /data/rustnote.db: 14`
@@ -1737,12 +1742,12 @@ Caused by:
 <p><strong>問1の解答:</strong></p>
 <ul>
 <li>Docker は、段を上から順に見て、「手順も材料も前と同じ」ならキャッシュを使います。1つでも変わると、そこから下は全部やり直しです。</li>
-<li><code>cargo install topcoat-cli</code> は、ソースと関係が無く、数分かかる手順です（第13巻 UNIT 10 の最初のビルドでは 98 秒）。<code>COPY . .</code> より前に置くと、ソースを変えても <code>CACHED</code> のままです（例2-3）。もし <code>COPY . .</code> のあとに置いていたら、ソースを1行変えるたびに、topcoat CLI のインストールからやり直しになります。</li>
+<li><code>cargo install topcoat-cli</code> は、ソースと関係が無く、1 分近くかかる手順です（例2-1の、何も無い所からのビルドでは 50.1 秒）。<code>COPY . .</code> より前に置くと、ソースを変えても <code>CACHED</code> のままです（例2-3）。もし <code>COPY . .</code> のあとに置いていたら、ソースを1行変えるたびに、topcoat CLI のインストールからやり直しになります。</li>
 <li>時間のかかる手順で、あまり変わらない物ほど、上に置きます。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
 <p><code>cargo build</code> の <code>RUN</code> に、ダウンロードしたクレートの置き場（<code>/usr/local/cargo/registry</code>）と <code>target/</code> を、キャッシュのマウント（<code>--mount=type=cache</code>）として付けました。マウントした所はイメージに残らないので、できた実行ファイルと <code>assets/</code> は、同じ <code>RUN</code> の中で <code>/out</code> にコピーし、実行用の段は <code>/out</code> から運びます。<code>id=</code> は、ほかのプロジェクトのキャッシュと混ざらないための名前です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-66"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/Dockerfile</span>
+<div class="codehilite"><div class="code-wrap" id="code-62"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/Dockerfile</span>
 <span class="gi">+++ b/Dockerfile</span>
 <span class="gu">@@ -17,10 +17,15 @@</span>
 
@@ -1776,22 +1781,21 @@ Caused by:
 <span class="w"> </span>USER app
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-67"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
-</code></pre></div></div>
-
-<div class="codehilite"><div class="code-wrap" id="code-68"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#11 [builder 5/5] RUN --mount=type=cache,id=rustnote-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=rustnote-target,target=/app/target     cargo build --release --locked     &amp;&amp; topcoat asset bundle --release     &amp;&amp; mkdir -p /out     &amp;&amp; cp target/release/rustnote /out/rustnote     &amp;&amp; cp -r target/release/assets /out/assets
+<div class="codehilite"><div class="code-wrap" id="code-63"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#14 [builder 5/5] RUN --mount=type=cache,id=rustnote-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=rustnote-target,target=/app/target     cargo build --release --locked     &amp;&amp; topcoat asset bundle --release     &amp;&amp; mkdir -p /out     &amp;&amp; cp target/release/rustnote /out/rustnote     &amp;&amp; cp -r target/release/assets /out/assets
+#14 DONE 92.2s
 </code></pre></div></div>
 
 <p>ソースを1行変えて、もう一度ビルドしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-69"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<div class="codehilite"><div class="code-wrap" id="code-64"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#11 [builder 5/5] RUN --mount=type=cache,id=rustnote-registry,target=/usr/local/cargo/registry     --mount=type=cache,id=rustnote-target,target=/app/target     cargo build --release --locked     &amp;&amp; topcoat asset bundle --release     &amp;&amp; mkdir -p /out     &amp;&amp; cp target/release/rustnote /out/rustnote     &amp;&amp; cp -r target/release/assets /out/assets
+#11 DONE 18.8s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-70"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:cache2 の大きさ: 170MB
+<div class="codehilite"><div class="code-wrap" id="code-65"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:cache2 の大きさ: 170MB
 /health: {&quot;status&quot;:&quot;ok&quot;}
 </code></pre></div></div>
 
 <ul>
-<li>1回目（キャッシュが空）は、<code>cargo build</code> の段が 95.0 秒（依存クレートを含めて全部）でした。ソースを1行変えた2回目は <strong>14.1 秒</strong>で、コンパイルしたのは RustNote の1つだけ（<code>Compiling</code> の行が1行）でした。ビルド全体も 100 秒 → 24 秒です。</li>
+<li>1回目（キャッシュが空）は、<code>cargo build</code> の段が 92.2 秒（依存クレートを含めて全部）でした。ソースを1行変えた2回目は <strong>18.8 秒</strong>で、コンパイルしたのは RustNote の1つだけ（<code>Compiling</code> の行が1行）でした。2回目は、ビルド全体でも 23 秒で終わりました（1回目は、試しの前に Docker のビルドのキャッシュを空にしたので、topcoat CLI のインストールからやり直して 152 秒でした）。</li>
 <li>できたイメージは 170MB で、<code>/health</code> も 200 でした。キャッシュのマウントは、イメージの中身を変えずに、作る時間だけを短くします。</li>
 <li>ただし、キャッシュのマウントは、ビルドする PC（や CI の機械）の中に残る物です。毎回まっさらな機械でビルドする CI では、効きません。その場合は、依存クレートだけを先にビルドする段を分ける（<code>cargo-chef</code> などの道具を使う）方法があります。</li>
 </ul>
@@ -1802,8 +1806,8 @@ Caused by:
 </ul>
 <h3 id="_25">まとめ</h3>
 <ul>
-<li>RustNote の <code>Dockerfile</code> は、builder の段（<code>rust:1.99.1-trixie</code>・2.22GB）で release ビルドとアセットの束を作り、実行用の段（<code>debian:trixie-slim</code>）に、実行ファイル（17.1MB）と <code>assets/</code>（24.6kB）だけを運ぶ。できたイメージは 170MB で、利用者 <code>app</code> が動かし、書けるのは <code>/data</code> だけ。1段だけだと 3.98GB・root・道具入り。</li>
-<li>Docker のキャッシュは段ごと。<code>COPY . .</code> で材料が変わると、そのあとの <code>cargo build</code> は依存クレートから全部やり直し（101 秒）。時間がかかって変わらない手順は上に置き、<code>target/</code> はキャッシュのマウントで残せる。</li>
+<li>RustNote の <code>Dockerfile</code> は、builder の段（<code>rust:1.100.1-trixie</code>・2.24GB）で release ビルドとアセットの束を作り、実行用の段（<code>debian:trixie-slim</code>）に、実行ファイル（17.3MB）と <code>assets/</code>（24.6kB）だけを運ぶ。できたイメージは 170MB で、利用者 <code>app</code> が動かし、書けるのは <code>/data</code> だけ。1段だけだと 4.02GB・root・道具入り。</li>
+<li>Docker のキャッシュは段ごと。<code>COPY . .</code> で材料が変わると、そのあとの <code>cargo build</code> は依存クレートから全部やり直し（88 秒）。時間がかかって変わらない手順は上に置き、<code>target/</code> はキャッシュのマウントで残せる。</li>
 <li>builder と実行用の Linux はそろえる。alpine（musl）では <code>exec … no such file or directory</code> で動かない。1つ古い Debian では今は動いたが、約束は無い。<code>COPY --from</code> の場所の書き間違いはビルドで止まり、<code>/data</code> を作り忘れると起動で止まる（SQLite の 14）。</li>
 </ul>
 <h2 id="unit-03">UNIT 03: アセットの束を本番用に作る</h2>
@@ -1842,7 +1846,7 @@ Caused by:
 </tr>
 <tr>
 <td>中身から作った番号</td>
-<td><code>style-e9b983efabcfc6c3.css</code> の <code>e9b983efabcfc6c3</code></td>
+<td><code>style-ce2f1f09a578ef1e.css</code> の <code>ce2f1f09a578ef1e</code></td>
 </tr>
 <tr>
 <td>目録</td>
@@ -1885,8 +1889,8 @@ Caused by:
 <rect x="260" y="20" width="210" height="110" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="365" y="44" font-size="12" font-weight="700" fill="#047857" text-anchor="middle" font-family="Consolas, monospace">target\release\assets\</text>
 <text x="274" y="70" font-size="11" fill="#0f172a">manifest.toml（185 バイト）</text>
-<text x="274" y="92" font-size="11" fill="#0f172a">style-e9b983efabcfc6c3.css</text>
-<text x="274" y="112" font-size="11" fill="#0f172a">（4,659 バイト）</text>
+<text x="274" y="92" font-size="11" fill="#0f172a">style-ce2f1f09a578ef1e.css</text>
+<text x="274" y="112" font-size="11" fill="#0f172a">（4,949 バイト）</text>
 <rect x="510" y="20" width="190" height="110" rx="8" fill="#fff7ed" stroke="#f97316" stroke-width="2"/>
 <text x="605" y="44" font-size="12" font-weight="700" fill="#c2410c" text-anchor="middle">rustnote.exe が配る</text>
 <text x="522" y="70" font-size="11" fill="#0f172a">/_topcoat/assets/style-…css</text>
@@ -1896,11 +1900,11 @@ Caused by:
 <line x1="470" y1="75" x2="506" y2="75" stroke="#475569" stroke-width="2" marker-end="url(#ar-12-0301)"/>
 <text x="20" y="166" font-size="12" font-weight="700" fill="#0f172a">ブラウザが受け取るバイト数（例3-2）</text>
 <rect x="20" y="180" width="466" height="22" rx="4" fill="#fed7aa"/>
-<text x="496" y="196" font-size="12" fill="#0f172a">圧縮なし 4,659</text>
-<rect x="20" y="210" width="144" height="22" rx="4" fill="#a7f3d0"/>
-<text x="174" y="226" font-size="12" fill="#0f172a">gzip 1,437</text>
-<rect x="20" y="240" width="143" height="22" rx="4" fill="#a7f3d0"/>
-<text x="174" y="256" font-size="12" fill="#0f172a">br 1,433（約 31%）</text>
+<text x="496" y="196" font-size="12" fill="#0f172a">圧縮なし 4,949</text>
+<rect x="20" y="210" width="137" height="22" rx="4" fill="#a7f3d0"/>
+<text x="174" y="226" font-size="12" fill="#0f172a">gzip 1,454</text>
+<rect x="20" y="240" width="135" height="22" rx="4" fill="#a7f3d0"/>
+<text x="174" y="256" font-size="12" fill="#0f172a">br 1,439（約 29%）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図12-8: アセットの束の作られ方と配られ方。束は実行ファイルの隣に置き、配るときはブラウザが読める方式で圧縮する</div>
 </div>
@@ -1908,26 +1912,26 @@ Caused by:
 <h3 id="_29">まず動かす最小コード</h3>
 <h4 id="3-1_1">例3-1: 何も無い状態から、束だけを作る</h4>
 <p>UNIT 01 では、先に <code>cargo build --release --locked</code> をしてから束を作りました。束を作るコマンドだけを動かすと、どうなるでしょうか。何も無い <code>target</code> で試しました（<code>CARGO_TARGET_DIR</code> で、新しいフォルダを指定）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-71"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:CARGO_TARGET_DIR</span> <span class="p">=</span> <span class="s2">&quot;target-u03&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-66"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:CARGO_TARGET_DIR</span> <span class="p">=</span> <span class="s2">&quot;target-u03&quot;</span>
 <span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-release</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>bundled assets into target\release\assets
+<div class="codehilite"><div class="code-wrap" id="code-67"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>bundled assets into ...\rustnote\target-u03\release\assets
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-73"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- target-u03/release の中（実行ファイルと assets）
+<div class="codehilite"><div class="code-wrap" id="code-68"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- target-u03/release の中（実行ファイルと assets）
 drwxr-xr-x 0 assets
--rwxr-xr-x 11732480 rustnote.exe
+-rwxr-xr-x 11794944 rustnote.exe
 --- assets の中
-185 manifest.toml
-4659 style-e9b983efabcfc6c3.css
+184 manifest.toml
+4949 style-ce2f1f09a578ef1e.css
 --- manifest.toml
 version = 1
 
 [[assets]]
-id = 5717027304611933330
-file = &quot;style-e9b983efabcfc6c3.css&quot;
-hash = &quot;e9b983efabcfc6c3bb07e46232ff126ef842195c4cb5e4796bade732afe34710&quot;
+id = 164192118553196511
+file = &quot;style-ce2f1f09a578ef1e.css&quot;
+hash = &quot;ce2f1f09a578ef1e838ba7c3b0254ebc47c5d5d91d4146bd51a5c60aa86d21c6&quot;
 content_type = &quot;text/css&quot;
 </code></pre></div></div>
 
@@ -1940,98 +1944,117 @@ content_type = &quot;text/css&quot;
 <h5 id="2_1">解説2: 目録と、指紋付きの名前</h5>
 <ul>
 <li><code>manifest.toml</code> は、目録です。<code>id</code> は <code>asset!</code> ごとの番号、<code>file</code> は束の中のファイルの名前、<code>hash</code> は中身の SHA-256 の指紋、<code>content_type</code> は配るときの種類です。</li>
-<li>ファイルの名前の <code>e9b983efabcfc6c3</code> は、<code>hash</code> の先頭 16 文字です。CSS を1文字でも変えると、<code>hash</code> が変わり、名前も変わります（例3-3）。</li>
-<li><code>id</code> は、<code>asset!</code> を書いたファイルの名前（<code>file!()</code>）なども使って計算します。Windows で作ると <code>src\views.rs</code>、コンテナの中（Linux）で作ると <code>src/views.rs</code> なので、同じ CSS でも <code>id</code> が違いました（例3-2のあとのコンテナの束）。実行ファイルと束は、<strong>同じビルドで作った組</strong>で置く必要があります。</li>
+<li>ファイルの名前の <code>ce2f1f09a578ef1e</code> は、<code>hash</code> の先頭 16 文字です。CSS を1文字でも変えると、<code>hash</code> が変わり、名前も変わります（例3-3）。</li>
+<li><code>id</code> は、実行ファイルの中の <code>asset!</code> の印と、束の中の CSS を結び付ける番号です。Topcoat 0.12.1 では、Windows で作っても、コンテナの中（Linux）で作っても、同じ <code>id</code> でした（例3-2のあとのコンテナの束）。前の版（Topcoat 0.11.0）では、<code>asset!</code> を書いたファイルの名前（Windows は <code>src\views.rs</code>、Linux は <code>src/views.rs</code>）も使って計算していたので、<code>id</code> が違っていました。どちらにしても、実行ファイルと束は、<strong>同じビルドで作った組</strong>で置きます（組が合わないと、エラー1のように配れません）。</li>
 </ul>
 <h3 id="_30">もう一歩: 実務に近い形</h3>
 <h4 id="3-2">例3-2: 束がどう配られるかを見る</h4>
 <p>例3-1の実行ファイルを起動し、HTML の <code>&lt;link&gt;</code> の URL の CSS を、<code>Accept-Encoding</code>（読める圧縮の方式）を変えて3回取りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-74"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
+<div class="codehilite"><div class="code-wrap" id="code-69"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTML の &lt;link&gt;: /_topcoat/assets/style-ce2f1f09a578ef1e.css
 --- Accept-Encoding なし
 HTTP/1.1 200 OK
 content-type: text/css
 cache-control: public, max-age=31536000, immutable
 vary: accept-encoding
-content-length: 4659
-受け取ったバイト数: 4659
+content-length: 4949
+受け取ったバイト数: 4949
 --- Accept-Encoding: gzip
 HTTP/1.1 200 OK
 content-type: text/css
 cache-control: public, max-age=31536000, immutable
 vary: accept-encoding
 content-encoding: gzip
-受け取ったバイト数: 1437
+受け取ったバイト数: 1454
 --- Accept-Encoding: br
 HTTP/1.1 200 OK
 content-type: text/css
 cache-control: public, max-age=31536000, immutable
 vary: accept-encoding
 content-encoding: br
-受け取ったバイト数: 1433
+受け取ったバイト数: 1439
 </code></pre></div></div>
 
 <ul>
 <li><code>cache-control: public, max-age=31536000, immutable</code> は、「だれが持ってもよい・1年間・中身は変わらない」です。名前に指紋が入っているので、中身が変われば URL が変わり、長くキャッシュさせても困りません（第13巻 UNIT 09）。</li>
-<li><code>Accept-Encoding: gzip</code> や <code>br</code> を付けると、RustNote（Topcoat）は、圧縮して送りました。4,659 バイトが、約 1,430 バイト（約 31%）になりました。今のブラウザは、どれも <code>Accept-Encoding</code> を付けて頼むので、ふつうは圧縮されて届きます。</li>
+<li><code>Accept-Encoding: gzip</code> や <code>br</code> を付けると、RustNote（Topcoat）は、圧縮して送りました。4,949 バイトが、約 1,450 バイト（約 29%）になりました。今のブラウザは、どれも <code>Accept-Encoding</code> を付けて頼むので、ふつうは圧縮されて届きます。</li>
 <li><code>vary: accept-encoding</code> は、「同じ URL でも、<code>Accept-Encoding</code> によって中身が違う」という印です。途中のキャッシュ（CDN など）が、圧縮した物を、圧縮を読めない相手に渡さないようにするためです。</li>
 </ul>
 <p>コンテナの中（UNIT 02 のイメージ）の束も見ました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-75"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="n">sh</span> <span class="n">-c</span> <span class="s1">&#39;ls -l /app/assets; cat /app/assets/manifest.toml&#39;</span>
+<div class="codehilite"><div class="code-wrap" id="code-70"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="n">sh</span> <span class="n">-c</span> <span class="s1">&#39;ls -l /app/assets; cat /app/assets/manifest.toml&#39;</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-76"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>total 12
--rw-r--r-- 1 root root  186 Oct 30 21:40 manifest.toml
--rw-r--r-- 1 root root 4659 Oct 30 21:40 style-e9b983efabcfc6c3.css
+<div class="codehilite"><div class="code-wrap" id="code-71"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>total 12
+-rw-r--r-- 1 root root  184 Dec 24 22:02 manifest.toml
+-rw-r--r-- 1 root root 4949 Dec 24 22:02 style-ce2f1f09a578ef1e.css
 version = 1
 
 [[assets]]
-id = 12436892214887874785
-file = &quot;style-e9b983efabcfc6c3.css&quot;
-hash = &quot;e9b983efabcfc6c3bb07e46232ff126ef842195c4cb5e4796bade732afe34710&quot;
+id = 164192118553196511
+file = &quot;style-ce2f1f09a578ef1e.css&quot;
+hash = &quot;ce2f1f09a578ef1e838ba7c3b0254ebc47c5d5d91d4146bd51a5c60aa86d21c6&quot;
 content_type = &quot;text/css&quot;
 </code></pre></div></div>
 
 <ul>
-<li>ファイルの名前（<code>style-e9b983efabcfc6c3.css</code>）と <code>hash</code> は、Windows で作った束と同じでした。CSS の中身が同じだからです。<code>id</code> だけが違うのは、解説2のとおりです。</li>
+<li>ファイルの名前（<code>style-ce2f1f09a578ef1e.css</code>）と <code>hash</code> は、Windows で作った束と同じでした。CSS の中身が同じだからです。<code>id</code> も同じでした（解説2）。</li>
 </ul>
 <h4 id="3-3-css">例3-3: CSS を変えたのに、束を作り直し忘れた</h4>
-<p>練習用のコピーの <code>assets/style.css</code> の最後に、トップページの見出しに線を引く規則を1つ足しました。そして、束を作り直さずに起動し、そのあと作り直して起動しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-77"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- CSS を変えて、束を作り直さずに起動
-HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
-CSS の中に .hero の行があるか: 0 行
+<p>練習用のコピーの <code>assets/style.css</code> の最後に、トップページの見出しに線を引く規則（<code>.hero h1 { border-top: 4px solid #2563eb; }</code>）を1つ足しました。そして、束を作り直さずに起動し、そのあと作り直して起動しました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-72"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- CSS を変えて、束を作り直さずに起動
+HTML の &lt;link&gt;: /_topcoat/assets/style-ce2f1f09a578ef1e.css
+CSS の中に border-top: 4px の行があるか: 0 行
 --- topcoat asset bundle --release で作り直して起動
-HTML の &lt;link&gt;: /_topcoat/assets/style-de9c5d85919fa819.css
-CSS の中に .hero の行があるか: 1 行
+HTML の &lt;link&gt;: /_topcoat/assets/style-82a5d02824afdedf.css
+CSS の中に border-top: 4px の行があるか: 1 行
 前の URL: 404
 --- assets の中
 manifest.toml
-style-de9c5d85919fa819.css
+style-82a5d02824afdedf.css
 </code></pre></div></div>
 
 <ul>
 <li>作り直す前は、<code>&lt;link&gt;</code> は前と同じ URL で、配られた CSS に、足した規則（<code>border-top: 4px</code>）はありませんでした。<strong>エラーも警告も出ません</strong>。束を作るのは topcoat CLI で、実行ファイルは、置いてある束をそのまま配るだけだからです。</li>
-<li>作り直すと、指紋が <code>de9c5d85919fa819</code> に変わり、足した規則が入りました。前の URL は 404 です。束の中には、新しい CSS だけがあります。</li>
+<li>作り直すと、指紋が <code>82a5d02824afdedf</code> に変わり、足した規則が入りました。前の URL は 404 です。束の中には、新しい CSS だけがあります。</li>
 <li>だから、公開の手順（<code>Dockerfile</code>）では、<code>cargo build</code> のあとに、<strong>必ず</strong>束を作ります。CSS だけを直したときも、ビルドと束を、いつも一緒に作り直します。</li>
 </ul>
 <h3 id="_31">よくあるエラーと読み方</h3>
 <h4 id="1-topcoat-cli-rustnote-topcoat">エラー1（警告）: topcoat CLI の版が、RustNote の topcoat とちがう</h4>
-<p>UNIT 01 で前に入れてあった topcoat CLI 0.10.0 で、topcoat 0.11.0 の RustNote の束を作りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-78"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>topcoat 0.10.0
+<p>前の版の教材で使っていた topcoat CLI 0.11.0 で、topcoat 0.12.1 の RustNote の束を作り、起動しました（試すために、<code>cargo install topcoat-cli --version 0.11.0 --locked --root 別のフォルダ</code> で、いつもの topcoat とは別の場所に入れて動かしました。<code>--root</code> は、入れる場所を指定するオプションです）。</p>
+<!-- first-use -->
+
+<blockquote>
+<p><strong>▶ ここで初めて出てくるコード</strong></p>
+<ul>
+<li><strong><code>cargo install --root</code></strong>（cargo のコマンド）: <code>cargo install … --root 別のフォルダ</code> の <code>--root</code> は、道具を入れる場所を指定します。付けないと、ホームフォルダの <code>.cargo\bin</code> に入れます。いつもの版を残したまま、別の版を試すときに使います（入れた道具は <code>別のフォルダ\bin</code> にできます）。</li>
+</ul>
+</blockquote>
+<!-- /first-use -->
+
+<div class="codehilite"><div class="code-wrap" id="code-73"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>topcoat 0.11.0
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-79"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>warning: this project depends on topcoat 0.11.0, but the topcoat CLI is 0.10.0
-  install a matching CLI with `cargo install topcoat-cli@0.11 --locked`
-bundled assets into target\release\assets
+<div class="codehilite"><div class="code-wrap" id="code-74"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>warning: this project depends on topcoat 0.12.1, but the topcoat CLI is 0.11.0
+  install a matching CLI with `cargo install topcoat-cli@0.12 --locked`
+bundled assets into ...\rustnote\target-u03\release\assets
 exit=0
---- 古い CLI（0.10.0）で作った束で起動
-HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
-その CSS: 200
+--- 古い CLI（0.11.0）で作った束の目録（manifest.toml）
+version = 1
+assets = []
+--- その束で起動して、トップページを開く
+HTTP/1.1 500 Internal Server Error
+--- サーバーの表示（起動の行と、最初の panic）
+RustNote を起動しました: http://127.0.0.1:3000
+
+thread &#39;tokio-rt-worker&#39; (26772) panicked at C:\Users\...\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\topcoat-view-0.12.1\src\html\attribute.rs:68:28:
+failed to resolve asset Asset { id: AssetId(164192118553196511) } in the asset catalog
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> 「このプロジェクトは topcoat 0.11.0 を使っていますが、topcoat CLI は 0.10.0 です」という警告と、「合う CLI を <code>cargo install topcoat-cli@0.11 --locked</code> で入れてください」という案内が出ました。topcoat CLI は、<code>Cargo.lock</code> を読んで、版を比べています。</li>
-<li><strong>読み方:</strong> この組み合わせでは、束は作れ、CSS も配れました（200）。ただし、版がずれていても動くという約束はありません。束の形が変わる版では、作れても配れないことがあり得ます。警告が出たら、案内のとおり、CLI を同じ版にそろえます。</li>
-<li><strong>直し方:</strong> <code>cargo install topcoat-cli --version 0.11.0 --locked</code>。RustNote の <code>Dockerfile</code> も、CLI の版を <code>Cargo.toml</code> の topcoat と同じ 0.11.0 に固定しています（第13巻 UNIT 01）。</li>
+<li><strong>何が起きたか:</strong> 「このプロジェクトは topcoat 0.12.1 を使っていますが、topcoat CLI は 0.11.0 です」という警告と、「合う CLI を <code>cargo install topcoat-cli@0.12 --locked</code> で入れてください」という案内が出ました。topcoat CLI は、<code>Cargo.lock</code> を読んで、版を比べています。</li>
+<li><strong>読み方:</strong> 束を作るコマンドは成功（<code>exit=0</code>）しましたが、目録（<code>manifest.toml</code>）は <code>assets = []</code>（中身が空）でした。0.11.0 の CLI は、0.12.1 で作った実行ファイルの中の <code>asset!</code> の印を読めなかったのです。RustNote は起動できますが、トップページを開くと 500 になり、サーバーには <code>failed to resolve asset … in the asset catalog</code>（目録に、その CSS が見つからない）という panic が出ました。ページを開くたびに、同じ panic が出ます。</li>
+<li>前の版（topcoat 0.11.0 の RustNote を、CLI 0.10.0 で束ねたとき）は、警告が出ても CSS を配れました。版がずれていても動くという約束は無く、今回のように、<strong>作れても配れない</strong>ことがあります。しかも、束を作る所ではエラーにならないので、警告を見落とすと、公開してから気づくことになります。警告が出たら、案内のとおり、CLI を同じ版にそろえます。</li>
+<li><strong>直し方:</strong> <code>cargo install topcoat-cli --version 0.12.1 --locked</code>。RustNote の <code>Dockerfile</code> も、CLI の版を <code>Cargo.toml</code> の topcoat と同じ 0.12.1 に固定しています（第13巻 UNIT 01）。</li>
 </ul>
 <h4 id="2-no-asset-bundle-at">エラー2: 束の場所がちがう（no asset bundle at …）</h4>
 <p>UNIT 01 のエラー1と問1で見たとおり、実行ファイルは「自分の隣の <code>assets\</code>」しか探しません。<code>--release</code> を付け忘れた束（<code>target\debug\assets</code>）や、実行ファイルだけをコピーしたフォルダでは、起動の時点で止まります。止まるのは DB に触る前なので、DB のファイルは作られません。</p>
@@ -2044,12 +2067,12 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 <h3 id="_32">練習問題</h3>
 <p><strong>問1:</strong> 例3-1の目録の <code>hash</code> と、CSS のファイルの名前を比べてください。ファイルの名前は、どう決まっているでしょうか。</p>
 <p><strong>問2:</strong> 例3-3のように、CSS だけを直して公開するとき、<code>Dockerfile</code> を使う場合と、自分の PC で作った実行ファイルを置く場合で、それぞれ何をすればよいでしょうか。</p>
-<p><strong>問3:</strong> 圧縮で、CSS は約 31% の大きさになりました。RustNote の CSS は 4,659 バイトと小さいのに、なぜ圧縮が役に立つのでしょうか。</p>
+<p><strong>問3:</strong> 圧縮で、CSS は約 29% の大きさになりました。RustNote の CSS は 4,949 バイトと小さいのに、なぜ圧縮が役に立つのでしょうか。</p>
 <h3 id="_33">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
 <ul>
-<li><code>hash</code> は <code>e9b983efabcfc6c3bb07e46232ff126ef842195c4cb5e4796bade732afe34710</code>、ファイルの名前は <code>style-e9b983efabcfc6c3.css</code> でした。元のファイルの名前（<code>style</code>）に、<code>hash</code> の先頭 16 文字を付けた名前です。</li>
-<li>例3-3で CSS を変えたあとは、<code>style-de9c5d85919fa819.css</code> になりました。中身が同じなら、いつ・どこで作っても同じ名前（コンテナの中でも同じ）、中身が変われば別の名前です。</li>
+<li><code>hash</code> は <code>ce2f1f09a578ef1e838ba7c3b0254ebc47c5d5d91d4146bd51a5c60aa86d21c6</code>、ファイルの名前は <code>style-ce2f1f09a578ef1e.css</code> でした。元のファイルの名前（<code>style</code>）に、<code>hash</code> の先頭 16 文字を付けた名前です。</li>
+<li>例3-3で CSS を変えたあとは、<code>style-82a5d02824afdedf.css</code> になりました。中身が同じなら、いつ・どこで作っても同じ名前（コンテナの中でも同じ）、中身が変われば別の名前です。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
 <ul>
@@ -2058,14 +2081,14 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 </ul>
 <p><strong>問3の解答:</strong></p>
 <ul>
-<li>1つのファイルは小さくても、CSS は、初めて開くすべてのページで読み込まれます。スマホの回線では、1回の往復と、受け取るバイト数の両方が待ち時間になります。約 3,200 バイト減れば、それだけ早く画面が整います。</li>
+<li>1つのファイルは小さくても、CSS は、初めて開くすべてのページで読み込まれます。スマホの回線では、1回の往復と、受け取るバイト数の両方が待ち時間になります。約 3,500 バイト減れば、それだけ早く画面が整います。</li>
 <li>しかも、圧縮は、Topcoat が自動でしてくれるので、こちらの手間はありません。指紋付きの名前と1年間のキャッシュで、2回目からは取りにさえ来ないので、圧縮と合わせて、CSS の待ち時間は、ほとんど無くなります。</li>
 </ul>
 <h3 id="_34">まとめ</h3>
 <ul>
 <li><code>topcoat asset bundle --release</code> は、中で <code>cargo build --release</code> をして、実行ファイルの <code>asset!</code> の印を読み、中身の SHA-256 の先頭 16 文字を付けた名前の CSS と、目録 <code>manifest.toml</code> を、実行ファイルの隣の <code>assets\</code> に作る。<code>--locked</code> は付かないので、先に <code>cargo build --release --locked</code> をしておく。</li>
-<li>束は <code>/_topcoat/assets/style-&lt;指紋&gt;.css</code> で、1年間 <code>immutable</code> のキャッシュと、gzip・br の圧縮（4,659 → 約 1,430 バイト）で配られる。</li>
-<li>CSS を変えて束を作り直し忘れても、エラーは出ず、古い CSS のまま。ビルドと束は、いつも一緒に作り、実行ファイルと <code>assets\</code> を組で置く。CLI の版がずれると警告が出るので、CLI を同じ版にそろえる。</li>
+<li>束は <code>/_topcoat/assets/style-&lt;指紋&gt;.css</code> で、1年間 <code>immutable</code> のキャッシュと、gzip・br の圧縮（4,949 → 約 1,450 バイト）で配られる。</li>
+<li>CSS を変えて束を作り直し忘れても、エラーは出ず、古い CSS のまま。ビルドと束は、いつも一緒に作り、実行ファイルと <code>assets\</code> を組で置く。CLI の版がずれると警告が出る（束は空になり、ページが 500 になることもある）ので、CLI を同じ版にそろえる。</li>
 </ul>
 <h2 id="unit-04-fly-launchflytoml">UNIT 04: fly launch・fly.toml・ポート</h2>
 <h3 id="_35">この単元のゴール</h3>
@@ -2170,7 +2193,7 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 <blockquote>
 <p><strong>▼ このファイルがやること（先に日本語で）:</strong> アプリの名前と置く場所（東京）、ビルドに使う Dockerfile、秘密でない環境変数（<code>HOST</code>・<code>PORT</code>）、外からのリクエストの受け方（8080 番へ・HTTPS へ回す・使われていないときは止める）、ヘルスチェック、マシンの大きさを決めます。DB の URL とトークンは、ここには書かず <code>fly secrets set</code> で渡します（UNIT 05）。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-80"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Fly.io の設定ファイル</span>
+<div class="codehilite"><div class="code-wrap" id="code-75"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Fly.io の設定ファイル</span>
 <span class="c1"># app の名前は世界で1つだけなので、自分用の名前に変えてから `fly launch --no-deploy` / `fly deploy` する。</span>
 <span class="c1"># DB（Turso）の URL とトークンは秘密の値なので、ここには書かず `fly secrets set` で渡す:</span>
 <span class="c1">#   fly secrets set DATABASE_URL=libsql://&lt;DB名&gt;-&lt;組織名&gt;.turso.io DATABASE_AUTH_TOKEN=&lt;トークン&gt;</span>
@@ -2237,7 +2260,7 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 <!-- /first-use -->
 
 <p>TOML として正しく読めるかを、Python の標準の <code>tomllib</code> で読んで、JSON の形で表示しました（Fly.io にはつながりません）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-81"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">python</span> <span class="n">-c</span> <span class="s2">&quot;import tomllib, json, sys; print(json.dumps(tomllib.load(open(sys.argv[1], &#39;rb&#39;)), ensure_ascii=False, indent=2))&quot;</span> <span class="n">fly</span><span class="p">.</span><span class="n">toml</span>
+<div class="codehilite"><div class="code-wrap" id="code-76"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">python</span> <span class="n">-c</span> <span class="s2">&quot;import tomllib, json, sys; print(json.dumps(tomllib.load(open(sys.argv[1], &#39;rb&#39;)), ensure_ascii=False, indent=2))&quot;</span> <span class="n">fly</span><span class="p">.</span><span class="n">toml</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -2251,7 +2274,7 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-82"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{
+<div class="codehilite"><div class="code-wrap" id="code-77"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{
   &quot;app&quot;: &quot;rustnote-example&quot;,
   &quot;primary_region&quot;: &quot;nrt&quot;,
   &quot;build&quot;: {
@@ -2314,7 +2337,7 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 <li><code>fly.toml</code> を作ります。すでにあるときは、その設定を新しいアプリに写すかを聞きます。</li>
 <li>そのまま公開（deploy）まで進みます。<code>--no-deploy</code> を付けると、公開の前で止まります。</li>
 </ol>
-<div class="codehilite"><div class="code-wrap" id="code-83"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダで（この巻では実行しない。Fly.io のアカウントでのログインが要る）</span>
+<div class="codehilite"><div class="code-wrap" id="code-78"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダで（この巻では実行しない。Fly.io のアカウントでのログインが要る）</span>
 <span class="n">fly</span> <span class="n">launch</span> <span class="p">-</span><span class="n">-no-deploy</span> <span class="p">-</span><span class="n">-name</span> <span class="n">自分用のアプリ名</span>
 </code></pre></div></div>
 
@@ -2339,7 +2362,7 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>fly.toml</code> を <code>tomllib</code> で、<code>Dockerfile</code> を文字列として読み、<code>internal_port</code>・<code>[env]</code> の <code>PORT</code>・<code>Dockerfile</code> の <code>PORT</code> がそろっているか、<code>HOST</code> が <code>0.0.0.0</code> か、<code>force_https</code> が有効か、<code>[env]</code> に秘密の値を書いていないかを確かめます。URL を渡すと、ヘルスチェックの <code>path</code> を、実際に開いてみます。1つでもだめなら、終了コード 1 で終わります。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-84"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">&quot;&quot;&quot;fly.toml と Dockerfile が、RustNote の待ち受けの設定とそろっているかを確かめる（Fly.io にはつながない）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-79"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">&quot;&quot;&quot;fly.toml と Dockerfile が、RustNote の待ち受けの設定とそろっているかを確かめる（Fly.io にはつながない）。</span>
 <span class="sd">使い方: python check_fly.py [fly.toml のあるフォルダ] [確かめる URL（例: http://127.0.0.1:18080）]</span>
 <span class="sd">&quot;&quot;&quot;</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -2437,14 +2460,14 @@ HTML の &lt;link&gt;: /_topcoat/assets/style-e9b983efabcfc6c3.css
 <!-- /first-use -->
 
 <p>UNIT 02 のイメージを <code>-p 18080:8080</code>（外の 18080 を、コンテナの 8080 へ）で動かして、教材の <code>fly.toml</code> と <code>Dockerfile</code> を確かめました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-85"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u04</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
+<div class="codehilite"><div class="code-wrap" id="code-80"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u04</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 <span class="n">python</span> <span class="n">check_fly</span><span class="p">.</span><span class="n">py</span> <span class="p">.</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">18080</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-86"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Python 3.12.0
+<div class="codehilite"><div class="code-wrap" id="code-81"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Python 3.12.0
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-87"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  [http_service] internal_port = 8080
+<div class="codehilite"><div class="code-wrap" id="code-82"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  [http_service] internal_port = 8080
 OK  [env] PORT = &#39;8080&#39; と internal_port がそろっている
 OK  Dockerfile の PORT = 8080 と internal_port がそろっている
 OK  [env] HOST = &#39;0.0.0.0&#39;（外から届くには 0.0.0.0）
@@ -2462,7 +2485,7 @@ OK  ヘルスチェック GET /health → 200（http://127.0.0.1:18080）
 <h3 id="_40">よくあるエラーと読み方</h3>
 <h4 id="flytoml-3">エラー: fly.toml に、よくある書き間違いを3つ入れた</h4>
 <p><code>[env]</code> の <code>PORT</code> を 3000 に、<code>force_https</code> を <code>false</code> に変え、<code>[env]</code> にトークンを書いた <code>fly.toml</code> を作りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-88"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/fly.toml</span>
+<div class="codehilite"><div class="code-wrap" id="code-83"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/fly.toml</span>
 <span class="gi">+++ b/fly.toml</span>
 <span class="gu">@@ -12,13 +12,14 @@</span>
 <span class="w"> </span># アプリに渡す環境変数（秘密でないもの）
@@ -2484,7 +2507,7 @@ OK  ヘルスチェック GET /health → 200（http://127.0.0.1:18080）
 </code></pre></div></div>
 
 <p>Fly.io と同じように、<code>[env]</code> の <code>PORT=3000</code> をコンテナに渡して動かし（Docker は、外の 18080 を <code>internal_port</code> の 8080 へつなぐ）、道具で確かめました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-89"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  [http_service] internal_port = 8080
+<div class="codehilite"><div class="code-wrap" id="code-84"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK  [http_service] internal_port = 8080
 NG  [env] PORT = &#39;3000&#39; と internal_port がそろっている
 OK  Dockerfile の PORT = 8080 と internal_port がそろっている
 OK  [env] HOST = &#39;0.0.0.0&#39;（外から届くには 0.0.0.0）
@@ -2496,7 +2519,7 @@ NG  ヘルスチェック GET /health → RemoteDisconnected（http://127.0.0.1:
 （終了コード: 1）
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-90"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>RustNote を起動しました: http://0.0.0.0:3000
+<div class="codehilite"><div class="code-wrap" id="code-85"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>RustNote を起動しました: http://0.0.0.0:3000
 </code></pre></div></div>
 
 <ul>
@@ -2638,7 +2661,7 @@ NG  ヘルスチェック GET /health → RemoteDisconnected（http://127.0.0.1:
 <h3 id="_47">まず動かす最小コード</h3>
 <h4 id="5-1-turso-url">例5-1: Turso の URL なのに、トークンが無い</h4>
 <p>Turso の URL（<code>libsql://…</code>）だけを渡して、トークンを渡さずに、UNIT 02 のイメージを起動しました。設定の段で止まるので、ネットにはつながりません。</p>
-<div class="codehilite"><div class="code-wrap" id="code-91"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">-e</span> <span class="n">DATABASE_URL</span><span class="p">=</span><span class="n">libsql</span><span class="p">://</span><span class="n">rustnote-example</span><span class="p">.</span><span class="n">turso</span><span class="p">.</span><span class="n">io</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
+<div class="codehilite"><div class="code-wrap" id="code-86"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="p">-</span><span class="n">-rm</span> <span class="n">-e</span> <span class="n">DATABASE_URL</span><span class="p">=</span><span class="n">libsql</span><span class="p">://</span><span class="n">rustnote-example</span><span class="p">.</span><span class="n">turso</span><span class="p">.</span><span class="n">io</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -2651,7 +2674,7 @@ NG  ヘルスチェック GET /health → RemoteDisconnected（http://127.0.0.1:
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-92"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 設定を読み込めませんでした
+<div class="codehilite"><div class="code-wrap" id="code-87"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 設定を読み込めませんでした
 
 Caused by:
     DATABASE_URL が Turso（libsql://rustnote-example.turso.io）なのに DATABASE_AUTH_TOKEN が設定されていません
@@ -2693,12 +2716,12 @@ Caused by:
 <h3 id="_48">もう一歩: 実務に近い形</h3>
 <h4 id="5-2">例5-2: トークンをイメージに焼き込むと（まちがった例）</h4>
 <p>UNIT 02 のイメージに、<code>ENV</code> でトークン（ここでは、本物ではない、ためしの文字列）を足しただけのイメージを作り、だれでもできる2つのコマンドで、中を見ました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-93"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># まちがった例: 秘密の値を ENV でイメージに書き込む</span>
+<div class="codehilite"><div class="code-wrap" id="code-88"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># まちがった例: 秘密の値を ENV でイメージに書き込む</span>
 <span class="k">FROM</span><span class="w"> </span><span class="s">rustnote:u02</span>
 <span class="k">ENV</span><span class="w"> </span><span class="nv">DATABASE_AUTH_TOKEN</span><span class="o">=</span>u05-fake-token-not-a-real-secret
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-94"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">image</span> <span class="n">inspect</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">baked</span> <span class="p">-</span><span class="n">-format</span> <span class="s2">&quot;{{range .Config.Env}}{{println .}}{{end}}&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-89"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">image</span> <span class="n">inspect</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">baked</span> <span class="p">-</span><span class="n">-format</span> <span class="s2">&quot;{{range .Config.Env}}{{println .}}{{end}}&quot;</span>
 <span class="n">docker</span> <span class="nb">history </span><span class="n">rustnote</span><span class="p">:</span><span class="n">baked</span> <span class="p">-</span><span class="n">-format</span> <span class="s2">&quot;{{.CreatedBy}}&quot;</span> <span class="p">-</span><span class="n">-no-trunc</span>
 </code></pre></div></div>
 
@@ -2713,7 +2736,7 @@ Caused by:
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-95"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- docker image inspect（イメージの設定の環境変数）
+<div class="codehilite"><div class="code-wrap" id="code-90"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- docker image inspect（イメージの設定の環境変数）
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HOST=0.0.0.0
 PORT=8080
@@ -2728,10 +2751,10 @@ ENV DATABASE_AUTH_TOKEN=u05-fake-token-not-a-real-secret
 </ul>
 <h4 id="5-3">例5-3: 動かすときに渡すと</h4>
 <p>同じトークンを、イメージには書かず、<code>docker run -e</code> で渡しました。Fly.io の <code>fly secrets set</code> も、マシンの起動のときに、環境変数として渡すしくみです。</p>
-<div class="codehilite"><div class="code-wrap" id="code-96"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u05</span> <span class="n">-e</span> <span class="n">DATABASE_AUTH_TOKEN</span><span class="p">=</span><span class="n">u05-fake-token</span><span class="o">-not</span><span class="n">-a-real-secret</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
+<div class="codehilite"><div class="code-wrap" id="code-91"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u05</span> <span class="n">-e</span> <span class="n">DATABASE_AUTH_TOKEN</span><span class="p">=</span><span class="n">u05-fake-token</span><span class="o">-not</span><span class="n">-a-real-secret</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-97"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- イメージの環境変数（rustnote:u02）
+<div class="codehilite"><div class="code-wrap" id="code-92"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- イメージの環境変数（rustnote:u02）
 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
 HOST=0.0.0.0
 PORT=8080
@@ -2755,7 +2778,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 </ul>
 <h4 id="5-4-env">例5-4: 手元の .env が、ビルドにまぎれ込むか</h4>
 <p><code>.env</code> に、Turso の URL とトークン（ためしの文字列）を書いたフォルダから、<code>.dockerignore</code> がある場合と無い場合で、ビルドしました。builder の段だけのイメージ（<code>--target builder</code>）と、できたイメージの両方を調べました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-98"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- .dockerignore あり
+<div class="codehilite"><div class="code-wrap" id="code-93"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- .dockerignore あり
 builder の段の /app/.env: 無い
 できたイメージの /app/.env: 無い
 --- .dockerignore なし
@@ -2779,7 +2802,7 @@ builder の段の /app/.env: ある
 </ul>
 <h3 id="rustnote_4">RustNote ではここで使う</h3>
 <p>公式のドキュメントで確かめた、RustNote の公開のときの secrets の手順です（この巻では実行しない。Fly.io のアカウントでのログインが要る）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-99"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># Turso の DB の URL とトークンを、Fly.io の金庫に入れる（入れると、マシンが入れ替わる）</span>
+<div class="codehilite"><div class="code-wrap" id="code-94"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># Turso の DB の URL とトークンを、Fly.io の金庫に入れる（入れると、マシンが入れ替わる）</span>
 <span class="n">fly</span> <span class="n">secrets</span> <span class="nb">set </span><span class="n">DATABASE_URL</span><span class="p">=</span><span class="n">libsql</span><span class="p">://</span><span class="n">自分のDB名</span><span class="p">-</span><span class="n">組織名</span><span class="p">.</span><span class="n">turso</span><span class="p">.</span><span class="n">io</span> <span class="n">DATABASE_AUTH_TOKEN</span><span class="p">=</span><span class="n">トークン</span>
 
 <span class="c"># 登録されている名前を見る（値は表示されない）</span>
@@ -2954,7 +2977,7 @@ builder の段の /app/.env: ある
 <h3 id="_56">まず動かす最小コード</h3>
 <h4 id="6-1-sqld-health-200">例6-1: sqld につないで起動し、/health が 200 になるまでの時間を測る</h4>
 <p>Turso の代わりに、手元の Docker で sqld（<code>ghcr.io/tursodatabase/libsql-server</code>）を動かし、RustNote（UNIT 02 のイメージ）を、同じ Docker のネットワークの中から <code>http://sqld:8080</code> でつなぎました。<code>http://</code> はトークンが要らない、手元の sqld 用の形です（第13巻 UNIT 03）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-100"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">network</span> <span class="n">create</span> <span class="n">rn-net</span>
+<div class="codehilite"><div class="code-wrap" id="code-95"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">network</span> <span class="n">create</span> <span class="n">rn-net</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">sqld</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">tursodatabase</span><span class="p">/</span><span class="n">libsql-server</span><span class="p">:</span><span class="n">latest</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-app</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">-e</span> <span class="n">DATABASE_URL</span><span class="p">=</span><span class="n">http</span><span class="p">://</span><span class="n">sqld</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 </code></pre></div></div>
@@ -2969,10 +2992,10 @@ builder の段の /app/.env: ある
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-101"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>sqld のイメージ: arm64・latest
+<div class="codehilite"><div class="code-wrap" id="code-96"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>sqld のイメージ: arm64・latest
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-102"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動してから /health が 200 になるまで: 約 1.1 秒
+<div class="codehilite"><div class="code-wrap" id="code-97"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動してから /health が 200 になるまで: 約 1.1 秒
 /health: 200 {&quot;status&quot;:&quot;ok&quot;}
 --- RustNote のログ
 マイグレーションを適用しました: 0001_users
@@ -2991,14 +3014,14 @@ RustNote を起動しました: http://0.0.0.0:8080
 <h3 id="_57">もう一歩: 実務に近い形</h3>
 <h4 id="6-2-db">例6-2: 動いている間に DB を止め、また動かす</h4>
 <p><code>docker stop sqld</code> で DB を止めて、<code>/health</code> を1秒おきに3回と、トップページを開きました。そのあと <code>docker start sqld</code> で動かし直しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- sqld を止めたあと
+<div class="codehilite"><div class="code-wrap" id="code-98"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- sqld を止めたあと
 /health: 503 {&quot;status&quot;:&quot;unavailable&quot;}
 /health: 503 {&quot;status&quot;:&quot;unavailable&quot;}
 /health: 503 {&quot;status&quot;:&quot;unavailable&quot;}
 --- そのときの / （トップページ）: 200
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-104"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- sqld を動かし直したあと
+<div class="codehilite"><div class="code-wrap" id="code-99"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- sqld を動かし直したあと
 /health: 200 {&quot;status&quot;:&quot;ok&quot;}
 --- RustNote のログ（最後の5行）
 [error] ヘルスチェックで DB に接続できません: Hrana: `http error: `error trying to connect: dns error: failed to lookup address information: Name or service not known``
@@ -3023,7 +3046,7 @@ GET / -&gt; 200 OK (4.069134ms)
 <h3 id="_58">よくあるエラーと読み方</h3>
 <h4 id="db-rustnote">エラー: DB が動いていないときに、RustNote を起動した</h4>
 <p>sqld を止めたまま、RustNote を起動しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-105"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: マイグレーションに失敗しました
+<div class="codehilite"><div class="code-wrap" id="code-100"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: マイグレーションに失敗しました
 
 Caused by:
     0: schema_migrations を準備できません
@@ -3037,7 +3060,7 @@ Caused by:
 <li><strong>Fly.io では:</strong> プロセスが 0 でない終了コードで終わると、Machine の restart policy（<code>fly deploy</code> で作ったマシンの既定は <code>on-fail</code>）で、動かし直されます。公式のドキュメントによると、5 分のうちに最大 10 回まで試し、それでもだめなら止まったままになります。</li>
 </ul>
 <p>Fly.io の <code>on-fail</code> の代わりに、Docker の <code>--restart on-failure:5</code> で起動し、4 秒たってから sqld を動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-106"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-app</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="p">-</span><span class="n">-restart</span> <span class="n">on-failure</span><span class="p">:</span><span class="n">5</span> <span class="n">-e</span> <span class="n">DATABASE_URL</span><span class="p">=</span><span class="n">http</span><span class="p">://</span><span class="n">sqld</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
+<div class="codehilite"><div class="code-wrap" id="code-101"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-app</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="p">-</span><span class="n">-restart</span> <span class="n">on-failure</span><span class="p">:</span><span class="n">5</span> <span class="n">-e</span> <span class="n">DATABASE_URL</span><span class="p">=</span><span class="n">http</span><span class="p">://</span><span class="n">sqld</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 <span class="c"># 4 秒後に</span>
 <span class="n">docker</span> <span class="nb">start </span><span class="n">sqld</span>
 </code></pre></div></div>
@@ -3052,7 +3075,7 @@ Caused by:
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-107"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>/health: 200 {&quot;status&quot;:&quot;ok&quot;}
+<div class="codehilite"><div class="code-wrap" id="code-102"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>/health: 200 {&quot;status&quot;:&quot;ok&quot;}
 動かし直した回数: 2
 --- RustNote のログ
 Error: マイグレーションに失敗しました
@@ -3212,7 +3235,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 <h3 id="_65">まず動かす最小コード</h3>
 <h4 id="7-1-db-3">例7-1: 空の DB に、3台を同時に起動する</h4>
 <p>手元の Docker で sqld を動かし（UNIT 06）、Windows の release の RustNote（教材のまま。v1）を、ポートを変えて3つ、同時に起動しました。どれも同じ sqld（<code>http://127.0.0.1:18081</code>）につなぎ、起動のときにマイグレーションをかけます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-108"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 3台のうちの 1 台目（ポート 18011）:/health 200
+<div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 3台のうちの 1 台目（ポート 18011）:/health 200
 マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
@@ -3244,7 +3267,7 @@ RustNote を起動しました: http://127.0.0.1:18013
 <li>secrets と環境変数は受け取り、ネットにもつながる。ただし、<strong>volume は付かない</strong>（一時的なマシンのファイルは残らない）。時間の上限は、既定で 5 分。</li>
 </ul>
 <p>RustNote の DB は Turso（ネットの向こう）なので、<code>release_command</code> でマイグレーションをかけられます（<code>/data</code> のローカルの DB では、volume が付かないので使えません）。ところが、今の RustNote には「マイグレーションだけをして終わる」動かし方がありません。教材のコードのコピーの <code>src/main.rs</code> に、<code>--migrate-only</code> を足しました（v2）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-109"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/main.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-104"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/main.rs</span>
 <span class="gi">+++ b/src/main.rs</span>
 <span class="gu">@@ -25,6 +25,18 @@</span>
 
@@ -3268,7 +3291,7 @@ RustNote を起動しました: http://127.0.0.1:18013
 </code></pre></div></div>
 
 <p><code>fly.toml</code> には、次のように書きます（この巻では Fly.io に公開しない）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-110"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[deploy]</span>
+<div class="codehilite"><div class="code-wrap" id="code-105"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[deploy]</span>
 <span class="w">  </span><span class="c1"># 新しい版のマシンを入れ替える前に、新しいイメージで1回だけ、マイグレーションをかける</span>
 <span class="w">  </span><span class="n">release_command</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;/app/rustnote --migrate-only&quot;</span>
 </code></pre></div></div>
@@ -3285,12 +3308,12 @@ RustNote を起動しました: http://127.0.0.1:18013
 <!-- /first-use -->
 
 <p>手元では、空の sqld に、まず <code>rustnote --migrate-only</code> を1回動かし（release command の代わり）、そのあと3台を同時に起動しました。v2 には、足すだけのマイグレーション <code>0004_pinned</code>（例7-3）も入れてあります。</p>
-<div class="codehilite"><div class="code-wrap" id="code-111"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>v1 の rustnote.exe の SHA-256（先頭 16 文字）: d56999f31e8172cf
+<div class="codehilite"><div class="code-wrap" id="code-106"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>v1 の rustnote.exe の SHA-256（先頭 16 文字）: d56999f31e8172cf
 v2 の rustnote.exe の SHA-256（先頭 16 文字）: 773a55a6088ce1e4
 v3 の rustnote.exe の SHA-256（先頭 16 文字）: da5043c5f1e8b0e2
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-112"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- release command（rustnote --migrate-only）
+<div class="codehilite"><div class="code-wrap" id="code-107"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- release command（rustnote --migrate-only）
 マイグレーションだけを行いました（新しく適用: [&quot;0001_users&quot;, &quot;0002_notes&quot;, &quot;0003_sessions&quot;, &quot;0004_pinned&quot;]）
 （終了コード: 0）
 --- 1 台目（ポート 18011）: /health 200
@@ -3308,12 +3331,12 @@ RustNote を起動しました: http://127.0.0.1:18013
 </ul>
 <h4 id="7-3">例7-3: 足すだけのマイグレーションのあとで、古い版を動かす</h4>
 <p>v2 のマイグレーション <code>0004_pinned</code> は、ノートに列を1つ足します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-113"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">-- 0004: ノートに「ピン留め」の列を足す（足すだけ。古い版のコードは、この列を知らなくても動く）</span>
+<div class="codehilite"><div class="code-wrap" id="code-108"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">-- 0004: ノートに「ピン留め」の列を足す（足すだけ。古い版のコードは、この列を知らなくても動く）</span>
 <span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="k">ADD</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">pinned</span><span class="w"> </span><span class="nb">INTEGER</span><span class="w"> </span><span class="k">NOT</span><span class="w"> </span><span class="k">NULL</span><span class="w"> </span><span class="k">DEFAULT</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="k">CHECK</span><span class="w"> </span><span class="p">(</span><span class="n">pinned</span><span class="w"> </span><span class="k">IN</span><span class="w"> </span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">));</span>
 </code></pre></div></div>
 
 <p>空の sqld で v2 を起動して登録とノートの作成をし、止めてから、同じ DB で古い v1（教材のまま）を動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-114"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- v2（0004_pinned を当てる）
+<div class="codehilite"><div class="code-wrap" id="code-109"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- v2（0004_pinned を当てる）
 登録 303・ノートの作成 303・一覧 200
 --- そのあと v1（教材のまま）を、同じ DB で動かす
 登録 409（もう登録済みならログイン: 303）・ノートの作成 303・一覧 200
@@ -3329,12 +3352,12 @@ GET /notes -&gt; 200 OK (33.8022ms)
 <h3 id="_67">よくあるエラーと読み方</h3>
 <h4 id="_68">エラー: 名前を変えるマイグレーションのあとで、古い版を動かした</h4>
 <p>v3 には、本文の列の名前を <code>body</code> から <code>content</code> に変えるマイグレーションを入れました（ここでは、マイグレーションの影響を見るためだけの版で、コードの直しは省いています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-115"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">-- 0004: 本文の列の名前を body から content に変える（古い版のコードは body を探して失敗する）</span>
+<div class="codehilite"><div class="code-wrap" id="code-110"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">-- 0004: 本文の列の名前を body から content に変える（古い版のコードは body を探して失敗する）</span>
 <span class="k">ALTER</span><span class="w"> </span><span class="k">TABLE</span><span class="w"> </span><span class="n">notes</span><span class="w"> </span><span class="k">RENAME</span><span class="w"> </span><span class="k">COLUMN</span><span class="w"> </span><span class="n">body</span><span class="w"> </span><span class="k">TO</span><span class="w"> </span><span class="n">content</span><span class="p">;</span>
 </code></pre></div></div>
 
 <p>空の sqld で v3 を起動して <code>0004_rename_body</code> を当て、止めてから、同じ DB で古い v1 を動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-116"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- v3（0004_rename_body を当てる）
+<div class="codehilite"><div class="code-wrap" id="code-111"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- v3（0004_rename_body を当てる）
 マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
@@ -3497,7 +3520,7 @@ GET /notes -&gt; 500 Internal Server Error (8.722ms)
 <li><strong>入れ替え方（strategy）:</strong> 既定は <code>rolling</code> で、マシンを1台ずつ新しい版にし、1台が成功してから次に進みます。ほかに、<code>canary</code>（1台だけ試してから）・<code>immediate</code>（全部いっぺんに）・<code>bluegreen</code>（新しいマシンを横に並べ、全部のヘルスチェックが通ってから切り替える）があります。</li>
 <li><strong>起動の直後の見張り（smoke checks）:</strong> 新しいマシンが起動してから 10 秒ほど見張り、0 でない終了コードで落ち続けるなら、公開を止めます。RustNote の起動の失敗（設定・束・DB。UNIT 06）は、ここで止まります。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-117"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダで（この巻では実行しない。Fly.io のアカウントでのログインが要る）</span>
+<div class="codehilite"><div class="code-wrap" id="code-112"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のフォルダで（この巻では実行しない。Fly.io のアカウントでのログインが要る）</span>
 <span class="n">fly</span> <span class="n">deploy</span>                <span class="c"># Dockerfile からイメージを作り、rolling で入れ替える</span>
 <span class="n">fly</span> <span class="n">status</span>                <span class="c"># マシンと、ヘルスチェックの状態を見る</span>
 <span class="n">fly</span> <span class="n">logs</span>                  <span class="c"># マシンのログ（RustNote のアクセスログなど）を見る</span>
@@ -3520,7 +3543,7 @@ GET /notes -&gt; 500 Internal Server Error (8.722ms)
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> 渡された URL（<code>-Base</code>）に、<code>curl.exe</code> で7つのリクエストを順に送り、期待した状態コードかを、1行ずつ OK・NG で表示します。クッキーは一時ファイル（<code>New-TemporaryFile</code>）に入れて、登録のあとのリクエストに持ち回ります。登録には、毎回違うメール（日時入り）を使います。ノートを作ったら、303 の行き先（<code>redirect_url</code>）を開きます。1つでも NG なら、終了コード 1 で終わります。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-118"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 公開したあとの動作の確かめ（スモークテスト）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-113"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 公開したあとの動作の確かめ（スモークテスト）。</span>
 <span class="c"># 使い方: powershell -File smoke.ps1 -Base https://あなたのアプリ.fly.dev</span>
 <span class="c"># 見るもの: /health・トップ・登録・一覧・ノートの作成と表示・ログアウト。1つでもだめなら終了コード 1</span>
 <span class="k">param</span><span class="p">(</span><span class="no">[string]</span><span class="nv">$Base</span> <span class="p">=</span> <span class="s2">&quot;http://127.0.0.1:8080&quot;</span><span class="p">)</span>
@@ -3577,7 +3600,7 @@ GET /notes -&gt; 500 Internal Server Error (8.722ms)
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-119"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u08</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
+<div class="codehilite"><div class="code-wrap" id="code-114"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u08</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 <span class="n">powershell</span> <span class="n">-NoProfile</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="n">smoke</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Base</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">18080</span>
 </code></pre></div></div>
 
@@ -3591,7 +3614,7 @@ GET /notes -&gt; 500 Internal Server Error (8.722ms)
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-120"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK   GET /health（200）
+<div class="codehilite"><div class="code-wrap" id="code-115"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK   GET /health（200）
 OK   GET /（トップ）（200）
 OK   POST /signup（登録）（303）
 OK   GET /notes（一覧）（200）
@@ -3612,7 +3635,7 @@ OK   POST /logout（303）
 </ul>
 <h5 id="2_2">解説2: アクセスログで、確かめを見つける</h5>
 <p>スモークテストのあとの、コンテナのログです（Fly.io では <code>fly logs</code> で見られる、同じ標準エラー出力）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-121"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-116"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://0.0.0.0:8080
@@ -3631,11 +3654,11 @@ POST /logout -&gt; 303 See Other (7.930994ms)
 <h3 id="_76">もう一歩: 実務に近い形</h3>
 <h4 id="8-2">例8-2: 壊れた公開に、スモークテストをかける</h4>
 <p><code>HOST=127.0.0.1</code> で起動して、外から届かない（UNIT 04・第13巻 UNIT 10）コンテナに、同じスモークテストをかけました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-122"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u08</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">-e</span> <span class="n">HOST</span><span class="p">=</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
+<div class="codehilite"><div class="code-wrap" id="code-117"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u08</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">-e</span> <span class="n">HOST</span><span class="p">=</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span>
 <span class="n">powershell</span> <span class="n">-NoProfile</span> <span class="n">-ExecutionPolicy</span> <span class="n">Bypass</span> <span class="o">-File</span> <span class="n">smoke</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Base</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">18080</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-123"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>NG   GET /health（期待 200・実際 000）
+<div class="codehilite"><div class="code-wrap" id="code-118"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>NG   GET /health（期待 200・実際 000）
 NG   GET /（トップ）（期待 200・実際 000）
 NG   POST /signup（登録）（期待 303・実際 000）
 NG   GET /notes（一覧）（期待 200・実際 000）
@@ -3652,7 +3675,7 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_77">よくあるエラーと読み方</h3>
 <h4 id="css">エラー: スモークテストが、CSS の故障を見逃す</h4>
 <p>UNIT 03 のように、束を作り直し忘れて古い CSS のまま公開しても、スモークテストの7つは全部 OK になります。状態コードしか見ていないからです。トップページの <code>&lt;link&gt;</code> の CSS の URL も、開いて確かめておくと安心です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-124"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>トップの &lt;link&gt; の CSS: /_topcoat/assets/style-e9b983efabcfc6c3.css
+<div class="codehilite"><div class="code-wrap" id="code-119"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>トップの &lt;link&gt; の CSS: /_topcoat/assets/style-e9b983efabcfc6c3.css
 その CSS の状態: 200
 </code></pre></div></div>
 
@@ -3663,7 +3686,7 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="rustnote_7">RustNote ではここで使う</h3>
 <h4 id="_78">独自ドメインを使う（この巻では実行しない）</h4>
 <p>公式のドキュメントで確かめた手順です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1. アプリに、自分のドメインを足す（必要な DNS のレコードが表示される）</span>
+<div class="codehilite"><div class="code-wrap" id="code-120"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1. アプリに、自分のドメインを足す（必要な DNS のレコードが表示される）</span>
 <span class="n">fly</span> <span class="n">certs</span> <span class="n">add</span> <span class="n">notes</span><span class="p">.</span><span class="n">example</span><span class="p">.</span><span class="n">com</span>
 
 <span class="c"># 2. DNS の会社の画面で、レコードを作る</span>
@@ -3846,7 +3869,7 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_86">まず動かす最小コード</h3>
 <h4 id="9-1-rustnote-db">例9-1: RustNote と DB の間に遅れを入れて、応答の時間を測る</h4>
 <p>UNIT 06 と同じく、手元の Docker で sqld を動かし、RustNote（UNIT 02 のイメージ）との間に toxiproxy をはさみました。toxiproxy の <code>latency</code> で、sqld から RustNote へ返る方向（片道）に、0・10・50・100 ms の遅れを入れました。それぞれ7回ずつ測った中央値です。ノートは 25 件作ってあります。</p>
-<div class="codehilite"><div class="code-wrap" id="code-126"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">network</span> <span class="n">create</span> <span class="n">rn-net</span>
+<div class="codehilite"><div class="code-wrap" id="code-121"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">network</span> <span class="n">create</span> <span class="n">rn-net</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">sqld</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">tursodatabase</span><span class="p">/</span><span class="n">libsql-server</span><span class="p">:</span><span class="n">latest</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">toxiproxy</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">-p</span> <span class="n">18474</span><span class="p">:</span><span class="n">8474</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">shopify</span><span class="p">/</span><span class="n">toxiproxy</span><span class="p">:</span><span class="n">latest</span>
 <span class="c"># toxiproxy に「28080 で受けて sqld:8080 へつなぐ」道を作る</span>
@@ -3858,10 +3881,10 @@ NG   POST /logout（期待 303・実際 000）
   <span class="n">-d</span> <span class="s1">&#39;{\&quot;name\&quot;:\&quot;lag\&quot;,\&quot;type\&quot;:\&quot;latency\&quot;,\&quot;stream\&quot;:\&quot;downstream\&quot;,\&quot;attributes\&quot;:{\&quot;latency\&quot;:50,\&quot;jitter\&quot;:0}}&#39;</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-127"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>toxiproxy のイメージ: arm64
+<div class="codehilite"><div class="code-wrap" id="code-122"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>toxiproxy のイメージ: arm64
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-128"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）| GET /health | GET /notes（ログイン中・25 件）| POST /login
+<div class="codehilite"><div class="code-wrap" id="code-123"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）| GET /health | GET /notes（ログイン中・25 件）| POST /login
 0 ms | 9 ms | 19 ms | 43 ms
 10 ms | 36 ms | 102 ms | 100 ms
 50 ms | 131 ms | 367 ms | 288 ms
@@ -3869,13 +3892,13 @@ NG   POST /logout（期待 303・実際 000）
 </code></pre></div></div>
 
 <p>比べるために、DB をコンテナの中のファイル（UNIT 02 の既定の <code>/data/rustnote.db</code>）にしたときも測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ローカルのファイル（/data/rustnote.db）| 3 ms | 5 ms | 33 ms
+<div class="codehilite"><div class="code-wrap" id="code-124"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ローカルのファイル（/data/rustnote.db）| 3 ms | 5 ms | 33 ms
 </code></pre></div></div>
 
 <h4 id="9-2-rustnote-db">例9-2: RustNote が DB に送ったリクエストを数える</h4>
 <p>例9-1の遅れから、往復の回数は見積もれます。本当にその回数なのかを、数えて確かめます。RustNote と sqld の間に、届いたリクエストを1行ずつ書き出すだけの「数える係」（Python の小さなプログラム）をはさみました。SQL の値（メールアドレスやトークン）は書き出さず、SQL の文の先頭だけを書きます。</p>
 <p><code>count_proxy.py</code>:</p>
-<div class="codehilite"><div class="code-wrap" id="code-130"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># RustNote と sqld の間に置いて、RustNote が sqld に送った HTTP のリクエストを1行ずつ書き出す。</span>
+<div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># RustNote と sqld の間に置いて、RustNote が sqld に送った HTTP のリクエストを1行ずつ書き出す。</span>
 <span class="c1"># 使い方: python count_proxy.py 待ち受けのポート 送り先のURL ログのファイル</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">http.client</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
@@ -4018,19 +4041,19 @@ NG   POST /logout（期待 303・実際 000）
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-131"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1つ目の PowerShell: sqld を動かし、その手前で「数える係」を待ち受けさせる</span>
+<div class="codehilite"><div class="code-wrap" id="code-126"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1つ目の PowerShell: sqld を動かし、その手前で「数える係」を待ち受けさせる</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">sqld</span> <span class="n">-p</span> <span class="n">18081</span><span class="p">:</span><span class="n">8080</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">tursodatabase</span><span class="p">/</span><span class="n">libsql-server</span><span class="p">:</span><span class="n">latest</span>
 <span class="n">python</span> <span class="n">count_proxy</span><span class="p">.</span><span class="n">py</span> <span class="n">28181</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">18081</span> <span class="n">proxy</span><span class="p">.</span><span class="n">log</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-132"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 2つ目の PowerShell: release の RustNote を「数える係」につなぐ</span>
+<div class="codehilite"><div class="code-wrap" id="code-127"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 2つ目の PowerShell: release の RustNote を「数える係」につなぐ</span>
 <span class="nv">$env:PORT</span> <span class="p">=</span> <span class="s2">&quot;18090&quot;</span>
 <span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;http://127.0.0.1:28181&quot;</span>
 <span class="p">.\</span><span class="n">target</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div></div>
 
 <p>登録してノートを 25 件作ったあと、3つのリクエストを1つずつ送り、その間に <code>proxy.log</code> に増えた行を見ました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-133"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- GET /health（状態 200）: sqld へのリクエスト 3 回
+<div class="codehilite"><div class="code-wrap" id="code-128"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- GET /health（状態 200）: sqld へのリクエスト 3 回
  1. POST /v3/pipeline → 200: describe「SELECT 1」
  2. POST /v3/cursor → 200: cursor「SELECT 1;」
  3. POST /v3/pipeline → 200: close
@@ -4139,7 +4162,7 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_89">よくあるエラーと読み方</h3>
 <h4 id="db">エラー: DB が遠すぎ（遅すぎ）て、ヘルスチェックが時間切れになる</h4>
 <p>例9-1の遅れを、片道 1,500 ms と 3,000 ms にしました。<code>fly.toml</code> の <code>timeout = "5s"</code> と同じく、5 秒で打ち切る <code>curl.exe -m 5</code> で <code>/health</code> を開きました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-134"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）1500 ms: 状態 200・かかった時間 3.021576 秒・curl の終了コード 0
+<div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）1500 ms: 状態 200・かかった時間 3.021576 秒・curl の終了コード 0
 遅れ（片道）3000 ms: 状態 000・かかった時間 5.006041 秒・curl の終了コード 28
 </code></pre></div></div>
 
@@ -4326,7 +4349,7 @@ NG   POST /logout（期待 303・実際 000）
 </ul>
 <p>使った小さなプログラムは、次の3つです。どれも RustNote の <code>Db::open_local</code>（第13巻 UNIT 02）で DB を開きます。</p>
 <p><code>examples/u10_backup.rs</code>（<code>VACUUM INTO</code> で写す）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第12巻 UNIT 10: 動いている RustNote の DB を、VACUUM INTO で、1つのファイルに写し取る（バックアップ）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-130"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第12巻 UNIT 10: 動いている RustNote の DB を、VACUUM INTO で、1つのファイルに写し取る（バックアップ）。</span>
 <span class="sd">//! 実行: cargo run -q --example u10_backup -- 元の.db 写し.db</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">db</span><span class="p">::</span><span class="n">Db</span><span class="p">;</span>
@@ -4347,7 +4370,7 @@ NG   POST /logout（期待 303・実際 000）
 </code></pre></div></div>
 
 <p><code>examples/u10_hold.rs</code>（接続を開いたままにする）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-136"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第12巻 UNIT 10: DB のファイルに、接続を1つ開いたままにする（ほかの道具が DB を開いている状態を作る）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-131"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第12巻 UNIT 10: DB のファイルに、接続を1つ開いたままにする（ほかの道具が DB を開いている状態を作る）。</span>
 <span class="sd">//! 実行: cargo run -q --example u10_hold -- 調べる.db 秒数</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">time</span><span class="p">::</span><span class="n">Duration</span><span class="p">;</span>
@@ -4375,7 +4398,7 @@ NG   POST /logout（期待 303・実際 000）
 </code></pre></div></div>
 
 <p><code>examples/u10_count.rs</code>（数えて、壊れていないかも確かめる）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-137"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第12巻 UNIT 10: DB のファイルの中の、ユーザーとノートの数を数え、壊れていないかも確かめる（バックアップを確かめる）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-132"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第12巻 UNIT 10: DB のファイルの中の、ユーザーとノートの数を数え、壊れていないかも確かめる（バックアップを確かめる）。</span>
 <span class="sd">//! 実行: cargo run -q --example u10_count -- 調べる.db</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">db</span><span class="p">::</span><span class="n">Db</span><span class="p">;</span>
@@ -4414,12 +4437,12 @@ NG   POST /logout（期待 303・実際 000）
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-138"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1つ目の PowerShell（RustNote のフォルダ）: release の RustNote を、ローカルのファイルの DB で動かす</span>
+<div class="codehilite"><div class="code-wrap" id="code-133"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1つ目の PowerShell（RustNote のフォルダ）: release の RustNote を、ローカルのファイルの DB で動かす</span>
 <span class="nv">$env:DATABASE_URL</span> <span class="p">=</span> <span class="s2">&quot;data/rustnote.db&quot;</span>
 <span class="p">.\</span><span class="n">target</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-139"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 2つ目の PowerShell（同じフォルダ。場面B）: 接続を 60 秒開いたままにする（その間に、ブラウザでノートを3件足す）</span>
+<div class="codehilite"><div class="code-wrap" id="code-134"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 2つ目の PowerShell（同じフォルダ。場面B）: 接続を 60 秒開いたままにする（その間に、ブラウザでノートを3件足す）</span>
 <span class="n">cargo</span> <span class="n">run</span> <span class="n">-q</span> <span class="p">-</span><span class="n">-example</span> <span class="n">u10_hold</span> <span class="p">--</span> <span class="n">data</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">db</span> <span class="n">60</span>
 <span class="c"># rustnote.db だけをコピーする</span>
 <span class="nb">Copy-Item</span> <span class="n">data</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">db</span> <span class="n">copyB</span><span class="p">.</span><span class="n">db</span>
@@ -4430,7 +4453,7 @@ NG   POST /logout（期待 303・実際 000）
 <span class="n">cargo</span> <span class="n">run</span> <span class="n">-q</span> <span class="p">-</span><span class="n">-example</span> <span class="n">u10_count</span> <span class="p">--</span> <span class="n">backup</span><span class="p">.</span><span class="n">db</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 場面A: data フォルダ（ノートを5件作ったあと）
+<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 場面A: data フォルダ（ノートを5件作ったあと）
   rustnote.db: 49152 バイト
 --- rustnote.db だけをコピーしたもの（copyA.db）
   users: 1 行
@@ -4438,7 +4461,7 @@ NG   POST /logout（期待 303・実際 000）
   integrity_check: ok
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 場面B: ほかの接続（u10_hold）
+<div class="codehilite"><div class="code-wrap" id="code-136"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 場面B: ほかの接続（u10_hold）
   notes: 5 行。接続を開いたまま 60 秒待ちます
 --- 場面B: data フォルダ（ノートをもう3件、全部で8件作ったあと）
   rustnote.db: 49152 バイト
@@ -4477,7 +4500,7 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_97">もう一歩: 実務に近い形</h3>
 <h4 id="10-2-db">例10-2: 突然止まったあとの DB と、バックアップからの戻し方</h4>
 <p>例10-1の場面Bのあとに、ノートをもう2件（全部で10件）作り、RustNote と <code>u10_hold</code> を、強制終了しました（マシンが急に落ちた代わりです）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-142"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 止まったあとの data フォルダ
+<div class="codehilite"><div class="code-wrap" id="code-137"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 止まったあとの data フォルダ
   rustnote.db: 49152 バイト
   rustnote.db-shm: 32768 バイト
   rustnote.db-wal: 61832 バイト
@@ -4491,7 +4514,7 @@ NG   POST /logout（期待 303・実際 000）
 <li>強制終了なので、<code>-wal</code> が残りました（61,832 バイト）。それでも、3つのファイルがそろったまま開くと、SQLite が <code>-wal</code> を読んで、<strong>10 行</strong>全部が見えました。<code>-wal</code> は DB の一部です。落ちたあとに、「ゴミのファイル」だと思って消してはいけません。</li>
 </ul>
 <p>次に、バックアップ（8件のとき）に戻します。古い <code>rustnote.db</code>・<code>-wal</code>・<code>-shm</code> の3つを、全部 <code>old</code> によけてから、<code>backup.db</code> を <code>rustnote.db</code> として置きました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-143"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 正しい戻し方: 古い rustnote.db・-wal・-shm を old/ によけて、backup.db を rustnote.db として置く
+<div class="codehilite"><div class="code-wrap" id="code-138"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 正しい戻し方: 古い rustnote.db・-wal・-shm を old/ によけて、backup.db を rustnote.db として置く
   rustnote.db: 49152 バイト
 --- そのフォルダで RustNote を起動して、ログインと一覧
   ログイン: 303・一覧: 200 全8件
@@ -4502,7 +4525,7 @@ NG   POST /logout（期待 303・実際 000）
 </ul>
 <h4 id="10-3">例10-3: 壊れた版を公開してしまい、前の版のイメージに戻す</h4>
 <p>UNIT 02 で作ったイメージを <code>rustnote:v1</code> とし、一覧の SQL の列の名前を1文字まちがえた <code>rustnote:v2</code> を作りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/repository/notes.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-139"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/repository/notes.rs</span>
 <span class="gi">+++ b/src/repository/notes.rs</span>
 <span class="gu">@@ -109,7 +109,7 @@</span>
 <span class="w"> </span>        // 2) このページに表示する分（新しく更新した順）
@@ -4516,12 +4539,12 @@ NG   POST /logout（期待 303・実際 000）
 </code></pre></div></div>
 
 <p>v2 は、UNIT 02 と同じ <code>Dockerfile</code> で <code>docker build</code> して作りました（82 秒）。2つのイメージは、別々の ID で残っています。</p>
-<div class="codehilite"><div class="code-wrap" id="code-145"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:v2  3402c7502d10  170MB
+<div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:v2  3402c7502d10  170MB
 rustnote:v1  b8305d2bc79f  170MB
 </code></pre></div></div>
 
 <p>DB は、<code>rn-u10data</code> というボリューム（<code>/data</code>）に置き、v1 → v2 → v1 の順に、同じボリュームで動かして、UNIT 08 のスモークテストをかけました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-146"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">tag</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">v1</span>
+<div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">tag</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u02</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">v1</span>
 <span class="n">docker</span> <span class="n">build</span> <span class="n">-t</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">v2</span> <span class="p">.</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">rn-u10</span> <span class="n">-p</span> <span class="n">18080</span><span class="p">:</span><span class="n">8080</span> <span class="n">-v</span> <span class="n">rn-u10data</span><span class="p">:/</span><span class="n">data</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">v1</span>
 <span class="n">powershell</span> <span class="o">-File</span> <span class="n">smoke</span><span class="p">.</span><span class="n">ps1</span> <span class="n">-Base</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">18080</span>
@@ -4547,7 +4570,7 @@ rustnote:v1  b8305d2bc79f  170MB
 <!-- /first-use -->
 
 <p>v1 のとき:</p>
-<div class="codehilite"><div class="code-wrap" id="code-147"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK   GET /health（200）
+<div class="codehilite"><div class="code-wrap" id="code-142"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK   GET /health（200）
 OK   GET /（トップ）（200）
 OK   POST /signup（登録）（303）
 OK   GET /notes（一覧）（200）
@@ -4559,7 +4582,7 @@ OK   POST /logout（303）
 </code></pre></div></div>
 
 <p>v2 に入れ替えたとき:</p>
-<div class="codehilite"><div class="code-wrap" id="code-148"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /health: 200
+<div class="codehilite"><div class="code-wrap" id="code-143"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /health: 200
 OK   GET /health（200）
 OK   GET /（トップ）（200）
 OK   POST /signup（登録）（303）
@@ -4572,12 +4595,12 @@ OK   POST /logout（303）
 </code></pre></div></div>
 
 <p>v2 のログ:</p>
-<div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `no such column: update_at`
+<div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `no such column: update_at`
 GET /notes -&gt; 500 Internal Server Error (1.479014ms)
 </code></pre></div></div>
 
 <p>v1 に戻したとき:</p>
-<div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK   GET /health（200）
+<div class="codehilite"><div class="code-wrap" id="code-145"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>OK   GET /health（200）
 OK   GET /（トップ）（200）
 OK   POST /signup（登録）（303）
 OK   GET /notes（一覧）（200）
@@ -4594,7 +4617,7 @@ OK   POST /logout（303）
 <li>前の版のイメージ <code>rustnote:v1</code> を、同じボリュームで動かし直すと、全部 OK に戻りました。作り直し（ビルド）は要らないので、すぐに戻せます。</li>
 <li>このまちがいは、<code>cargo test</code> で見つかりました。v2 のフォルダでテストを動かすと、4つのテストが失敗しました。公開する前に、テスト（第11巻の CI）を通していれば、出さずに済みました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs 
+<div class="codehilite"><div class="code-wrap" id="code-146"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs 
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running unittests src\main.rs 
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -4613,7 +4636,7 @@ error: 2 targets failed:
 </code></pre></div></div>
 
 <h4 id="flyio">Fly.io で、前の版に戻す（公式のドキュメントで確かめた手順。この巻では実行しません）</h4>
-<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1. これまでの公開と、そのときのイメージを並べる</span>
+<div class="codehilite"><div class="code-wrap" id="code-147"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># 1. これまでの公開と、そのときのイメージを並べる</span>
 <span class="n">fly</span> <span class="n">releases</span> <span class="p">-</span><span class="n">-image</span>
 <span class="c"># 2. 問題が起きる前のイメージを、もう一度公開する（作り直しはしない）</span>
 <span class="n">fly</span> <span class="n">deploy</span> <span class="p">-</span><span class="n">-image</span> <span class="n">registry</span><span class="p">.</span><span class="n">fly</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">rustnote-example</span><span class="p">:</span><span class="n">deployment-XXXXXXXX</span>
@@ -4644,10 +4667,10 @@ error: 2 targets failed:
 </ul>
 <h4 id="10-4">例10-4: 依存の更新を、別のフォルダで試す</h4>
 <p>まず、何が新しくなるかを、<code>Cargo.lock</code> を書き換えずに見ます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="p">-</span><span class="n">-dry-run</span>
+<div class="codehilite"><div class="code-wrap" id="code-148"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">update</span> <span class="p">-</span><span class="n">-dry-run</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
+<div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
      Locking 1 package to highest Rust 1.99 compatible version
     Updating log v0.4.34 -&gt; v0.4.35
 note: pass `--verbose` to see 1 unchanged dependencies behind latest
@@ -4655,25 +4678,25 @@ warning: not updating lockfile due to dry run
 </code></pre></div></div>
 
 <p>新しくなるのは <code>log</code> の1つ（0.4.34 → 0.4.35）だけでした。本物のフォルダの <code>Cargo.lock</code> は変えずに、コピーしたフォルダで <code>cargo update</code> をかけて、テストを通しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># コピーしたフォルダで</span>
+<div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># コピーしたフォルダで</span>
 <span class="n">cargo</span> <span class="n">update</span>
 <span class="n">cargo</span> <span class="n">test</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-156"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
+<div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
      Locking 1 package to highest Rust 1.99 compatible version
     Updating log v0.4.34 -&gt; v0.4.35
 note: pass `--verbose` to see 1 unchanged dependencies behind latest
 </code></pre></div></div>
 
 <p><code>Cargo.lock</code> の、変わった行です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">-version = &quot;0.4.34&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">-version = &quot;0.4.34&quot;</span>
 <span class="gi">+version = &quot;0.4.35&quot;</span>
 <span class="gd">-checksum = &quot;f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6&quot;</span>
 <span class="gi">+checksum = &quot;5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c&quot;</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-158"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+<div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
@@ -4685,12 +4708,12 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>テストは全部通りました（19・14・8 件）。このあと、本物のフォルダで同じ更新をしてコミットし、CI → 公開 → スモークテストの順に進めます。公開してから問題が見つかっても、例10-3のとおり、前のイメージに戻せます。</li>
 <li>弱点の知らせ（<code>cargo audit</code>）も見ました。結果は、第11巻 UNIT 10 と同じ、8件の弱点の知らせでした（<code>h2</code>・<code>rustls</code>・<code>rustls-webpki</code>。どれも libsql 0.10.0 の中で使われている部品です）。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-159"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Scanning Cargo.lock for vulnerabilities (367 crate dependencies)
+<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Scanning Cargo.lock for vulnerabilities (367 crate dependencies)
 error: 8 vulnerabilities found!
 warning: 2 allowed warnings found
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>libsql = &quot;0.10.0&quot;    # The libSQL database library
+<div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>libsql = &quot;0.10.0&quot;    # The libSQL database library
 </code></pre></div></div>
 
 <ul>
@@ -4699,7 +4722,7 @@ warning: 2 allowed warnings found
 <h3 id="_99">よくあるエラーと読み方</h3>
 <h4 id="-wal-rustnotedb">エラー: <code>-wal</code> を残したまま、<code>rustnote.db</code> だけを上書きして戻した</h4>
 <p>例10-2と同じ、強制終了のあとのフォルダで、<code>rustnote.db</code> だけを <code>backup.db</code> で上書きしました。<code>-wal</code> と <code>-shm</code> は残したままです。</p>
-<div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 間違った戻し方: rustnote.db だけを backup.db で上書き（-wal・-shm は残したまま）
+<div class="codehilite"><div class="code-wrap" id="code-156"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 間違った戻し方: rustnote.db だけを backup.db で上書き（-wal・-shm は残したまま）
   rustnote.db: 49152 バイト
   rustnote.db-shm: 32768 バイト
   rustnote.db-wal: 61832 バイト
@@ -4777,7 +4800,7 @@ warning: 2 allowed warnings found
 <li><strong>rollback:</strong> 公開ごとのイメージは <code>fly releases --image</code> で見られます。RustNote のマイグレーションは、これまで全部「足すだけ」（<code>CREATE TABLE</code>）なので、前の版のイメージに戻しても動きます。</li>
 <li><strong>更新:</strong> Rust の版は <code>rust-toolchain.toml</code> と <code>Dockerfile</code> の2か所、Topcoat の版は <code>Cargo.toml</code> と <code>Dockerfile</code>（topcoat CLI）の2か所に書いてあります。更新するときは、組で直します。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-162"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rust-toolchain.toml: channel = &quot;1.99.1&quot;
+<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rust-toolchain.toml: channel = &quot;1.99.1&quot;
 Dockerfile:          FROM rust:1.99.1-trixie AS builder
 Dockerfile:          RUN cargo install topcoat-cli --version 0.11.0 --locked
 Cargo.toml:          topcoat = &quot;=0.11.0&quot;
@@ -4821,7 +4844,7 @@ Cargo.toml:          rust-version = &quot;1.99&quot;
 <p>この巻の UNIT 01〜10 で、次のことができるようになったかを確かめましょう。できたものに印を付けてください。</p>
 <p><strong>UNIT 01: release ビルドと再現性</strong></p>
 <ul>
-<li>☐ debug と release の違いを、大きさ（約 21.7 MB と 11.8 MB）・速さ（ハッシュ化 約 400 ms と 20 ms）・整数のあふれ（panic と折り返し）で説明できる</li>
+<li>☐ debug と release の違いを、大きさ（約 22.1 MB と 11.8 MB）・速さ（ハッシュ化 約 740 ms と 35 ms）・整数のあふれ（panic と折り返し）で説明できる</li>
 <li>☐ <code>cargo build --release --locked</code> → <code>topcoat asset bundle --release</code> の順で本番用の実行ファイルを作り、起動して <code>GET /health</code> で確かめられる</li>
 <li>☐ 実行ファイルは「自分の隣の <code>assets\</code>」を、DB は「今いるフォルダ」（または <code>DATABASE_URL</code>）を使うことを説明できる</li>
 <li>☐ <code>no asset bundle at ...</code> と <code>os error 10048</code> のエラーを読み、直し方を言える</li>
