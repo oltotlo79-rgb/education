@@ -392,7 +392,7 @@ li, tr { page-break-inside: avoid; }
 </ol>
 <blockquote>
 <p><strong>ヒント:</strong> この巻の実行結果には、かかった時間（<code>1m 25s</code> や <code>20.25ms</code> など）や、ファイルの指紋（SHA-256 の長い英数字）が出てきます。時間は PC の速さで、指紋は作った PC と時刻で変わります。何がなぜ変わるのかは、UNIT 01 で確かめます。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜06 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも <code>rust:1.100.1-trixie</code> で、UNIT 06 の sqld も 2026-12 の時点の新しいイメージで取り直しました。UNIT 04・05 は、前と同じ結果でした）。UNIT 07〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・<code>rust:1.99.1-trixie</code>）で取ったものです。教材の <code>Rust/rustnote/</code> の <code>Dockerfile</code>・<code>rust-toolchain.toml</code>・<code>Cargo.toml</code> は、すでに 0.12.1・1.100.1 に直してあります。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜07 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも <code>rust:1.100.1-trixie</code> で、UNIT 06 の sqld も 2026-12 の時点の新しいイメージで取り直しました。UNIT 04・05 は、前と同じ結果でした）。UNIT 08〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・<code>rust:1.99.1-trixie</code>）で取ったものです。教材の <code>Rust/rustnote/</code> の <code>Dockerfile</code>・<code>rust-toolchain.toml</code>・<code>Cargo.toml</code> は、すでに 0.12.1・1.100.1 に直してあります。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -3154,7 +3154,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 </tr>
 <tr>
 <td>「もうあります」と帰る</td>
-<td><code>table notes already exists</code> で、終了コード 1（例7-1）</td>
+<td><code>table users already exists</code> で、終了コード 1（例7-1）</td>
 </tr>
 <tr>
 <td>段取り係</td>
@@ -3194,13 +3194,14 @@ RustNote を起動しました: http://0.0.0.0:8080
 <marker id="ar-12-0701" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
 </defs>
 <text x="20" y="22" font-size="13" font-weight="700" fill="#0f172a">① 起動のたびに migrate（今の RustNote）</text>
-<rect x="20" y="34" width="150" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="95" y="58" font-size="11" fill="#047857" text-anchor="middle">1台目: 3つを適用・200</text>
-<rect x="20" y="82" width="150" height="40" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
-<text x="95" y="100" font-size="11" fill="#b91c1c" text-anchor="middle">2台目: 0002 で失敗</text>
-<text x="95" y="115" font-size="10" fill="#b91c1c" text-anchor="middle">already exists・終了</text>
-<rect x="20" y="130" width="150" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="95" y="154" font-size="11" fill="#047857" text-anchor="middle">3台目: 適用済み・200</text>
+<rect x="20" y="34" width="150" height="40" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+<text x="95" y="52" font-size="11" fill="#b91c1c" text-anchor="middle">1台目: 0001 で失敗</text>
+<text x="95" y="67" font-size="10" fill="#b91c1c" text-anchor="middle">already exists・終了</text>
+<rect x="20" y="82" width="150" height="40" rx="6" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
+<text x="95" y="106" font-size="11" fill="#047857" text-anchor="middle">2台目: 3つを適用・200</text>
+<rect x="20" y="130" width="150" height="40" rx="6" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+<text x="95" y="148" font-size="11" fill="#b91c1c" text-anchor="middle">3台目: 0001 で失敗</text>
+<text x="95" y="163" font-size="10" fill="#b91c1c" text-anchor="middle">already exists・終了</text>
 <rect x="200" y="34" width="120" height="136" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
 <text x="260" y="98" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">同じ DB</text>
 <text x="260" y="118" font-size="10" fill="#475569" text-anchor="middle">（sqld）</text>
@@ -3230,28 +3231,32 @@ RustNote を起動しました: http://0.0.0.0:8080
 <h3 id="_65">まず動かす最小コード</h3>
 <h4 id="7-1-db-3">例7-1: 空の DB に、3台を同時に起動する</h4>
 <p>手元の Docker で sqld を動かし（UNIT 06）、Windows の release の RustNote（教材のまま。v1）を、ポートを変えて3つ、同時に起動しました。どれも同じ sqld（<code>http://127.0.0.1:18081</code>）につなぎ、起動のときにマイグレーションをかけます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 3台のうちの 1 台目（ポート 18011）:/health 200
-マイグレーションを適用しました: 0001_users
-マイグレーションを適用しました: 0002_notes
-マイグレーションを適用しました: 0003_sessions
-RustNote を起動しました: http://127.0.0.1:18011
---- 3台のうちの 2 台目（ポート 18012）:/health 000
+<div class="codehilite"><div class="code-wrap" id="code-103"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 3台のうちの 1 台目（ポート 18011）:/health 000
 Error: マイグレーションに失敗しました
 
 Caused by:
-    0: マイグレーション 0002_notes に失敗しました
-    1: Hrana: `api error: `SQLite error: table notes already exists``
---- 3台のうちの 3 台目（ポート 18013）:/health 200
-RustNote を起動しました: http://127.0.0.1:18013
+    0: マイグレーション 0001_users に失敗しました
+    1: Hrana: `api error: `SQL input error: table users already exists (at offset 271)``
+--- 3台のうちの 2 台目（ポート 18012）:/health 200
+マイグレーションを適用しました: 0001_users
+マイグレーションを適用しました: 0002_notes
+マイグレーションを適用しました: 0003_sessions
+RustNote を起動しました: http://127.0.0.1:18012
+--- 3台のうちの 3 台目（ポート 18013）:/health 000
+Error: マイグレーションに失敗しました
+
+Caused by:
+    0: マイグレーション 0001_users に失敗しました
+    1: Hrana: `api error: `SQLite error: table users already exists``
 </code></pre></div></div>
 
 <h4 id="1_11">▼ コードを1つずつ分解して解説</h4>
 <h5 id="1_12">解説1: なぜ、ぶつかったのか</h5>
 <ul>
 <li>RustNote の <code>db::migrate</code> は、①適用済みの版を <code>schema_migrations</code> から読み、②まだの版を、1つずつトランザクションの中で適用します（第13巻 UNIT 02）。</li>
-<li>3台が同時に①をすると、どれも「まだ何も適用されていない（か、途中まで）」と読みます。そのあと、②で同じ <code>CREATE TABLE notes …</code> を実行しようとし、先に済ませた1台以外は、<code>table notes already exists</code> で失敗します。トランザクションは、1つの版を「全部か、無しか」にはしてくれますが、ほかのマシンと「だれがやるか」を決めてはくれません。</li>
-<li>2台目は終了コード 1 で終わりました。Fly.io なら、restart policy で動かし直され（UNIT 06）、2回目には適用済みなので起動できます。今回はたまたま無事に済みますが、マイグレーションが「途中まで動いて失敗すると困る」種類（データを書き換える物）だと、危険です。</li>
-<li>3台目は、ほかの2台より少し遅れて①をしたので、もう適用済みと読み、何もせずに起動しました。どれが失敗するかは、毎回の動くタイミングしだいです。</li>
+<li>3台が同時に①をすると、どれも「まだ何も適用されていない（か、途中まで）」と読みます。そのあと、②で同じ <code>CREATE TABLE …</code>（今回は <code>0001_users</code> の <code>CREATE TABLE users</code>）を実行しようとし、先に済ませた1台以外は、<code>table users already exists</code> で失敗します。トランザクションは、1つの版を「全部か、無しか」にはしてくれますが、ほかのマシンと「だれがやるか」を決めてはくれません。</li>
+<li>1台目と3台目は、終了コード 1 で終わりました。Fly.io なら、restart policy で動かし直され（UNIT 06）、2回目には適用済みなので起動できます。今回はたまたま無事に済みますが、マイグレーションが「途中まで動いて失敗すると困る」種類（データを書き換える物）だと、危険です。</li>
+<li>2台目が、3つの版を全部適用して起動しました。前の版で試したときは、2台目だけが <code>0002_notes</code> で失敗し、3台目は、ほかの2台より少し遅れて①をしたので、もう適用済みと読み、何もせずに起動しました（問1）。どれが失敗するかは、毎回の動くタイミングしだいです。</li>
 </ul>
 <h3 id="_66">もう一歩: 実務に近い形</h3>
 <h4 id="7-2-release-command">例7-2: マイグレーションだけをして終わる動かし方を足し、release command の形で試す</h4>
@@ -3303,9 +3308,9 @@ RustNote を起動しました: http://127.0.0.1:18013
 <!-- /first-use -->
 
 <p>手元では、空の sqld に、まず <code>rustnote --migrate-only</code> を1回動かし（release command の代わり）、そのあと3台を同時に起動しました。v2 には、足すだけのマイグレーション <code>0004_pinned</code>（例7-3）も入れてあります。</p>
-<div class="codehilite"><div class="code-wrap" id="code-106"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>v1 の rustnote.exe の SHA-256（先頭 16 文字）: d56999f31e8172cf
-v2 の rustnote.exe の SHA-256（先頭 16 文字）: 773a55a6088ce1e4
-v3 の rustnote.exe の SHA-256（先頭 16 文字）: da5043c5f1e8b0e2
+<div class="codehilite"><div class="code-wrap" id="code-106"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>v1 の rustnote.exe の SHA-256（先頭 16 文字）: 55a7bdfc3ea25fea
+v2 の rustnote.exe の SHA-256（先頭 16 文字）: ebc599a3b9ade86a
+v3 の rustnote.exe の SHA-256（先頭 16 文字）: 288f7266c57cd282
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-107"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- release command（rustnote --migrate-only）
@@ -3335,9 +3340,9 @@ RustNote を起動しました: http://127.0.0.1:18013
 登録 303・ノートの作成 303・一覧 200
 --- そのあと v1（教材のまま）を、同じ DB で動かす
 登録 409（もう登録済みならログイン: 303）・ノートの作成 303・一覧 200
-POST /login -&gt; 303 See Other (40.324ms)
-POST /notes -&gt; 303 See Other (10.7322ms)
-GET /notes -&gt; 200 OK (33.8022ms)
+POST /login -&gt; 303 See Other (80.3699ms)
+POST /notes -&gt; 303 See Other (9.4613ms)
+GET /notes -&gt; 200 OK (31.3875ms)
 </code></pre></div></div>
 
 <ul>
@@ -3361,9 +3366,9 @@ GET /notes -&gt; 200 OK (33.8022ms)
 登録 303・ノートの作成 500・一覧 500
 --- v1 のログ
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- Hrana: `stream error: `Error { message: &quot;SQLite error: table notes has no column named body&quot;, code: &quot;SQLITE_UNKNOWN&quot; }``
-POST /notes -&gt; 500 Internal Server Error (10.4077ms)
+POST /notes -&gt; 500 Internal Server Error (7.5069ms)
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- Hrana: `stream error: `Error { message: &quot;SQL input error: no such column: body (at offset 79)&quot;, code: &quot;SQL_INPUT_ERROR&quot; }``
-GET /notes -&gt; 500 Internal Server Error (8.722ms)
+GET /notes -&gt; 500 Internal Server Error (8.1759ms)
 </code></pre></div></div>
 
 <ul>
@@ -3382,13 +3387,14 @@ GET /notes -&gt; 500 Internal Server Error (8.722ms)
 <li><strong>マイグレーションの書き方:</strong> 新しい版を出すときは、「古い版のコードが、新しい DB の形でも動くか」を、例7-3とエラーの例のように確かめてから出します。</li>
 </ul>
 <h3 id="_69">練習問題</h3>
-<p><strong>問1:</strong> 例7-1で、2台目が失敗したのは <code>0001_users</code> ではなく <code>0002_notes</code> でした。どんな順番で起きたと考えられるでしょうか。</p>
+<p><strong>問1:</strong> 前の版で例7-1を試したときは、2台目だけが、<code>0001_users</code> ではなく <code>0002_notes</code> で失敗しました（1台目と3台目は起動）。どんな順番で起きたと考えられるでしょうか。</p>
 <p><strong>問2:</strong> release command が失敗して、公開が止まりました。DB と、動いているマシンは、どうなっているでしょうか。</p>
 <p><strong>問3:</strong> マイグレーションの SQL を <code>CREATE TABLE IF NOT EXISTS notes …</code> にすれば、例7-1のぶつかりは無くなるでしょうか。</p>
 <h3 id="_70">解答と解説</h3>
 <p><strong>問1の解答（考えられる順番）:</strong></p>
 <ul>
 <li>2台目が <code>schema_migrations</code> を読んだとき、1台目は、もう <code>0001_users</code> を確定させていて、<code>0002_notes</code> は、まだ確定していなかったと考えられます。2台目は <code>0001</code> を飛ばし、<code>0002</code> の <code>CREATE TABLE notes</code> を実行しましたが、その直前に、1台目の <code>0002</code> が確定していて、ぶつかりました。</li>
+<li>今回（例7-1）は、3台とも「まだ何も無い」と読み、2台目が先に <code>0001_users</code> を確定させたので、ほかの2台は <code>0001_users</code> でぶつかったと考えられます。</li>
 <li>どの版でぶつかるかは、毎回の動くタイミングしだいです。「たまたま」で結果が変わること自体が、問題の印です。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
@@ -3403,7 +3409,7 @@ GET /notes -&gt; 500 Internal Server Error (8.722ms)
 </ul>
 <h3 id="_71">まとめ</h3>
 <ul>
-<li>RustNote は起動のたびに <code>db::migrate</code> をかけるので、空の DB に3台を同時に起動すると、1台が <code>table notes already exists</code> で終了コード 1 になった（どれが失敗するかはタイミングしだい）。</li>
+<li>RustNote は起動のたびに <code>db::migrate</code> をかけるので、空の DB に3台を同時に起動すると、2台が <code>table users already exists</code> で終了コード 1 になった（どれが、いくつ失敗するかはタイミングしだい。前の版のときは、1台が <code>table notes already exists</code> で失敗した）。</li>
 <li>Fly.io の <code>release_command</code> は、新しいイメージで公開のたびに1回だけ動き、失敗すれば公開を止める（volume は無いので、Turso のように外の DB 向け）。コピーに <code>--migrate-only</code> を足し、先に1回かけてから3台を起動すると、ぶつからなかった。</li>
 <li>足すだけのマイグレーション（<code>ADD COLUMN</code>）なら古い版も動き、名前を変える（<code>RENAME COLUMN</code>）と古い版は 500。DB の形は、広げてから縮める順番で変える。</li>
 </ul>
