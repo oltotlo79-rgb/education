@@ -139,6 +139,8 @@
 
 この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は `...` に置き換えています）。
 
+> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。コードは、どれも 0.12.1 の書き方に直してあります。次の所の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。各 UNIT の「よくあるエラーと読み方」（UNIT 03 のエラー3を除く）、UNIT 06 の問の解答の最後の枠（`Select-String`）、UNIT 10 の例10-2（本物のブラウザで確かめた結果）と問の解答。これらの枠では、`Running` の行のテスト用の実行ファイルの場所が、前の環境の `target\debug\deps\…`（Rust 1.100 からは `target\debug\build\…\out\…`）になっていることがあります。
+
 | 項目 | 版・内容 |
 |---|---|
 | OS | Windows 11（ARM64）。コマンドは PowerShell を主に、WSL / macOS / Linux は補足で示します |
@@ -395,39 +397,40 @@ cargo test --test u01_list -- --nocapture --test-threads=1
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.46s
-     Running tests\u01_list.rs (target\debug\deps\u01_list-0d57f366070afeda.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.56s
+     Running tests\u01_list.rs (target\debug\build\rustnote/76ce0efe55c345f3\out\u01_list-76ce0efe55c345f3.exe)
 
 running 3 tests
-test empty_then_newest_first ... POST /signup -> 303 See Other (583.2082ms)
-GET /notes -> 200 OK (5.6154ms)
+test empty_then_newest_first ... POST /signup -> 303 See Other (795.8182ms)
+GET /notes -> 200 OK (7.3854ms)
 [ノートが 0 件] 空の文が出る: true
-POST /notes -> 303 See Other (10.0323ms)
-POST /notes -> 303 See Other (10.109ms)
-POST /notes -> 303 See Other (9.5529ms)
-GET /notes -> 200 OK (5.5839ms)
+POST /notes -> 303 See Other (10.1932ms)
+POST /notes -> 303 See Other (11.8008ms)
+POST /notes -> 303 See Other (6.1543ms)
+GET /notes -> 200 OK (4.6082ms)
 [3 件作った] 並び順: ["3件目", "2件目", "1件目"]
 [3 件作った] ページ送り: true
-POST /signup -> 303 See Other (574.0721ms)
-GET /notes -> 200 OK (5.5192ms)
+POST /signup -> 303 See Other (776.6992ms)
+GET /notes -> 200 OK (6.48ms)
 [bob の一覧] 空の文が出る: true / alice のノートが出る: false
 [bob の一覧] ページ送り: true
 ok
-test ordered_by_updated_at_then_id ... POST /signup -> 303 See Other (532.8901ms)
-POST /notes -> 303 See Other (9.5425ms)
-POST /notes -> 303 See Other (8.5775ms)
-POST /notes -> 303 See Other (9.3065ms)
-GET /notes -> 200 OK (16.4698ms)
+test ordered_by_updated_at_then_id ... POST /signup -> 303 See Other (798.7031ms)
+POST /notes -> 303 See Other (7.0676ms)
+POST /notes -> 303 See Other (5.6891ms)
+POST /notes -> 303 See Other (6.2204ms)
+GET /notes -> 200 OK (10.3456ms)
 [3件目を 1 日前の更新にした] 並び順: ["2件目", "1件目", "3件目"]
 ok
-test titles_are_escaped ... POST /signup -> 303 See Other (591.5261ms)
-POST /notes -> 303 See Other (6.9616ms)
-GET /notes -> 200 OK (5.1461ms)
+test titles_are_escaped ... POST /signup -> 303 See Other (823.7106ms)
+POST /notes -> 303 See Other (9.2767ms)
+GET /notes -> 200 OK (5.519ms)
 タグのまま入っている: false
 文字に置き換わっている: true
 ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.45s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.36s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -557,7 +560,7 @@ cargo run -q --example u01_order
 **▼ 実行結果**
 
 ```text
-updated_at: ["2026-10-30 13:35:47"]
+updated_at: ["2026-12-24 11:16:55"]
 ORDER BY updated_at DESC         → ["3件目", "2件目", "1件目"]
 ORDER BY updated_at DESC, id DESC → ["3件目", "2件目", "1件目"]
 ```
@@ -788,22 +791,22 @@ cargo test --test u01_q1 -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.26s
-     Running tests\u01_q1.rs (target\debug\deps\u01_q1-bce08f7bd283041f.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.83s
+     Running tests\u01_q1.rs (target\debug\build\rustnote/04835dd6777c7a16\out\u01_q1-04835dd6777c7a16.exe)
 
 running 1 test
-POST /signup -> 303 See Other (420.6426ms)
-POST /notes -> 303 See Other (6.669ms)
-POST /notes -> 303 See Other (6.1696ms)
-POST /notes -> 303 See Other (5.6107ms)
-POST /notes/1/toggle -> 303 See Other (10.7107ms)
-GET /notes -> 200 OK (9.9974ms)
+POST /signup -> 303 See Other (920.7642ms)
+POST /notes -> 303 See Other (8.5647ms)
+POST /notes -> 303 See Other (11.264ms)
+POST /notes -> 303 See Other (10.2348ms)
+POST /notes/1/toggle -> 303 See Other (11.9906ms)
+GET /notes -> 200 OK (9.8989ms)
 並び順: ["1件目", "3件目", "2件目"]
 完了の印の付いた行: 1
 「完了」のバッジ: 1
 test toggled_note_moves_to_top_with_badge ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
 ```
 
 - 1件目がいちばん上に移りました。完了の切り替え（`toggle_done`）の SQL は、`done` を反対にするのと一緒に、`updated_at = datetime('now')` で更新の時刻を今にするからです（`src/repository/notes.rs`）。残りの2件は、どちらも1時間前の同じ時刻なので、`id DESC` で 3件目、2件目の順です。
@@ -933,22 +936,22 @@ cargo test --test u01_q3 -- --nocapture
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.29s
-     Running tests\u01_q3.rs (target\debug\deps\u01_q3-ead5ae5e7277cf12.exe)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.59s
+     Running tests\u01_q3.rs (target\debug\build\rustnote/433244e81f9717e6\out\u01_q3-433244e81f9717e6.exe)
 
 running 1 test
-POST /signup -> 303 See Other (485.3685ms)
-POST /notes -> 303 See Other (10.3552ms)
-GET /notes -> 200 OK (7.401ms)
+POST /signup -> 303 See Other (783.7012ms)
+POST /notes -> 303 See Other (5.0011ms)
+GET /notes -> 200 OK (3.943ms)
 /notes → （空の文は無し）
-GET /notes -> 200 OK (4.7077ms)
+GET /notes -> 200 OK (3.7323ms)
 /notes?q=宿題 → 条件に合うノートはありません。
-POST /signup -> 303 See Other (440.9546ms)
-GET /notes -> 200 OK (4.159ms)
+POST /signup -> 303 See Other (764.4641ms)
+GET /notes -> 200 OK (3.0696ms)
 /notes（bob）→ まだノートがありません。最初の1件を書いてみましょう。
 test empty_messages_differ ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.98s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
 ```
 
 - alice は「買い物」のノートを持っているので、`/notes` には空の文が出ません。「宿題」で検索すると「条件に合うノートはありません。」、ノートを1件も持っていない bob には「まだノートがありません。最初の1件を書いてみましょう。」が出ました。
@@ -1243,12 +1246,13 @@ cargo test --test u02_create -- --nocapture --test-threads=1
 **▼ 実行結果**（`POST /notes -> …` のような行は、RustNote のアクセスログです。Expires の日時は、実行した日によって変わります）
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.21s
-     Running tests\u02_create.rs (target\debug\deps\u02_create-c932d3cf649ad3d9.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.69s
+     Running tests\u02_create.rs (target\debug\build\rustnote/a72ef18eb192c600\out\u02_create-a72ef18eb192c600.exe)
 
 running 2 tests
-test invalid_input_is_shown_again_with_400 ... POST /signup -> 303 See Other (418.1849ms)
-POST /notes -> 400 Bad Request (4.4522ms)
+test invalid_input_is_shown_again_with_400 ... POST /signup -> 303 See Other (740.7272ms)
+POST /notes -> 400 Bad Request (3.4867ms)
 [タイトルが空] POST /notes → 400 Bad Request
    Location ヘッダー: false
 <details class="new-note" open="">
@@ -1263,30 +1267,30 @@ POST /notes -> 400 Bad Request (4.4522ms)
 </form>
 </details>
 notes 表の件数: 0
-POST /notes -> 400 Bad Request (6.6684ms)
+POST /notes -> 400 Bad Request (8.8862ms)
 [両方とも不合格] POST /notes → 400 Bad Request
    「タイトルを入力してください」: true
    「本文は10000文字以内にしてください（現在10001文字）」: true
    本文の入力欄に 10,001 文字が残っている: true
 notes 表の件数: 0
 ok
-test success_redirects_with_303 ... POST /signup -> 303 See Other (629.3647ms)
-POST /notes -> 303 See Other (7.0825ms)
+test success_redirects_with_303 ... POST /signup -> 303 See Other (799.6026ms)
+POST /notes -> 303 See Other (8.0963ms)
 1. POST /notes → 303 See Other
    Location: /notes/1
    Set-Cookie: flash=note_created; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-GET /notes/1 -> 200 OK (4.7185ms)
+GET /notes/1 -> 200 OK (6.0176ms)
 2. GET /notes/1
    お知らせ「ノートを作成しました」: true
    タイトル「買い物メモ」: true
-   Set-Cookie: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 13:36:19 GMT
-GET /notes/1 -> 200 OK (3.4728ms)
+   Set-Cookie: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:17:18 GMT
+GET /notes/1 -> 200 OK (3.3613ms)
 3. もう一度 GET /notes/1（再読み込み）
    お知らせ「ノートを作成しました」: false
 notes 表の件数: 1
 ok
 
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.12s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.62s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -1377,26 +1381,27 @@ cargo test --test u02_reload -- --nocapture
 **▼ 実行結果**
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.15s
-     Running tests\u02_reload.rs (target\debug\deps\u02_reload-ff61c2c393f9c231.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.50s
+     Running tests\u02_reload.rs (target\debug\build\rustnote/891af03686fb9324\out\u02_reload-891af03686fb9324.exe)
 
 running 1 test
-POST /signup -> 303 See Other (446.5839ms)
-POST /notes -> 303 See Other (15.8617ms)
+POST /signup -> 303 See Other (811.3409ms)
+POST /notes -> 303 See Other (7.2726ms)
 POST /notes → 303 See Other（Location: /notes/1）
-GET /notes/1 -> 200 OK (12.7988ms)
+GET /notes/1 -> 200 OK (4.5741ms)
 再読み込み 1 回目: GET /notes/1 → 200 OK
-GET /notes/1 -> 200 OK (9.4475ms)
+GET /notes/1 -> 200 OK (4.1545ms)
 再読み込み 2 回目: GET /notes/1 → 200 OK
-GET /notes/1 -> 200 OK (7.83ms)
+GET /notes/1 -> 200 OK (4.3141ms)
 再読み込み 3 回目: GET /notes/1 → 200 OK
 ノートの id: [1]
-POST /notes -> 303 See Other (10.3436ms)
+POST /notes -> 303 See Other (6.4065ms)
 同じ POST をもう一度送る → 303 See Other（Location: /notes/2）
 ノートの id: [1, 2]
 test reload_after_redirect_does_not_duplicate ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.87s
 ```
 
 - 再読み込みを3回しても、ノートの id は `[1]` のままです。くり返されたのは GET だけだからです。
@@ -1515,20 +1520,21 @@ cargo test --test u02_err_name -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.25s
-     Running tests\u02_err_name.rs (target\debug\deps\u02_err_name-d48f1d2996b9f549.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.66s
+     Running tests\u02_err_name.rs (target\debug\build\rustnote/a7ae03e17cfef6ed\out\u02_err_name-a7ae03e17cfef6ed.exe)
 
 running 1 test
-POST /signup -> 303 See Other (396.8765ms)
-POST /notes -> 400 Bad Request (2.2781ms)
+POST /signup -> 303 See Other (790.5908ms)
+POST /notes -> 400 Bad Request (2.7087ms)
 [name が subject] 400 Bad Request / 「送信された内容を読み取れませんでした」: true
-POST /notes -> 400 Bad Request (1.4834ms)
+POST /notes -> 400 Bad Request (2.1036ms)
 [本文の欄が無い] 400 Bad Request / 「送信された内容を読み取れませんでした」: true
-POST /notes -> 303 See Other (5.1911ms)
+POST /notes -> 303 See Other (7.3487ms)
 [余分な欄がある] 303 See Other / 「送信された内容を読み取れませんでした」: false
 test wrong_field_name ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
 ```
 
 - **何が起きたか:** `name` が `subject` のときと、本文の欄そのものが無いときは、`400 Bad Request` と「送信された内容を読み取れませんでした」になりました。Topcoat の `Form<NoteForm>` が、送られてきた値を `NoteForm` に変えようとして、`title`（または `body`）が見つからなかったからです。この 400 は、`create` の中のコードが動く**前**に返るので、項目ごとのエラーも、入力の出し直しもありません。サーバーのログにも、アクセスログの1行のほかは何も残りません。
@@ -1569,7 +1575,7 @@ pub async fn create(cx: &Cx, Form(input): Form<NoteForm>) -> Result<impl View> {
 ```
 
 - `#[page(POST)]` で、`/notes` への POST をこの関数が受け取ります（同じ URL の GET は `index`）。`Form(input): Form<NoteForm>` が、送られてきたフォームを `NoteForm` に変えます。ここで失敗するのが、エラー2の 400 です。
-- 成功したときの 303 は、`return Err(see_other(…).into())` と、**エラーの形**で返しています。Topcoat の `see_other` は `router::error` にある「エラーの形の返事」で、`Err` で返すと、画面を作るのをやめて、303 の返事になります（第6巻 UNIT 06）。`href!(id::show, id::Id(note.id))` は、詳細ページの URL（`/notes/1`）を、型を確かめながら作ります。
+- 成功したときの 303 は、`return Err(see_other(…).into())` と、**エラーの形**で返しています。Topcoat の `see_other` は `router::error` にある「エラーの形の返事」で、`Err` で返すと、画面を作るのをやめて、303 の返事になります（第6巻 UNIT 06）。`href!(id::show, id: note.id)` は、詳細ページの URL（`/notes/1`）を、型を確かめながら作ります。
 - 失敗したときは、`(StatusCode::BAD_REQUEST)` で状態コードを 400 にしてから、一覧の画面（`notes_index`）を、入力済みのフォームと一緒に作り直します。一覧の部分も一緒に出すので、利用者はもとの画面のまま、エラーを直せます。
 
 検査の関数 `NewNote::parse` です（`src/domain.rs` から抜き出しています）。
@@ -1699,22 +1705,23 @@ cargo test --test u02_q1 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.18s
-     Running tests\u02_q1.rs (target\debug\deps\u02_q1-23282a983bbe2a35.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.58s
+     Running tests\u02_q1.rs (target\debug\build\rustnote/0f96803a31496690\out\u02_q1-0f96803a31496690.exe)
 
 running 1 test
-POST /signup -> 303 See Other (425.47ms)
-POST /notes -> 303 See Other (9.635ms)
+POST /signup -> 303 See Other (785.9979ms)
+POST /notes -> 303 See Other (7.0286ms)
 [前後に空白] 303 See Other
    保存されたタイトル: ["買い物"]
-POST /notes -> 400 Bad Request (7.8748ms)
+POST /notes -> 400 Bad Request (5.4261ms)
 [81 文字] 400 Bad Request
    「タイトルは80文字以内にしてください（現在81文字）」: true
    入力欄に 81 文字が残っている: true
    保存されたタイトル: ["買い物"]
 test title_is_trimmed_and_limited ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.83s
 ```
 
 - 前後に空白があるタイトルは、`"買い物"` として保存されました。`NoteTitle::parse` が `trim()` で前後の空白を取ってから、文字数を数えて保存するからです。
@@ -1767,18 +1774,19 @@ cargo test --test u02_q2 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.15s
-     Running tests\u02_q2.rs (target\debug\deps\u02_q2-2cfd71d17b7bceae.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.73s
+     Running tests\u02_q2.rs (target\debug\build\rustnote/5c51dbb22744f2e2\out\u02_q2-5c51dbb22744f2e2.exe)
 
 running 1 test
-POST /signup -> 303 See Other (411.072ms)
+POST /signup -> 303 See Other (739.9001ms)
 送ったフォーム: title=%E6%94%B9%E8%A1%8C&body=1%E8%A1%8C%E7%9B%AE%0D%0A2%E8%A1%8C%E7%9B%AE%0D%0A
-POST /notes -> 303 See Other (6.6879ms)
+POST /notes -> 303 See Other (6.0634ms)
 送った本文: "1行目\r\n2行目\r\n"（10 文字）
 保存された本文: "1行目\n2行目\n"（SQLite の length: 8）
 test newlines_are_normalized ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
 ```
 
 - 送った本文は 10 文字（`\r` と `\n` を1文字ずつ数える）でしたが、保存された本文は `"1行目\n2行目\n"` の 8 文字でした。`NoteBody::parse` が、`\r\n` を `\n` にそろえてから保存するからです。フォームの中の `%0D%0A` が、`\r\n` です。
@@ -1846,22 +1854,23 @@ cargo test --test u02_q3 -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.19s
-     Running tests\u02_q3.rs (target\debug\deps\u02_q3-6907ab08fcaab11f.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.81s
+     Running tests\u02_q3.rs (target\debug\build\rustnote/55ba7f727cfe7e40\out\u02_q3-55ba7f727cfe7e40.exe)
 
 running 1 test
-POST /signup -> 303 See Other (434.0817ms)
-POST /notes -> 400 Bad Request (10.6401ms)
+POST /signup -> 303 See Other (755.4051ms)
+POST /notes -> 400 Bad Request (10.4598ms)
 [400 で出し直す] 400 Bad Request
    <input id="title" name="title" value="<b>&quot;大事&quot;</b>" required="" maxlength="80">
    " がそのまま入っている（value から抜け出せる）: false
-POST /notes -> 303 See Other (7.5609ms)
-GET /notes/1 -> 200 OK (4.2772ms)
+POST /notes -> 303 See Other (9.0689ms)
+GET /notes/1 -> 200 OK (2.8779ms)
 [詳細ページ] <h1>&lt;b&gt;"大事"&lt;/b&gt;</h1>
    本物の <b> タグになっている: false
 test title_is_escaped ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.82s
 ```
 
 - どちらも、本物の `<b>` タグにはなりませんでした。Topcoat の `view!` は、値を入れる**場所に合わせて**、危ない文字を書き換えます（エスケープ）。
@@ -1882,7 +1891,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 - 詳細の画面（`GET /notes/{id}`）が、ログインの確かめ → URL の ID を `NoteId` に変える → 持ち主の条件付きの SQL で探す、の3つの関門を順に通ることを説明できる
 - 無いノート・他人のノート・おかしな ID（`abc`・`0`・大きすぎる数）が、**どれも同じ 404** になることを、テストで確かめられる
 - 他人のノートを 403 にすると、ID を順に試すだけで**ノートの数が分かってしまう**ことを、実際に確かめて説明できる
-- `module_param!` が作る `Id` 型と、`href!(edit::edit_page, Id(id))` の書き方、`NoteId` をそのまま渡したときの `E0277` を読める
+- `href!(edit::edit_page, id: id)` の「名前: 値」の書き方と、値を書き忘れたときの `expected an expression` を読める
 
 ### たとえ話でつかむ
 
@@ -2089,42 +2098,43 @@ cargo test --test u03_detail -- --nocapture --test-threads=1
 **▼ 実行結果**（`GET /notes/1 -> …` のような行は、RustNote のアクセスログです）
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.69s
-     Running tests\u03_detail.rs (target\debug\deps\u03_detail-a30d15660f9271a6.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.61s
+     Running tests\u03_detail.rs (target\debug\build\rustnote/2178707f2f5aa8e5\out\u03_detail-2178707f2f5aa8e5.exe)
 
 running 1 test
-test detail_answers_by_owner_and_id ... POST /signup -> 303 See Other (436.758ms)
-POST /signup -> 303 See Other (391.2964ms)
-POST /notes -> 303 See Other (6.3269ms)
+test detail_answers_by_owner_and_id ... POST /signup -> 303 See Other (743.7561ms)
+POST /signup -> 303 See Other (753.4876ms)
+POST /notes -> 303 See Other (5.0435ms)
 alice のノート: /notes/1
 --- 表 ---
-GET /notes/1 -> 200 OK (6.2485ms)
+GET /notes/1 -> 200 OK (4.0727ms)
 alice      GET /notes/1                     200 OK
-GET /notes/1 -> 404 Not Found (3.3472ms)
+GET /notes/1 -> 404 Not Found (2.7614ms)
 bob        GET /notes/1                     404 Not Found
-GET /notes/999 -> 404 Not Found (2.8712ms)
+GET /notes/999 -> 404 Not Found (3.4686ms)
 bob        GET /notes/999                   404 Not Found
-GET /notes/999 -> 404 Not Found (2.8065ms)
+GET /notes/999 -> 404 Not Found (2.4366ms)
 alice      GET /notes/999                   404 Not Found
-GET /notes/abc -> 404 Not Found (1.3674ms)
+GET /notes/abc -> 404 Not Found (1.3811ms)
 alice      GET /notes/abc                   404 Not Found
-GET /notes/0 -> 404 Not Found (1.3121ms)
+GET /notes/0 -> 404 Not Found (1.2676ms)
 alice      GET /notes/0                     404 Not Found
-GET /notes/-1 -> 404 Not Found (2.5427ms)
+GET /notes/-1 -> 404 Not Found (1.3346ms)
 alice      GET /notes/-1                    404 Not Found
-GET /notes/9223372036854775808 -> 404 Not Found (1.4297ms)
+GET /notes/9223372036854775808 -> 404 Not Found (1.2378ms)
 alice      GET /notes/9223372036854775808   404 Not Found
-GET /notes/1 -> 303 See Other (45.5µs)
+GET /notes/1 -> 303 See Other (74.1µs)
 guest      GET /notes/1                     303 See Other → /login
-GET /notes/1 -> 404 Not Found (2.5757ms)
-GET /notes/999 -> 404 Not Found (2.5216ms)
+GET /notes/1 -> 404 Not Found (2.2004ms)
+GET /notes/999 -> 404 Not Found (2.2025ms)
 --- bob から見た2つの 404 ---
 状態コード: 404 Not Found / 404 Not Found
 本文の長さ: 690 / 690 バイト
 本文がまったく同じ: true
 ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.88s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.55s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -2196,7 +2206,7 @@ cargo test --test u03_page -- --nocapture
 
 ```text
 --- ノートの部分 ---
-<article class="note"><h1>&lt;b&gt;牛乳&lt;/b&gt;を買う</h1><p class="meta">作成: 2026-10-30 13:43:31 ／ 更新: 2026-10-30 13:43:31</p><div class="note-body">1本
+<article class="note"><h1>&lt;b&gt;牛乳&lt;/b&gt;を買う</h1><p class="meta">作成: 2026-12-24 11:17:59 ／ 更新: 2026-12-24 11:17:59</p><div class="note-body">1本
 低脂肪 &amp; 冷やす</div></article>
 --- 次の操作への入り口 ---
 <a class="button" href="/notes/1/edit">編集</a>
@@ -2330,42 +2340,27 @@ bob GET /notes/5 → 404 Not Found
 - **困ること:** ID を順に試すだけで、ほかの人のノートの数や、ノートが作られる速さ（毎日どれだけ増えるか）が分かります。ノートの題が分からなくても、知られたくない情報です。RustNote の 404 の版では、5つとも同じ答えなので、何も分かりません。
 - **学べること:** 「見せない」ときは、「無い」と同じ答えにします。同じ考えで、ログイン画面も「メールアドレスまたはパスワードが違います」と、どちらが違うかを言いません（第8巻 UNIT 04）。
 
-#### エラー3: href! に NoteId をそのまま渡した（E0277）
+#### エラー3: href! に、URL の部品の名前だけを書いた
 
-編集のリンクを `href!(edit::edit_page, id)` と書いた場合です（`Id(id)` の `Id(…)` を忘れた）。
+編集のリンクを `href!(edit::edit_page, id)` と書いた場合です（正しくは `href!(edit::edit_page, id: id)`。`: id` の値を書き忘れた）。Topcoat 0.11 までは、`href!` に値だけを並べて書いていたので、前の書き方を覚えている人がしやすい間違いです。
 
 ```text
    Compiling rustnote v0.1.0 (...\rustnote)
-error[E0277]: the trait bound `NoteId: HrefParam` is not satisfied
-   --> src\routes\notes\id.rs:63:37
-    |
- 63 |             <a class="button" href=(href!(edit::edit_page, id))>"編集"</a>
-    |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |                                     |
-    |                                     unsatisfied trait bound
-    |                                     required by a bound introduced by this call
-    |
-help: the trait `HrefParam` is not implemented for `NoteId`
-   --> src\domain.rs:69:1
-    |
- 69 | pub struct NoteId(i64);
-    | ^^^^^^^^^^^^^^^^^
-help: the following other types implement trait `HrefParam`
-   --> src\routes\notes\id.rs:27:1
-    |
- 27 |   module_param!(pub id: NoteId, error = not_found);
-    |   ^^^^^^^^^^^^^^^^^^^^ `id::Id`
-...
+error: expected an expression
+  --> src\routes\notes\id.rs:63:37
+   |
+63 |             <a class="button" href=(href!(edit::edit_page, id))>"編集"</a>
+   |                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: this error originates in the macro `href` (in Nightly builds, run with -Z macro-backtrace for more info)
 
-For more information about this error, try `rustc --explain E0277`.
-error: could not compile `rustnote` (lib) due to 2 previous errors
+error: could not compile `rustnote` (lib) due to 1 previous error
 ```
 
-（同じ形のエラーが、`view!` の所にもう1つ出ます。間は省いています）
-
-- **何が起きたか:** 「`NoteId` は `HrefParam` を実装していません」というエラーです。`href!` に渡せる値は、`HrefParam` という印の付いた型だけです。
-- **読み方:** 2つ目の `help:` が答えです。「`HrefParam` を実装しているほかの型」として、27 行目の `module_param!(pub id: NoteId, …)` が作った **`id::Id`** を挙げています。`module_param!` は、`NoteId` を包む `Id` という型を作り、`{id}` の場所に入る値は、この `Id` で渡す決まりにしています。
-- **直し方:** `href!(edit::edit_page, Id(id))` と、`Id(…)` で包みます。こうしておくと、別の URL の部品（たとえば、将来ユーザーの ID を URL に入れる `{user_id}`）と取り違えたときにも、コンパイルが止まります。
+- **何が起きたか:** 「式（expression）が来るはずでした」というエラーです。**式**は、`id`・`note.id`・`1 + 2` のように、計算すると値になる書き方のことです。`href!` の中は、`名前: 値` の組を `,` で区切って書く決まりです。そのため、`id` を「URL の部品の名前」と読み、そのあとの `: 値` が無いので止まりました。
+- **読み方:** 矢印（`^^^^`）は `href!(…)` 全体を指していて、どこが足りないかまでは教えてくれません。`note: this error originates in the macro `href`` は、「このエラーは `href` マクロの中で起きた」という意味です。マクロのエラーは、場所がおおざっぱになりやすいので、マクロの中の書き方（`名前: 値`）を自分で見直します。
+- **直し方:** `href!(edit::edit_page, id: id)` と、名前と値を `:` でつなぎます。名前（`id`）は、行き先のページの URL の部品の名前（`{id}`）と同じにします。名前を書いておくと、URL の部品が2つ以上あるとき（たとえば、将来ユーザーの ID を URL に入れる `{user_id}`）にも、どの値をどこに入れるかを取り違えません。
+- 名前を書かずに `href!(edit::edit_page, note.id)` と値だけを書くと、`expected one of ... found `::``・`expected an expression`・`cannot find crate `__href``（E0425）の3つのエラーが出て、もっと分かりにくくなります。どれも、`id: note.id` と `名前: 値` の形に直せば消えます。
 
 ### RustNote ではここで使う
 
@@ -2498,7 +2493,7 @@ cargo test --test u03_q -- --nocapture --test-threads=1
 
 - 詳細の画面は、①ログイン（303）→ ②ID の形（`module_param!` と `NoteId` の `FromStr`。404）→ ③持ち主の条件付きの SQL（404）の順に通る。200 になるのは、自分のノートのときだけ。
 - 無いノートと他人のノートは、同じ 404 で、本文まで1バイトも違わない。403 にすると、ID を順に試すだけで、ほかの人のノートの数が分かってしまう。持ち主の条件を SQL から外しても、コンパイルもテストも通るので、他人として開くテストで確かめる。
-- URL は `href!` で作り、`{id}` には `module_param!` が作った `Id(…)` で渡す。`NoteId` をそのまま渡すと `E0277` で止まる。
+- URL は `href!` で作り、`{id}` の値は `id: id` のように「名前: 値」で渡す。値を書き忘れると `expected an expression` で止まる。
 
 ## UNIT 04: 編集・入力済みのフォーム・競合
 
@@ -2749,21 +2744,22 @@ cargo test --test u04_edit -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.66s
-     Running tests\u04_edit.rs (target\debug\deps\u04_edit-de707e459482dd3a.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.90s
+     Running tests\u04_edit.rs (target\debug\build\rustnote/2abff55321aa2305\out\u04_edit-2abff55321aa2305.exe)
 
 running 1 test
-POST /signup -> 303 See Other (443.2502ms)
-POST /notes -> 303 See Other (12.957ms)
-1. 作った直後の DB: title="牛乳を買う" body="1本" version=1 updated_at=2026-10-30 13:52:55
-GET /notes/1/edit -> 200 OK (7.8587ms)
+POST /signup -> 303 See Other (739.5132ms)
+POST /notes -> 303 See Other (6.584ms)
+1. 作った直後の DB: title="牛乳を買う" body="1本" version=1 updated_at=2026-12-24 11:18:18
+GET /notes/1/edit -> 200 OK (2.8856ms)
 2. 編集フォームの値: version=Some("1") title="牛乳を買う" body="1本"
-POST /notes/1/edit -> 303 See Other (30.5831ms)
+POST /notes/1/edit -> 303 See Other (11.5762ms)
 3. 保存の POST: 303 See Other（Location: /notes/1）
-4. 保存したあとの DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-10-30 13:52:57
+4. 保存したあとの DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-12-24 11:18:19
 test edit_and_save ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.72s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.89s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -2918,29 +2914,30 @@ cargo test --test u04_conflict -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.71s
-     Running tests\u04_conflict.rs (target\debug\deps\u04_conflict-bde64e3ea3b6ed00.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.62s
+     Running tests\u04_conflict.rs (target\debug\build\rustnote/a8bba5fd6d1698ed\out\u04_conflict-a8bba5fd6d1698ed.exe)
 
 running 1 test
-POST /signup -> 303 See Other (408.4008ms)
-POST /notes -> 303 See Other (4.6362ms)
-GET /notes/1/edit -> 200 OK (3.4296ms)
-GET /notes/1/edit -> 200 OK (3.3032ms)
+POST /signup -> 303 See Other (769.8479ms)
+POST /notes -> 303 See Other (7.695ms)
+GET /notes/1/edit -> 200 OK (4.4324ms)
+GET /notes/1/edit -> 200 OK (4.7559ms)
 1. タブ A の version=Some("1")、タブ B の version=Some("1")
-POST /notes/1/edit -> 303 See Other (6.7144ms)
+POST /notes/1/edit -> 303 See Other (9.8081ms)
 2. タブ A の保存: 303 See Other
-   DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-10-30 13:52:59
-POST /notes/1/edit -> 409 Conflict (5.9838ms)
+   DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-12-24 11:18:25
+POST /notes/1/edit -> 409 Conflict (7.4976ms)
 3. タブ B の保存: 409 Conflict
    お知らせ: ほかの画面で先に更新されました。読み込み直してください。保存されている最新のタイトルは「牛乳を2本買う」です。この内容で上書きする場合は、もう一度「保存する」を押してください。
    出し直したフォーム: version=Some("2") title="牛乳と卵を買う"
-   DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-10-30 13:52:59
-POST /notes/1/edit -> 303 See Other (7.2331ms)
+   DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-12-24 11:18:25
+POST /notes/1/edit -> 303 See Other (7.264ms)
 4. タブ B の2回目の保存: 303 See Other
-   DB: title="牛乳と卵を買う" body="1本" version=3 updated_at=2026-10-30 13:52:59
+   DB: title="牛乳と卵を買う" body="1本" version=3 updated_at=2026-12-24 11:18:25
 test two_tabs ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
 ```
 
 ##### 解説1: あとから古い version で保存すると 409
@@ -3216,12 +3213,12 @@ cargo test --test u04_q -- --nocapture --test-threads=1
 ```text
 問1 version=1 で「牛乳を2本買う」を保存 → 303 See Other
 問1 version=1 で「牛乳を3本買う」を保存 → 409 Conflict
-問1 DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-10-30 13:53:01
+問1 DB: title="牛乳を2本買う" body="1本" version=2 updated_at=2026-12-24 11:18:31
 問2 タブ A（本文だけ直す）→ 303 See Other
 問2 タブ B（タイトルだけ直す）→ 409 Conflict
 問2 お知らせ: ほかの画面で先に更新されました。読み込み直してください。保存されている最新のタイトルは「牛乳を買う」です。この内容で上書きする場合は、もう一度「保存する」を押してください。
 問2 タブ B がそのまま、もう一度保存 → 303 See Other
-問2 DB: title="牛乳を買う（急ぎ）" body="1本" version=3 updated_at=2026-10-30 13:53:01
+問2 DB: title="牛乳を買う（急ぎ）" body="1本" version=3 updated_at=2026-12-24 11:18:32
 問3 alice POST /notes/1/edit    title="" → 400 Bad Request
 問3 bob   POST /notes/1/edit    title="" → 404 Not Found
 問3 bob   POST /notes/1/edit    title="卵を買う" → 404 Not Found
@@ -3462,26 +3459,27 @@ cargo test --test u05_toggle -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.80s
-     Running tests\u05_toggle.rs (target\debug\deps\u05_toggle-874ea50a04b4562f.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.95s
+     Running tests\u05_toggle.rs (target\debug\build\rustnote/d933bd04b6adeae0\out\u05_toggle-d933bd04b6adeae0.exe)
 
 running 1 test
-POST /signup -> 303 See Other (497.6648ms)
-POST /notes -> 303 See Other (9.542ms)
+POST /signup -> 303 See Other (781.89ms)
+POST /notes -> 303 See Other (7.9078ms)
 作った直後の DB: done=0 version=1
-POST /notes/1/toggle -> 303 See Other (9.1872ms)
+POST /notes/1/toggle -> 303 See Other (5.9862ms)
 1 回目の POST: 303 See Other（Location: /notes/1・flash=note_toggled）
-GET /notes/1 -> 200 OK (6.4145ms)
+GET /notes/1 -> 200 OK (4.1123ms)
    詳細の画面: 完了の印=true・ボタン「未完了に戻す」・お知らせ=true
    DB: done=1 version=2
-POST /notes/1/toggle -> 303 See Other (9.9279ms)
+POST /notes/1/toggle -> 303 See Other (8.1642ms)
 2 回目の POST: 303 See Other（Location: /notes/1・flash=note_toggled）
-GET /notes/1 -> 200 OK (4.8673ms)
+GET /notes/1 -> 200 OK (5.7142ms)
    詳細の画面: 完了の印=false・ボタン「完了にする」・お知らせ=true
    DB: done=0 version=3
 test toggle_twice ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -4067,26 +4065,27 @@ cargo test --test u06_delete -- --nocapture
 ```
 
 ```text
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.17s
-     Running tests\u06_delete.rs (target\debug\deps\u06_delete-3b5156e880dce559.exe)
+   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.75s
+     Running tests\u06_delete.rs (target\debug\build\rustnote/a31bf81b106164e8\out\u06_delete-a31bf81b106164e8.exe)
 
 running 1 test
-POST /signup -> 303 See Other (444.1683ms)
-POST /notes -> 303 See Other (10.2683ms)
-POST /notes -> 303 See Other (8.7761ms)
+POST /signup -> 303 See Other (791.5765ms)
+POST /notes -> 303 See Other (13.9922ms)
+POST /notes -> 303 See Other (14.0343ms)
 1. 削除の前の id: [1, 2]
-POST /notes/1/delete -> 303 See Other (7.6138ms)
+POST /notes/1/delete -> 303 See Other (14.5995ms)
 2. POST /notes/1/delete → 303 See Other（Location: /notes・flash=note_deleted）
    削除のあとの id: [2]
-GET /notes -> 200 OK (5.7574ms)
+GET /notes -> 200 OK (8.0292ms)
 3. 一覧: お知らせ「ノートを削除しました」=true・「牛乳を買う」=false・「卵を買う」=true
-GET /notes/1 -> 404 Not Found (4.9156ms)
+GET /notes/1 -> 404 Not Found (8.1975ms)
 4. GET /notes/1 → 404 Not Found
-POST /notes/1/delete -> 404 Not Found (4.6181ms)
+POST /notes/1/delete -> 404 Not Found (6.6166ms)
 5. もう一度 POST /notes/1/delete → 404 Not Found
 test delete_a_note ... ok
 
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
 ```
 
 #### ▼ コードを1つずつ分解して解説
@@ -5433,7 +5432,7 @@ cargo test --test u08_shift -- --nocapture --test-threads=1
 3. 2ページ目を開く
    2ページ目: ["ノート04", "ノート03", "ノート02", "ノート01"]
    2回出た: []　どちらにも出なかった: ["ノート05"]
-1. 1ページ目: ノート25 〜 ノート06（続きの印: updated_at=2026-10-30 14:30:45 id=6）
+1. 1ページ目: ノート25 〜 ノート06（続きの印: updated_at=2026-12-24 11:19:54 id=6）
 2. 「新しいノート」を作った
 3. 続きの印のあとを読む
    2ページ目: ["ノート05", "ノート04", "ノート03", "ノート02", "ノート01"]
@@ -5548,12 +5547,12 @@ cargo test --test u08_deep -- --nocapture
 ```
 
 ```text
-200000 件を作った（1.07s）
+200000 件を作った（1.77s）
 OFFSET の読み方: SEARCH notes USING INDEX idx_notes_user_updated (user_id=?)
 cursor の読み方: SEARCH notes USING INDEX idx_notes_user_updated (user_id=? AND updated_at<?)
-1 回目: OFFSET   33.91ms（ノート20 〜 ノート1）／ cursor  148.90µs（ノート20 〜 ノート1）
-2 回目: OFFSET   35.32ms（ノート20 〜 ノート1）／ cursor  132.20µs（ノート20 〜 ノート1）
-3 回目: OFFSET   33.24ms（ノート20 〜 ノート1）／ cursor  134.10µs（ノート20 〜 ノート1）
+1 回目: OFFSET   71.60ms（ノート20 〜 ノート1）／ cursor  241.00µs（ノート20 〜 ノート1）
+2 回目: OFFSET   67.39ms（ノート20 〜 ノート1）／ cursor  211.60µs（ノート20 〜 ノート1）
+3 回目: OFFSET   64.74ms（ノート20 〜 ノート1）／ cursor  200.60µs（ノート20 〜 ノート1）
 ```
 
 （結果の行だけを抜き出しています。時間は、この PC で、debug のテストとして測ったものです）
@@ -6109,42 +6108,42 @@ cargo test --test u09_flash -- --nocapture
 1. 新規登録: POST /signup → 303 See Other → /notes
    予約: flash=signed_up; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /notes の画面: <p class="flash success" role="status">登録しました。ようこそ RustNote へ！</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 2. 作成: POST /notes → 303 See Other → /notes/1
    予約: flash=note_created; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /notes/1 の画面: <p class="flash success" role="status">ノートを作成しました</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 3. 保存: POST /notes/1/edit → 303 See Other → /notes/1
    予約: flash=note_updated; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /notes/1 の画面: <p class="flash success" role="status">ノートを保存しました</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 4. 完了の切り替え: POST /notes/1/toggle → 303 See Other → /notes/1
    予約: flash=note_toggled; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /notes/1 の画面: <p class="flash success" role="status">完了の状態を切り替えました</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 5. 削除: POST /notes/1/delete → 303 See Other → /notes
    予約: flash=note_deleted; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /notes の画面: <p class="flash success" role="status">ノートを削除しました</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 6. ログアウト: POST /logout → 303 See Other → /login
    予約: flash=logged_out; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /login の画面: <p class="flash success" role="status">ログアウトしました</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 7. ログインせずに一覧: GET /notes → 303 See Other → /login
    予約: flash=login_required; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /login の画面: <p class="flash warning" role="status">ログインしてください</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:27 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:15 GMT
    再読み込み: （なし）
 8. ログイン: POST /login → 303 See Other → /notes
    予約: flash=logged_in; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
    /notes の画面: <p class="flash success" role="status">ログインしました</p>
-   消す: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 14:38:28 GMT
+   消す: flash=; Path=/; Max-Age=0; Expires=Wed, 24 Dec 2025 11:20:16 GMT
    再読み込み: （なし）
 ```
 
@@ -6789,7 +6788,7 @@ cargo test --test u10_journey -- --nocapture
 ✓ 10. bob には、alice のノートが見えず、消せない
 ✓ 11. alice が削除すると、一覧へ移り、0 件になる
 ✓ 12. ログアウトすると、古いクッキーでは一覧を開けない
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.96s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
 ```
 
 （段の行と、結果の行だけを抜き出しています）
@@ -7206,7 +7205,7 @@ POST /notes/1/delete -> 303 See Other (10.0015ms)
 - ☐ 無いノート・他人のノート・おかしな ID（`abc`・`0`・大きすぎる数）が、本文まで同じ 404 になることを、テストで確かめられる
 - ☐ 他人のノートを 403 にすると、ID を順に試すだけでノートの数が分かってしまう理由を言える
 - ☐ 持ち主の条件を SQL から外しても、コンパイルもテストも通ってしまうことと、他人として開くテストの大切さを説明できる
-- ☐ `module_param!` が作る `Id` 型で `href!(…, Id(id))` と書く理由と、`E0277`（`HrefParam`）を読める
+- ☐ `href!(…, id: id)` と「名前: 値」で書く理由と、値を書き忘れたときの `expected an expression` を読める
 
 **UNIT 04: 編集・入力済みのフォーム・競合**
 
@@ -7310,14 +7309,14 @@ POST /notes/1/delete -> 303 See Other (10.0015ms)
 | 用語 | 意味 |
 |---|---|
 | パスの引数 | URL の `{id}` のように、URL の一部を値として受け取るもの。`module_param!` で型を決める |
-| `module_param!` | `{id}` を `NoteId` などの型に変え、`Id` という包みの型を作るマクロ。変換に失敗したら 404 |
+| `module_param!` | `{id}` を `NoteId` などの型に変え、同じ名前の関数（`id(cx)` で読める）を作るマクロ。変換に失敗したら 404 |
 | `find_own_note` | id と持ち主の両方で、自分のノートを探す関数。無い・他人なら `AppError::NotFound` |
 | 404 Not Found | その URL のものは無い、という返事。RustNote は他人のノートにも使う |
 | 403 Forbidden | あるけれど見せられない、という返事。「ある」ことが伝わってしまう |
 | ID の数え上げ | ID を 1 から順に試して、答えの違いから、ほかの人のデータの有無や数を知ること |
 | `href!` | 行き先のページと引数から URL を作るマクロ。行き先が無い・型が違うとコンパイルが止まる |
 | `white-space: pre-wrap` | 改行や空白を、書いたとおりに表示する CSS の指定 |
-| E0277 | ある型が、必要な trait（ここでは `HrefParam`）を実装していないエラー |
+| `expected an expression` | 「ここには式（値）が来るはず」というエラー。`href!` で、名前（`id`）のあとの `: 値` を書き忘れたときに出る |
 
 ### UNIT 04 の用語
 
