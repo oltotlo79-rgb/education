@@ -139,7 +139,7 @@
 
 > **ヒント:** この巻の実行結果には、かかった時間（`1m 25s` や `20.25ms` など）や、ファイルの指紋（SHA-256 の長い英数字）が出てきます。時間は PC の速さで、指紋は作った PC と時刻で変わります。何がなぜ変わるのかは、UNIT 01 で確かめます。
 
-> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜07 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも `rust:1.100.1-trixie` で、UNIT 06 の sqld も 2026-12 の時点の新しいイメージで取り直しました。UNIT 04・05 は、前と同じ結果でした）。UNIT 08〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・`rust:1.99.1-trixie`）で取ったものです。教材の `Rust/rustnote/` の `Dockerfile`・`rust-toolchain.toml`・`Cargo.toml` は、すでに 0.12.1・1.100.1 に直してあります。
+> **お知らせ（2026-12）:** この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直しました。UNIT 01〜10 の実行結果は、2026-12 に 0.12.1 で動かして取り直したものです（Docker の中のビルドは `rust:1.100.1-trixie`、sqld は 2026-12 の時点の新しいイメージです）。結果が前の版（Topcoat 0.11.0・Rust 1.99.1）と変わった所（UNIT 03 のエラー1・UNIT 07 の例7-1・UNIT 09 の `POST /login` の測り方・UNIT 10 の例10-4）は、説明も今の結果に合わせて書き直しました。Fly.io・Turso のアカウントが要る手順（`fly deploy`・`turso db create` など）は、前の版と同じく、この巻では実行していません。
 
 ### 使うツールと版
 
@@ -298,7 +298,7 @@ RustNote の公開の準備も、同じ形をしています。
 </div>
 
 - **① release ビルド**で、`target\release\rustnote.exe` ができます。`--locked` で、`Cargo.lock` のとおりの版を使います（第13巻 UNIT 01）。
-- **② アセットの束**は、`topcoat asset bundle --release` で作ります。topcoat CLI は、中で `cargo build --release` を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から `asset!("assets/style.css")` の印を探して、CSS を `style-e9b983efabcfc6c3.css` のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の `assets\` に置きます。topcoat CLI の中の `cargo build` には `--locked` が付かないので、先に①で、`Cargo.lock` のとおりの版で作っておきます（くわしくは UNIT 03）。
+- **② アセットの束**は、`topcoat asset bundle --release` で作ります。topcoat CLI は、中で `cargo build --release` を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から `asset!("assets/style.css")` の印を探して、CSS を `style-ce2f1f09a578ef1e.css` のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の `assets\` に置きます。topcoat CLI の中の `cargo build` には `--locked` が付かないので、先に①で、`Cargo.lock` のとおりの版で作っておきます（くわしくは UNIT 03）。
 - **③** 実行ファイルは、起動するとき「**自分の隣の** `assets\`」を読みます。片方だけをコピーすると、起動しません。
 
 ### まず動かす最小コード
@@ -3349,16 +3349,16 @@ OK   POST /logout（303）
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://0.0.0.0:8080
-GET / -> 200 OK (127.719µs)
-POST /signup -> 303 See Other (40.356175ms)
-GET /notes -> 200 OK (1.280993ms)
-POST /notes -> 303 See Other (10.844732ms)
-GET /notes/1 -> 200 OK (1.229485ms)
-POST /logout -> 303 See Other (7.930994ms)
+GET / -> 200 OK (1.8318ms)
+POST /signup -> 303 See Other (72.5372ms)
+GET /notes -> 200 OK (1.3028ms)
+POST /notes -> 303 See Other (11.076ms)
+GET /notes/1 -> 200 OK (1.0788ms)
+POST /logout -> 303 See Other (14.4748ms)
 ```
 
 - スモークテストの7つのうち、6つがログに出ています。`GET /health` だけは、`access_log` が、わざと書かない決まりだからです（第13巻 UNIT 07）。
-- 登録（`POST /signup`）は 40 ミリ秒ほどで、ほかより長いのは Argon2 です（第13巻 UNIT 06）。公開したあと、このくらいの時間で返っているかも、確かめの1つです。
+- 登録（`POST /signup`）は 70 ミリ秒ほどで、ほかより長いのは Argon2 です（第13巻 UNIT 06）。公開したあと、このくらいの時間で返っているかも、確かめの1つです。
 
 ### もう一歩: 実務に近い形
 
@@ -3392,11 +3392,11 @@ NG   POST /logout（期待 303・実際 000）
 UNIT 03 のように、束を作り直し忘れて古い CSS のまま公開しても、スモークテストの7つは全部 OK になります。状態コードしか見ていないからです。トップページの `<link>` の CSS の URL も、開いて確かめておくと安心です。
 
 ```text
-トップの <link> の CSS: /_topcoat/assets/style-e9b983efabcfc6c3.css
+トップの <link> の CSS: /_topcoat/assets/style-ce2f1f09a578ef1e.css
 その CSS の状態: 200
 ```
 
-- **読み方:** この結果は、CSS が**ある**ことまでは確かめますが、**新しい** CSS かどうかは分かりません。CSS を変えた版を出したときは、指紋（`e9b983efabcfc6c3` の所）が変わったかも見ます（UNIT 03）。
+- **読み方:** この結果は、CSS が**ある**ことまでは確かめますが、**新しい** CSS かどうかは分かりません。CSS を変えた版を出したときは、指紋（`ce2f1f09a578ef1e` の所）が変わったかも見ます（UNIT 03）。
 - **直し方:** スモークテストに、「`<link>` の CSS を開いて 200 か」を足します。確かめたいことが増えたら、手で確かめる前に、スクリプトに足していきます。
 
 ### RustNote ではここで使う
@@ -3512,19 +3512,19 @@ DB までの片道の遅れを増やしたときの、応答の時間です（�
 <text x="20" y="22" font-size="13" font-weight="700" fill="#0f172a">GET /notes（ログイン中・25 件）の応答の時間（7回の中央値）</text>
 <text x="20" y="58" font-size="12" fill="#0f172a">ファイル</text>
 <rect x="110" y="44" width="5" height="22" rx="3" fill="#a7f3d0"/>
-<text x="122" y="60" font-size="11" fill="#0f172a">5 ms</text>
+<text x="122" y="60" font-size="11" fill="#0f172a">3 ms</text>
 <text x="20" y="92" font-size="12" fill="#0f172a">遅れ 0 ms</text>
-<rect x="110" y="78" width="16" height="22" rx="3" fill="#a7f3d0"/>
-<text x="132" y="94" font-size="11" fill="#0f172a">19 ms</text>
+<rect x="110" y="78" width="13" height="22" rx="3" fill="#a7f3d0"/>
+<text x="129" y="94" font-size="11" fill="#0f172a">15 ms</text>
 <text x="20" y="126" font-size="12" fill="#0f172a">遅れ 10 ms</text>
-<rect x="110" y="112" width="87" height="22" rx="3" fill="#fde68a"/>
-<text x="203" y="128" font-size="11" fill="#0f172a">102 ms</text>
+<rect x="110" y="112" width="93" height="22" rx="3" fill="#fde68a"/>
+<text x="209" y="128" font-size="11" fill="#0f172a">109 ms</text>
 <text x="20" y="160" font-size="12" fill="#0f172a">遅れ 50 ms</text>
-<rect x="110" y="146" width="312" height="22" rx="3" fill="#fed7aa"/>
-<text x="428" y="162" font-size="11" fill="#0f172a">367 ms</text>
+<rect x="110" y="146" width="318" height="22" rx="3" fill="#fed7aa"/>
+<text x="434" y="162" font-size="11" fill="#0f172a">374 ms</text>
 <text x="20" y="194" font-size="12" fill="#0f172a">遅れ 100 ms</text>
-<rect x="110" y="180" width="566" height="22" rx="3" fill="#fecaca"/>
-<text x="600" y="196" font-size="11" fill="#0f172a">666 ms</text>
+<rect x="110" y="180" width="564" height="22" rx="3" fill="#fecaca"/>
+<text x="600" y="196" font-size="11" fill="#0f172a">663 ms</text>
 <rect x="20" y="220" width="680" height="68" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
 <text x="34" y="242" font-size="12" fill="#1d4ed8">片道が 100 ms 増えると、GET /notes は約 650 ms 増えた → 1回の表示で、DB と約 6.5 回往復している</text>
 <text x="34" y="264" font-size="12" fill="#1d4ed8">数えると、待っている往復は 6 回（読む SQL が 3つ × 2回ずつ。例9-2）。遅れは、往復の回数だけ重なる</text>
@@ -3571,7 +3571,7 @@ DB までの片道の遅れを増やしたときの、応答の時間です（�
 
 #### 例9-1: RustNote と DB の間に遅れを入れて、応答の時間を測る
 
-UNIT 06 と同じく、手元の Docker で sqld を動かし、RustNote（UNIT 02 のイメージ）との間に toxiproxy をはさみました。toxiproxy の `latency` で、sqld から RustNote へ返る方向（片道）に、0・10・50・100 ms の遅れを入れました。それぞれ7回ずつ測った中央値です。ノートは 25 件作ってあります。
+UNIT 06 と同じく、手元の Docker で sqld を動かし、RustNote（UNIT 02 のイメージ）との間に toxiproxy をはさみました。toxiproxy の `latency` で、sqld から RustNote へ返る方向（片道）に、0・10・50・100 ms の遅れを入れました。それぞれ7回ずつ測った中央値です。ノートは 25 件作ってあります。`POST /login` は、ログインしていない状態（ログインのクッキーを持たない状態）から送りました。
 
 ```powershell
 docker network create rn-net
@@ -3592,16 +3592,16 @@ toxiproxy のイメージ: arm64
 
 ```text
 遅れ（片道）| GET /health | GET /notes（ログイン中・25 件）| POST /login
-0 ms | 9 ms | 19 ms | 43 ms
-10 ms | 36 ms | 102 ms | 100 ms
-50 ms | 131 ms | 367 ms | 288 ms
-100 ms | 231 ms | 666 ms | 511 ms
+0 ms | 6 ms | 15 ms | 56 ms
+10 ms | 32 ms | 109 ms | 127 ms
+50 ms | 131 ms | 374 ms | 308 ms
+100 ms | 223 ms | 663 ms | 524 ms
 ```
 
 比べるために、DB をコンテナの中のファイル（UNIT 02 の既定の `/data/rustnote.db`）にしたときも測りました。
 
 ```text
-ローカルのファイル（/data/rustnote.db）| 3 ms | 5 ms | 33 ms
+ローカルのファイル（/data/rustnote.db）| 2 ms | 3 ms | 36 ms
 ```
 
 #### 例9-2: RustNote が DB に送ったリクエストを数える
@@ -3781,7 +3781,7 @@ $env:DATABASE_URL = "http://127.0.0.1:28181"
  6. POST /v3/pipeline → 200: describe「SELECT id, user_id, title, body,…」
  7. POST /v3/cursor → 200: cursor「SELECT id, user_id, title, body,…」
  8. POST /v3/pipeline → 200: close
---- POST /login（状態 303）: sqld へのリクエスト 5 回
+--- POST /login（ログインしていない状態から）（状態 303）: sqld へのリクエスト 5 回
  1. POST /v3/pipeline → 200: describe「SELECT id, email, password_hash …」
  2. POST /v3/cursor → 200: cursor「SELECT id, email, password_hash …」
  3. POST /v3/pipeline → 200: close
@@ -3793,18 +3793,19 @@ $env:DATABASE_URL = "http://127.0.0.1:28181"
 
 ##### 解説1: 遅れが、何倍にもなる
 
-- 片道の遅れを 100 ms 増やすと、`GET /notes` は 19 ms → 666 ms と、約 650 ms 増えました。1回の往復ごとに 100 ms 増えるので、`GET /notes` は DB と**約 6.5 回**往復している、と見積もれます。
-- 同じように、`POST /login` は 43 ms → 511 ms で約 4.7 回、`/health` は 9 ms → 231 ms で約 2.2 回でした。
+- 片道の遅れを 100 ms 増やすと、`GET /notes` は 15 ms → 663 ms と、約 650 ms 増えました。1回の往復ごとに 100 ms 増えるので、`GET /notes` は DB と**約 6.5 回**往復している、と見積もれます。
+- 同じように、`POST /login` は 56 ms → 524 ms で約 4.7 回、`/health` は 6 ms → 223 ms で約 2.2 回でした。
 - 遅れが小さいとき（10 ms）は、ほかの時間が混ざって、割り算の答えがずれます。いちばん大きい 100 ms の行で見積もるのが確かです。
-- ファイルの DB（5 ms）と、遅れ 0 ms の sqld（19 ms）の差も、HTTP で DB と話す分の時間です。
+- ファイルの DB（3 ms）と、遅れ 0 ms の sqld（15 ms）の差も、HTTP で DB と話す分の時間です。
 
 ##### 解説2: 数えると、読む SQL 1つで2回の往復
 
 - RustNote が使う libSQL の crate は、リモートの DB（`http://`・`libsql://`）とは、HTTP の `/v3/pipeline` と `/v3/cursor` に JSON を送って話します。この決まりを Hrana と呼びます。
 - 読む SQL（`conn.query`）を1つ送るたびに、`describe`（SQL の形を聞く）と `cursor`（実行して行を受け取る）の **2回** のリクエストを送っていました。書く SQL（`conn.execute`）は、`batch` の **1回** でした。
 - `GET /notes` は、読む SQL が3つ（ログイン中のユーザーを探す・ノートの数を数える・1ページ分を読む）なので、3 × 2 ＝ 6 回です。これに、接続を閉じる `close` が2回付いて、全部で 8 回でした。
-- `close` の返事は、応答の時間に入っていません。`/health` は3回送りましたが、片道 100 ms のときの時間は 231 ms で、3回分（300 ms 以上）より短いからです。待っている往復は、`/health` が2回・`GET /notes` が6回・`POST /login` が4回（探す SQL の2回、セッションを作る `INSERT` と期限切れを消す `DELETE` の1回ずつ）です。例9-1の見積もり（約 2.2・6.5・4.7）の方が少し多めですが、だいたい合います。
+- `close` の返事は、応答の時間に入っていません。`/health` は3回送りましたが、片道 100 ms のときの時間は 223 ms で、3回分（300 ms 以上）より短いからです。待っている往復は、`/health` が2回・`GET /notes` が6回・`POST /login` が4回（探す SQL の2回、セッションを作る `INSERT` と期限切れを消す `DELETE` の1回ずつ）です。例9-1の見積もり（約 2.2・6.5・4.7）の方が少し多めですが、だいたい合います。
 - ログイン中のユーザーは、画面の枠とページの両方で使いますが、探す SQL は1回だけでした。`#[memoize]` で、1つのリクエストの中では覚えておいた結果を使うからです（第13巻 UNIT 06）。
+- 初めは、ログイン中のクッキーを付けたまま `POST /login` を送ってしまい、リクエストは **9 回**になりました。今のセッションを探す SQL（describe・cursor・close の3回）と、前のセッションの記録を消す `DELETE FROM sessions WHERE token_hash = ?1`（1回）が増えたからです。RustNote の `src/auth.rs` の `log_in` は、ログインのたびに前のセッションを消してから、新しいトークンを作ります（攻める人が先に用意したトークンを、本人にそのまま使わせる「セッション固定攻撃」を防ぐため。第8巻 UNIT 01・第13巻 UNIT 06）。数える・測るときは、どの状態から送ったかをそろえます。
 
 ##### 解説3: 置き場所の決め方
 
@@ -3850,8 +3851,8 @@ $env:DATABASE_URL = "http://127.0.0.1:28181"
 例9-1の遅れを、片道 1,500 ms と 3,000 ms にしました。`fly.toml` の `timeout = "5s"` と同じく、5 秒で打ち切る `curl.exe -m 5` で `/health` を開きました。
 
 ```text
-遅れ（片道）1500 ms: 状態 200・かかった時間 3.021576 秒・curl の終了コード 0
-遅れ（片道）3000 ms: 状態 000・かかった時間 5.006041 秒・curl の終了コード 28
+遅れ（片道）1500 ms: 状態 200・かかった時間 3.031850 秒・curl の終了コード 0
+遅れ（片道）3000 ms: 状態 000・かかった時間 5.012048 秒・curl の終了コード 28
 ```
 
 - **何が起きたか:** 1,500 ms では約 3 秒で 200 が返りましたが、3,000 ms では5秒で打ち切られました（状態 000、curl の終了コード 28 は時間切れ）。`/health` は2回の往復を待つので、片道 3 秒なら 6 秒以上かかるからです。
@@ -3876,7 +3877,7 @@ $env:DATABASE_URL = "http://127.0.0.1:28181"
 
 **問1の解答:**
 
-- 遅れ 0 ms で 19 ms でした。片道が 1 ms 増えるごとに約 6.5 ms 増える（100 ms で約 650 ms 増えた）ので、19 ＋ 80 × 6.5 ≒ **540 ms** と見積もれます。例9-1の 50 ms（367 ms）と 100 ms（666 ms）の間に入ります。
+- 遅れ 0 ms で 15 ms でした。片道が 1 ms 増えるごとに約 6.5 ms 増える（100 ms で約 650 ms 増えた）ので、15 ＋ 80 × 6.5 ＝ 535 で、**約 540 ms** と見積もれます。例9-1の 50 ms（374 ms）と 100 ms（663 ms）の間に入ります。
 - 実際の回線では、遅れにばらつき（jitter）があったり、混んでいたりします。公開したあとに、ログの時間（UNIT 08）で確かめます。
 
 **問2の解答（例）:**
@@ -3893,7 +3894,7 @@ $env:DATABASE_URL = "http://127.0.0.1:28181"
 
 ### まとめ
 
-- RustNote と DB の間に遅れを入れると、片道 100 ms で `GET /notes` は 19 → 666 ms（約 6.5 回分の往復）、`POST /login` は約 4.7 回分、`/health` は約 2.2 回分になった。遠い DB の遅れは、往復の回数だけ重なる。
+- RustNote と DB の間に遅れを入れると、片道 100 ms で `GET /notes` は 15 → 663 ms（約 6.5 回分の往復）、`POST /login` は約 4.7 回分、`/health` は約 2.2 回分になった。遠い DB の遅れは、往復の回数だけ重なる。
 - 数えると、libSQL の crate は、読む SQL 1つに `describe` と `cursor` の2回、書く SQL 1つに `batch` の1回を送っていた。`GET /notes` は8回送り、そのうち6回の返事を待つ（`close` は待たない）。
 - マシンと DB は、利用者の近くの同じ地域（Fly.io の `nrt`・Turso の `aws-ap-northeast-1`）に置く。台数は、止める／動かすで費用を抑えるか、いつも動かして待たせないかで決める。2台以上なら Turso と release command が前提。
 - Fly.io は、動いた時間・止めている間のディスク・外への通信で、Turso は、読んだ行・書いた行・保存の量で費用が決まる（2026-10-31 の公式のページ）。DB が遅すぎると、`/health` が `timeout` の 5 秒に届き、振り分けられなくなる。
@@ -4156,7 +4157,7 @@ cargo run -q --example u10_count -- backup.db
   notes: 5 行
   integrity_check: ok
 --- VACUUM INTO で写したもの（backup.db）
-  data/rustnote.db を backup.db に写しました
+  data\rustnote.db を backup.db に写しました
   users: 1 行
   notes: 8 行
   integrity_check: ok
@@ -4230,11 +4231,11 @@ UNIT 02 で作ったイメージを `rustnote:v1` とし、一覧の SQL の列�
          let offset = i64::try_from(query.offset()).unwrap_or(i64::MAX);
 ```
 
-v2 は、UNIT 02 と同じ `Dockerfile` で `docker build` して作りました（82 秒）。2つのイメージは、別々の ID で残っています。
+v2 は、UNIT 02 と同じ `Dockerfile` で `docker build` して作りました（84 秒）。2つのイメージは、別々の ID で残っています。
 
 ```text
-rustnote:v2  3402c7502d10  170MB
-rustnote:v1  b8305d2bc79f  170MB
+rustnote:v2  114ab1d88a8a  170MB
+rustnote:v1  0f2f5996a3f5  170MB
 ```
 
 DB は、`rn-u10data` というボリューム（`/data`）に置き、v1 → v2 → v1 の順に、同じボリュームで動かして、UNIT 08 のスモークテストをかけました。
@@ -4296,7 +4297,7 @@ v2 のログ:
 
 ```text
 [error] サーバーの中でエラーが起きました <- DB の操作に失敗しました <- SQLite failure: `no such column: update_at`
-GET /notes -> 500 Internal Server Error (1.479014ms)
+GET /notes -> 500 Internal Server Error (1.356642ms)
 ```
 
 v1 に戻したとき:
@@ -4328,11 +4329,11 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test empty_title_is_400 ... FAILED
 test list_searches_and_paginates ... FAILED
 test login_and_logout ... FAILED
-test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.03s
 error: test failed, to rerun pass `--test http`
      Running tests\repository.rs 
 test search_filters_by_keyword_and_paginates ... FAILED
-test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
 error: test failed, to rerun pass `--test repository`
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 error: 2 targets failed:
@@ -4377,13 +4378,28 @@ cargo update --dry-run
 
 ```text
     Updating crates.io index
-     Locking 1 package to highest Rust 1.99 compatible version
-    Updating log v0.4.34 -> v0.4.35
-note: pass `--verbose` to see 1 unchanged dependencies behind latest
+     Locking 16 packages to highest Rust 1.99 compatible versions
+    Updating async-compression v0.4.54 -> v0.4.55
+    Updating cc v1.15.0 -> v1.16.0
+    Updating compression-codecs v0.4.49 -> v0.4.50
+    Updating inventory v0.3.27 -> v0.3.29
+    Updating js-sys v0.3.107 -> v0.3.108
+    Updating libc v0.2.191 -> v0.2.192
+    Updating rustix v1.1.6 -> v1.1.7
+    Updating siphasher v1.0.5 -> v1.0.6
+    Updating smallvec v1.16.6 -> v1.16.7
+    Updating uuid v1.29.3 -> v1.30.0
+    Updating wasm-bindgen v0.2.130 -> v0.2.131
+    Updating wasm-bindgen-macro v0.2.130 -> v0.2.131
+    Updating wasm-bindgen-macro-support v0.2.130 -> v0.2.131
+    Updating wasm-bindgen-shared v0.2.130 -> v0.2.131
+      Adding windows-link v0.101.0
+      Adding windows-sys v0.101.0
+note: pass `--verbose` to see 4 unchanged dependencies behind latest
 warning: not updating lockfile due to dry run
 ```
 
-新しくなるのは `log` の1つ（0.4.34 → 0.4.35）だけでした。本物のフォルダの `Cargo.lock` は変えずに、コピーしたフォルダで `cargo update` をかけて、テストを通しました。
+新しくなるのは 16 個でした。14 個は版が上がり（`Updating` の行）、2 個（`windows-link` と `windows-sys` の 0.101.0）は新しく足されます（`Adding` の行）。前の版（Topcoat 0.11.0）で試したときは、`log` の1つだけでした。本物のフォルダの `Cargo.lock` は変えずに、コピーしたフォルダで `cargo update` をかけて、テストを通しました。
 
 ```powershell
 # コピーしたフォルダで
@@ -4393,36 +4409,51 @@ cargo test
 
 ```text
     Updating crates.io index
-     Locking 1 package to highest Rust 1.99 compatible version
-    Updating log v0.4.34 -> v0.4.35
-note: pass `--verbose` to see 1 unchanged dependencies behind latest
+     Locking 16 packages to highest Rust 1.99 compatible versions
+    Updating async-compression v0.4.54 -> v0.4.55
+    Updating cc v1.15.0 -> v1.16.0
+    Updating compression-codecs v0.4.49 -> v0.4.50
+    Updating inventory v0.3.27 -> v0.3.29
+    Updating js-sys v0.3.107 -> v0.3.108
+    Updating libc v0.2.191 -> v0.2.192
+    Updating rustix v1.1.6 -> v1.1.7
+    Updating siphasher v1.0.5 -> v1.0.6
+    Updating smallvec v1.16.6 -> v1.16.7
+    Updating uuid v1.29.3 -> v1.30.0
+    Updating wasm-bindgen v0.2.130 -> v0.2.131
+    Updating wasm-bindgen-macro v0.2.130 -> v0.2.131
+    Updating wasm-bindgen-macro-support v0.2.130 -> v0.2.131
+    Updating wasm-bindgen-shared v0.2.130 -> v0.2.131
+      Adding windows-link v0.101.0
+      Adding windows-sys v0.101.0
+note: pass `--verbose` to see 4 unchanged dependencies behind latest
 ```
 
-`Cargo.lock` の、変わった行です。
+`Cargo.lock` の、変わった行の一部です（`uuid` の所）。16 個の部品の分が、同じように書き換わりました。`windows-link`・`windows-sys` は、新しい版（0.101.0）が、前からの版と並んで入りました（1つのプログラムの中に、同じ部品の違う版が入ることがあります）。
 
 ```diff
--version = "0.4.34"
-+version = "0.4.35"
--checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
-+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
+-version = "1.29.3"
++version = "1.30.0"
+-checksum = "3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64"
++checksum = "22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b"
 ```
 
 ```text
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.69s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-（cargo test にかかった時間: 39 秒）
+（cargo test にかかった時間: 75 秒）
 ```
 
 - テストは全部通りました（19・14・8 件）。このあと、本物のフォルダで同じ更新をしてコミットし、CI → 公開 → スモークテストの順に進めます。公開してから問題が見つかっても、例10-3のとおり、前のイメージに戻せます。
 - 弱点の知らせ（`cargo audit`）も見ました。結果は、第11巻 UNIT 10 と同じ、8件の弱点の知らせでした（`h2`・`rustls`・`rustls-webpki`。どれも libsql 0.10.0 の中で使われている部品です）。
 
 ```text
-    Scanning Cargo.lock for vulnerabilities (367 crate dependencies)
+    Scanning Cargo.lock for vulnerabilities (355 crate dependencies)
 error: 8 vulnerabilities found!
-warning: 2 allowed warnings found
+warning: 3 allowed warnings found
 ```
 
 ```text
@@ -4447,12 +4478,11 @@ libsql = "0.10.0"    # The libSQL database library
   notes: 8 行
   Error: SQLite failure: `database disk image is malformed`
 --- そのフォルダで RustNote を起動して、ログインと一覧
-  ログイン: 500・一覧: 303 
+  ログイン: 500・一覧: 303
 --- RustNote のログ
   [error] サーバーの中でエラーが起きました <- DB の操作に失敗しました <- SQLite failure: `database disk image is malformed`
-  POST /login -> 500 Internal Server Error (29.2681ms)
-  GET /notes -> 303 See Other (2.9792ms)
-  GET /notes -> 303 See Other (1.9772ms)
+  POST /login -> 500 Internal Server Error (42.7066ms)
+  GET /notes -> 303 See Other (3.9066ms)
 ```
 
 - **何が起きたか:** 数えると、users 1 行・notes 8 行で、一見だいじょうぶに見えました。ところが `PRAGMA integrity_check` で `database disk image is malformed`（DB のファイルの形が壊れている）になりました。RustNote でも、ログインが 500 になりました。
@@ -4479,10 +4509,10 @@ libsql = "0.10.0"    # The libSQL database library
 - **更新:** Rust の版は `rust-toolchain.toml` と `Dockerfile` の2か所、Topcoat の版は `Cargo.toml` と `Dockerfile`（topcoat CLI）の2か所に書いてあります。更新するときは、組で直します。
 
 ```text
-rust-toolchain.toml: channel = "1.99.1"
-Dockerfile:          FROM rust:1.99.1-trixie AS builder
-Dockerfile:          RUN cargo install topcoat-cli --version 0.11.0 --locked
-Cargo.toml:          topcoat = "=0.11.0"
+rust-toolchain.toml: channel = "1.100.1"
+Dockerfile:          FROM rust:1.100.1-trixie AS builder
+Dockerfile:          RUN cargo install topcoat-cli --version 0.12.1 --locked
+Cargo.toml:          topcoat = "=0.12.1"
 Cargo.toml:          rust-version = "1.99"
 ```
 
