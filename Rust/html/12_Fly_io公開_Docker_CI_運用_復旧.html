@@ -392,7 +392,7 @@ li, tr { page-break-inside: avoid; }
 </ol>
 <blockquote>
 <p><strong>ヒント:</strong> この巻の実行結果には、かかった時間（<code>1m 25s</code> や <code>20.25ms</code> など）や、ファイルの指紋（SHA-256 の長い英数字）が出てきます。時間は PC の速さで、指紋は作った PC と時刻で変わります。何がなぜ変わるのかは、UNIT 01 で確かめます。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜07 の実行結果は、0.12.1 で動かして取り直しました（Docker の中のビルドも <code>rust:1.100.1-trixie</code> で、UNIT 06 の sqld も 2026-12 の時点の新しいイメージで取り直しました。UNIT 04・05 は、前と同じ結果でした）。UNIT 08〜10 の実行結果（flyctl・Turso CLI・負荷の測定・戻す練習など）は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0・<code>rust:1.99.1-trixie</code>）で取ったものです。教材の <code>Rust/rustnote/</code> の <code>Dockerfile</code>・<code>rust-toolchain.toml</code>・<code>Cargo.toml</code> は、すでに 0.12.1・1.100.1 に直してあります。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直しました。UNIT 01〜10 の実行結果は、2026-12 に 0.12.1 で動かして取り直したものです（Docker の中のビルドは <code>rust:1.100.1-trixie</code>、sqld は 2026-12 の時点の新しいイメージです）。結果が前の版（Topcoat 0.11.0・Rust 1.99.1）と変わった所（UNIT 03 のエラー1・UNIT 07 の例7-1・UNIT 09 の <code>POST /login</code> の測り方・UNIT 10 の例10-4）は、説明も今の結果に合わせて書き直しました。Fly.io・Turso のアカウントが要る手順（<code>fly deploy</code>・<code>turso db create</code> など）は、前の版と同じく、この巻では実行していません。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -588,7 +588,7 @@ li, tr { page-break-inside: avoid; }
 
 <ul>
 <li><strong>① release ビルド</strong>で、<code>target\release\rustnote.exe</code> ができます。<code>--locked</code> で、<code>Cargo.lock</code> のとおりの版を使います（第13巻 UNIT 01）。</li>
-<li><strong>② アセットの束</strong>は、<code>topcoat asset bundle --release</code> で作ります。topcoat CLI は、中で <code>cargo build --release</code> を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から <code>asset!("assets/style.css")</code> の印を探して、CSS を <code>style-e9b983efabcfc6c3.css</code> のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の <code>assets\</code> に置きます。topcoat CLI の中の <code>cargo build</code> には <code>--locked</code> が付かないので、先に①で、<code>Cargo.lock</code> のとおりの版で作っておきます（くわしくは UNIT 03）。</li>
+<li><strong>② アセットの束</strong>は、<code>topcoat asset bundle --release</code> で作ります。topcoat CLI は、中で <code>cargo build --release</code> を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から <code>asset!("assets/style.css")</code> の印を探して、CSS を <code>style-ce2f1f09a578ef1e.css</code> のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の <code>assets\</code> に置きます。topcoat CLI の中の <code>cargo build</code> には <code>--locked</code> が付かないので、先に①で、<code>Cargo.lock</code> のとおりの版で作っておきます（くわしくは UNIT 03）。</li>
 <li><strong>③</strong> 実行ファイルは、起動するとき「<strong>自分の隣の</strong> <code>assets\</code>」を読みます。片方だけをコピーすると、起動しません。</li>
 </ul>
 <h3 id="_11">まず動かす最小コード</h3>
@@ -3640,17 +3640,17 @@ OK   POST /logout（303）
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://0.0.0.0:8080
-GET / -&gt; 200 OK (127.719µs)
-POST /signup -&gt; 303 See Other (40.356175ms)
-GET /notes -&gt; 200 OK (1.280993ms)
-POST /notes -&gt; 303 See Other (10.844732ms)
-GET /notes/1 -&gt; 200 OK (1.229485ms)
-POST /logout -&gt; 303 See Other (7.930994ms)
+GET / -&gt; 200 OK (1.8318ms)
+POST /signup -&gt; 303 See Other (72.5372ms)
+GET /notes -&gt; 200 OK (1.3028ms)
+POST /notes -&gt; 303 See Other (11.076ms)
+GET /notes/1 -&gt; 200 OK (1.0788ms)
+POST /logout -&gt; 303 See Other (14.4748ms)
 </code></pre></div></div>
 
 <ul>
 <li>スモークテストの7つのうち、6つがログに出ています。<code>GET /health</code> だけは、<code>access_log</code> が、わざと書かない決まりだからです（第13巻 UNIT 07）。</li>
-<li>登録（<code>POST /signup</code>）は 40 ミリ秒ほどで、ほかより長いのは Argon2 です（第13巻 UNIT 06）。公開したあと、このくらいの時間で返っているかも、確かめの1つです。</li>
+<li>登録（<code>POST /signup</code>）は 70 ミリ秒ほどで、ほかより長いのは Argon2 です（第13巻 UNIT 06）。公開したあと、このくらいの時間で返っているかも、確かめの1つです。</li>
 </ul>
 <h3 id="_76">もう一歩: 実務に近い形</h3>
 <h4 id="8-2">例8-2: 壊れた公開に、スモークテストをかける</h4>
@@ -3676,12 +3676,12 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_77">よくあるエラーと読み方</h3>
 <h4 id="css">エラー: スモークテストが、CSS の故障を見逃す</h4>
 <p>UNIT 03 のように、束を作り直し忘れて古い CSS のまま公開しても、スモークテストの7つは全部 OK になります。状態コードしか見ていないからです。トップページの <code>&lt;link&gt;</code> の CSS の URL も、開いて確かめておくと安心です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-119"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>トップの &lt;link&gt; の CSS: /_topcoat/assets/style-e9b983efabcfc6c3.css
+<div class="codehilite"><div class="code-wrap" id="code-119"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>トップの &lt;link&gt; の CSS: /_topcoat/assets/style-ce2f1f09a578ef1e.css
 その CSS の状態: 200
 </code></pre></div></div>
 
 <ul>
-<li><strong>読み方:</strong> この結果は、CSS が<strong>ある</strong>ことまでは確かめますが、<strong>新しい</strong> CSS かどうかは分かりません。CSS を変えた版を出したときは、指紋（<code>e9b983efabcfc6c3</code> の所）が変わったかも見ます（UNIT 03）。</li>
+<li><strong>読み方:</strong> この結果は、CSS が<strong>ある</strong>ことまでは確かめますが、<strong>新しい</strong> CSS かどうかは分かりません。CSS を変えた版を出したときは、指紋（<code>ce2f1f09a578ef1e</code> の所）が変わったかも見ます（UNIT 03）。</li>
 <li><strong>直し方:</strong> スモークテストに、「<code>&lt;link&gt;</code> の CSS を開いて 200 か」を足します。確かめたいことが増えたら、手で確かめる前に、スクリプトに足していきます。</li>
 </ul>
 <h3 id="rustnote_7">RustNote ではここで使う</h3>
@@ -3813,19 +3813,19 @@ NG   POST /logout（期待 303・実際 000）
 <text x="20" y="22" font-size="13" font-weight="700" fill="#0f172a">GET /notes（ログイン中・25 件）の応答の時間（7回の中央値）</text>
 <text x="20" y="58" font-size="12" fill="#0f172a">ファイル</text>
 <rect x="110" y="44" width="5" height="22" rx="3" fill="#a7f3d0"/>
-<text x="122" y="60" font-size="11" fill="#0f172a">5 ms</text>
+<text x="122" y="60" font-size="11" fill="#0f172a">3 ms</text>
 <text x="20" y="92" font-size="12" fill="#0f172a">遅れ 0 ms</text>
-<rect x="110" y="78" width="16" height="22" rx="3" fill="#a7f3d0"/>
-<text x="132" y="94" font-size="11" fill="#0f172a">19 ms</text>
+<rect x="110" y="78" width="13" height="22" rx="3" fill="#a7f3d0"/>
+<text x="129" y="94" font-size="11" fill="#0f172a">15 ms</text>
 <text x="20" y="126" font-size="12" fill="#0f172a">遅れ 10 ms</text>
-<rect x="110" y="112" width="87" height="22" rx="3" fill="#fde68a"/>
-<text x="203" y="128" font-size="11" fill="#0f172a">102 ms</text>
+<rect x="110" y="112" width="93" height="22" rx="3" fill="#fde68a"/>
+<text x="209" y="128" font-size="11" fill="#0f172a">109 ms</text>
 <text x="20" y="160" font-size="12" fill="#0f172a">遅れ 50 ms</text>
-<rect x="110" y="146" width="312" height="22" rx="3" fill="#fed7aa"/>
-<text x="428" y="162" font-size="11" fill="#0f172a">367 ms</text>
+<rect x="110" y="146" width="318" height="22" rx="3" fill="#fed7aa"/>
+<text x="434" y="162" font-size="11" fill="#0f172a">374 ms</text>
 <text x="20" y="194" font-size="12" fill="#0f172a">遅れ 100 ms</text>
-<rect x="110" y="180" width="566" height="22" rx="3" fill="#fecaca"/>
-<text x="600" y="196" font-size="11" fill="#0f172a">666 ms</text>
+<rect x="110" y="180" width="564" height="22" rx="3" fill="#fecaca"/>
+<text x="600" y="196" font-size="11" fill="#0f172a">663 ms</text>
 <rect x="20" y="220" width="680" height="68" rx="6" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
 <text x="34" y="242" font-size="12" fill="#1d4ed8">片道が 100 ms 増えると、GET /notes は約 650 ms 増えた → 1回の表示で、DB と約 6.5 回往復している</text>
 <text x="34" y="264" font-size="12" fill="#1d4ed8">数えると、待っている往復は 6 回（読む SQL が 3つ × 2回ずつ。例9-2）。遅れは、往復の回数だけ重なる</text>
@@ -3869,7 +3869,7 @@ NG   POST /logout（期待 303・実際 000）
 
 <h3 id="_86">まず動かす最小コード</h3>
 <h4 id="9-1-rustnote-db">例9-1: RustNote と DB の間に遅れを入れて、応答の時間を測る</h4>
-<p>UNIT 06 と同じく、手元の Docker で sqld を動かし、RustNote（UNIT 02 のイメージ）との間に toxiproxy をはさみました。toxiproxy の <code>latency</code> で、sqld から RustNote へ返る方向（片道）に、0・10・50・100 ms の遅れを入れました。それぞれ7回ずつ測った中央値です。ノートは 25 件作ってあります。</p>
+<p>UNIT 06 と同じく、手元の Docker で sqld を動かし、RustNote（UNIT 02 のイメージ）との間に toxiproxy をはさみました。toxiproxy の <code>latency</code> で、sqld から RustNote へ返る方向（片道）に、0・10・50・100 ms の遅れを入れました。それぞれ7回ずつ測った中央値です。ノートは 25 件作ってあります。<code>POST /login</code> は、ログインしていない状態（ログインのクッキーを持たない状態）から送りました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-121"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">network</span> <span class="n">create</span> <span class="n">rn-net</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">sqld</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">tursodatabase</span><span class="p">/</span><span class="n">libsql-server</span><span class="p">:</span><span class="n">latest</span>
 <span class="n">docker</span> <span class="n">run</span> <span class="n">-d</span> <span class="p">-</span><span class="n">-name</span> <span class="n">toxiproxy</span> <span class="p">-</span><span class="n">-network</span> <span class="n">rn-net</span> <span class="n">-p</span> <span class="n">18474</span><span class="p">:</span><span class="n">8474</span> <span class="n">ghcr</span><span class="p">.</span><span class="n">io</span><span class="p">/</span><span class="n">shopify</span><span class="p">/</span><span class="n">toxiproxy</span><span class="p">:</span><span class="n">latest</span>
@@ -3886,14 +3886,14 @@ NG   POST /logout（期待 303・実際 000）
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-123"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）| GET /health | GET /notes（ログイン中・25 件）| POST /login
-0 ms | 9 ms | 19 ms | 43 ms
-10 ms | 36 ms | 102 ms | 100 ms
-50 ms | 131 ms | 367 ms | 288 ms
-100 ms | 231 ms | 666 ms | 511 ms
+0 ms | 6 ms | 15 ms | 56 ms
+10 ms | 32 ms | 109 ms | 127 ms
+50 ms | 131 ms | 374 ms | 308 ms
+100 ms | 223 ms | 663 ms | 524 ms
 </code></pre></div></div>
 
 <p>比べるために、DB をコンテナの中のファイル（UNIT 02 の既定の <code>/data/rustnote.db</code>）にしたときも測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-124"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ローカルのファイル（/data/rustnote.db）| 3 ms | 5 ms | 33 ms
+<div class="codehilite"><div class="code-wrap" id="code-124"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ローカルのファイル（/data/rustnote.db）| 2 ms | 3 ms | 36 ms
 </code></pre></div></div>
 
 <h4 id="9-2-rustnote-db">例9-2: RustNote が DB に送ったリクエストを数える</h4>
@@ -4067,7 +4067,7 @@ NG   POST /logout（期待 303・実際 000）
  6. POST /v3/pipeline → 200: describe「SELECT id, user_id, title, body,…」
  7. POST /v3/cursor → 200: cursor「SELECT id, user_id, title, body,…」
  8. POST /v3/pipeline → 200: close
---- POST /login（状態 303）: sqld へのリクエスト 5 回
+--- POST /login（ログインしていない状態から）（状態 303）: sqld へのリクエスト 5 回
  1. POST /v3/pipeline → 200: describe「SELECT id, email, password_hash …」
  2. POST /v3/cursor → 200: cursor「SELECT id, email, password_hash …」
  3. POST /v3/pipeline → 200: close
@@ -4078,18 +4078,19 @@ NG   POST /logout（期待 303・実際 000）
 <h4 id="1_15">▼ コードを1つずつ分解して解説</h4>
 <h5 id="1_16">解説1: 遅れが、何倍にもなる</h5>
 <ul>
-<li>片道の遅れを 100 ms 増やすと、<code>GET /notes</code> は 19 ms → 666 ms と、約 650 ms 増えました。1回の往復ごとに 100 ms 増えるので、<code>GET /notes</code> は DB と<strong>約 6.5 回</strong>往復している、と見積もれます。</li>
-<li>同じように、<code>POST /login</code> は 43 ms → 511 ms で約 4.7 回、<code>/health</code> は 9 ms → 231 ms で約 2.2 回でした。</li>
+<li>片道の遅れを 100 ms 増やすと、<code>GET /notes</code> は 15 ms → 663 ms と、約 650 ms 増えました。1回の往復ごとに 100 ms 増えるので、<code>GET /notes</code> は DB と<strong>約 6.5 回</strong>往復している、と見積もれます。</li>
+<li>同じように、<code>POST /login</code> は 56 ms → 524 ms で約 4.7 回、<code>/health</code> は 6 ms → 223 ms で約 2.2 回でした。</li>
 <li>遅れが小さいとき（10 ms）は、ほかの時間が混ざって、割り算の答えがずれます。いちばん大きい 100 ms の行で見積もるのが確かです。</li>
-<li>ファイルの DB（5 ms）と、遅れ 0 ms の sqld（19 ms）の差も、HTTP で DB と話す分の時間です。</li>
+<li>ファイルの DB（3 ms）と、遅れ 0 ms の sqld（15 ms）の差も、HTTP で DB と話す分の時間です。</li>
 </ul>
 <h5 id="2-sql-12">解説2: 数えると、読む SQL 1つで2回の往復</h5>
 <ul>
 <li>RustNote が使う libSQL の crate は、リモートの DB（<code>http://</code>・<code>libsql://</code>）とは、HTTP の <code>/v3/pipeline</code> と <code>/v3/cursor</code> に JSON を送って話します。この決まりを Hrana と呼びます。</li>
 <li>読む SQL（<code>conn.query</code>）を1つ送るたびに、<code>describe</code>（SQL の形を聞く）と <code>cursor</code>（実行して行を受け取る）の <strong>2回</strong> のリクエストを送っていました。書く SQL（<code>conn.execute</code>）は、<code>batch</code> の <strong>1回</strong> でした。</li>
 <li><code>GET /notes</code> は、読む SQL が3つ（ログイン中のユーザーを探す・ノートの数を数える・1ページ分を読む）なので、3 × 2 ＝ 6 回です。これに、接続を閉じる <code>close</code> が2回付いて、全部で 8 回でした。</li>
-<li><code>close</code> の返事は、応答の時間に入っていません。<code>/health</code> は3回送りましたが、片道 100 ms のときの時間は 231 ms で、3回分（300 ms 以上）より短いからです。待っている往復は、<code>/health</code> が2回・<code>GET /notes</code> が6回・<code>POST /login</code> が4回（探す SQL の2回、セッションを作る <code>INSERT</code> と期限切れを消す <code>DELETE</code> の1回ずつ）です。例9-1の見積もり（約 2.2・6.5・4.7）の方が少し多めですが、だいたい合います。</li>
+<li><code>close</code> の返事は、応答の時間に入っていません。<code>/health</code> は3回送りましたが、片道 100 ms のときの時間は 223 ms で、3回分（300 ms 以上）より短いからです。待っている往復は、<code>/health</code> が2回・<code>GET /notes</code> が6回・<code>POST /login</code> が4回（探す SQL の2回、セッションを作る <code>INSERT</code> と期限切れを消す <code>DELETE</code> の1回ずつ）です。例9-1の見積もり（約 2.2・6.5・4.7）の方が少し多めですが、だいたい合います。</li>
 <li>ログイン中のユーザーは、画面の枠とページの両方で使いますが、探す SQL は1回だけでした。<code>#[memoize]</code> で、1つのリクエストの中では覚えておいた結果を使うからです（第13巻 UNIT 06）。</li>
+<li>初めは、ログイン中のクッキーを付けたまま <code>POST /login</code> を送ってしまい、リクエストは <strong>9 回</strong>になりました。今のセッションを探す SQL（describe・cursor・close の3回）と、前のセッションの記録を消す <code>DELETE FROM sessions WHERE token_hash = ?1</code>（1回）が増えたからです。RustNote の <code>src/auth.rs</code> の <code>log_in</code> は、ログインのたびに前のセッションを消してから、新しいトークンを作ります（攻める人が先に用意したトークンを、本人にそのまま使わせる「セッション固定攻撃」を防ぐため。第8巻 UNIT 01・第13巻 UNIT 06）。数える・測るときは、どの状態から送ったかをそろえます。</li>
 </ul>
 <h5 id="3_3">解説3: 置き場所の決め方</h5>
 <ul>
@@ -4163,8 +4164,8 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_89">よくあるエラーと読み方</h3>
 <h4 id="db">エラー: DB が遠すぎ（遅すぎ）て、ヘルスチェックが時間切れになる</h4>
 <p>例9-1の遅れを、片道 1,500 ms と 3,000 ms にしました。<code>fly.toml</code> の <code>timeout = "5s"</code> と同じく、5 秒で打ち切る <code>curl.exe -m 5</code> で <code>/health</code> を開きました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）1500 ms: 状態 200・かかった時間 3.021576 秒・curl の終了コード 0
-遅れ（片道）3000 ms: 状態 000・かかった時間 5.006041 秒・curl の終了コード 28
+<div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>遅れ（片道）1500 ms: 状態 200・かかった時間 3.031850 秒・curl の終了コード 0
+遅れ（片道）3000 ms: 状態 000・かかった時間 5.012048 秒・curl の終了コード 28
 </code></pre></div></div>
 
 <ul>
@@ -4185,7 +4186,7 @@ NG   POST /logout（期待 303・実際 000）
 <h3 id="_91">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
 <ul>
-<li>遅れ 0 ms で 19 ms でした。片道が 1 ms 増えるごとに約 6.5 ms 増える（100 ms で約 650 ms 増えた）ので、19 ＋ 80 × 6.5 ≒ <strong>540 ms</strong> と見積もれます。例9-1の 50 ms（367 ms）と 100 ms（666 ms）の間に入ります。</li>
+<li>遅れ 0 ms で 15 ms でした。片道が 1 ms 増えるごとに約 6.5 ms 増える（100 ms で約 650 ms 増えた）ので、15 ＋ 80 × 6.5 ＝ 535 で、<strong>約 540 ms</strong> と見積もれます。例9-1の 50 ms（374 ms）と 100 ms（663 ms）の間に入ります。</li>
 <li>実際の回線では、遅れにばらつき（jitter）があったり、混んでいたりします。公開したあとに、ログの時間（UNIT 08）で確かめます。</li>
 </ul>
 <p><strong>問2の解答（例）:</strong></p>
@@ -4202,7 +4203,7 @@ NG   POST /logout（期待 303・実際 000）
 </ul>
 <h3 id="_92">まとめ</h3>
 <ul>
-<li>RustNote と DB の間に遅れを入れると、片道 100 ms で <code>GET /notes</code> は 19 → 666 ms（約 6.5 回分の往復）、<code>POST /login</code> は約 4.7 回分、<code>/health</code> は約 2.2 回分になった。遠い DB の遅れは、往復の回数だけ重なる。</li>
+<li>RustNote と DB の間に遅れを入れると、片道 100 ms で <code>GET /notes</code> は 15 → 663 ms（約 6.5 回分の往復）、<code>POST /login</code> は約 4.7 回分、<code>/health</code> は約 2.2 回分になった。遠い DB の遅れは、往復の回数だけ重なる。</li>
 <li>数えると、libSQL の crate は、読む SQL 1つに <code>describe</code> と <code>cursor</code> の2回、書く SQL 1つに <code>batch</code> の1回を送っていた。<code>GET /notes</code> は8回送り、そのうち6回の返事を待つ（<code>close</code> は待たない）。</li>
 <li>マシンと DB は、利用者の近くの同じ地域（Fly.io の <code>nrt</code>・Turso の <code>aws-ap-northeast-1</code>）に置く。台数は、止める／動かすで費用を抑えるか、いつも動かして待たせないかで決める。2台以上なら Turso と release command が前提。</li>
 <li>Fly.io は、動いた時間・止めている間のディスク・外への通信で、Turso は、読んだ行・書いた行・保存の量で費用が決まる（2026-10-31 の公式のページ）。DB が遅すぎると、<code>/health</code> が <code>timeout</code> の 5 秒に届き、振り分けられなくなる。</li>
@@ -4473,7 +4474,7 @@ NG   POST /logout（期待 303・実際 000）
   notes: 5 行
   integrity_check: ok
 --- VACUUM INTO で写したもの（backup.db）
-  data/rustnote.db を backup.db に写しました
+  data\rustnote.db を backup.db に写しました
   users: 1 行
   notes: 8 行
   integrity_check: ok
@@ -4539,9 +4540,9 @@ NG   POST /logout（期待 303・実際 000）
 <span class="w"> </span>        let offset = i64::try_from(query.offset()).unwrap_or(i64::MAX);
 </code></pre></div></div>
 
-<p>v2 は、UNIT 02 と同じ <code>Dockerfile</code> で <code>docker build</code> して作りました（82 秒）。2つのイメージは、別々の ID で残っています。</p>
-<div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:v2  3402c7502d10  170MB
-rustnote:v1  b8305d2bc79f  170MB
+<p>v2 は、UNIT 02 と同じ <code>Dockerfile</code> で <code>docker build</code> して作りました（84 秒）。2つのイメージは、別々の ID で残っています。</p>
+<div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote:v2  114ab1d88a8a  170MB
+rustnote:v1  0f2f5996a3f5  170MB
 </code></pre></div></div>
 
 <p>DB は、<code>rn-u10data</code> というボリューム（<code>/data</code>）に置き、v1 → v2 → v1 の順に、同じボリュームで動かして、UNIT 08 のスモークテストをかけました。</p>
@@ -4597,7 +4598,7 @@ OK   POST /logout（303）
 
 <p>v2 のログ:</p>
 <div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `no such column: update_at`
-GET /notes -&gt; 500 Internal Server Error (1.479014ms)
+GET /notes -&gt; 500 Internal Server Error (1.356642ms)
 </code></pre></div></div>
 
 <p>v1 に戻したとき:</p>
@@ -4626,11 +4627,11 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test empty_title_is_400 ... FAILED
 test list_searches_and_paginates ... FAILED
 test login_and_logout ... FAILED
-test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.07s
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.03s
 error: test failed, to rerun pass `--test http`
      Running tests\repository.rs 
 test search_filters_by_keyword_and_paginates ... FAILED
-test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
 error: test failed, to rerun pass `--test repository`
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 error: 2 targets failed:
@@ -4672,46 +4673,76 @@ error: 2 targets failed:
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
-     Locking 1 package to highest Rust 1.99 compatible version
-    Updating log v0.4.34 -&gt; v0.4.35
-note: pass `--verbose` to see 1 unchanged dependencies behind latest
+     Locking 16 packages to highest Rust 1.99 compatible versions
+    Updating async-compression v0.4.54 -&gt; v0.4.55
+    Updating cc v1.15.0 -&gt; v1.16.0
+    Updating compression-codecs v0.4.49 -&gt; v0.4.50
+    Updating inventory v0.3.27 -&gt; v0.3.29
+    Updating js-sys v0.3.107 -&gt; v0.3.108
+    Updating libc v0.2.191 -&gt; v0.2.192
+    Updating rustix v1.1.6 -&gt; v1.1.7
+    Updating siphasher v1.0.5 -&gt; v1.0.6
+    Updating smallvec v1.16.6 -&gt; v1.16.7
+    Updating uuid v1.29.3 -&gt; v1.30.0
+    Updating wasm-bindgen v0.2.130 -&gt; v0.2.131
+    Updating wasm-bindgen-macro v0.2.130 -&gt; v0.2.131
+    Updating wasm-bindgen-macro-support v0.2.130 -&gt; v0.2.131
+    Updating wasm-bindgen-shared v0.2.130 -&gt; v0.2.131
+      Adding windows-link v0.101.0
+      Adding windows-sys v0.101.0
+note: pass `--verbose` to see 4 unchanged dependencies behind latest
 warning: not updating lockfile due to dry run
 </code></pre></div></div>
 
-<p>新しくなるのは <code>log</code> の1つ（0.4.34 → 0.4.35）だけでした。本物のフォルダの <code>Cargo.lock</code> は変えずに、コピーしたフォルダで <code>cargo update</code> をかけて、テストを通しました。</p>
+<p>新しくなるのは 16 個でした。14 個は版が上がり（<code>Updating</code> の行）、2 個（<code>windows-link</code> と <code>windows-sys</code> の 0.101.0）は新しく足されます（<code>Adding</code> の行）。前の版（Topcoat 0.11.0）で試したときは、<code>log</code> の1つだけでした。本物のフォルダの <code>Cargo.lock</code> は変えずに、コピーしたフォルダで <code>cargo update</code> をかけて、テストを通しました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># コピーしたフォルダで</span>
 <span class="n">cargo</span> <span class="n">update</span>
 <span class="n">cargo</span> <span class="n">test</span>
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
-     Locking 1 package to highest Rust 1.99 compatible version
-    Updating log v0.4.34 -&gt; v0.4.35
-note: pass `--verbose` to see 1 unchanged dependencies behind latest
+     Locking 16 packages to highest Rust 1.99 compatible versions
+    Updating async-compression v0.4.54 -&gt; v0.4.55
+    Updating cc v1.15.0 -&gt; v1.16.0
+    Updating compression-codecs v0.4.49 -&gt; v0.4.50
+    Updating inventory v0.3.27 -&gt; v0.3.29
+    Updating js-sys v0.3.107 -&gt; v0.3.108
+    Updating libc v0.2.191 -&gt; v0.2.192
+    Updating rustix v1.1.6 -&gt; v1.1.7
+    Updating siphasher v1.0.5 -&gt; v1.0.6
+    Updating smallvec v1.16.6 -&gt; v1.16.7
+    Updating uuid v1.29.3 -&gt; v1.30.0
+    Updating wasm-bindgen v0.2.130 -&gt; v0.2.131
+    Updating wasm-bindgen-macro v0.2.130 -&gt; v0.2.131
+    Updating wasm-bindgen-macro-support v0.2.130 -&gt; v0.2.131
+    Updating wasm-bindgen-shared v0.2.130 -&gt; v0.2.131
+      Adding windows-link v0.101.0
+      Adding windows-sys v0.101.0
+note: pass `--verbose` to see 4 unchanged dependencies behind latest
 </code></pre></div></div>
 
-<p><code>Cargo.lock</code> の、変わった行です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">-version = &quot;0.4.34&quot;</span>
-<span class="gi">+version = &quot;0.4.35&quot;</span>
-<span class="gd">-checksum = &quot;f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6&quot;</span>
-<span class="gi">+checksum = &quot;5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c&quot;</span>
+<p><code>Cargo.lock</code> の、変わった行の一部です（<code>uuid</code> の所）。16 個の部品の分が、同じように書き換わりました。<code>windows-link</code>・<code>windows-sys</code> は、新しい版（0.101.0）が、前からの版と並んで入りました（1つのプログラムの中に、同じ部品の違う版が入ることがあります）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">-version = &quot;1.29.3&quot;</span>
+<span class="gi">+version = &quot;1.30.0&quot;</span>
+<span class="gd">-checksum = &quot;3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64&quot;</span>
+<span class="gi">+checksum = &quot;22fba122fa19a06b197404c06a270ca3f71336b6be37e3caacbb1f8060bd844b&quot;</span>
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.69s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-（cargo test にかかった時間: 39 秒）
+（cargo test にかかった時間: 75 秒）
 </code></pre></div></div>
 
 <ul>
 <li>テストは全部通りました（19・14・8 件）。このあと、本物のフォルダで同じ更新をしてコミットし、CI → 公開 → スモークテストの順に進めます。公開してから問題が見つかっても、例10-3のとおり、前のイメージに戻せます。</li>
 <li>弱点の知らせ（<code>cargo audit</code>）も見ました。結果は、第11巻 UNIT 10 と同じ、8件の弱点の知らせでした（<code>h2</code>・<code>rustls</code>・<code>rustls-webpki</code>。どれも libsql 0.10.0 の中で使われている部品です）。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Scanning Cargo.lock for vulnerabilities (367 crate dependencies)
+<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Scanning Cargo.lock for vulnerabilities (355 crate dependencies)
 error: 8 vulnerabilities found!
-warning: 2 allowed warnings found
+warning: 3 allowed warnings found
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>libsql = &quot;0.10.0&quot;    # The libSQL database library
@@ -4732,12 +4763,11 @@ warning: 2 allowed warnings found
   notes: 8 行
   Error: SQLite failure: `database disk image is malformed`
 --- そのフォルダで RustNote を起動して、ログインと一覧
-  ログイン: 500・一覧: 303 
+  ログイン: 500・一覧: 303
 --- RustNote のログ
   [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `database disk image is malformed`
-  POST /login -&gt; 500 Internal Server Error (29.2681ms)
-  GET /notes -&gt; 303 See Other (2.9792ms)
-  GET /notes -&gt; 303 See Other (1.9772ms)
+  POST /login -&gt; 500 Internal Server Error (42.7066ms)
+  GET /notes -&gt; 303 See Other (3.9066ms)
 </code></pre></div></div>
 
 <ul>
@@ -4801,10 +4831,10 @@ warning: 2 allowed warnings found
 <li><strong>rollback:</strong> 公開ごとのイメージは <code>fly releases --image</code> で見られます。RustNote のマイグレーションは、これまで全部「足すだけ」（<code>CREATE TABLE</code>）なので、前の版のイメージに戻しても動きます。</li>
 <li><strong>更新:</strong> Rust の版は <code>rust-toolchain.toml</code> と <code>Dockerfile</code> の2か所、Topcoat の版は <code>Cargo.toml</code> と <code>Dockerfile</code>（topcoat CLI）の2か所に書いてあります。更新するときは、組で直します。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rust-toolchain.toml: channel = &quot;1.99.1&quot;
-Dockerfile:          FROM rust:1.99.1-trixie AS builder
-Dockerfile:          RUN cargo install topcoat-cli --version 0.11.0 --locked
-Cargo.toml:          topcoat = &quot;=0.11.0&quot;
+<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rust-toolchain.toml: channel = &quot;1.100.1&quot;
+Dockerfile:          FROM rust:1.100.1-trixie AS builder
+Dockerfile:          RUN cargo install topcoat-cli --version 0.12.1 --locked
+Cargo.toml:          topcoat = &quot;=0.12.1&quot;
 Cargo.toml:          rust-version = &quot;1.99&quot;
 </code></pre></div></div>
 
