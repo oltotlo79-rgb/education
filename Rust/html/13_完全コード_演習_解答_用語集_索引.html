@@ -390,7 +390,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td><code>Cargo.lock</code></td>
-<td>3,753</td>
+<td>3,636</td>
 <td>01</td>
 <td>実際に選ばれた全クレートの版と、中身の指紋（自動で作られる）</td>
 </tr>
@@ -398,7 +398,7 @@ li, tr { page-break-inside: avoid; }
 <td><code>rust-toolchain.toml</code></td>
 <td>5</td>
 <td>01</td>
-<td>このフォルダで使う Rust の版（1.99.1）</td>
+<td>このフォルダで使う Rust の版（1.100.1）</td>
 </tr>
 <tr>
 <td><code>rustfmt.toml</code></td>
@@ -456,7 +456,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td><code>src/routes.rs</code>・<code>src/views.rs</code></td>
-<td>142・249</td>
+<td>140・249</td>
 <td>07</td>
 <td>ルーターとレイアウト・画面の部品</td>
 </tr>
@@ -468,7 +468,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td><code>src/routes/notes.rs</code> と <code>src/routes/notes/</code> の4つ</td>
-<td>145・80・113・29・27</td>
+<td>145・80・114・29・27</td>
 <td>08</td>
 <td>ノートの一覧・作成・詳細・編集・完了の切り替え・削除</td>
 </tr>
@@ -557,6 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 06〜08・10 のコードには、教材のファイルと書き方が違う所があります（<code>src/flash.rs</code> のクッキーの作り方、<code>src/routes.rs</code> の <code>.layer(CookieLayer::new())</code> と <code>.with(state)</code>、<code>src/state.rs</code> の <code>context</code>、<code>src/routes/notes/</code> の <code>id(cx)</code> と <code>href!(…, id: …)</code>、画面の部品が <code>cx</code> を受け取る形、<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -574,7 +575,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>Rust</td>
-<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.11 が 1.99 以上を求めます）。動作確認は rustc 1.99.1 / cargo 1.99.1（<code>aarch64-pc-windows-msvc</code>）</td>
+<td><strong>1.99 以上</strong>（本書シリーズの基準。Topcoat 0.12 が 1.99 以上を求めます）。動作確認は rustc 1.100.1 / cargo 1.100.1（<code>aarch64-pc-windows-msvc</code>）</td>
 </tr>
 <tr>
 <td>edition</td>
@@ -586,11 +587,11 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>直接使うクレート</td>
-<td>topcoat 0.11.0、libsql 0.10.0、tokio 1.54.1、argon2 0.6.0、async-trait 0.1.92、serde 1.0.229、thiserror 2.0.21、anyhow 1.0.104、dotenvy 0.15.7、tempfile 3.27.0（テスト用）</td>
+<td>topcoat 0.12.1、libsql 0.10.0、tokio 1.54.2、argon2 0.6.0、async-trait 0.1.92、serde 1.0.230、thiserror 2.0.21、anyhow 1.0.105、dotenvy 0.15.7、tempfile 3.27.0（テスト用）</td>
 </tr>
 <tr>
 <td>topcoat-cli</td>
-<td>0.11.0（UNIT 09・10 で使います。UNIT 01 では使いません）</td>
+<td>0.12.1（UNIT 09・10 で使います。UNIT 01 では使いません）</td>
 </tr>
 </tbody>
 </table>
@@ -603,7 +604,7 @@ li, tr { page-break-inside: avoid; }
 <span class="n">rustup</span> <span class="n">show</span> <span class="n">active-toolchain</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.99.1-aarch64-pc-windows-msvc (overridden by &#39;...\rustnote\rust-toolchain.toml&#39;)
+<div class="codehilite"><div class="code-wrap" id="code-3"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.100.1-aarch64-pc-windows-msvc (overridden by &#39;...\rustnote\rust-toolchain.toml&#39;)
 </code></pre></div></div>
 
 <ul>
@@ -715,7 +716,7 @@ li, tr { page-break-inside: avoid; }
 <line x1="230" y1="290" x2="296" y2="274" stroke="#475569" stroke-width="2" marker-end="url(#ar-13-0101)"/>
 <text x="460" y="62" font-size="12" fill="#0f172a">どのクレートを、どの版で使うか</text>
 <text x="460" y="84" font-size="12" fill="#0f172a">→ 誰の PC でも同じ部品で組む</text>
-<text x="460" y="158" font-size="12" fill="#0f172a">Rust 1.99.1 を使う・整形の決まり</text>
+<text x="460" y="158" font-size="12" fill="#0f172a">Rust 1.100.1 を使う・整形の決まり</text>
 <text x="460" y="180" font-size="12" fill="#0f172a">→ 誰が直しても同じ形になる</text>
 <text x="460" y="256" font-size="12" fill="#0f172a">DB・秘密・成果物は共有しない</text>
 <text x="460" y="278" font-size="12" fill="#0f172a">→ 見本だけを共有する</text>
@@ -740,13 +741,13 @@ li, tr { page-break-inside: avoid; }
 <text x="110" y="142" font-size="11" fill="#475569" text-anchor="middle">直接使うクレート</text>
 <rect x="270" y="40" width="190" height="140" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="2"/>
 <text x="365" y="70" font-size="13" font-weight="700" fill="#1e40af" text-anchor="middle">Cargo.lock</text>
-<text x="365" y="104" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">361 個</text>
+<text x="365" y="104" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">355 個</text>
 <text x="365" y="128" font-size="11" fill="#475569" text-anchor="middle">間接の依存も全部</text>
 <text x="365" y="148" font-size="11" fill="#475569" text-anchor="middle">ほかの OS 用の物も含む</text>
 <text x="365" y="168" font-size="11" fill="#475569" text-anchor="middle">版と指紋（checksum）つき</text>
 <rect x="530" y="70" width="170" height="80" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
 <text x="615" y="98" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">この PC で組む</text>
-<text x="615" y="122" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">289 個</text>
+<text x="615" y="122" font-size="20" font-weight="800" fill="#0f172a" text-anchor="middle">291 個</text>
 <text x="615" y="142" font-size="11" fill="#475569" text-anchor="middle">cargo build のとき</text>
 <line x1="200" y1="110" x2="266" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#ar-13-0102)"/>
 <line x1="460" y1="110" x2="526" y2="110" stroke="#475569" stroke-width="2" marker-end="url(#ar-13-0102)"/>
@@ -755,11 +756,11 @@ li, tr { page-break-inside: avoid; }
 <text x="493" y="132" font-size="11" fill="#475569" text-anchor="middle">だけ</text>
 <text x="360" y="208" font-size="12" fill="#0f172a" text-anchor="middle">Cargo.toml は人が書く「材料表」、Cargo.lock は cargo が書く「レシート」</text>
 </svg>
-<div style="font-size:12px;color:#64748b;margin-top:6px;">図13-4: 直接使う 10 個のクレートから、cargo が版を選んで 361 個の一覧（Cargo.lock）を作り、この PC（Windows ARM64）でのビルドには、そのうち 289 個を使う</div>
+<div style="font-size:12px;color:#64748b;margin-top:6px;">図13-4: 直接使う 10 個のクレートから、cargo が版を選んで 355 個の一覧（Cargo.lock）を作り、この PC（Windows ARM64）でのビルドには、そのうち 291 個を使う</div>
 </div>
 
 <ul>
-<li>361 個は、<code>Cargo.lock</code> の <code>[[package]]</code> の数です（RustNote 自身を含みます）。289 個は、この PC で <code>cargo build</code> したときに表示された <code>Compiling</code> の行の数です。この PC では使わない、ほかの OS 用のクレート（Linux や macOS でだけ使う物など）と、テストでだけ使うクレートは、<code>cargo build</code> ではコンパイルされません。</li>
+<li>355 個は、<code>Cargo.lock</code> の <code>[[package]]</code> の数です（RustNote 自身を含みます）。291 個は、この PC で <code>cargo build</code> したときに表示された <code>Compiling</code> の行の数です。この PC では使わない、ほかの OS 用のクレート（Linux や macOS でだけ使う物など）と、テストでだけ使うクレートは、<code>cargo build</code> ではコンパイルされません。</li>
 <li>数はこれから先の版で変わりますが、「直接書いたのは少しでも、実際の部品はその何十倍にもなる」ことは変わりません。だから、版を人の記憶に頼らず、ファイルで固定しておくのです。</li>
 </ul>
 <h3 id="_11">まず動かす最小コード</h3>
@@ -772,7 +773,7 @@ li, tr { page-break-inside: avoid; }
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;rustnote&quot;</span>
 <span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;0.1.0&quot;</span>
 <span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2024&quot;</span>
-<span class="c1"># Topcoat 0.11 は Rust 1.99 以上が必要（動作確認は 1.99.1）</span>
+<span class="c1"># Topcoat 0.12 は Rust 1.99 以上が必要（動作確認は 1.100.1）</span>
 <span class="n">rust-version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99&quot;</span>
 <span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;RustNote: Topcoat + libSQL で作るログイン付きメモアプリ（教材のサンプル）&quot;</span>
 <span class="n">publish</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
@@ -782,7 +783,7 @@ li, tr { page-break-inside: avoid; }
 <span class="c1"># 間接的に使われるクレートの版は Cargo.lock で固定される。</span>
 <span class="k">[dependencies]</span>
 <span class="c1"># アプリの入口（main）でエラーに文脈を付けて表示する</span>
-<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=1.0.104&quot;</span>
+<span class="n">anyhow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=1.0.105&quot;</span>
 <span class="c1"># パスワードのハッシュ化（Argon2id）</span>
 <span class="n">argon2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.6.0&quot;</span>
 <span class="c1"># trait に async fn を書き、dyn（Arc&lt;dyn NoteRepository + Send + Sync&gt;）で使えるようにする</span>
@@ -792,13 +793,13 @@ li, tr { page-break-inside: avoid; }
 <span class="c1"># Turso / libSQL のクライアント（ローカルファイルとリモートの両方）</span>
 <span class="n">libsql</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.10.0&quot;</span>
 <span class="c1"># フォームや JSON を構造体に変換する</span>
-<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.0.229&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">serde</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.0.230&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;derive&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="c1"># エラー型を短く書く</span>
 <span class="n">thiserror</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=2.0.21&quot;</span>
 <span class="c1"># 非同期ランタイム</span>
-<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 <span class="c1"># Web フレームワーク</span>
-<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.11.0&quot;</span>
+<span class="n">topcoat</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;=0.12.1&quot;</span>
 
 <span class="k">[dev-dependencies]</span>
 <span class="c1"># テストごとに使い捨ての一時フォルダ（DB ファイル置き場）を作る</span>
@@ -809,21 +810,21 @@ li, tr { page-break-inside: avoid; }
 <h5 id="1-package">解説1: [package] は、このパッケージの名札</h5>
 <ul>
 <li><code>name = "rustnote"</code> は、パッケージの名前です。ライブラリを外から使うときの <code>rustnote::domain</code> の <code>rustnote</code> は、この名前です（第9巻 UNIT 04）。</li>
-<li><code>edition = "2024"</code> は、Rust の書き方の世代です。同じ Rust 1.99.1 でも、edition が違うと、使える書き方や警告が少し変わります。</li>
-<li><code>rust-version = "1.99"</code> は、「このパッケージをビルドするには、Rust 1.99 以上が必要」という宣言です。Topcoat 0.11 が 1.99 以上を求めているので、それに合わせています。これより古い Rust でビルドしようとすると、コンパイルを始める前に止まります（エラー1）。</li>
+<li><code>edition = "2024"</code> は、Rust の書き方の世代です。同じ Rust 1.100.1 でも、edition が違うと、使える書き方や警告が少し変わります。</li>
+<li><code>rust-version = "1.99"</code> は、「このパッケージをビルドするには、Rust 1.99 以上が必要」という宣言です。Topcoat 0.12 が 1.99 以上を求めているので、それに合わせています。これより古い Rust でビルドしようとすると、コンパイルを始める前に止まります（エラー1）。</li>
 <li><code>publish = false</code> は、<code>cargo publish</code> で crates.io（クレートの公開場所）に<strong>うっかり公開しない</strong>ための印です。RustNote は教材のアプリなので、公開しません。</li>
 <li><code>default-run = "rustnote"</code> は、<code>cargo run</code> で動かす実行ファイルを決めます。RustNote の実行ファイルは <code>src/main.rs</code> の1つだけなので、無くても同じように動きます。あとで <code>src/bin/</code> に道具の実行ファイルを足したときも、<code>cargo run</code> が RustNote 本体を選ぶように、先に書いてあります。</li>
 </ul>
-<h5 id="2-1541">解説2: "=1.54.1" は「この版だけ」</h5>
+<h5 id="2-1542">解説2: "=1.54.2" は「この版だけ」</h5>
 <ul>
-<li><code>anyhow = "=1.0.104"</code> のように、版の前に <code>=</code> を付けると、<strong>その版だけ</strong>を使います。<code>=</code> を付けずに <code>"1.0.104"</code> と書くと、「1.0.104 以上、2.0.0 未満」の意味になり、cargo はその範囲で新しい版を選んでよくなります（例1-3で確かめます）。</li>
+<li><code>anyhow = "=1.0.105"</code> のように、版の前に <code>=</code> を付けると、<strong>その版だけ</strong>を使います。<code>=</code> を付けずに <code>"1.0.105"</code> と書くと、「1.0.105 以上、2.0.0 未満」の意味になり、cargo はその範囲で新しい版を選んでよくなります（例1-3で確かめます）。</li>
 <li>RustNote は、教材の出力と同じ結果になるように、直接使うクレートを全部 <code>=</code> で固定しています。<code>Cargo.toml</code> の上のコメント「教材と同じ結果になるよう、直接使うクレートの版は <code>=</code> で固定している」が、その理由です。</li>
 <li>一方で、間接的に使われるクレートの版は、<code>Cargo.toml</code> には書きません。それを固定するのが <code>Cargo.lock</code> です（解説4）。</li>
 </ul>
 <h5 id="3-features">解説3: features は、クレートの機能のスイッチ</h5>
 <ul>
-<li><code>tokio = { version = "=1.54.1", features = ["rt-multi-thread", "macros"] }</code> は、tokio の機能のうち、複数のスレッドで動くランタイム（<code>rt-multi-thread</code>）と、<code>#[tokio::main]</code> や <code>#[tokio::test]</code> を書くためのマクロ（<code>macros</code>）を使う、という意味です（第4巻 UNIT 07、第5巻 UNIT 02）。</li>
-<li><code>serde = { version = "=1.0.229", features = ["derive"] }</code> の <code>derive</code> は、<code>#[derive(Deserialize)]</code> と書いてフォームの値を構造体に変える機能です。</li>
+<li><code>tokio = { version = "=1.54.2", features = ["rt-multi-thread", "macros"] }</code> は、tokio の機能のうち、複数のスレッドで動くランタイム（<code>rt-multi-thread</code>）と、<code>#[tokio::main]</code> や <code>#[tokio::test]</code> を書くためのマクロ（<code>macros</code>）を使う、という意味です（第4巻 UNIT 07、第5巻 UNIT 02）。</li>
+<li><code>serde = { version = "=1.0.230", features = ["derive"] }</code> の <code>derive</code> は、<code>#[derive(Deserialize)]</code> と書いてフォームの値を構造体に変える機能です。</li>
 <li>機能を細かく選べるのは、使わない機能のぶんだけ、コンパイルの時間と、できあがるプログラムの大きさを減らせるからです。ただし、features には「依存のつながり全体で足し算される」という性質があります（例1-4）。</li>
 </ul>
 <h5 id="4-dev-dependencies">解説4: [dev-dependencies] は、テストのときだけ</h5>
@@ -832,12 +833,12 @@ li, tr { page-break-inside: avoid; }
 </ul>
 <h4 id="1-2-rust-toolchaintoml-rustfmttoml">例1-2: rust-toolchain.toml と rustfmt.toml の全文</h4>
 <blockquote>
-<p><strong>▼ このファイルがやること（先に日本語で）:</strong> <code>rust-toolchain.toml</code> は、このフォルダの中で <code>cargo</code> や <code>rustc</code> を実行したときに使う Rust の版を 1.99.1 に決め、rustfmt と clippy も一緒に入れるよう指定します。<code>rustfmt.toml</code> は、<code>cargo fmt</code> が edition 2024 の決まりで整形するよう指定します。</p>
+<p><strong>▼ このファイルがやること（先に日本語で）:</strong> <code>rust-toolchain.toml</code> は、このフォルダの中で <code>cargo</code> や <code>rustc</code> を実行したときに使う Rust の版を 1.100.1 に決め、rustfmt と clippy も一緒に入れるよう指定します。<code>rustfmt.toml</code> は、<code>cargo fmt</code> が edition 2024 の決まりで整形するよう指定します。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># このフォルダの中で cargo を実行すると、Rust 1.99.1 が使われる</span>
+<div class="codehilite"><div class="code-wrap" id="code-5"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># このフォルダの中で cargo を実行すると、Rust 1.100.1 が使われる</span>
 <span class="c1"># （既定のツールチェーンは変更しない）</span>
 <span class="k">[toolchain]</span>
-<span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.99.1&quot;</span>
+<span class="n">channel</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;1.100.1&quot;</span>
 <span class="n">components</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rustfmt&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;clippy&quot;</span><span class="p">]</span>
 </code></pre></div></div>
 
@@ -845,7 +846,7 @@ li, tr { page-break-inside: avoid; }
 <span class="n">edition</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;2024&quot;</span>
 </code></pre></div></div>
 
-<p><code>Cargo.toml</code> の <code>rust-version = "1.99"</code> は「1.99 以上なら何でもよい」、<code>rust-toolchain.toml</code> の <code>channel = "1.99.1"</code> は「このフォルダでは 1.99.1 を使う」です。最低の版と、実際に使う版を、別々のファイルで決めています。</p>
+<p><code>Cargo.toml</code> の <code>rust-version = "1.99"</code> は「1.99 以上なら何でもよい」、<code>rust-toolchain.toml</code> の <code>channel = "1.100.1"</code> は「このフォルダでは 1.100.1 を使う」です。最低の版と、実際に使う版を、別々のファイルで決めています。</p>
 <h4 id="1-3-3">例1-3: 決めた版でビルドし、3つの確かめを通す</h4>
 <blockquote>
 <p><strong>▼ このコマンドがやること（先に日本語で）:</strong> コピーしたフォルダで、<code>Cargo.lock</code> を書き換えないようにして（<code>--locked</code>）、RustNote をビルドします。続いて、整形の確かめ・Clippy・テストの3つを、<code>ci.yml</code> と同じ形で実行します。</p>
@@ -860,30 +861,30 @@ li, tr { page-break-inside: avoid; }
 <span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-locked</span>
 </code></pre></div></div>
 
-<p><strong>▼ 実行結果</strong>（<code>cargo build --locked</code> は <code>Compiling</code> の行が 289 行続くので、最後の3行だけを載せています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.99.1-aarch64-pc-windows-msvc (overridden by &#39;...\rustnote\rust-toolchain.toml&#39;)
+<p><strong>▼ 実行結果</strong>（<code>cargo build --locked</code> は <code>Compiling</code> の行が 291 行続くので、最後の3行だけを載せています）</p>
+<div class="codehilite"><div class="code-wrap" id="code-8"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1.100.1-aarch64-pc-windows-msvc (overridden by &#39;...\rustnote\rust-toolchain.toml&#39;)
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-9"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling libsql v0.10.0
    Compiling rustnote v0.1.0 (...\rustnote)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 54.58s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 59s
 </code></pre></div></div>
 
 <p><code>cargo fmt --check</code> は、整形が必要な所が無ければ、何も表示しません。<code>cargo clippy</code> の最後の3行と、<code>cargo test</code> の区切りと結果の行です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-10"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking libsql v0.10.0
     Checking rustnote v0.1.0 (...\rustnote)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 32.68s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 07s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 13.22s
-     Running unittests src\lib.rs (target\debug\deps\rustnote-c39f4ee352b39312.exe)
+<div class="codehilite"><div class="code-wrap" id="code-11"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.33s
+     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-009228cf007e52ec.exe)
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\http.rs (target\debug\deps\http-afc265ac134dcb62.exe)
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
-     Running tests\repository.rs (target\debug\deps\repository-74d08b56e783b6bc.exe)
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 5.57s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.01s
    Doc-tests rustnote
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
@@ -892,7 +893,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h5 id="1-overridden-by">解説1: overridden by は「フォルダの設定で上書きした」</h5>
 <ul>
 <li><code>rustup show active-toolchain</code> の <code>(overridden by '...\rustnote\rust-toolchain.toml')</code> は、「PC の既定の版ではなく、このファイルで決めた版を使っています」という意味です。PC の既定の版（stable）は、<code>rustup update</code> をするたびに新しくなっていきますが、RustNote のフォルダでは、いつも 1.99.1 が使われます（第1巻 UNIT 04）。</li>
-<li>だから、PC ごとに既定の版が違っても、RustNote のフォルダの中では、全員が同じ 1.99.1 でビルドします。</li>
+<li>だから、PC ごとに既定の版が違っても、RustNote のフォルダの中では、全員が同じ 1.100.1 でビルドします。</li>
 </ul>
 <h5 id="2-locked-cargolock">解説2: --locked は「Cargo.lock を書き換えるな」</h5>
 <ul>
@@ -914,15 +915,15 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 <p><strong>▼ 実行結果</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-13"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote v0.1.0 (...\rustnote)
-├── anyhow v1.0.104
+├── anyhow v1.0.105
 ├── argon2 v0.6.0
 ├── async-trait v0.1.92 (proc-macro)
 ├── dotenvy v0.15.7
 ├── libsql v0.10.0
-├── serde v1.0.229
+├── serde v1.0.230
 ├── thiserror v2.0.21
-├── tokio v1.54.1
-└── topcoat v0.11.0
+├── tokio v1.54.2
+└── topcoat v0.12.1
 [dev-dependencies]
 └── tempfile v3.27.0
 </code></pre></div></div>
@@ -943,7 +944,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h4 id="1-5-1533-1533">例1-5: "=1.53.3" と "1.53.3" の違いを確かめる</h4>
 <blockquote>
-<p><strong>▼ このコマンドがやること（先に日本語で）:</strong> <code>cargo update -p tokio --dry-run</code> は、「tokio を新しくしたら、どの版になるか」を、<code>Cargo.lock</code> を書き換えずに表示します（<code>--dry-run</code> は「試しに動かすだけ」）。ただし、今の RustNote の tokio（1.54.1）は、いちばん新しい版なので、このままでは違いが見えません。そこで、練習用のコピーで、tokio を1つ前の 1.53.3 に固定し直してから試します。確かめたら、<code>Cargo.toml</code> と <code>Cargo.lock</code> を教材のものに戻します。</p>
+<p><strong>▼ このコマンドがやること（先に日本語で）:</strong> <code>cargo update -p tokio --dry-run</code> は、「tokio を新しくしたら、どの版になるか」を、<code>Cargo.lock</code> を書き換えずに表示します（<code>--dry-run</code> は「試しに動かすだけ」）。ただし、今の RustNote の tokio は <code>=1.54.2</code>（この版だけ）なので、そのまま試しても、<code>=</code> があるときの結果しか見えません。そこで、練習用のコピーで、tokio を前の 1.53.3 に固定し直してから、<code>=</code> があるときと無いときを比べます。確かめたら、<code>Cargo.toml</code> と <code>Cargo.lock</code> を教材のものに戻します。</p>
 </blockquote>
 <div class="codehilite"><div class="code-wrap" id="code-14"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># Cargo.toml の tokio の行を version = &quot;=1.53.3&quot; に変えてから、Cargo.lock も 1.53.3 にする</span>
 <span class="n">cargo</span> <span class="n">update</span> <span class="n">-p</span> <span class="n">tokio</span> <span class="p">-</span><span class="n">-precise</span> <span class="n">1</span><span class="p">.</span><span class="n">53</span><span class="p">.</span><span class="n">3</span>
@@ -960,8 +961,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <!-- /first-use -->
 
 <div class="codehilite"><div class="code-wrap" id="code-15"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
- Downgrading tokio v1.54.1 -&gt; v1.53.3
-note: pass `--verbose` to see 1 unchanged dependencies behind latest
+ Downgrading tokio v1.54.2 -&gt; v1.53.3
+note: pass `--verbose` to see 17 unchanged dependencies behind latest
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-16"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># =1.53.3 のまま</span>
@@ -970,21 +971,22 @@ note: pass `--verbose` to see 1 unchanged dependencies behind latest
 
 <div class="codehilite"><div class="code-wrap" id="code-17"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
      Locking 0 packages to highest Rust 1.99 compatible versions
-note: pass `--verbose` to see 2 unchanged dependencies behind latest
+note: pass `--verbose` to see 18 unchanged dependencies behind latest
 warning: not updating lockfile due to dry run
 </code></pre></div></div>
 
 <p><code>Cargo.toml</code> の tokio の行を、<code>version = "=1.53.3"</code> から <code>version = "1.53.3"</code>（<code>=</code> を消しただけ）に変えて、同じコマンドを実行します。</p>
 <div class="codehilite"><div class="code-wrap" id="code-18"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
-     Locking 1 package to highest Rust 1.99 compatible version
-    Updating tokio v1.53.3 -&gt; v1.54.1
-note: pass `--verbose` to see 1 unchanged dependencies behind latest
+     Locking 2 packages to highest Rust 1.99 compatible versions
+    Updating tokio v1.53.3 -&gt; v1.55.0
+      Adding windows-link v0.101.0
+note: pass `--verbose` to see 17 unchanged dependencies behind latest
 warning: not updating lockfile due to dry run
 </code></pre></div></div>
 
 <ul>
 <li><code>=</code> があるときは、<code>Locking 0 packages</code>（変える版は 0 個）でした。<code>=1.53.3</code> の範囲には、1.53.3 しか無いからです。</li>
-<li><code>=</code> を消すと、<code>Updating tokio v1.53.3 -&gt; v1.54.1</code> と表示されました。<code>"1.53.3"</code> は「1.53.3 以上、2.0.0 未満」の意味なので、この範囲でいちばん新しい 1.54.1 を選べるのです。</li>
+<li><code>=</code> を消すと、<code>Updating tokio v1.53.3 -&gt; v1.55.0</code> と表示されました。<code>"1.53.3"</code> は「1.53.3 以上、2.0.0 未満」の意味なので、この範囲でいちばん新しい 1.55.0 を選べるのです。RustNote の <code>=1.54.2</code> より新しい 1.55.0 が、もう出ていることも分かります（<code>=</code> で固定しているので、RustNote には入りません）。<code>Adding windows-link v0.101.0</code> は、tokio 1.55.0 が使う部品が、一緒に足されるという意味です。</li>
 <li><code>to highest Rust 1.99 compatible version</code> は、「Rust 1.99 で使える版の中で、いちばん新しい版」という意味です。cargo は、<code>Cargo.toml</code> の <code>rust-version</code> を見て、それより新しい Rust を求めるクレートの版を、選ばないようにしています。</li>
 </ul>
 <div style="max-width:720px;margin:18px auto;text-align:center;">
@@ -998,8 +1000,8 @@ warning: not updating lockfile due to dry run
 <line x1="400" y1="44" x2="400" y2="56" stroke="#475569" stroke-width="2"/>
 <line x1="630" y1="44" x2="630" y2="56" stroke="#475569" stroke-width="2"/>
 <text x="220" y="34" font-size="12" fill="#0f172a" text-anchor="middle">1.53.3</text>
-<text x="330" y="34" font-size="12" fill="#0f172a" text-anchor="middle">1.54.0</text>
-<text x="400" y="34" font-size="12" fill="#0f172a" text-anchor="middle">1.54.1</text>
+<text x="330" y="34" font-size="12" fill="#0f172a" text-anchor="middle">1.54.2</text>
+<text x="400" y="34" font-size="12" fill="#0f172a" text-anchor="middle">1.55.0</text>
 <text x="630" y="34" font-size="12" fill="#0f172a" text-anchor="middle">2.0.0</text>
 <text x="690" y="76" font-size="11" fill="#475569" text-anchor="end">新しい版 →</text>
 <text x="20" y="104" font-size="13" font-weight="700" fill="#1e40af">"=1.53.3"</text>
@@ -1011,7 +1013,7 @@ warning: not updating lockfile due to dry run
 <circle cx="220" cy="148" r="6" fill="#10b981"/>
 <circle cx="630" cy="148" r="6" fill="#ffffff" stroke="#10b981" stroke-width="2"/>
 <circle cx="400" cy="148" r="6" fill="#047857"/>
-<text x="400" y="186" font-size="12" fill="#047857" text-anchor="middle">この範囲でいちばん新しい 1.54.1 を選べる（2.0.0 は含まない）</text>
+<text x="400" y="186" font-size="12" fill="#047857" text-anchor="middle">この範囲でいちばん新しい 1.55.0 を選べる（2.0.0 は含まない）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図13-5: 版の書き方と、選べる版の範囲。= を付けるとその版だけ、付けないと「上の桁が同じ範囲」の新しい版まで選べる</div>
 </div>
@@ -1030,7 +1032,7 @@ warning: not updating lockfile due to dry run
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>tokio v1.54.1 [bytes,default,fs,full,io-std,io-util,libc,macros,mio,net,parking_lot,process,rt,rt-multi-thread,signal,signal-hook-registry,socket2,sync,time,tokio-macros,windows-sys]
+<div class="codehilite"><div class="code-wrap" id="code-20"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>tokio v1.54.2 [bytes,default,fs,full,io-std,io-util,libc,macros,mio,net,parking_lot,process,rt,rt-multi-thread,signal,signal-hook-registry,socket2,sync,time,tokio-macros,windows-sys]
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -1070,7 +1072,7 @@ warning: not updating lockfile due to dry run
 <text x="145" y="92" font-size="16" font-weight="800" fill="#475569" text-anchor="middle">＋</text>
 <text x="145" y="168" font-size="16" font-weight="800" fill="#475569" text-anchor="middle">＋</text>
 <rect x="430" y="70" width="270" height="108" rx="8" fill="#ecfdf5" stroke="#10b981" stroke-width="2"/>
-<text x="565" y="96" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">tokio v1.54.1（1つにまとめる）</text>
+<text x="565" y="96" font-size="13" font-weight="700" fill="#047857" text-anchor="middle">tokio v1.54.2（1つにまとめる）</text>
 <text x="565" y="120" font-size="12" fill="#0f172a" text-anchor="middle">全部を足した機能でコンパイル</text>
 <text x="565" y="142" font-size="11" fill="#475569" text-anchor="middle">full・macros・net・signal・</text>
 <text x="565" y="160" font-size="11" fill="#475569" text-anchor="middle">rt-multi-thread・fs・time ほか</text>
@@ -1193,28 +1195,28 @@ DATABASE_AUTH_TOKEN=
 </blockquote>
 <!-- /first-use -->
 
-<p>（<code>requires rustc 1.99</code> の行が 35 行続くので、途中を省いています）</p>
+<p>（<code>requires rustc 1.99</code> の行が 38 行続くので、途中を省いています）</p>
 <div class="codehilite"><div class="code-wrap" id="code-27"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: rustc 1.90.0 is not supported by the following packages:
   rustnote@0.1.0 requires rustc 1.99
   rustnote@0.1.0 requires rustc 1.99
-  topcoat@0.11.0 requires rustc 1.99
-  topcoat-asset@0.11.0 requires rustc 1.99
+  topcoat@0.12.1 requires rustc 1.99
+  topcoat-asset@0.12.1 requires rustc 1.99
   …（途中を省略）…
-  topcoat-view-grammar@0.11.0 requires rustc 1.99
-  topcoat-view-macro@0.11.0 requires rustc 1.99
+  topcoat-view-grammar@0.12.1 requires rustc 1.99
+  topcoat-view-macro@0.12.1 requires rustc 1.99
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> 「rustc 1.90.0 は、次のパッケージに対応していません」というエラーです。<code>rustnote@0.1.0 requires rustc 1.99</code> は、RustNote の <code>Cargo.toml</code> の <code>rust-version = "1.99"</code>、<code>topcoat@0.11.0 requires rustc 1.99</code> は、Topcoat 側の同じ宣言です。同じ名前が何回か出ていますが、読むのは、パッケージの名前と <code>requires rustc 1.99</code> の部分だけで十分です。</li>
+<li><strong>何が起きたか:</strong> 「rustc 1.90.0 は、次のパッケージに対応していません」というエラーです。<code>rustnote@0.1.0 requires rustc 1.99</code> は、RustNote の <code>Cargo.toml</code> の <code>rust-version = "1.99"</code>、<code>topcoat@0.12.1 requires rustc 1.99</code> は、Topcoat 側の同じ宣言です。同じ名前が何回か出ていますが、読むのは、パッケージの名前と <code>requires rustc 1.99</code> の部分だけで十分です。</li>
 <li>このエラーは、<strong>コンパイルを始める前に</strong>出ます。古い Rust で途中まで長いコンパイルをして、分かりにくいエラーで止まるより、ずっと親切です。<code>rust-version</code> を書いておく理由がこれです。</li>
-<li><strong>直し方:</strong> RustNote のフォルダでは、<code>+1.90.0</code> を付けずに <code>cargo check --locked</code> とします。<code>rust-toolchain.toml</code> があるので 1.99.1 が使われます。1.99.1 がまだ入っていない PC では、<code>rustup toolchain install 1.99.1 --profile minimal --component rustfmt,clippy</code> で入れます（既定の版は変わりません）。</li>
+<li><strong>直し方:</strong> RustNote のフォルダでは、<code>+1.90.0</code> を付けずに <code>cargo check --locked</code> とします。<code>rust-toolchain.toml</code> があるので 1.100.1 が使われます。1.100.1 がまだ入っていない PC では、<code>rustup toolchain install 1.100.1 --profile minimal --component rustfmt,clippy</code> で入れます（既定の版は変わりません）。</li>
 </ul>
 <blockquote>
 <p><strong>注意:</strong> <code>cargo +1.97.1 check</code> のように、PC に入っていない版の名前を指定すると、この PC の rustup は、その版を<strong>自動でダウンロードして入れました</strong>（<code>warn: the missing active toolchain ... has been auto-installed</code> と表示されます）。版を試すときは、<code>rustup toolchain list</code> で入っている版を確かめてから指定しましょう。入れてしまった版は、<code>rustup toolchain uninstall 版の名前</code> で消せます。</p>
 </blockquote>
 <h4 id="2">エラー2: 機能の名前を打ち間違えた</h4>
 <p><code>Cargo.toml</code> の tokio の <code>"macros"</code> を、<code>"macro"</code>（<code>s</code> が無い）と打ち間違えた場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macro&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<div class="codehilite"><div class="code-wrap" id="code-28"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macro&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-29"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-locked</span>
@@ -1222,18 +1224,15 @@ DATABASE_AUTH_TOKEN=
 
 <div class="codehilite"><div class="code-wrap" id="code-30"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: failed to select a version for `tokio`.
     ... required by package `rustnote v0.1.0 (...\rustnote)`
-versions that meet the requirements `=1.54.1` (locked to 1.54.1) are: 1.54.1
-
+versions that meet the requirements `=1.54.2` (locked to 1.54.2) are: 1.54.2
 package `rustnote` depends on `tokio` with feature `macro` but `tokio` does not have that feature.
 help: there is a feature `macros` with a similar name
-
-
 failed to select a version for `tokio` which could resolve this conflict
 </code></pre></div></div>
 
 <ul>
 <li><strong>何が起きたか:</strong> 「tokio の版を選べませんでした」というエラーです。その下の <code>package rustnote depends on tokio with feature macro but tokio does not have that feature.</code>（RustNote は tokio の <code>macro</code> という機能を求めていますが、tokio にその機能はありません）が本当の理由です。</li>
-<li><code>versions that meet the requirements =1.54.1 (locked to 1.54.1) are: 1.54.1</code> は、「条件に合う版は 1.54.1 だけで、その版には <code>macro</code> という機能が無いので、選べる版がもう無い」という意味です。</li>
+<li><code>versions that meet the requirements =1.54.2 (locked to 1.54.2) are: 1.54.2</code> は、「条件に合う版は 1.54.2 だけで、その版には <code>macro</code> という機能が無いので、選べる版がもう無い」という意味です。</li>
 <li><strong>直し方:</strong> <code>help: there is a feature macros with a similar name</code>（似た名前の <code>macros</code> という機能があります）のとおり、<code>"macros"</code> に直します。機能の名前は、クレートの docs.rs のページの「Feature flags」で確かめられます。</li>
 </ul>
 <h4 id="3-locked-cargolock">エラー3: --locked なのに、Cargo.lock を書き換える必要がある</h4>
@@ -1301,7 +1300,7 @@ unable to verify that `dotenvy v0.15.7` is the same as when the lockfile was gen
 
 <span class="k">[dependencies]</span>
 <span class="c1"># RustNote と同じ版の tokio を、macros なしで使う</span>
-<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-37"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// #[tokio::main] は、tokio の macros の機能が有効なときだけ使える</span>
@@ -1314,20 +1313,19 @@ unable to verify that `dotenvy v0.15.7` is the same as when the lockfile was gen
 <div class="codehilite"><div class="code-wrap" id="code-38"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">build</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling tokio v1.54.1
+<div class="codehilite"><div class="code-wrap" id="code-39"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling pin-project-lite v0.2.19
+   Compiling tokio v1.54.2
    Compiling feat_demo v0.1.0 (...\feat_demo)
 error[E0433]: cannot find `main` in `tokio`
  --&gt; src\main.rs:2:10
   |
 2 | #[tokio::main]
   |          ^^^^ could not find `main` in `tokio`
-
 error[E0752]: `main` function is not allowed to be `async`
  --&gt; src\main.rs:3:1
   |
 3 | async fn main() {
   | ^^^^^^^^^^^^^^^ `main` function is not allowed to be `async`
-
 Some errors have detailed explanations: E0433, E0752.
 For more information about an error, try `rustc --explain E0433`.
 error: could not compile `feat_demo` (bin &quot;feat_demo&quot;) due to 2 previous errors
@@ -1345,7 +1343,7 @@ error: could not compile `feat_demo` (bin &quot;feat_demo&quot;) due to 2 previo
 
 <span class="k">[dependencies]</span>
 <span class="c1"># macros を足すと、#[tokio::main] が使える</span>
-<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.1&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
+<span class="n">tokio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">version</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">&quot;=1.54.2&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">features</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;rt-multi-thread&quot;</span><span class="p">,</span><span class="w"> </span><span class="s2">&quot;macros&quot;</span><span class="p">]</span><span class="w"> </span><span class="p">}</span>
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-41"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">run</span> <span class="n">-q</span>
@@ -1367,13 +1365,13 @@ error: could not compile `feat_demo` (bin &quot;feat_demo&quot;) due to 2 previo
 <tbody>
 <tr>
 <td><code>Dockerfile</code></td>
-<td><code>FROM rust:1.99.1-trixie AS builder</code></td>
-<td><code>rust-toolchain.toml</code> と同じ 1.99.1</td>
+<td><code>FROM rust:1.100.1-trixie AS builder</code></td>
+<td><code>rust-toolchain.toml</code> と同じ 1.100.1</td>
 </tr>
 <tr>
 <td><code>Dockerfile</code></td>
-<td><code>RUN cargo install topcoat-cli --version 0.11.0 --locked</code></td>
-<td><code>Cargo.toml</code> の topcoat と同じ 0.11.0</td>
+<td><code>RUN cargo install topcoat-cli --version 0.12.1 --locked</code></td>
+<td><code>Cargo.toml</code> の topcoat と同じ 0.12.1</td>
 </tr>
 <tr>
 <td><code>Dockerfile</code></td>
@@ -1382,7 +1380,7 @@ error: could not compile `feat_demo` (bin &quot;feat_demo&quot;) due to 2 previo
 </tr>
 <tr>
 <td><code>ci.yml</code></td>
-<td><code>toolchain: 1.99.1</code> と <code>components: rustfmt, clippy</code></td>
+<td><code>toolchain: 1.100.1</code> と <code>components: rustfmt, clippy</code></td>
 <td><code>rust-toolchain.toml</code></td>
 </tr>
 <tr>
@@ -1403,8 +1401,8 @@ error: could not compile `feat_demo` (bin &quot;feat_demo&quot;) due to 2 previo
 </tbody>
 </table>
 <ul>
-<li>Rust の版（1.99.1）は、<code>rust-toolchain.toml</code>・<code>Dockerfile</code>・<code>ci.yml</code> の3か所に書いてあります。版を上げるときは、この3か所を<strong>一緒に</strong>変えます。1か所だけ変えると、「自分の PC では通るのに、CI では通らない」という食い違いが起きます。</li>
-<li>topcoat の版（0.11.0）も、<code>Cargo.toml</code> のクレートと、<code>Dockerfile</code> の CLI の2か所です。クレートと CLI は同じ Topcoat の一部なので、版を上げるときは両方を一緒に上げます。</li>
+<li>Rust の版（1.100.1）は、<code>rust-toolchain.toml</code>・<code>Dockerfile</code>・<code>ci.yml</code> の3か所に書いてあります。版を上げるときは、この3か所を<strong>一緒に</strong>変えます。1か所だけ変えると、「自分の PC では通るのに、CI では通らない」という食い違いが起きます。</li>
+<li>topcoat の版（0.12.1）も、<code>Cargo.toml</code> のクレートと、<code>Dockerfile</code> の CLI の2か所です。クレートと CLI は同じ Topcoat の一部なので、版を上げるときは両方を一緒に上げます。片方だけ古いままだと、たとえば CLI 0.11.0 で 0.12.1 の RustNote の束を作ると、コマンドは成功するのに束の中身が空になり、トップページが 500 になります（第12巻 UNIT 03 のエラー1）。</li>
 </ul>
 <h3 id="_14">練習問題</h3>
 <p><strong>問1:</strong> <code>tempfile</code> は <code>[dev-dependencies]</code> に書いてあります。もし <code>src/lib.rs</code> の中で <code>tempfile::tempdir()</code> を使う関数を書いたら、どうなるでしょうか。予想してから、練習用のコピーで確かめてください（確かめたら元に戻します）。また、なぜ <code>tempfile</code> を <code>[dependencies]</code> ではなく <code>[dev-dependencies]</code> に書くのかを答えてください。</p>
