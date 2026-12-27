@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 06〜08・10 のコードには、教材のファイルと書き方が違う所があります（<code>src/flash.rs</code> のクッキーの作り方、<code>src/routes.rs</code> の <code>.layer(CookieLayer::new())</code> と <code>.with(state)</code>、<code>src/state.rs</code> の <code>context</code>、<code>src/routes/notes/</code> の <code>id(cx)</code> と <code>href!(…, id: …)</code>、画面の部品が <code>cx</code> を受け取る形、<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・07〜10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 07・08・10 のコードには、教材のファイルと書き方が違う所があります（<code>src/routes.rs</code> の <code>.layer(CookieLayer::new())</code> と <code>.with(state)</code>、<code>src/routes/notes/</code> の <code>id(cx)</code> と <code>href!(…, id: …)</code>、画面の部品が <code>cx</code> を受け取る形、<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -6001,7 +6001,7 @@ test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">cookie</span><span class="p">::{</span><span class="n">Cookie</span><span class="p">,</span><span class="w"> </span><span class="n">Cookies</span><span class="p">,</span><span class="w"> </span><span class="n">cookie</span><span class="p">,</span><span class="w"> </span><span class="n">cookies</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">::</span><span class="n">Duration</span><span class="p">},</span>
+<span class="w">    </span><span class="n">cookie</span><span class="p">::{</span><span class="n">Cookie</span><span class="p">,</span><span class="w"> </span><span class="n">Cookies</span><span class="p">,</span><span class="w"> </span><span class="n">SameSite</span><span class="p">,</span><span class="w"> </span><span class="n">cookies</span><span class="p">,</span><span class="w"> </span><span class="n">time</span><span class="p">::</span><span class="n">Duration</span><span class="p">},</span>
 <span class="p">};</span>
 
 <span class="sd">/// クッキーの名前</span>
@@ -6075,13 +6075,13 @@ test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 
 <span class="sd">/// 次の画面で出すメッセージを予約する</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">set</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">flash</span><span class="p">:</span><span class="w"> </span><span class="nc">Flash</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">cookies</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="n">add</span><span class="p">(</span><span class="n">cookie</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="s">&quot;flash&quot;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flash</span><span class="p">.</span><span class="n">code</span><span class="p">();</span>
-<span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">&quot;/&quot;</span><span class="p">;</span>
-<span class="w">        </span><span class="n">HttpOnly</span><span class="p">;</span>
-<span class="w">        </span><span class="n">SameSite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Lax</span><span class="p">;</span>
-<span class="w">        </span><span class="n">MaxAge</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="p">::</span><span class="n">minutes</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
-<span class="w">    </span><span class="p">});</span>
+<span class="w">    </span><span class="n">cookies</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="n">add</span><span class="p">(</span>
+<span class="w">        </span><span class="n">Cookie</span><span class="p">::</span><span class="n">build</span><span class="p">((</span><span class="n">COOKIE_NAME</span><span class="p">,</span><span class="w"> </span><span class="n">flash</span><span class="p">.</span><span class="n">code</span><span class="p">()))</span>
+<span class="w">            </span><span class="p">.</span><span class="n">path</span><span class="p">(</span><span class="s">&quot;/&quot;</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">http_only</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">same_site</span><span class="p">(</span><span class="n">SameSite</span><span class="p">::</span><span class="n">Lax</span><span class="p">)</span>
+<span class="w">            </span><span class="p">.</span><span class="n">max_age</span><span class="p">(</span><span class="n">Duration</span><span class="p">::</span><span class="n">minutes</span><span class="p">(</span><span class="mi">5</span><span class="p">)),</span>
+<span class="w">    </span><span class="p">);</span>
 <span class="p">}</span>
 
 <span class="sd">/// 予約されたメッセージを取り出し、クッキーを消す（一度だけ表示するため）</span>
@@ -6110,8 +6110,8 @@ test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <h5 id="5">解説5: クッキーには、決まったコードだけ</h5>
 <ul>
 <li><code>set</code> は、<code>flash=note_created</code> のようなコードだけを入れます。画面の文（「ノートを作成しました」）は、<code>message</code> の表から引きます。利用者がクッキーを <code>flash=&lt;script&gt;</code> に書き換えても、<code>from_code</code> が <code>None</code> を返すので、何も表示されません（例6-5）。</li>
-<li><code>HttpOnly</code>（JavaScript から読めない）・<code>SameSite = Lax</code>（ほかのサイトからの POST では送らない）・<code>MaxAge</code> 5 分を付けています。中身は秘密ではないので、<code>Secure</code> は付けていません（例6-5の <code>Set-Cookie</code> のとおり）。</li>
-<li><code>take</code> は、クッキーを読んでから、同じ <code>Path = "/"</code> で消します。<code>Path</code> が違うと、別のクッキーとして扱われ、消えません。</li>
+<li><code>Cookie::build((名前, 値))</code> に、付けたい設定を <code>.</code> でつないでいます。<code>.http_only(true)</code>（JavaScript から読めない）・<code>.same_site(SameSite::Lax)</code>（ほかのサイトからの POST では送らない）・<code>.max_age(Duration::minutes(5))</code>（5 分）です（Topcoat 0.11 までは、<code>cookie!</code> という書き方でした）。中身は秘密ではないので、<code>Secure</code> は付けていません（例6-5の <code>Set-Cookie</code> のとおり）。</li>
+<li><code>take</code> は、クッキーを読んでから、同じ <code>.path("/")</code> で消します。<code>Path</code> が違うと、別のクッキーとして扱われ、消えません。</li>
 <li>クッキーの書き込みは、「ページの処理が値を返す前」にする決まりです（Topcoat）。だから、<code>set</code> は 303 を返す直前に、<code>take</code> はページの処理の最初に呼びます。</li>
 </ul>
 <h4 id="6-3-srcstaters">例6-3: src/state.rs の全文</h4>
@@ -6120,13 +6120,13 @@ test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 </blockquote>
 <div class="codehilite"><div class="code-wrap" id="code-147"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! アプリ全体で共有する状態（AppState）。</span>
 <span class="sd">//!</span>
-<span class="sd">//! ルーターに `.app_context(state)` で登録しておくと、どのページの処理からでも</span>
+<span class="sd">//! ルーターに `.with(state)` で登録しておくと、どのページの処理からでも</span>
 <span class="sd">//! `app_state(cx)` で借りられる。保存先は `Arc&lt;dyn ... + Send + Sync&gt;` で持つので、</span>
 <span class="sd">//! テストで別の実装に差し替えることもできる。</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">sync</span><span class="p">::</span><span class="n">Arc</span><span class="p">;</span>
 
-<span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::</span><span class="n">context</span><span class="p">::{</span><span class="n">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">app_context</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::</span><span class="n">context</span><span class="p">::{</span><span class="n">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">};</span>
 
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">db</span><span class="p">::</span><span class="n">Db</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">repository</span><span class="p">::{</span>
@@ -6158,14 +6158,14 @@ test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 
 <span class="sd">/// リクエストの処理の中から AppState を借りる</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">app_state</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">AppState</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">app_context</span><span class="p">::</span><span class="o">&lt;</span><span class="n">AppState</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span>
+<span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="o">&lt;</span><span class="n">AppState</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
 <h5 id="6-arc-send-sync">解説6: Arc と Send + Sync</h5>
 <ul>
 <li><code>AppState</code> は <code>#[derive(Clone)]</code> ですが、中身は <code>Db</code>（中は <code>Arc</code>）と3つの <code>Arc</code> なので、clone は、参照の数を1つ増やすだけで、DB を開き直したりはしません。</li>
-<li><code>app_context::&lt;AppState&gt;(cx)</code> は、登録した値を借ります。Topcoat の <code>app_context</code> は、リクエストを複数のスレッドで同時に処理するので、<code>T: Any + Send + Sync</code> を求めます。<code>Arc</code> は Send と Sync ですが、<code>Rc</code> はどちらでもないので、使えません（エラー3）。</li>
+<li><code>context::&lt;AppState&gt;(cx)</code> は、ルーターに <code>.with(state)</code> で登録した値を借ります（Topcoat 0.11 までは <code>app_context</code> という名前でした）。Topcoat の <code>context</code> は、リクエストを複数のスレッドで同時に処理するので、<code>T: Any + Send + Sync</code> を求めます。<code>Arc</code> は Send と Sync ですが、<code>Rc</code> はどちらでもないので、使えません（エラー3）。</li>
 <li>3つのリポジトリを <code>Arc&lt;dyn … + Send + Sync&gt;</code> で持つので、テストで、別の実装（たとえば、わざと失敗する実装）に差し替えられます（UNIT 05）。</li>
 </ul>
 <h3 id="_57">もう一歩: 実務に近い形</h3>
@@ -6236,10 +6236,10 @@ test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 塩 22 文字・ハッシュ 43 文字
 同じパスワードの2回目と同じ文字列か: false
 塩は同じか: false
-ハッシュを作る時間: 20 ミリ秒
-&quot;correct horse battery&quot; → true（19 ミリ秒）
-&quot;correct horse batterY&quot; → false（18 ミリ秒）
-&quot; correct horse battery&quot; → false（20 ミリ秒）
+ハッシュを作る時間: 46 ミリ秒
+&quot;correct horse battery&quot; → true（21 ミリ秒）
+&quot;correct horse batterY&quot; → false（22 ミリ秒）
+&quot; correct horse battery&quot; → false（21 ミリ秒）
 壊れた PHC → 画面の文「時間をおいてもう一度お試しください」・原因「invalid encoding」
 </code></pre></div></div>
 
@@ -6259,21 +6259,21 @@ set-cookie: flash=login_required; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
 
 <p><strong>▼ ② その <code>flash=login_required</code> を付けて <code>/login</code> を開く</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
-set-cookie: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 20:55:26 GMT
+set-cookie: flash=; Path=/; Max-Age=0; Expires=Sat, 27 Dec 2025 03:56:43 GMT
 お知らせの表示: &lt;p class=&quot;flash warning&quot; role=&quot;status&quot;&gt;ログインしてください&lt;/p&gt;
 </code></pre></div></div>
 
 <p><strong>▼ ③ 書き換えたクッキー <code>flash=&lt;script&gt;</code>（URL の形で <code>%3Cscript%3E</code>）で <code>/login</code> を開く</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
-set-cookie: flash=; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 20:55:27 GMT
+set-cookie: flash=; Path=/; Max-Age=0; Expires=Sat, 27 Dec 2025 03:56:43 GMT
 お知らせの表示: なし
 </code></pre></div></div>
 
 <p><strong>▼ ④ 登録（<code>POST /signup</code>）と、そのあとの <code>sessions</code> の表</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 303 See Other
 location: /notes
-set-cookie: __Host-session=PqGDFl…; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 set-cookie: flash=signed_up; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
+set-cookie: __Host-session=sCTIRI…; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  alice@example.com・トークンのハッシュ 32 バイト（blob）・期限まで 2592000 秒
@@ -6288,8 +6288,8 @@ sessions の行: 1 件
 <p><strong>▼ ⑥ 同じクッキーを付けたまま、もう一度ログインする（<code>POST /login</code>）</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 303 See Other
 location: /notes
+set-cookie: __Host-session=GRWzHy…; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 set-cookie: flash=logged_in; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
-set-cookie: __Host-session=-HsRy_…; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-158"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  alice@example.com・トークンのハッシュ 32 バイト（blob）・期限まで 2592000 秒
@@ -6305,8 +6305,8 @@ set-cookie: flash=login_required; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
 <p><strong>▼ ⑧ ログアウト（<code>POST /logout</code>）と、そのあと</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 303 See Other
 location: /login
-set-cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Thu, 30 Oct 2025 20:55:29 GMT
 set-cookie: flash=logged_out; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
+set-cookie: __Host-session=; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=0; Expires=Sat, 27 Dec 2025 03:56:44 GMT
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>sessions の行: 0 件
@@ -6323,42 +6323,42 @@ set-cookie: flash=login_required; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
 <li>④の登録で、<code>__Host-session</code> クッキー（<code>Secure</code>・<code>HttpOnly</code>・<code>SameSite=Lax</code>・30 日の <code>Max-Age=2592000</code>）が来ました。<code>sessions</code> には、トークンの SHA-256 が 32 バイトの <code>blob</code> で入り、期限は 2,592,000 秒（30 日）後でした。</li>
 <li>⑥でログインし直すと、新しいトークンが来て、<code>sessions</code> は1件のままでした。前の行は消され、⑦の古いトークンは使えず、ログインの画面へ送られました。</li>
 <li>⑧のログアウトで、<code>__Host-session</code> が <code>Max-Age=0</code> で消され、<code>sessions</code> は 0 件になり、同じトークンではもう入れません。</li>
-<li><code>set-cookie</code> の順番は、④（セッションが先）と⑥（お知らせが先）で違いました。Topcoat の中で使っている cookie クレートが、クッキーを順番の決まらない入れ物（HashSet）に入れているからです（第11巻 UNIT 03）。</li>
+<li><code>set-cookie</code> の順番は、④（お知らせが先）と⑥（セッションが先）で違いました（前の版で試したときは、その逆でした）。Topcoat の中で使っている cookie クレートが、クッキーを順番の決まらない入れ物（HashSet）に入れているからです（第11巻 UNIT 03）。</li>
 </ul>
 <p>最後に、<code>POST /login</code> の失敗を、3通りで7回ずつ送り、時間の中央値を比べました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-163"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>A 登録済みのメール・違うパスワード: 状態 401・中央値 39 ミリ秒（7 回: 38〜50）
-B 登録されていないメール: 状態 401・中央値 41 ミリ秒（7 回: 38〜74）
-C 形式の違うメール: 状態 401・中央値 36 ミリ秒（7 回: 34〜50）
+<div class="codehilite"><div class="code-wrap" id="code-163"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>A 登録済みのメール・違うパスワード: 状態 401・中央値 26 ミリ秒（7 回: 24〜41）
+B 登録されていないメール: 状態 401・中央値 23 ミリ秒（7 回: 21〜53）
+C 形式の違うメール: 状態 401・中央値 22 ミリ秒（7 回: 20〜25）
 </code></pre></div></div>
 
 <ul>
-<li>3つとも 401 で、時間も 36〜41 ミリ秒とそろいました。登録されていないメール（B）でも、形式の違うメール（C）でも、ダミーのハッシュで照合しているからです。</li>
+<li>3つとも 401 で、時間も 22〜26 ミリ秒とそろいました。登録されていないメール（B）でも、形式の違うメール（C）でも、ダミーのハッシュで照合しているからです。</li>
 </ul>
 <p>サーバーのログ（標準エラー出力）の先頭です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-164"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3014
-GET /notes -&gt; 303 See Other (267.3µs)
-GET /login -&gt; 200 OK (270.3µs)
-GET /login -&gt; 200 OK (73.7µs)
-POST /signup -&gt; 303 See Other (48.0573ms)
-GET /notes -&gt; 200 OK (3.3687ms)
-POST /login -&gt; 303 See Other (41.3673ms)
-GET /notes -&gt; 303 See Other (3.6898ms)
-POST /logout -&gt; 303 See Other (8.8627ms)
-GET /notes -&gt; 303 See Other (2.6704ms)
-POST /login -&gt; 401 Unauthorized (47.1437ms)
-POST /login -&gt; 401 Unauthorized (35.9161ms)
-POST /login -&gt; 401 Unauthorized (36.7606ms)
-POST /login -&gt; 401 Unauthorized (35.6753ms)
-POST /login -&gt; 401 Unauthorized (44.3672ms)
-POST /login -&gt; 401 Unauthorized (36.8657ms)
-POST /login -&gt; 401 Unauthorized (38.1175ms)
+GET /notes -&gt; 303 See Other (414.7µs)
+GET /login -&gt; 200 OK (226.3µs)
+GET /login -&gt; 200 OK (79.4µs)
+POST /signup -&gt; 303 See Other (40.2254ms)
+GET /notes -&gt; 200 OK (3.9752ms)
+POST /login -&gt; 303 See Other (40.2153ms)
+GET /notes -&gt; 303 See Other (2.4884ms)
+POST /logout -&gt; 303 See Other (7.3762ms)
+GET /notes -&gt; 303 See Other (2.0932ms)
+POST /login -&gt; 401 Unauthorized (24.4375ms)
+POST /login -&gt; 401 Unauthorized (25.3036ms)
+POST /login -&gt; 401 Unauthorized (25.5492ms)
+POST /login -&gt; 401 Unauthorized (23.9039ms)
+POST /login -&gt; 401 Unauthorized (24.7535ms)
+POST /login -&gt; 401 Unauthorized (22.7739ms)
+POST /login -&gt; 401 Unauthorized (24.4768ms)
 </code></pre></div></div>
 
 <ul>
-<li>登録（<code>POST /signup</code>）とログイン（<code>POST /login</code>、失敗も）は 35〜50 ミリ秒、ほかは数ミリ秒以下でした。時間のほとんどは Argon2id です。</li>
+<li>登録（<code>POST /signup</code>）とログイン（<code>POST /login</code>）は約 40 ミリ秒、ログインの失敗は 23〜26 ミリ秒、ほかは数ミリ秒以下でした。時間のほとんどは Argon2id です。</li>
 </ul>
 <h3 id="_58">よくあるエラーと読み方</h3>
 <h4 id="1-spawn_blocking-e0521">エラー1: <code>spawn_blocking</code> に、借りたパスワードをそのまま渡した（E0521）</h4>
@@ -6387,28 +6387,38 @@ POST /login -&gt; 401 Unauthorized (38.1175ms)
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0521]: borrowed data escapes outside of function
-  --&gt; examples\e06_borrow.rs:8:5
-   |
- 7 |   async fn hash(password: &amp;Password) -&gt; String {
-   |                 --------  - let&#39;s call the lifetime of this reference `&#39;1`
-   |                 |
-   |                 `password` is a reference that is only valid in the function body
- 8 | /     tokio::task::spawn_blocking(|| {
- 9 | |         Argon2::default()
-10 | |             .hash_password(password.as_str().as_bytes())
-11 | |             .map(|hash| hash.to_string())
-12 | |     })
-   | |      ^
-   | |      |
-   | |______`password` escapes the function body here
-   |        argument requires that `&#39;1` must outlive `&#39;static`
-
+   --&gt; examples\e06_borrow.rs:8:5
+    |
+  7 |   async fn hash(password: &amp;Password) -&gt; String {
+    |                 --------  - let&#39;s call the lifetime of this reference `&#39;1`
+    |                 |
+    |                 `password` is only valid in the function body
+  8 | /     tokio::task::spawn_blocking(|| {
+  9 | |         Argon2::default()
+ 10 | |             .hash_password(password.as_str().as_bytes())
+ 11 | |             .map(|hash| hash.to_string())
+ 12 | |     })
+    | |      ^
+    | |      |
+    | |______`password` escapes the function body here
+    |        argument requires that `&#39;1` must outlive `&#39;static`
+    |
+note: `&#39;static` lifetime requirement from `spawn_blocking` introduced here
+   --&gt; ...\tokio-1.54.2\src\task\blocking.rs:222:35
+    |
+220 |     pub fn spawn_blocking&lt;F, R&gt;(f: F) -&gt; JoinHandle&lt;R&gt;
+221 |     where
+222 |         F: FnOnce() -&gt; R + Send + &#39;static,
+    |                                   ^^^^^^^ lifetime requirement introduced here
+223 |         R: Send + &#39;static,
+    |                   ^^^^^^^ lifetime requirement introduced here
 For more information about this error, try `rustc --explain E0521`.
 error: could not compile `rustnote` (example &quot;e06_borrow&quot;) due to 1 previous error
 </code></pre></div></div>
 
 <ul>
 <li><strong>何が起きたか:</strong> 「借りたデータが、関数の外へ逃げます」というエラーです。<code>spawn_blocking</code> に渡す処理は、別のスレッドで、関数が終わったあとも動くかもしれないので、<code>'static</code>（ずっと有効）でなければなりません。<code>password</code> は、関数の中だけで有効な借り物です。</li>
+<li>Rust 1.100.1 では、<code>note:</code> の所で、<code>'static</code> を求めているのが tokio の <code>spawn_blocking</code> の <code>F: FnOnce() -&gt; R + Send + 'static</code> だと、場所まで示してくれます（<code>...\</code> は、自分の PC の cargo の置き場所です）。</li>
 <li><strong>直し方:</strong> RustNote のように、<code>let password = password.clone();</code> で自分の物にしてから、<code>move ||</code> で処理に渡します。</li>
 </ul>
 <h4 id="2-static-e0015">エラー2: <code>static</code> の値を、ふつうの関数で作ろうとした（E0015）</h4>
@@ -6454,10 +6464,10 @@ error: could not compile `rustnote` (example &quot;e06_static&quot;) due to 1 pr
 
 <span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">rc</span><span class="p">::</span><span class="n">Rc</span><span class="p">;</span>
 
-<span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::</span><span class="n">context</span><span class="p">::{</span><span class="n">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">app_context</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::</span><span class="n">context</span><span class="p">::{</span><span class="n">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">};</span>
 
 <span class="k">fn</span><span class="w"> </span><span class="nf">visit_count</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Rc</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="n">app_context</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Rc</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span>
+<span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Rc</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span>
 <span class="p">}</span>
 
 <span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
@@ -6466,26 +6476,25 @@ error: could not compile `rustnote` (example &quot;e06_static&quot;) due to 1 pr
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-170"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0277]: `Rc&lt;u32&gt;` cannot be sent between threads safely
-  --&gt; examples\e06_rc.rs:9:19
+  --&gt; examples\e06_rc.rs:9:15
    |
- 9 |     app_context::&lt;Rc&lt;u32&gt;&gt;(cx)
-   |                   ^^^^^^^ `Rc&lt;u32&gt;` cannot be sent between threads safely
+ 9 |     context::&lt;Rc&lt;u32&gt;&gt;(cx)
+   |               ^^^^^^^ `Rc&lt;u32&gt;` cannot be sent between threads safely
    |
    = help: the trait `Send` is not implemented for `Rc&lt;u32&gt;`
-note: required by a bound in `app_context`
-  --&gt; ...\app_context.rs:61:14
+note: required by a bound in `topcoat::context::context`
+  --&gt; ...\topcoat-core-0.12.1\src\context\lookup.rs:65:14
    |
-59 | pub fn app_context&lt;T&gt;(cx: &amp;Cx) -&gt; &amp;T
-   |        ----------- required by a bound in this function
-60 | where
-61 |     T: Any + Send + Sync,
-   |              ^^^^ required by this bound in `app_context`
+63 | pub fn context&lt;T&gt;(cx: &amp;Cx) -&gt; &amp;T
+64 | where
+65 |     T: Any + Send + Sync,
+   |              ^^^^ required by this bound in `context`
   …（Sync についても同じエラー）…
 error: could not compile `rustnote` (example &quot;e06_rc&quot;) due to 2 previous errors
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> 「<code>Rc&lt;u32&gt;</code> は、スレッドの間で安全に送れません」というエラーです。<code>note:</code> が、<code>app_context</code> の <code>T: Any + Send + Sync</code> を指しています。同じ形のエラーが、<code>Sync</code>（「安全に共有できません」）についても出ます。</li>
+<li><strong>何が起きたか:</strong> 「<code>Rc&lt;u32&gt;</code> は、スレッドの間で安全に送れません」というエラーです。<code>note:</code> が、<code>topcoat::context::context</code> の <code>T: Any + Send + Sync</code> を指しています。同じ形のエラーが、<code>Sync</code>（「安全に共有できません」）についても出ます。</li>
 <li><strong>直し方:</strong> <code>Rc</code> を <code>Arc</code> に変えます。<code>Rc</code> は、参照の数を数えるときに、ほかのスレッドとの取り合いを考えていないので、1つのスレッドの中でしか使えません。</li>
 </ul>
 <h3 id="rustnote_6">RustNote ではここで使う</h3>
@@ -6503,7 +6512,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; fin
 <ul>
 <li><strong>改善点（この単元で見つかったこと）:</strong></li>
 <li><code>Flash::from_code</code> の <code>all</code> は、enum の種類の一覧を、もう一度書いています。種類を足して <code>all</code> に足し忘れても、コンパイルも今のテストも通ります（問1）。</li>
-<li>クッキーの名前 <code>"flash"</code> は、<code>COOKIE_NAME</code> の定数と、<code>set</code> の <code>cookie!</code> の中の2か所に書いてあります。</li>
+<li>（前の版の <code>cookie!</code> の書き方では、<code>set</code> の中に、クッキーの名前 <code>"flash"</code> を <code>COOKIE_NAME</code> とは別に書いていました。今の <code>Cookie::build((COOKIE_NAME, …))</code> では、<code>set</code> も <code>take</code> も <code>COOKIE_NAME</code> を使うので、名前は1か所にまとまりました。）</li>
 <li>Argon2id の計算を同時にいくつまでするかの上限がありません。第11巻 UNIT 09 では、48 のログインを同時に送ると、メモリが 654 MiB まで増えました。</li>
 </ul>
 <h3 id="_59">練習問題</h3>
@@ -6566,7 +6575,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <li><code>src/auth.rs</code> は、パスワードを Argon2id（<code>m=19456,t=2,p=1</code>・塩は毎回ランダム）でハッシュにし、<code>spawn_blocking</code> で別のスレッドに任せる（借り物を渡すと E0521）。登録されていないメールでも <code>DUMMY_HASH</code>（<code>LazyLock</code>）で照合し、時間をそろえる（しないと 4 ミリ秒で分かる）。</li>
 <li><code>log_in</code> は、前のトークンの行を消し、新しいトークンを <code>__Host-session</code>（Secure・HttpOnly・SameSite=Lax・30 日）で渡して、SHA-256 を <code>sessions</code> に保存する。<code>require_user</code> は、ログインしていなければ <code>flash=login_required</code> と 303。<code>current_user</code> は <code>#[memoize(as_ref)]</code> で1リクエスト1回。</li>
 <li><code>src/flash.rs</code> は、決まったコードだけをクッキーに入れ、次の画面で読んで消す。書き換えられた <code>flash=&lt;script&gt;</code> は何も出さずに消える。種類を足して <code>all</code> に足し忘れると、お知らせが黙って消える（改善点）。</li>
-<li><code>src/state.rs</code> の <code>AppState</code> は、clone が安い <code>Arc</code> の集まり。<code>app_context</code> は <code>Send + Sync</code> を求めるので、<code>Rc</code> は使えない（E0277）。</li>
+<li><code>src/state.rs</code> の <code>AppState</code> は、clone が安い <code>Arc</code> の集まり。<code>context</code>（0.11 までは <code>app_context</code>）は <code>Send + Sync</code> を求めるので、<code>Rc</code> は使えない（E0277）。</li>
 </ul>
 <h2 id="unit-07">UNIT 07: 画面の枠・部品・登録とログインの画面</h2>
 <h3 id="_62">この単元のゴール</h3>
