@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08、UNIT 10 のコードの全文・例10-4・エラー1 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・09 の実行結果と、UNIT 10 の例10-5・エラー2・3（Docker で動かした所）は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。コードは、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じ形にしてあります。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 02〜05・09 の実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。コードは、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じ形にしてあります。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -11149,7 +11149,7 @@ rustnote/
 
 <span class="gu">## 公開する（Fly.io + Turso）の流れ</span>
 
-<span class="k">&gt; </span><span class="ge">Docker でのビルドと起動は、Topcoat 0.11.0 の版で、作者の手元で確かめました（Docker 29.3.1・linux/arm64、`rust:1.99.1-trixie` と `debian:trixie-slim`、2026-10-31）。Topcoat 0.12.1・`rust:1.100.1-trixie` の版では、Docker でのビルドはまだ確かめていません。Fly.io と Turso への公開は実行していません（未検証）。</span>
+<span class="k">&gt; </span><span class="ge">Docker でのビルドと起動は、作者の手元で確かめました（Docker 29.3.1・linux/arm64、`rust:1.100.1-trixie` と `debian:trixie-slim`、Topcoat 0.12.1、2026-12-27）。Fly.io と Turso への公開は実行していません（未検証）。</span>
 
 <span class="k">1.</span> Turso に DB を作り、URL とトークンを手に入れる。
 
@@ -11294,72 +11294,82 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 </tbody>
 </table>
-<p>（表の数は、<code>docker images</code>・<code>docker build</code>・<code>ldd --version</code>・<code>curl</code> の結果から写しました。ビルドの時間は、ネットワークからクレートを取ってくる時間も含むので、毎回ぶれます。）</p>
+<p>（表の数は、<code>docker images</code>・<code>docker build</code>・<code>ldd --version</code>・<code>curl</code> の結果から写しました。ビルドの時間は、ネットワークからクレートを取ってくる時間も含むので、毎回ぶれます。この表は、前の版（Topcoat 0.11.0・<code>rust:1.99.1-…</code>、2026-10-31）のときに測ったものです。）</p>
 <ul>
 <li>どちらも、ビルドも起動も問題ありませんでした。イメージの大きさは、ほとんど同じです。builder の段（2GB 以上）は、できたイメージ（170MB 前後）には入っていません。</li>
 <li>そこで、教材の <code>Dockerfile</code> を trixie に替えました（<code>FROM</code> の2行と、「builder と実行用を同じ Debian にそろえる」理由のコメント）。Rust の実行ファイルは、作った環境の glibc（C の基本のライブラリ）を使うので、builder と実行用の Debian の版は、そろえておきます。</li>
 </ul>
-<p>替えた <code>Dockerfile</code> で、教材のフォルダから、もう一度ビルドしました（2回目なので、Docker のキャッシュが効きます）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-276"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="p">-</span><span class="n">-progress</span><span class="p">=</span><span class="n">plain</span> <span class="n">-t</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u10</span> <span class="p">.</span>
+<p>今の教材のフォルダ（Topcoat 0.12.1・<code>rust:1.100.1-trixie</code>）から、もう一度ビルドしました（2026-12-27）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-276"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="p">-</span><span class="n">-progress</span><span class="p">=</span><span class="n">plain</span> <span class="n">-t</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u13</span> <span class="p">.</span>
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-277"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-278"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#1 [internal] load build definition from Dockerfile
+<div class="codehilite"><div class="code-wrap" id="code-278"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#0 building with &quot;desktop-linux&quot; instance using docker driver
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.95kB 0.0s done
 #1 DONE 0.1s
-#2 [internal] load metadata for docker.io/library/rust:1.99.1-trixie
+#2 [internal] load metadata for docker.io/library/debian:trixie-slim
 #2 DONE 0.1s
-#3 [internal] load metadata for docker.io/library/debian:trixie-slim
-#3 DONE 0.2s
+#3 [internal] load metadata for docker.io/library/rust:1.100.1-trixie
+#3 DONE 0.1s
 #4 [internal] load .dockerignore
-#4 transferring context: 143B done
-#4 DONE 0.1s
-#5 [builder 1/6] FROM docker.io/library/rust:1.99.1-trixie@sha256:09027f873d45b8ecd1dc86f1fa13b7a62b875c961f017a0e331267b350430137
-#5 DONE 0.1s
-#6 [stage-1 1/6] FROM docker.io/library/debian:trixie-slim@sha256:f6b08b09a05725f9431502d3b5714f5c4576e82c1a84fa1debe0c24a7e0c3ec4
-#6 DONE 0.1s
+#4 transferring context: 150B 0.0s done
+#4 DONE 0.0s
+#5 [builder 1/6] FROM docker.io/library/rust:1.100.1-trixie@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f
+#5 resolve docker.io/library/rust:1.100.1-trixie@sha256:d8efef4176c256ac3b3a94cb964ce570e37906df5a818b4e8a0993a886b5932f 0.0s done
+#5 DONE 0.0s
+#6 [stage-1 1/6] FROM docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+#6 resolve docker.io/library/debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979 0.0s done
+#6 DONE 0.0s
 #7 [internal] load build context
-#7 transferring context: 3.68kB 0.0s done
+#7 transferring context: 264.58kB 0.1s done
 #7 DONE 0.1s
-#8 [builder 2/6] WORKDIR /app
+#8 [stage-1 2/6] RUN apt-get update     &amp;&amp; apt-get install -y --no-install-recommends ca-certificates     &amp;&amp; rm -rf /var/lib/apt/lists/*
 #8 CACHED
-#9 [builder 3/6] RUN cargo install topcoat-cli --version 0.11.0 --locked
+#9 [stage-1 3/6] RUN useradd --create-home --uid 10001 app     &amp;&amp; mkdir -p /data     &amp;&amp; chown app:app /data
 #9 CACHED
-#10 [builder 4/6] COPY . .
-#10 DONE 0.2s
-#11 [builder 5/6] RUN cargo build --release --locked
-#11 DONE 80.9s
-#12 [builder 6/6] RUN topcoat asset bundle --release
-#12 DONE 1.3s
-#13 [stage-1 4/6] WORKDIR /app
+#10 [stage-1 5/6] COPY --from=builder /app/target/release/rustnote /app/rustnote
+#10 CACHED
+#11 [builder 3/6] RUN cargo install topcoat-cli --version 0.12.1 --locked
+#11 CACHED
+#12 [stage-1 4/6] WORKDIR /app
+#12 CACHED
+#13 [builder 4/6] COPY . .
 #13 CACHED
-#14 [stage-1 5/6] COPY --from=builder /app/target/release/rustnote /app/rustnote
+#14 [builder 2/6] WORKDIR /app
 #14 CACHED
-#15 [stage-1 2/6] RUN apt-get update     &amp;&amp; apt-get install -y --no-install-recommends ca-certificates     &amp;&amp; rm -rf /var/lib/apt/lists/*
+#15 [builder 5/6] RUN cargo build --release --locked
 #15 CACHED
-#16 [stage-1 3/6] RUN useradd --create-home --uid 10001 app     &amp;&amp; mkdir -p /data     &amp;&amp; chown app:app /data
+#16 [builder 6/6] RUN topcoat asset bundle --release
 #16 CACHED
 #17 [stage-1 6/6] COPY --from=builder /app/target/release/assets /app/assets
 #17 CACHED
-#18 naming to docker.io/library/rustnote:u10
-#18 naming to docker.io/library/rustnote:u10 0.0s done
-#18 DONE 0.7s
+#18 exporting to image
+#18 exporting layers done
+#18 exporting manifest sha256:a3ee30b1fb0c62b940c81cdda8ec324385b3785a396c70df04e2fd3853f96835 done
+#18 exporting config sha256:cd3d1b15353f0fe71f5a4c41b71f1836593250f430c3acf06195344f169f8ebe done
+#18 exporting attestation manifest sha256:167c5c93563340b61e874f78154510e9fc7f77f25df1f46858e841d6814d1f32 0.0s done
+#18 exporting manifest list sha256:222de7d436dba1b18eae3c39c1713968fbd2ed0b82e2177392c41f54f48c3931 0.0s done
+#18 naming to docker.io/library/rustnote:u13 done
+#18 unpacking to docker.io/library/rustnote:u13 0.1s done
+#18 DONE 0.3s
 </code></pre></div></div>
 
 <ul>
-<li><code>cargo install topcoat-cli</code> の段は <code>CACHED</code>（前の結果をそのまま使った）でした。<code>COPY . .</code> より前に置いた効き目です。<code>COPY . .</code> のあとの <code>cargo build --release --locked</code> は、やり直しになり、81 秒でした。</li>
-<li>最後の <code>COPY --from=builder … /app/rustnote</code> も <code>CACHED</code> でした。教材のフォルダからビルドし直した実行ファイルが、前に教材のコピーからビルドしたものと、<strong>1バイトも違わなかった</strong>ので、Docker は同じものとして扱いました（同じ場所・同じ道具で作ると、同じ物ができる。第12巻 UNIT 01）。</li>
-<li>Docker に送った中身（<code>transferring context</code>）は、最初のビルドで 258.90kB（bookworm）でした。<code>.dockerignore</code> が <code>target/</code> などを除いているので、ソースと設定ファイルだけです。2回目は、変わった分だけを送るので 3.68kB でした。</li>
+<li><code>cargo install topcoat-cli</code> の段も、<code>COPY . .</code> のあとの <code>cargo build --release --locked</code> の段も、全部 <code>CACHED</code>（前の結果をそのまま使った）で、ビルドは 1 秒で終わりました。第12巻（UNIT 02）で、同じ中身の教材のフォルダからビルドした結果が、Docker のキャッシュに残っていたからです。Docker は、段の命令と、<code>COPY</code> で送ったファイルの中身が前と同じなら、その段をやり直しません。</li>
+<li>ソースを1か所でも変えると、<code>COPY . .</code> から下の段（<code>cargo build</code> など）は、やり直しになります（第12巻 UNIT 10 で1か所を変えたときは、84 秒かかりました）。<code>cargo install topcoat-cli</code> の段は、<code>COPY . .</code> より前に置いてあるので、ソースを変えても <code>CACHED</code> のままです。</li>
+<li>Docker に送った中身（<code>transferring context</code>）は 264.58kB でした。<code>.dockerignore</code> が <code>target/</code> などを除いているので、ソースと設定ファイルだけです（前の版の最初のビルドでは 258.90kB でした）。</li>
 </ul>
 <p>できたイメージを調べ、起動して <code>/health</code> を開きました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-279"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>利用者 app・待ち受け 8080/tcp・CMD [/app/rustnote]
 大きさ 170MB
-ldd (Debian GLIBC 2.41-12+deb13u4) 2.41
+ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
 uid=10001(app) gid=10001(app) groups=10001(app)
-total 16744
-drwxr-xr-x 2 root root     4096 Oct 30 21:40 assets
--rwxr-xr-x 1 root root 17140968 Oct 30 21:40 rustnote
+total 16876
+drwxr-xr-x 2 root root     4096 Dec 24 22:17 assets
+-rwxr-xr-x 1 root root 17275912 Dec 24 22:17 rustnote
 HTTP/1.1 200 OK
 content-type: application/json
 {&quot;status&quot;:&quot;ok&quot;}
@@ -11371,7 +11381,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 </code></pre></div></div>
 
 <ul>
-<li>利用者は <code>app</code>（uid 10001。root ではない）、<code>/app</code> には実行ファイル（約 17MB）と <code>assets/</code> の2つだけでした。</li>
+<li>利用者は <code>app</code>（uid 10001。root ではない）、<code>/app</code> には実行ファイル（約 17MB）と <code>assets/</code> の2つだけでした。ファイルの日時（<code>Dec 24 22:17</code>。UTC）は、キャッシュのもとになった第12巻のビルドのときのものです。</li>
 <li>起動のログは、マイグレーションの3つと「起動しました: http://0.0.0.0:8080」で、<code>/health</code> は 200 でした。DB は、<code>Dockerfile</code> の <code>DATABASE_URL=/data/rustnote.db</code> の、コンテナの中のファイルです（問2）。</li>
 </ul>
 <h3 id="_94">よくあるエラーと読み方</h3>
@@ -11424,7 +11434,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 </ul>
 <h3 id="_95">練習問題</h3>
 <p><strong>問1:</strong> <code>test_db()</code> の一時フォルダは、どこに作られ、いつ消えるでしょうか。テストを書いて確かめてください。</p>
-<p><strong>問2:</strong> 例10-5のイメージで、コンテナを起動して登録し、コンテナを止めて（<code>--rm</code> なので消える）、もう一度起動すると、登録したユーザーでログインできるでしょうか。volume（<code>-v rustnote-u10:/data</code>）を付けたときと比べてください。</p>
+<p><strong>問2:</strong> 例10-5のイメージで、コンテナを起動して登録し、コンテナを止めて（<code>--rm</code> なので消える）、もう一度起動すると、登録したユーザーでログインできるでしょうか。volume（<code>-v rustnote-u13:/data</code>）を付けたときと比べてください。</p>
 <p><strong>問3:</strong> <code>HOST=127.0.0.1</code> を付けてコンテナを起動すると、外から <code>/health</code> は開けるでしょうか。</p>
 <h3 id="_96">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
@@ -11465,7 +11475,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>テストが失敗して途中で止まっても（パニックしても）、Rust は、持っている値を捨てる処理（drop）を動かすので、一時フォルダは残りません。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
-<p>例10-5のイメージを <code>-p 18080:8080 --rm</code> で起動して登録とログインをし、止めて（<code>--rm</code> なのでコンテナは消える）、もう一度起動してログインしました。次に、名前付きの volume（<code>rustnote-u10</code>）を <code>/data</code> に付けて、同じことをしました。</p>
+<p>例10-5のイメージを <code>-p 18080:8080 --rm</code> で起動して登録とログインをし、止めて（<code>--rm</code> なのでコンテナは消える）、もう一度起動してログインしました。次に、名前付きの volume（<code>rustnote-u13</code>）を <code>/data</code> に付けて、同じことをしました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-285"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- volume なし
 1回目のコンテナ: 登録 303・ログイン 303
 作り直したコンテナ: ログイン 401
@@ -11473,15 +11483,17 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
   ログ: マイグレーションを適用しました: 0002_notes
   ログ: マイグレーションを適用しました: 0003_sessions
   ログ: RustNote を起動しました: http://0.0.0.0:8080
---- volume あり（-v rustnote-u10:/data）
+  ログ: POST /login -&gt; 401 Unauthorized (45.259923ms)
+--- volume あり（-v rustnote-u13:/data）
 1回目のコンテナ: 登録 303・ログイン 303
 作り直したコンテナ: ログイン 303
   ログ: RustNote を起動しました: http://0.0.0.0:8080
+  ログ: POST /login -&gt; 303 See Other (33.465326ms)
 </code></pre></div></div>
 
 <ul>
 <li>volume なしでは、作り直したコンテナでログインできず（401）、起動のログに、マイグレーションの3つが<strong>もう一度</strong>出ました。<code>/data/rustnote.db</code> はコンテナの中のファイルなので、コンテナと一緒に消え、空の DB から始まったのです。</li>
-<li>volume ありでは、作り直したあとも 303（ログインできた）で、マイグレーションのログは出ませんでした（もう適用済み）。DB のファイルが、コンテナの外（volume）に残ったからです。</li>
+<li>volume ありでは、作り直したあとも 303（ログインできた）で、マイグレーションのログは出ませんでした（もう適用済み）。（ログの最後の <code>POST /login -&gt; …</code> の行は、RustNote のアクセスログです。）DB のファイルが、コンテナの外（volume）に残ったからです。</li>
 <li>Fly.io のマシンのディスクも、作り直すと消えます。RustNote は、本番では Turso（<code>DATABASE_URL=libsql://…</code>）を使います（第12巻）。<code>fly secrets set</code> を忘れると、<code>Dockerfile</code> の既定の <code>/data/rustnote.db</code> で動いてしまい、公開し直すたびにデータが消えます。</li>
 </ul>
 <p><strong>問3の解答:</strong></p>
