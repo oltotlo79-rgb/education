@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・09・10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 10 のコードには、教材のファイルと書き方が違う所があります（<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08、UNIT 10 のコードの全文・例10-4・エラー1 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・09 の実行結果と、UNIT 10 の例10-5・エラー2・3（Docker で動かした所）は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。コードは、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じ形にしてあります。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -9945,8 +9945,8 @@ content-length: 4659
 <marker id="ar-13-1002" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker>
 </defs>
 <rect x="20" y="20" width="310" height="200" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
-<text x="175" y="44" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">① builder（rust:1.99.1-trixie）</text>
-<text x="36" y="72" font-size="11" fill="#0f172a">cargo install topcoat-cli 0.11.0</text>
+<text x="175" y="44" font-size="13" font-weight="700" fill="#0f172a" text-anchor="middle">① builder（rust:1.100.1-trixie）</text>
+<text x="36" y="72" font-size="11" fill="#0f172a">cargo install topcoat-cli 0.12.1</text>
 <text x="36" y="96" font-size="11" fill="#0f172a">COPY . .（.dockerignore で target/ などを除く）</text>
 <text x="36" y="120" font-size="11" fill="#0f172a">cargo build --release --locked</text>
 <text x="36" y="144" font-size="11" fill="#0f172a">topcoat asset bundle --release</text>
@@ -10853,11 +10853,11 @@ content-length: 4659
 
 <span class="c"># ---- 1. builder ----</span>
 <span class="c"># builder と実行用は、同じ Debian 13（trixie）にそろえる（実行ファイルが使う glibc の版を合わせるため）</span>
-<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.99.1-trixie</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
+<span class="k">FROM</span><span class="w"> </span><span class="s">rust:1.100.1-trixie</span><span class="w"> </span><span class="k">AS</span><span class="w"> </span><span class="s">builder</span>
 <span class="k">WORKDIR</span><span class="w"> </span><span class="s">/app</span>
 
-<span class="c"># アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.11.0）</span>
-<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.11.0<span class="w"> </span>--locked
+<span class="c"># アセットの束を作る topcoat CLI（アプリの Topcoat と同じ 0.12.1）</span>
+<span class="k">RUN</span><span class="w"> </span>cargo<span class="w"> </span>install<span class="w"> </span>topcoat-cli<span class="w"> </span>--version<span class="w"> </span><span class="m">0</span>.12.1<span class="w"> </span>--locked
 
 <span class="c"># ソースをコピーしてビルドする（Cargo.lock の版をそのまま使う）</span>
 <span class="k">COPY</span><span class="w"> </span>.<span class="w"> </span>.
@@ -10964,10 +10964,10 @@ target/
 <span class="w">    </span><span class="nt">steps</span><span class="p">:</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">actions/checkout@v7</span>
 
-<span class="w">      </span><span class="c1"># rust-toolchain.toml と同じ 1.99.1 を入れる</span>
+<span class="w">      </span><span class="c1"># rust-toolchain.toml と同じ 1.100.1 を入れる</span>
 <span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">uses</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">dtolnay/rust-toolchain@master</span>
 <span class="w">        </span><span class="nt">with</span><span class="p">:</span>
-<span class="w">          </span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.99.1</span>
+<span class="w">          </span><span class="nt">toolchain</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.100.1</span>
 <span class="w">          </span><span class="nt">components</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">rustfmt, clippy</span>
 
 <span class="w">      </span><span class="c1"># 依存クレートのビルド結果をキャッシュして、2 回目から速くする</span>
@@ -10997,7 +10997,7 @@ target/
 <p>最後に、RustNote の説明書 <code>README.md</code> です（中にコードのかこみがあるので、外側のかこみの記号を4つにしています）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-269"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh"># RustNote</span>
 
-Rust の Web フレームワーク <span class="gs">**Topcoat 0.11**</span> と <span class="gs">**Turso / libSQL**</span> で作った、ログイン付きのメモアプリです。
+Rust の Web フレームワーク <span class="gs">**Topcoat 0.12**</span> と <span class="gs">**Turso / libSQL**</span> で作った、ログイン付きのメモアプリです。
 教材「Rust バックエンド」シリーズで、少しずつ作りながら学ぶサンプルの完成形です。
 
 <span class="gu">## できること</span>
@@ -11014,19 +11014,19 @@ Rust の Web フレームワーク <span class="gs">**Topcoat 0.11**</span> と 
 
 | 項目 | 版 |
 |---|---|
-| Rust | 1.99 以上（動作確認は 1.99.1。`rust-toolchain.toml` で 1.99.1 を指定） |
-| Topcoat（Web フレームワーク） | 0.11.0（`topcoat-cli` も 0.11.0） |
+| Rust | 1.99 以上（動作確認は 1.100.1。`rust-toolchain.toml` で 1.100.1 を指定） |
+| Topcoat（Web フレームワーク） | 0.12.1（`topcoat-cli` も 0.12.1） |
 | libsql（Turso / libSQL クライアント） | 0.10.0 |
 | argon2（パスワードのハッシュ化） | 0.6.0 |
 | tokio / thiserror / anyhow / async-trait / serde / dotenvy | <span class="sb">`Cargo.toml`</span> を参照（版は <span class="sb">`=`</span> で固定） |
 
 <span class="gu">## 準備</span>
 
-<span class="k">1.</span> <span class="gs">**Rust**</span>（rustup）を入れる。このフォルダで <span class="sb">`cargo`</span> を実行すると、`rust-toolchain.toml` により Rust 1.99.1 が自動で使われます。
+<span class="k">1.</span> <span class="gs">**Rust**</span>（rustup）を入れる。このフォルダで <span class="sb">`cargo`</span> を実行すると、`rust-toolchain.toml` により Rust 1.100.1 が自動で使われます。
 <span class="k">2.</span> <span class="gs">**topcoat CLI**</span> を入れる（開発サーバーとアセットの束を作るのに使います）。
 
 <span class="sb">   ```powershell</span>
-   <span class="n">cargo</span> <span class="n">install</span> <span class="n">topcoat-cli</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">11</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
+   <span class="n">cargo</span> <span class="n">install</span> <span class="n">topcoat-cli</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">12</span><span class="p">.</span><span class="n">1</span> <span class="p">-</span><span class="n">-locked</span>
 <span class="sb">   ```</span>
 
 <span class="k">3.</span> <span class="gs">**Windows（ARM64）の場合は LLVM（clang）も必要**</span>です。libsql が使う <span class="sb">`ring`</span>（暗号のライブラリ）のビルドに clang を使うためです。
@@ -11149,7 +11149,7 @@ rustnote/
 
 <span class="gu">## 公開する（Fly.io + Turso）の流れ</span>
 
-<span class="k">&gt; </span><span class="ge">Docker でのビルドと起動は、作者の手元で確かめました（Docker 29.3.1・linux/arm64、`rust:1.99.1-trixie` と `debian:trixie-slim`、2026-10-31）。Fly.io と Turso への公開は実行していません（未検証）。</span>
+<span class="k">&gt; </span><span class="ge">Docker でのビルドと起動は、Topcoat 0.11.0 の版で、作者の手元で確かめました（Docker 29.3.1・linux/arm64、`rust:1.99.1-trixie` と `debian:trixie-slim`、2026-10-31）。Topcoat 0.12.1・`rust:1.100.1-trixie` の版では、Docker でのビルドはまだ確かめていません。Fly.io と Turso への公開は実行していません（未検証）。</span>
 
 <span class="k">1.</span> Turso に DB を作り、URL とトークンを手に入れる。
 
@@ -11191,7 +11191,7 @@ rustnote/
 
 <h5 id="4-dockerfile-2">解説4: Dockerfile の2つの段</h5>
 <ul>
-<li><strong>builder の段</strong>（<code>FROM rust:1.99.1-trixie AS builder</code>）は、<code>rust-toolchain.toml</code> と同じ Rust 1.99.1 の入ったイメージです。<code>cargo install topcoat-cli --version 0.11.0 --locked</code> で CSS の束を作る道具を入れ、<code>COPY . .</code> でソースを入れ、<code>cargo build --release --locked</code> で、<code>Cargo.lock</code> の版のままビルドします。最後に <code>topcoat asset bundle --release</code> で、実行ファイルの隣に <code>assets/</code> を作ります。</li>
+<li><strong>builder の段</strong>（<code>FROM rust:1.100.1-trixie AS builder</code>）は、<code>rust-toolchain.toml</code> と同じ Rust 1.100.1 の入ったイメージです。<code>cargo install topcoat-cli --version 0.12.1 --locked</code> で CSS の束を作る道具を入れ、<code>COPY . .</code> でソースを入れ、<code>cargo build --release --locked</code> で、<code>Cargo.lock</code> の版のままビルドします。最後に <code>topcoat asset bundle --release</code> で、実行ファイルの隣に <code>assets/</code> を作ります。</li>
 <li><code>cargo install</code> を <code>COPY . .</code> より<strong>前</strong>に書いているのは、Docker が段ごとに結果を覚えておく（キャッシュ）からです。ソースを変えても、topcoat-cli のインストールは、やり直しになりません。</li>
 <li><strong>実行用の段</strong>（<code>FROM debian:trixie-slim</code>）は、小さな Debian です。Turso に HTTPS でつなぐための <code>ca-certificates</code> を入れ、root でない利用者 <code>app</code>（uid 10001）と、ローカルの DB を置く <code>/data</code> を作ります。builder の段からは、<code>COPY --from=builder</code> で、実行ファイルと <code>assets/</code> の2つだけを持ってきます。<code>AssetBundle::load()</code> は「実行ファイルの隣の <code>assets/</code>」を読むので（UNIT 03）、<code>/app/rustnote</code> と <code>/app/assets</code> に並べます。</li>
 <li><code>ENV</code> で <code>HOST=0.0.0.0</code>・<code>PORT=8080</code>・<code>DATABASE_URL=/data/rustnote.db</code> を決めます。<code>0.0.0.0</code> は「どのネットワークの入口からでも受け付ける」で、コンテナの外から届くために要ります（問3）。</li>
@@ -11215,37 +11215,37 @@ rustnote/
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-272"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking rustnote v0.1.0 (...\u10ci)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 5.23s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.05s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-273"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\deps\rustnote-c39f4ee352b39312.exe)
+<div class="codehilite"><div class="code-wrap" id="code-273"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 running 19 tests
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-009228cf007e52ec.exe)
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\http.rs (target\debug\deps\http-afc265ac134dcb62.exe)
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
 running 14 tests
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.03s
-     Running tests\repository.rs (target\debug\deps\repository-74d08b56e783b6bc.exe)
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.12s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
 running 8 tests
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
    Doc-tests rustnote
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
 
 <ul>
-<li>整形の確認と Clippy は、何も言わずに通りました（<code>exit=0</code>）。テストは、ユニットテスト 19・HTTP 14・リポジトリ 8 の、合わせて 41 個が通りました。</li>
-<li>HTTP のテストは 2.03 秒かかりました。登録とログインのたびに、Argon2id を debug のビルドで計算するからです（1回 0.4 秒ほど。第11巻 UNIT 08）。</li>
+<li>整形の確認と Clippy は、何も言わずに通りました（<code>exit=0</code>）。テストは、ユニットテスト 19・HTTP 14・リポジトリ 8 の、合わせて 41 個が通りました。Rust 1.100.1 の Cargo では、テストの実行ファイルの置き場所が <code>target\debug\build\rustnote/…\out\</code> に変わりました（前の版は <code>target\debug\deps\</code>）。</li>
+<li>HTTP のテストは 2.12 秒かかりました。登録とログインのたびに、Argon2id を debug のビルドで計算するからです（1回 0.4 秒ほど。第11巻 UNIT 08）。</li>
 </ul>
 <p>テストを1つずつ順に動かす（<code>--test-threads=1</code>）と、どれくらい変わるかも測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-274"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--test-threads=default: 2.93 秒
---test-threads=1: 12.48 秒
+<div class="codehilite"><div class="code-wrap" id="code-274"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--test-threads=default: 2.79 秒
+--test-threads=1: 8.52 秒
 </code></pre></div></div>
 
 <ul>
-<li>並列（既定）のほうが、4 倍ほど速くなりました。テストごとに一時フォルダの DB を持つので、並列に動かしても、結果は変わりません。</li>
+<li>並列（既定）のほうが、3 倍ほど速くなりました（2回ずつ動かした、速いほうの時間です）。テストごとに一時フォルダの DB を持つので、並列に動かしても、結果は変わりません。</li>
 </ul>
 <h3 id="_93">もう一歩: 実務に近い形</h3>
 <h4 id="10-5-docker">例10-5: 本物の Docker で、イメージを作って起動する</h4>
