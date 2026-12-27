@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、UNIT 02〜05・09 の実行結果と、総合演習の解答（0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、UNIT 09 の実行結果と、総合演習の解答（0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -2922,7 +2922,7 @@ Caused by:
 
 Caused by:
     no asset bundle at ...\u03exe\assets
-（このあとのフォルダの中: ok.db port.db ）
+（このあとのフォルダの中: ok.db ）
 </code></pre></div></div>
 
 <p><strong>▼ <code>PORT=abc</code>（数ではないポート）</strong></p>
@@ -5586,8 +5586,8 @@ bob が更新: Err(&quot;VersionMismatch&quot;)
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-142"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
-notes_are_isolated_per_owner --- FAILED
-thread &#39;notes_are_isolated_per_owner&#39; (224780) panicked at tests\repository.rs:78:5:
+test notes_are_isolated_per_owner ... FAILED
+thread &#39;notes_are_isolated_per_owner&#39; (21120) panicked at tests\repository.rs:78:5:
 assertion failed: notes.find(bob.id, note.id).await.unwrap().is_none()
 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 7 filtered out; finished in 0.04s
 </code></pre></div></div>
@@ -5606,11 +5606,11 @@ bob が更新: Err(&quot;VersionMismatch&quot;)
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 8 tests
-notes_are_isolated_per_owner --- FAILED
-thread &#39;notes_are_isolated_per_owner&#39; (220380) panicked at tests\repository.rs:82:5:
+test notes_are_isolated_per_owner ... FAILED
+thread &#39;notes_are_isolated_per_owner&#39; (4280) panicked at tests\repository.rs:82:5:
 assertion failed: matches!(notes.update(bob.id, note.id, &amp;changed, 1).await,
     Err(RepoError::NotFound))
-test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
 </code></pre></div></div>
 
 <ul>
