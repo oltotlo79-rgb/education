@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、UNIT 09 の実行結果と、総合演習の解答（0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、UNIT 09 の例9-2 とエラー2・3（Chrome で測った所。UNIT 09 のエラー1 は取り直しました）と、総合演習の解答（0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -9187,7 +9187,7 @@ test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 <rect x="10" y="100" width="700" height="84" rx="6" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
 <text x="24" y="122" font-size="12" fill="#0f172a">CSS を1文字変える → 印が style-d087c1d6e359e4b6 に変わる → HTML の &lt;link&gt; も新しい URL になる</text>
 <text x="24" y="146" font-size="12" fill="#0f172a">ブラウザは、同じ URL の CSS を 1年間（31,536,000 秒）取り寄せ直さないが、URL が変われば新しく取りに来る</text>
-<text x="24" y="170" font-size="12" fill="#b91c1c">前の URL は 404。ファイルの名前の書き間違いは cargo build では見つからず、bundle で見つかる（エラー1）</text>
+<text x="24" y="170" font-size="12" fill="#b91c1c">前の URL は 404。ファイルの名前の書き間違いは、cargo build で見つかる（エラー1）</text>
 </svg>
 <div style="font-size:12px;color:#64748b;margin-top:6px;">図13-21: CSS の配信。中身から作った印を URL に入れるので、長くキャッシュさせても、変えた CSS はすぐに届く</div>
 </div>
@@ -9732,15 +9732,26 @@ content-length: 4659
 <h3 id="_85">よくあるエラーと読み方</h3>
 <h4 id="1-asset">エラー1: <code>asset!</code> のファイルの名前を書き間違えた</h4>
 <p>教材のコードのコピーで、<code>asset!("assets/style.css")</code> を <code>asset!("assets/styles.css")</code>（s が1つ多い）にして、<code>cargo build</code> と <code>topcoat asset bundle --release</code> をしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+error: cannot find the file `...\rustnote\assets\styles.css`
+  --&gt; src\views.rs:24:38
+   |
+24 | pub const STYLESHEET: Asset = asset!(&quot;assets/styles.css&quot;);
+   |                                      ^^^^^^^^^^^^^^^^^^^
+error: could not compile `rustnote` (lib) due to 1 previous error
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>failed to bundle assets: io error for asset at ...\rustnote\assets\styles.css: 指定されたファイルが見つかりません。 (os error 2)
+<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>build failed
+error: cannot find the file `...\rustnote\assets\styles.css`
+  --&gt; src\views.rs:24:38
+   |
+24 | pub const STYLESHEET: Asset = asset!(&quot;assets/styles.css&quot;);
+   |                                      ^^^^^^^^^^^^^^^^^^^
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> <code>cargo build</code> は通りました（<code>exit=0</code>）。<code>topcoat asset bundle</code> で初めて「<code>assets\styles.css</code> が見つかりません」（os error 2）と止まりました。</li>
-<li><strong>読み方:</strong> <code>asset!</code> は、コンパイルのときにはファイルがあるかを確かめず、束を作るときに読みます。だから、CI（UNIT 10）や公開の手順（第12巻）で、<code>topcoat asset bundle</code> まで動かして、初めて見つかります。</li>
+<li><strong>何が起きたか:</strong> <code>cargo build</code> の時点で、「<code>assets\styles.css</code> というファイルが見つかりません」というコンパイルエラーになりました（<code>exit=101</code>）。<code>topcoat asset bundle</code> も、束を作る前に中でビルドするので、同じエラーで止まりました（<code>build failed</code>）。</li>
+<li><strong>読み方:</strong> Topcoat 0.12 の <code>asset!</code> は、コンパイルのときに、ファイルがあるかを確かめます。だから、手元の <code>cargo build</code>（や <code>cargo check</code>）で、すぐに気づけます。前の版（Topcoat 0.11）では、<code>cargo build</code> は通ってしまい、<code>topcoat asset bundle</code> で初めて「<code>failed to bundle assets: … (os error 2)</code>」と止まりました。</li>
 <li><strong>直し方:</strong> 名前を、<code>assets/</code> の中の本当のファイルの名前に合わせます。</li>
 </ul>
 <h4 id="2-1">エラー2: 閉じ括弧を1つ書き忘れた（エラーが出ない）</h4>
