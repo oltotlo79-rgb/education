@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・07〜10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 07・08・10 のコードには、教材のファイルと書き方が違う所があります（<code>src/routes.rs</code> の <code>.layer(CookieLayer::new())</code> と <code>.with(state)</code>、<code>src/routes/notes/</code> の <code>id(cx)</code> と <code>href!(…, id: …)</code>、画面の部品が <code>cx</code> を受け取る形、<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・08〜10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 08・10 のコードには、教材のファイルと書き方が違う所があります（<code>src/routes/notes/</code> の <code>id(cx)</code>・<code>href!(…, id: …)</code>・<code>module_param!(… else not_found)</code>、画面の部品が <code>cx</code> を受け取る形、<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -6754,7 +6754,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">asset</span><span class="p">::{</span><span class="n">AssetConfig</span><span class="p">,</span><span class="w"> </span><span class="n">RouterBuilderAssetExt</span><span class="p">},</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">cookie</span><span class="p">::</span><span class="n">RouterBuilderCookieExt</span><span class="p">,</span>
+<span class="w">    </span><span class="n">cookie</span><span class="p">::</span><span class="n">CookieLayer</span><span class="p">,</span>
 <span class="w">    </span><span class="n">router</span><span class="p">::{</span>
 <span class="w">        </span><span class="n">Body</span><span class="p">,</span><span class="w"> </span><span class="n">Next</span><span class="p">,</span><span class="w"> </span><span class="n">Router</span><span class="p">,</span><span class="w"> </span><span class="n">Slot</span><span class="p">,</span>
 <span class="w">        </span><span class="n">error</span><span class="p">::{</span><span class="n">SeeOther</span><span class="p">,</span><span class="w"> </span><span class="n">see_other</span><span class="p">},</span>
@@ -6762,7 +6762,6 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="w">        </span><span class="n">request</span><span class="p">::{</span><span class="n">method</span><span class="p">,</span><span class="w"> </span><span class="n">uri</span><span class="p">},</span>
 <span class="w">        </span><span class="n">response</span><span class="p">::</span><span class="n">Response</span><span class="p">,</span>
 <span class="w">    </span><span class="p">},</span>
-<span class="w">    </span><span class="n">session</span><span class="p">::{</span><span class="n">RouterBuilderSessionExt</span><span class="p">,</span><span class="w"> </span><span class="n">SessionConfig</span><span class="p">},</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">error_boundary</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
 
@@ -6777,14 +6776,13 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="sd">///   テストでは CSS の URL だけを決めた設定を渡す</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">build_router</span><span class="p">(</span><span class="n">state</span><span class="p">:</span><span class="w"> </span><span class="nc">AppState</span><span class="p">,</span><span class="w"> </span><span class="n">assets</span><span class="p">:</span><span class="w"> </span><span class="nc">impl</span><span class="w"> </span><span class="nb">Into</span><span class="o">&lt;</span><span class="n">AssetConfig</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nc">Router</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="n">module_router</span><span class="o">!</span><span class="p">()</span>
-<span class="w">        </span><span class="c1">// クッキーを読み書きできるようにする（セッションとフラッシュメッセージで使う）</span>
-<span class="w">        </span><span class="p">.</span><span class="n">cookies</span><span class="p">()</span>
-<span class="w">        </span><span class="c1">// セッション（ログイン）。トークンは __Host-session クッキーで運ばれる</span>
-<span class="w">        </span><span class="p">.</span><span class="n">sessions</span><span class="p">(</span><span class="n">SessionConfig</span><span class="p">::</span><span class="n">default</span><span class="p">())</span>
+<span class="w">        </span><span class="c1">// クッキーを読み書きできるようにする（セッションとフラッシュメッセージで使う）。</span>
+<span class="w">        </span><span class="c1">// セッション（ログイン）のトークンも、既定では __Host-session クッキーで運ばれる</span>
+<span class="w">        </span><span class="p">.</span><span class="n">layer</span><span class="p">(</span><span class="n">CookieLayer</span><span class="p">::</span><span class="n">new</span><span class="p">())</span>
 <span class="w">        </span><span class="c1">// CSS を /_topcoat/assets/... で配信する</span>
 <span class="w">        </span><span class="p">.</span><span class="n">assets</span><span class="p">(</span><span class="n">assets</span><span class="p">)</span>
-<span class="w">        </span><span class="c1">// どのページからも app_state(cx) で借りられるようにする</span>
-<span class="w">        </span><span class="p">.</span><span class="n">app_context</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
+<span class="w">        </span><span class="c1">// どのページからも app_state(cx) で借りられるようにする（全部の要求で共有する値）</span>
+<span class="w">        </span><span class="p">.</span><span class="n">with</span><span class="p">(</span><span class="n">state</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="n">build</span><span class="p">()</span>
 <span class="p">}</span>
 
@@ -6884,7 +6882,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <h5 id="1-url">解説1: ファイルの並びが、URL の並び</h5>
 <ul>
 <li><code>module_router!()</code> を呼んだこのモジュール（<code>routes</code>）が <code>/</code> になり、子のモジュールが、URL の区切りを1つずつ足します。<code>routes/notes/id/edit.rs</code> は <code>/notes/{id}/edit</code> です（先頭のコメントの表）。新しいページを足すときは、ファイルを足して、親に <code>pub mod</code> を1行足します（UNIT 03 のエラー1）。</li>
-<li><code>build_router</code> は、ルーターに、クッキー（<code>.cookies()</code>）・セッション（<code>.sessions(SessionConfig::default())</code>）・CSS などのアセット（<code>.assets(assets)</code>）・共有の状態（<code>.app_context(state)</code>）を足してから、<code>.build()</code> で仕上げます。<code>main.rs</code> も、テスト（<code>tests/common/mod.rs</code>）も、この同じ関数を使います。</li>
+<li><code>build_router</code> は、ルーターに、クッキー（<code>.layer(CookieLayer::new())</code>。ログインのセッションのトークンも、既定でこのクッキーで運ばれます）・CSS などのアセット（<code>.assets(assets)</code>）・共有の状態（<code>.with(state)</code>）を足してから、<code>.build()</code> で仕上げます。Topcoat 0.11 までは、<code>.cookies()</code>・<code>.sessions(SessionConfig::default())</code>・<code>.app_context(state)</code> と書いていました。<code>main.rs</code> も、テスト（<code>tests/common/mod.rs</code>）も、この同じ関数を使います。</li>
 <li><code>not_found!()</code> は、どのルートにも当たらない URL を <code>NotFoundError</code> にして、画面の枠の <code>error_boundary</code> まで届けます。だから、<code>/nope</code> も、ほかのページと同じ枠の中の「404 Not Found」の画面になります（例7-4）。</li>
 </ul>
 <h5 id="2-layer">解説2: アクセスログは #[layer]</h5>
@@ -6936,7 +6934,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 
 <span class="sd">/// 画面の上の帯（アプリ名・ログイン中のメール・ログアウトボタン）</span>
 <span class="cp">#[component]</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">site_header</span><span class="p">(</span><span class="n">user</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">User</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">site_header</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">User</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">header</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;site-header&quot;</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;brand&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">crate</span><span class="p">::</span><span class="n">routes</span><span class="p">::</span><span class="n">home</span><span class="p">))</span><span class="o">&gt;</span><span class="s">&quot;RustNote&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
@@ -6962,7 +6960,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 
 <span class="sd">/// フラッシュメッセージ（無ければ何も出さない）</span>
 <span class="cp">#[component]</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">flash_banner</span><span class="p">(</span><span class="n">flash</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Flash</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">flash_banner</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">flash</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="n">Flash</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">flash</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flash</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="o">&lt;</span><span class="n">p</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="p">(</span><span class="n">class</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;flash&quot;</span><span class="p">,</span><span class="w"> </span><span class="n">flash</span><span class="p">.</span><span class="n">kind</span><span class="p">()))</span><span class="w"> </span><span class="n">role</span><span class="o">=</span><span class="s">&quot;status&quot;</span><span class="o">&gt;</span><span class="p">(</span><span class="n">flash</span><span class="p">.</span><span class="n">message</span><span class="p">())</span><span class="o">&lt;/</span><span class="n">p</span><span class="o">&gt;</span>
@@ -6972,7 +6970,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 
 <span class="sd">/// 入力欄の下に出すエラー文（無ければ何も出さない）</span>
 <span class="cp">#[component]</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">field_error</span><span class="p">(</span><span class="n">message</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">field_error</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">message</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">message</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">message</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="o">&lt;</span><span class="n">p</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;field-error&quot;</span><span class="o">&gt;</span><span class="p">(</span><span class="n">message</span><span class="p">)</span><span class="o">&lt;/</span><span class="n">p</span><span class="o">&gt;</span>
@@ -7018,6 +7016,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="sd">/// ノートの入力フォーム</span>
 <span class="cp">#[component]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">note_form</span><span class="p">(</span>
+<span class="w">    </span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span>
 <span class="w">    </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span>
 <span class="w">    </span><span class="n">submit_label</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="kt">str</span><span class="p">,</span>
 <span class="w">    </span><span class="n">form</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteFormState</span><span class="p">,</span>
@@ -7061,7 +7060,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 
 <span class="sd">/// 一覧の「前へ・次へ」。検索キーワードはそのまま引き継ぐ</span>
 <span class="cp">#[component]</span>
-<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">pagination</span><span class="p">(</span><span class="n">page</span><span class="p">:</span><span class="w"> </span><span class="nc">NotePage</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteQuery</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">pagination</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">:</span><span class="w"> </span><span class="nc">NotePage</span><span class="p">,</span><span class="w"> </span><span class="n">query</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteQuery</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">link</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">|</span><span class="n">page_number</span><span class="p">:</span><span class="w"> </span><span class="kt">u32</span><span class="o">|</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="k">mut</span><span class="w"> </span><span class="n">params</span><span class="p">:</span><span class="w"> </span><span class="nb">Vec</span><span class="o">&lt;</span><span class="p">(</span><span class="o">&amp;</span><span class="kt">str</span><span class="p">,</span><span class="w"> </span><span class="nb">String</span><span class="p">)</span><span class="o">&gt;</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nb">Vec</span><span class="p">::</span><span class="n">new</span><span class="p">();</span>
 <span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="kd">let</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">keyword</span><span class="p">)</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">&amp;</span><span class="n">query</span><span class="p">.</span><span class="n">keyword</span><span class="w"> </span><span class="p">{</span>
@@ -7129,9 +7128,8 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">error</span><span class="p">);</span>
 <span class="w">    </span><span class="p">};</span>
 
-<span class="w">    </span><span class="c1">// 普通の関数の中で view! を使うときは、先頭に `cx =&gt;` を書いて文脈を渡す</span>
+<span class="w">    </span><span class="c1">// view! は、まわりの変数 `cx` を文脈として使う（普通の関数でも、引数を cx という名前にしておく）</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
-<span class="w">        </span><span class="n">cx</span><span class="w"> </span><span class="o">=&gt;</span>
 <span class="w">        </span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">section</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;error-page&quot;</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span>
@@ -7176,18 +7174,18 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <li><code>(式)</code> の所には、Rust の値を入れます。値は<strong>自動で HTML エスケープ</strong>されるので、利用者が入力した <code>&lt;b&gt;</code> や <code>&lt;script&gt;</code> は、<code>&amp;lt;b&amp;gt;</code> のように文字として表示されるだけで、タグとしては働きません（問3）。</li>
 <li><code>if let … { … } else { … }</code> も、<code>view!</code> の中にそのまま書けます。<code>site_header</code> は、ログイン中ならメールとログアウトのボタン、そうでなければログインと新規登録のリンクを出します。</li>
 <li><code>href!(crate::routes::login::login_page)</code> は、ページの関数から URL（<code>/login</code>）を作ります。URL を文字列で書かないので、ページを移したり名前を変えたりすると、コンパイルエラーで気づけます。ページでない関数を渡すと、エラーになります（エラー3）。</li>
-<li><code>STYLESHEET</code> は <code>asset!("assets/style.css")</code> です。配信される URL は <code>/_topcoat/assets/style-e9b983efabcfc6c3.css</code> のように、中身から作った印（ハッシュ）が付きます（UNIT 09）。</li>
+<li><code>STYLESHEET</code> は <code>asset!("assets/style.css")</code> です。配信される URL は <code>/_topcoat/assets/style-ce2f1f09a578ef1e.css</code> のように、中身から作った印（ハッシュ）が付きます（UNIT 09）。</li>
 </ul>
 <h5 id="5-component">解説5: 部品（#[component]）</h5>
 <ul>
-<li><code>#[component]</code> を付けた関数は、<code>view!</code> の中から <code>flash_banner(flash: flash)</code> のように、<strong>名前付きの引数</strong>で使います。引数を書き忘れると、「<code>flash</code> が設定されていません」というコンパイルエラーになります（エラー2）。</li>
+<li><code>#[component]</code> を付けた関数は、最初の引数に <code>cx: &amp;Cx</code>（文脈）を受け取ります（Topcoat 0.12 から。0.11 までは書きませんでした）。<code>view!</code> の中からは、<code>flash_banner(flash: flash)</code> のように、<code>cx</code> 以外の引数を<strong>名前付きの引数</strong>で渡して使います（<code>cx</code> は自動で渡されます）。引数を書き忘れると、「<code>flash</code> が設定されていません」というコンパイルエラーになります（エラー2）。</li>
 <li><code>note_form</code> と <code>pagination</code> は、ノートの画面で使います（UNIT 08）。<code>note_form</code> は、<code>form.version</code> があれば（編集のとき）隠し項目 <code>version</code> を入れ、楽観的ロックの版の番号をフォームと一緒に送らせます（UNIT 05）。</li>
 </ul>
 <h5 id="6-error_page">解説6: error_page は、エラーの種類を見分ける</h5>
 <ul>
 <li><code>error.downcast_ref::&lt;AppError&gt;()</code> のように、<code>topcoat::Error</code> の中身の型を順に調べます。<code>AppError</code> なら <code>status_code</code> と <code>public_message</code>、<code>RepoError</code> なら同じ分類の表（UNIT 04 の改善点）、Topcoat の <code>NotFoundError</code> なら 404、<code>BadRequestError</code>（フォームの形が違う など）なら 400 です。</li>
 <li>どれでもないエラー（303 のリダイレクトなど）は、<code>return Err(error)</code> で投げ直し、Topcoat に任せます。</li>
-<li>普通の関数の中で <code>view!</code> を使うときは、先頭に <code>cx =&gt;</code> を書いて、文脈を渡します。<code>(status)</code> を <code>view!</code> の先頭に書くと、その状態コードで返します。</li>
+<li><code>view!</code> は、まわりにある <code>cx</code> という名前の変数を、文脈として使います。だから、普通の関数（<code>error_page</code>）でも、引数の名前を <code>cx</code> にしておきます（Topcoat 0.11 までは、普通の関数の中では、<code>view!</code> の先頭に <code>cx =&gt;</code> と書いていました）。<code>(status)</code> を <code>view!</code> の先頭に書くと、その状態コードで返します。</li>
 <li><code>log_if_internal</code> は、500 のときだけ、エラーの原因の鎖（<code>error.chain()</code>）を「<code>[error] … &lt;- …</code>」の形でログに書きます。画面には <code>public_message</code> しか出しません。</li>
 </ul>
 <h4 id="7-3-4">例7-3: 4つのルートの全文</h4>
@@ -7244,7 +7242,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="p">}</span>
 
 <span class="cp">#[component]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">signup_form</span><span class="p">(</span><span class="n">form</span><span class="p">:</span><span class="w"> </span><span class="nc">SignupFormState</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">signup_form</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">form</span><span class="p">:</span><span class="w"> </span><span class="nc">SignupFormState</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span><span class="s">&quot;新規登録&quot;</span><span class="o">&lt;/</span><span class="n">h1</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">signup</span><span class="p">))</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;auth-form&quot;</span><span class="o">&gt;</span>
@@ -7397,7 +7395,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <span class="p">}</span>
 
 <span class="cp">#[component]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">login_form</span><span class="p">(</span><span class="n">email</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">login_form</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">email</span><span class="p">:</span><span class="w"> </span><span class="nb">String</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">:</span><span class="w"> </span><span class="nb">Option</span><span class="o">&lt;</span><span class="nb">String</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span><span class="s">&quot;ログイン&quot;</span><span class="o">&lt;/</span><span class="n">h1</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">login</span><span class="p">))</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;auth-form&quot;</span><span class="o">&gt;</span>
@@ -7546,7 +7544,7 @@ content-type: text/html; charset=utf-8
 &lt;meta charset=&quot;utf-8&quot;&gt;
 &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
 &lt;title&gt;RustNote&lt;/title&gt;
-&lt;link rel=&quot;stylesheet&quot; href=&quot;/_topcoat/assets/style-e9b983efabcfc6c3.css&quot;&gt;
+&lt;link rel=&quot;stylesheet&quot; href=&quot;/_topcoat/assets/style-ce2f1f09a578ef1e.css&quot;&gt;
 &lt;/head&gt;
 &lt;body&gt;
 &lt;header class=&quot;site-header&quot;&gt;
@@ -7599,7 +7597,7 @@ content-type: text/html; charset=utf-8
 <p><strong>▼ 登録（<code>POST /signup</code>）と、そのクッキーで開いた <code>/notes</code> のヘッダー</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-186"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 303 See Other
 location: /notes
-set-cookie: __Host-session=7JjtTt…; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
+set-cookie: __Host-session=oNys7L…; HttpOnly; SameSite=Lax; Secure; Path=/; Max-Age=2592000
 set-cookie: flash=signed_up; HttpOnly; SameSite=Lax; Path=/; Max-Age=300
 </code></pre></div></div>
 
@@ -7675,11 +7673,12 @@ content-type: application/json
 
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
+<span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
 
 <span class="cp">#[component]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">hero</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">hero</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span><span class="n">RustNote</span><span class="o">&lt;/</span><span class="n">h1</span><span class="o">&gt;</span>
 <span class="w">    </span><span class="p">})</span>
@@ -7689,11 +7688,10 @@ content-type: application/json
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-192"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: expected view node
-  --&gt; examples\e07_text.rs:13:13
+  --&gt; examples\e07_text.rs:14:13
    |
-13 |         &lt;h1&gt;RustNote&lt;/h1&gt;
+14 |         &lt;h1&gt;RustNote&lt;/h1&gt;
    |             ^^^^^^^^
-
 error: could not compile `rustnote` (example &quot;e07_text&quot;) due to 1 previous error
 </code></pre></div></div>
 
@@ -7709,11 +7707,12 @@ error: could not compile `rustnote` (example &quot;e07_text&quot;) due to 1 prev
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">views</span><span class="p">::</span><span class="n">flash_banner</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
+<span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
 
 <span class="cp">#[component]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">page_top</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">page_top</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="n">flash_banner</span><span class="p">()</span>
 <span class="w">    </span><span class="p">})</span>
@@ -7723,9 +7722,9 @@ error: could not compile `rustnote` (example &quot;e07_text&quot;) due to 1 prev
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-194"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0277]: missing required property `rustnote::views::__flash_banner_props::flash`
-  --&gt; examples\e07_prop.rs:14:21
+  --&gt; examples\e07_prop.rs:15:21
    |
-14 |         flash_banner()
+15 |         flash_banner()
    |                     ^ the property `rustnote::views::__flash_banner_props::flash` was not set
    |
    = help: the trait `IsSet` is not implemented for `rustnote::views::__flash_banner_props::flash`
@@ -7745,12 +7744,13 @@ error: could not compile `rustnote` (example &quot;e07_prop&quot;) due to 1 prev
 
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
+<span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
 <span class="w">    </span><span class="n">router</span><span class="p">::</span><span class="n">href</span><span class="p">,</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">component</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
 
 <span class="cp">#[component]</span>
-<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">back_link</span><span class="p">()</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
+<span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">back_link</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">rustnote</span><span class="p">::</span><span class="n">views</span><span class="p">::</span><span class="n">site_header</span><span class="p">))</span><span class="o">&gt;</span><span class="s">&quot;戻る&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
 <span class="w">    </span><span class="p">})</span>
@@ -7760,13 +7760,13 @@ error: could not compile `rustnote` (example &quot;e07_prop&quot;) due to 1 prev
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-196"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0277]: the trait bound `site_header: HrefTarget` is not satisfied
-   --&gt; examples\e07_href.rs:14:18
+   --&gt; examples\e07_href.rs:14:8
     |
- 14 |         &lt;a href=(href!(rustnote::views::site_header))&gt;&quot;戻る&quot;&lt;/a&gt;
-    |                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-    |                  |
-    |                  the trait `HrefTarget` is not implemented for `site_header`
-    |                  required by a bound introduced by this call
+ 14 |       Ok(view! {
+    |  ________^
+ 15 | |         &lt;a href=(href!(rustnote::views::site_header))&gt;&quot;戻る&quot;&lt;/a&gt;
+ 16 | |     })
+    | |_____^ the trait `HrefTarget` is not implemented for `site_header`
     |
     = help: the following other types implement trait `HrefTarget`:
               &amp;&#39;static str
@@ -7775,12 +7775,17 @@ error: could not compile `rustnote` (example &quot;e07_prop&quot;) due to 1 prev
               RouteFn
               create
               edit_page
-  …（同じ形のエラーが、もう1つ続く）…
-error: could not compile `rustnote` (example &quot;e07_href&quot;) due to 2 previous errors
+              home
+              login_page
+            and 11 others
+    = note: required for `Href&lt;site_header, (), (), &amp;str&gt;` to implement `AttributeValueViewParts`
+  …（Topcoat の中の、どこで求めているかの説明が続く）…
+error: could not compile `rustnote` (example &quot;e07_href&quot;) due to 1 previous error
 </code></pre></div></div>
 
 <ul>
 <li><strong>何が起きたか:</strong> 「<code>site_header</code> は <code>HrefTarget</code>（リンクの行き先）を実装していません」というエラーです。<code>help:</code> に、行き先にできるもの（<code>home</code>・<code>login_page</code> など、ページの関数）が並んでいます。</li>
+<li>Topcoat 0.12.1 では、<code>^</code> の印が、<code>href!</code> の所ではなく、<code>view!</code> の全体（14〜16 行目）に付きました。どの <code>href!</code> かは、<code>site_header: HrefTarget</code> の名前から探します（前の版では、<code>href!</code> の所に印が付き、同じ形のエラーが2つ出ました）。</li>
 <li><strong>読み方:</strong> <code>href!</code> は、ページの関数から URL を作るので、部品（<code>site_header</code>）は行き先にできません。URL の打ち間違いが、実行する前に見つかるのは、このしくみのおかげです。</li>
 </ul>
 <h3 id="rustnote_7">RustNote ではここで使う</h3>
