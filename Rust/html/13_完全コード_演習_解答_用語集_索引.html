@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・08〜10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 08・10 のコードには、教材のファイルと書き方が違う所があります（<code>src/routes/notes/</code> の <code>id(cx)</code>・<code>href!(…, id: …)</code>・<code>module_param!(… else not_found)</code>、画面の部品が <code>cx</code> を受け取る形、<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08 は、0.12.1 の RustNote で動かして取り直しました。UNIT 02〜05・09・10 のコードと実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。教材の <code>Rust/rustnote/</code> は、すでに 0.12.1 になっています。そのため、UNIT 10 のコードには、教材のファイルと書き方が違う所があります（<code>Dockerfile</code>・<code>ci.yml</code> の版など）。違う所は、教材のファイルのほうが今の正しい形です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -8130,7 +8130,7 @@ content-type: text/html; charset=utf-8
 <span class="w">                </span><span class="cp">#[key(note.id.get())]</span>
 <span class="w">                </span><span class="k">for</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">page</span><span class="p">.</span><span class="n">notes</span><span class="p">.</span><span class="n">clone</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="o">&lt;</span><span class="n">li</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="p">(</span><span class="n">class</span><span class="o">!</span><span class="p">(</span><span class="s">&quot;note-item&quot;</span><span class="p">,</span><span class="w"> </span><span class="s">&quot;done&quot;</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">done</span><span class="p">))</span><span class="o">&gt;</span>
-<span class="w">                        </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">id</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">::</span><span class="n">Id</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">title</span><span class="p">)</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
+<span class="w">                        </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">id</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">note</span><span class="p">.</span><span class="n">id</span><span class="p">))</span><span class="o">&gt;</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">title</span><span class="p">)</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
 <span class="w">                        </span><span class="k">if</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">done</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                            </span><span class="o">&lt;</span><span class="n">span</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;badge&quot;</span><span class="o">&gt;</span><span class="s">&quot;完了&quot;</span><span class="o">&lt;/</span><span class="n">span</span><span class="o">&gt;</span>
 <span class="w">                        </span><span class="p">}</span>
@@ -8173,7 +8173,7 @@ content-type: text/html; charset=utf-8
 <span class="w">                </span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">AppError</span><span class="p">::</span><span class="n">from</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">            </span><span class="n">flash</span><span class="p">::</span><span class="n">set</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">::</span><span class="n">NoteCreated</span><span class="p">);</span>
 <span class="w">            </span><span class="c1">// PRG: 作成できたら 303 で詳細ページ（GET）へ</span>
-<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">id</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">::</span><span class="n">Id</span><span class="p">(</span><span class="n">note</span><span class="p">.</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">());</span>
+<span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">id</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">note</span><span class="p">.</span><span class="n">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">());</span>
 <span class="w">        </span><span class="p">}</span>
 <span class="w">        </span><span class="nb">Err</span><span class="p">(</span><span class="n">errors</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="n">errors</span><span class="p">,</span>
 <span class="w">    </span><span class="p">};</span>
@@ -8214,7 +8214,7 @@ content-type: text/html; charset=utf-8
 </ul>
 <h5 id="3-prg-400">解説3: 作成は PRG、だめなら 400 で再表示</h5>
 <ul>
-<li><code>create</code> は、<code>NewNote::parse</code> に通れば保存し、<code>flash::set(cx, Flash::NoteCreated)</code> と、<code>href!(id::show, id::Id(note.id))</code> の 303 で、作ったノートの詳細へ移ります（PRG。UNIT 07）。</li>
+<li><code>create</code> は、<code>NewNote::parse</code> に通れば保存し、<code>flash::set(cx, Flash::NoteCreated)</code> と、<code>href!(id::show, id: note.id)</code> の 303 で、作ったノートの詳細へ移ります（PRG。UNIT 07）。</li>
 <li>通らなければ、<code>NoteFormState::from_input(…).with_errors(&amp;errors)</code> で、入力とエラー文を入れたフォームを作り、400 で一覧ごと再表示します。タイトルと本文の両方の問題が、それぞれの欄の下に一度に出ます（UNIT 04 の <code>NewNote::parse</code>）。</li>
 </ul>
 <h4 id="8-2-srcroutesnotesidrs">例8-2: src/routes/notes/id.rs の全文</h4>
@@ -8234,7 +8234,7 @@ content-type: text/html; charset=utf-8
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">module_param</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="n">path_param</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">module_param</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">},</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
 
@@ -8245,9 +8245,9 @@ content-type: text/html; charset=utf-8
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">state</span><span class="p">::</span><span class="n">app_state</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">views</span><span class="p">::</span><span class="n">flash_banner</span><span class="p">;</span>
 
-<span class="c1">// URL の {id} を NoteId に変換する。`Id` という型ができ、path_param::&lt;Id&gt;(cx) で読める。</span>
+<span class="c1">// URL の {id} を NoteId に変換する。同じ名前の関数 `id` ができ、id(cx) で読める。</span>
 <span class="c1">// 変換に失敗したら NotFoundError（404）になる。</span>
-<span class="n">module_param</span><span class="o">!</span><span class="p">(</span><span class="k">pub</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteId</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">not_found</span><span class="p">);</span>
+<span class="n">module_param</span><span class="o">!</span><span class="p">(</span><span class="k">pub</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteId</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="n">not_found</span><span class="p">);</span>
 
 <span class="sd">/// 自分のノートを探す。無い・他人のノートなら AppError::NotFound（404）</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">owner</span><span class="p">:</span><span class="w"> </span><span class="nc">UserId</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteId</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">Note</span><span class="p">,</span><span class="w"> </span><span class="n">AppError</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -8261,7 +8261,7 @@ content-type: text/html; charset=utf-8
 <span class="cp">#[page]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">flash</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">flash</span><span class="p">::</span><span class="n">take</span><span class="p">(</span><span class="n">cx</span><span class="p">);</span>
 
@@ -8283,8 +8283,8 @@ content-type: text/html; charset=utf-8
 <span class="w">        </span><span class="o">&lt;/</span><span class="n">article</span><span class="o">&gt;</span>
 
 <span class="w">        </span><span class="o">&lt;</span><span class="n">div</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;note-actions&quot;</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;button&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">edit</span><span class="p">::</span><span class="n">edit_page</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span><span class="s">&quot;編集&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">toggle</span><span class="p">::</span><span class="n">toggle</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="o">&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;button&quot;</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">edit</span><span class="p">::</span><span class="n">edit_page</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span><span class="s">&quot;編集&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">toggle</span><span class="p">::</span><span class="n">toggle</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span>
 <span class="w">                </span><span class="o">&lt;</span><span class="n">button</span><span class="w"> </span><span class="k">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;secondary&quot;</span><span class="o">&gt;</span>
 <span class="w">                    </span><span class="k">if</span><span class="w"> </span><span class="n">note</span><span class="p">.</span><span class="n">done</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="s">&quot;未完了に戻す&quot;</span>
@@ -8293,7 +8293,7 @@ content-type: text/html; charset=utf-8
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">                </span><span class="o">&lt;/</span><span class="n">button</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;/</span><span class="n">form</span><span class="o">&gt;</span>
-<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">delete</span><span class="p">::</span><span class="n">delete</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span>
+<span class="w">            </span><span class="o">&lt;</span><span class="n">form</span><span class="w"> </span><span class="n">method</span><span class="o">=</span><span class="s">&quot;post&quot;</span><span class="w"> </span><span class="n">action</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="n">delete</span><span class="p">::</span><span class="n">delete</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span>
 <span class="w">                </span><span class="o">&lt;</span><span class="n">button</span><span class="w"> </span><span class="k">type</span><span class="o">=</span><span class="s">&quot;submit&quot;</span><span class="w"> </span><span class="n">class</span><span class="o">=</span><span class="s">&quot;danger&quot;</span><span class="o">&gt;</span><span class="s">&quot;削除&quot;</span><span class="o">&lt;/</span><span class="n">button</span><span class="o">&gt;</span>
 <span class="w">            </span><span class="o">&lt;/</span><span class="n">form</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="o">&lt;/</span><span class="n">div</span><span class="o">&gt;</span>
@@ -8315,9 +8315,9 @@ content-type: text/html; charset=utf-8
 
 <h5 id="4-id-module_param-noteid">解説4: {id} は module_param! で NoteId に</h5>
 <ul>
-<li><code>module_param!(pub id: NoteId, error = not_found);</code> は、このモジュール（<code>notes/id.rs</code>）の URL の区切りを <code>{id}</code> にし、<code>Id</code> という型を作ります。文字列は、UNIT 04 の <code>NoteId</code> の <code>FromStr</code> で変換し、失敗（数字でない・0 以下）なら <code>NotFoundError</code>（404）にします。</li>
-<li>読むときは <code>path_param::&lt;Id&gt;(cx)?</code> です。返ってくるのは <code>&amp;NoteId</code>（借り物）なので、<code>*</code> を付けて <code>NoteId</code> の値にします（<code>NoteId</code> は <code>Copy</code>）。<code>NoteId</code> の型そのものでは読めません（エラー2）。</li>
-<li>リンクを作るときは <code>href!(edit::edit_page, Id(id))</code> のように、<code>Id</code> で包んだ値を渡します。渡し忘れても、コンパイルは通ってしまいます（エラー1）。</li>
+<li><code>module_param!(pub id: NoteId else not_found);</code> は、このモジュール（<code>notes/id.rs</code>）の URL の区切りを <code>{id}</code> にし、その値を読む関数 <code>id</code> を作ります。文字列は、UNIT 04 の <code>NoteId</code> の <code>FromStr</code> で変換し、失敗（数字でない・0 以下）なら、<code>else</code> のあとの <code>not_found</code> で 404 にします（Topcoat 0.11 までは <code>module_param!(pub id: NoteId, error = not_found)</code> と書き、<code>Id</code> という型ができました）。</li>
+<li>読むときは <code>id(cx)?</code> です。返ってくるのは <code>&amp;NoteId</code>（借り物）なので、<code>*</code> を付けて <code>NoteId</code> の値にします（<code>NoteId</code> は <code>Copy</code>）。<code>*</code> を忘れると、型が合わないコンパイルエラーになります（エラー2）。0.11 までは <code>path_param::&lt;Id&gt;(cx)?</code> で読みました。</li>
+<li>リンクを作るときは <code>href!(edit::edit_page, id: id)</code> のように、<code>{id}</code> の名前と値を <code>id: …</code> の形で渡します。渡し忘れても、コンパイルは通ってしまいます（エラー1）。0.11 までは <code>Id(id)</code> で包んで渡しました。</li>
 </ul>
 <h5 id="5-404">解説5: 他人のノートも 404</h5>
 <ul>
@@ -8346,11 +8346,11 @@ content-type: text/html; charset=utf-8
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">StatusCode</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">::</span><span class="n">Form</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="n">path_param</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">StatusCode</span><span class="p">,</span><span class="w"> </span><span class="n">content</span><span class="p">::</span><span class="n">Form</span><span class="p">,</span><span class="w"> </span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">},</span>
 <span class="w">    </span><span class="n">view</span><span class="p">::{</span><span class="n">View</span><span class="p">,</span><span class="w"> </span><span class="n">view</span><span class="p">},</span>
 <span class="p">};</span>
 
-<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">Id</span><span class="p">,</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::{</span><span class="n">find_own_note</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">};</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">auth</span><span class="p">::</span><span class="n">require_user</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">domain</span><span class="p">::</span><span class="n">NewNote</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">error</span><span class="p">::{</span><span class="n">AppError</span><span class="p">,</span><span class="w"> </span><span class="n">RepoError</span><span class="p">};</span>
@@ -8370,7 +8370,7 @@ content-type: text/html; charset=utf-8
 <span class="cp">#[page]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">edit_page</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
 
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">form</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NoteFormState</span><span class="w"> </span><span class="p">{</span>
@@ -8380,18 +8380,18 @@ content-type: text/html; charset=utf-8
 <span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">view</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span><span class="s">&quot;ノートを編集&quot;</span><span class="o">&lt;/</span><span class="n">h1</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="n">note_form</span><span class="p">(</span>
-<span class="w">            </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="nc">href</span><span class="o">!</span><span class="p">(</span><span class="n">update</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span>
+<span class="w">            </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="nc">href</span><span class="o">!</span><span class="p">(</span><span class="n">update</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span>
 <span class="w">            </span><span class="n">submit_label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;保存する&quot;</span><span class="p">,</span>
 <span class="w">            </span><span class="n">form</span><span class="p">:</span><span class="w"> </span><span class="nc">form</span>
 <span class="w">        </span><span class="p">)</span>
-<span class="w">        </span><span class="o">&lt;</span><span class="n">p</span><span class="o">&gt;&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span><span class="s">&quot;← 保存せずに戻る&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;&lt;/</span><span class="n">p</span><span class="o">&gt;</span>
+<span class="w">        </span><span class="o">&lt;</span><span class="n">p</span><span class="o">&gt;&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span><span class="s">&quot;← 保存せずに戻る&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;&lt;/</span><span class="n">p</span><span class="o">&gt;</span>
 <span class="w">    </span><span class="p">})</span>
 <span class="p">}</span>
 
 <span class="cp">#[page(POST)]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">Form</span><span class="p">(</span><span class="n">input</span><span class="p">):</span><span class="w"> </span><span class="nc">Form</span><span class="o">&lt;</span><span class="n">EditForm</span><span class="o">&gt;</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="k">impl</span><span class="w"> </span><span class="n">View</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// 他人のノート・存在しないノートは、入力の検査より先に 404 にする</span>
 <span class="w">    </span><span class="n">find_own_note</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
 
@@ -8413,7 +8413,7 @@ content-type: text/html; charset=utf-8
 <span class="w">            </span><span class="k">match</span><span class="w"> </span><span class="n">result</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                </span><span class="nb">Ok</span><span class="p">(</span><span class="n">_</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="n">flash</span><span class="p">::</span><span class="n">set</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">::</span><span class="n">NoteUpdated</span><span class="p">);</span>
-<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">());</span>
+<span class="w">                    </span><span class="k">return</span><span class="w"> </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">());</span>
 <span class="w">                </span><span class="p">}</span>
 <span class="w">                </span><span class="nb">Err</span><span class="p">(</span><span class="n">RepoError</span><span class="p">::</span><span class="n">VersionMismatch</span><span class="p">)</span><span class="w"> </span><span class="o">=&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                    </span><span class="c1">// 最新の内容を読み直し、その version で再表示する（入力した内容は残す）</span>
@@ -8436,11 +8436,11 @@ content-type: text/html; charset=utf-8
 <span class="w">        </span><span class="p">(</span><span class="n">status</span><span class="p">)</span>
 <span class="w">        </span><span class="o">&lt;</span><span class="n">h1</span><span class="o">&gt;</span><span class="s">&quot;ノートを編集&quot;</span><span class="o">&lt;/</span><span class="n">h1</span><span class="o">&gt;</span>
 <span class="w">        </span><span class="n">note_form</span><span class="p">(</span>
-<span class="w">            </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="nc">href</span><span class="o">!</span><span class="p">(</span><span class="n">update</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span>
+<span class="w">            </span><span class="n">action</span><span class="p">:</span><span class="w"> </span><span class="nc">href</span><span class="o">!</span><span class="p">(</span><span class="n">update</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">),</span>
 <span class="w">            </span><span class="n">submit_label</span><span class="p">:</span><span class="w"> </span><span class="s">&quot;保存する&quot;</span><span class="p">,</span>
 <span class="w">            </span><span class="n">form</span><span class="p">:</span><span class="w"> </span><span class="nc">form</span>
 <span class="w">        </span><span class="p">)</span>
-<span class="w">        </span><span class="o">&lt;</span><span class="n">p</span><span class="o">&gt;&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)))</span><span class="o">&gt;</span><span class="s">&quot;← 保存せずに戻る&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;&lt;/</span><span class="n">p</span><span class="o">&gt;</span>
+<span class="w">        </span><span class="o">&lt;</span><span class="n">p</span><span class="o">&gt;&lt;</span><span class="n">a</span><span class="w"> </span><span class="n">href</span><span class="o">=</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">))</span><span class="o">&gt;</span><span class="s">&quot;← 保存せずに戻る&quot;</span><span class="o">&lt;/</span><span class="n">a</span><span class="o">&gt;&lt;/</span><span class="n">p</span><span class="o">&gt;</span>
 <span class="w">    </span><span class="p">})</span>
 <span class="p">}</span>
 </code></pre></div></div>
@@ -8451,10 +8451,10 @@ content-type: text/html; charset=utf-8
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="n">path_param</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">},</span>
 <span class="p">};</span>
 
-<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="n">Id</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="n">id</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">auth</span><span class="p">::</span><span class="n">require_user</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">AppError</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">flash</span><span class="p">::{</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">};</span>
@@ -8464,7 +8464,7 @@ content-type: text/html; charset=utf-8
 <span class="cp">#[page(POST)]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">toggle</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="c1">// 見つからなければ RepoError::NotFound → AppError::NotFound（404）</span>
 <span class="w">    </span><span class="n">app_state</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="n">notes</span>
@@ -8472,7 +8472,7 @@ content-type: text/html; charset=utf-8
 <span class="w">        </span><span class="p">.</span><span class="k">await</span>
 <span class="w">        </span><span class="p">.</span><span class="n">map_err</span><span class="p">(</span><span class="n">AppError</span><span class="p">::</span><span class="n">from</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="n">flash</span><span class="p">::</span><span class="n">set</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">::</span><span class="n">NoteToggled</span><span class="p">);</span>
-<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">Id</span><span class="p">(</span><span class="n">id</span><span class="p">)).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">())</span>
+<span class="w">    </span><span class="nb">Err</span><span class="p">(</span><span class="n">see_other</span><span class="p">(</span><span class="n">href</span><span class="o">!</span><span class="p">(</span><span class="k">super</span><span class="p">::</span><span class="n">show</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">:</span><span class="w"> </span><span class="nc">id</span><span class="p">).</span><span class="n">resolve</span><span class="p">(</span><span class="n">cx</span><span class="p">)).</span><span class="n">into</span><span class="p">())</span>
 <span class="p">}</span>
 </code></pre></div></div>
 
@@ -8482,10 +8482,10 @@ content-type: text/html; charset=utf-8
 <span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span>
 <span class="w">    </span><span class="nb">Result</span><span class="p">,</span>
 <span class="w">    </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span>
-<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">,</span><span class="w"> </span><span class="n">path_param</span><span class="p">},</span>
+<span class="w">    </span><span class="n">router</span><span class="p">::{</span><span class="n">error</span><span class="p">::</span><span class="n">see_other</span><span class="p">,</span><span class="w"> </span><span class="n">href</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="p">},</span>
 <span class="p">};</span>
 
-<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="n">Id</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="k">super</span><span class="p">::</span><span class="n">id</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">auth</span><span class="p">::</span><span class="n">require_user</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">error</span><span class="p">::</span><span class="n">AppError</span><span class="p">;</span>
 <span class="k">use</span><span class="w"> </span><span class="k">crate</span><span class="p">::</span><span class="n">flash</span><span class="p">::{</span><span class="bp">self</span><span class="p">,</span><span class="w"> </span><span class="n">Flash</span><span class="p">};</span>
@@ -8494,7 +8494,7 @@ content-type: text/html; charset=utf-8
 <span class="cp">#[page(POST)]</span>
 <span class="k">pub</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="k">fn</span><span class="w"> </span><span class="nf">delete</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="p">()</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
 <span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">user</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">require_user</span><span class="p">(</span><span class="n">cx</span><span class="p">).</span><span class="k">await</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">Id</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
 <span class="w">    </span><span class="n">app_state</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span>
 <span class="w">        </span><span class="p">.</span><span class="n">notes</span>
 <span class="w">        </span><span class="p">.</span><span class="n">delete</span><span class="p">(</span><span class="n">user</span><span class="p">.</span><span class="n">id</span><span class="p">,</span><span class="w"> </span><span class="n">id</span><span class="p">)</span>
@@ -8530,7 +8530,7 @@ content-type: text/html; charset=utf-8
 
 &lt;article class=&quot;note&quot;&gt;
 &lt;h1&gt;買い物&lt;/h1&gt;
-&lt;p class=&quot;meta&quot;&gt;作成: 2026-10-30 21:08:30 ／ 更新: 2026-10-30 21:08:30&lt;/p&gt;
+&lt;p class=&quot;meta&quot;&gt;作成: 2026-12-27 04:08:09 ／ 更新: 2026-12-27 04:08:09&lt;/p&gt;
 &lt;div class=&quot;note-body&quot;&gt;牛乳
 卵&lt;/div&gt;
 &lt;/article&gt;
@@ -8572,7 +8572,7 @@ content-type: text/html; charset=utf-8
 &lt;ul class=&quot;note-list&quot;&gt;
 &lt;li class=&quot;note-item&quot;&gt;
 &lt;a href=&quot;/notes/1&quot;&gt;買い物&lt;/a&gt;
-&lt;span class=&quot;updated&quot;&gt;更新: 2026-10-30 21:08:30&lt;/span&gt;
+&lt;span class=&quot;updated&quot;&gt;更新: 2026-12-27 04:08:09&lt;/span&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;nav class=&quot;pagination&quot;&gt;
@@ -8603,7 +8603,7 @@ content-type: text/html; charset=utf-8
 &lt;ul class=&quot;note-list&quot;&gt;
 &lt;li class=&quot;note-item&quot;&gt;
 &lt;a href=&quot;/notes/1&quot;&gt;買い物&lt;/a&gt;
-&lt;span class=&quot;updated&quot;&gt;更新: 2026-10-30 21:08:30&lt;/span&gt;
+&lt;span class=&quot;updated&quot;&gt;更新: 2026-12-27 04:08:09&lt;/span&gt;
 &lt;/li&gt;
 &lt;/ul&gt;
 &lt;nav class=&quot;pagination&quot;&gt;
@@ -8684,7 +8684,7 @@ content-type: text/html; charset=utf-8
 &lt;article class=&quot;note done&quot;&gt;
 &lt;h1&gt;買い物（日曜）&lt;/h1&gt;
 &lt;p class=&quot;meta&quot;&gt;
-&lt;span class=&quot;badge&quot;&gt;完了&lt;/span&gt;作成: 2026-10-30 21:08:30 ／ 更新: 2026-10-30 21:08:33&lt;/p&gt;
+&lt;span class=&quot;badge&quot;&gt;完了&lt;/span&gt;作成: 2026-12-27 04:08:09 ／ 更新: 2026-12-27 04:08:09&lt;/p&gt;
 &lt;div class=&quot;note-body&quot;&gt;卵&lt;/div&gt;
 &lt;/article&gt;
 &lt;div class=&quot;note-actions&quot;&gt;
@@ -8763,30 +8763,29 @@ content-type: text/html; charset=utf-8
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3014
-POST /signup -&gt; 303 See Other (57.5429ms)
-POST /notes -&gt; 303 See Other (9.201ms)
-GET /notes/1 -&gt; 200 OK (4.5982ms)
-POST /notes -&gt; 400 Bad Request (5.34ms)
-GET /notes -&gt; 200 OK (5.5183ms)
-GET /notes -&gt; 400 Bad Request (2.621ms)
-GET /notes -&gt; 200 OK (3.911ms)
-GET /notes/1/edit -&gt; 200 OK (6.1147ms)
-POST /notes/1/edit -&gt; 303 See Other (10.265ms)
-POST /notes/1/edit -&gt; 409 Conflict (12.1475ms)
-POST /notes/1/edit -&gt; 303 See Other (26.432ms)
-POST /notes/1/toggle -&gt; 303 See Other (25.0589ms)
-GET /notes/1 -&gt; 200 OK (5.9665ms)
-POST /signup -&gt; 303 See Other (56.4974ms)
-GET /notes/1 -&gt; 404 Not Found (6.2117ms)
-POST /notes/1/toggle -&gt; 404 Not Found (16.8712ms)
-POST /notes/1/edit -&gt; 404 Not Found (4.6564ms)
-GET /notes/abc -&gt; 404 Not Found (2.8684ms)
-GET /notes/0 -&gt; 404 Not Found (2.6874ms)
-GET /notes/999 -&gt; 404 Not Found (13.5996ms)
+POST /signup -&gt; 303 See Other (53.1758ms)
+POST /notes -&gt; 303 See Other (5.6197ms)
+GET /notes/1 -&gt; 200 OK (3.0674ms)
+POST /notes -&gt; 400 Bad Request (2.605ms)
+GET /notes -&gt; 200 OK (2.2383ms)
+GET /notes -&gt; 400 Bad Request (1.3343ms)
+GET /notes/1/edit -&gt; 200 OK (2.2107ms)
+POST /notes/1/edit -&gt; 303 See Other (6.4438ms)
+POST /notes/1/edit -&gt; 409 Conflict (4.8185ms)
+POST /notes/1/edit -&gt; 303 See Other (5.8686ms)
+POST /notes/1/toggle -&gt; 303 See Other (4.2615ms)
+GET /notes/1 -&gt; 200 OK (2.0161ms)
+POST /signup -&gt; 303 See Other (29.7162ms)
+GET /notes/1 -&gt; 404 Not Found (2.7322ms)
+POST /notes/1/toggle -&gt; 404 Not Found (3.2904ms)
+POST /notes/1/edit -&gt; 404 Not Found (2.607ms)
+GET /notes/abc -&gt; 404 Not Found (1.2479ms)
+GET /notes/0 -&gt; 404 Not Found (1.3483ms)
+GET /notes/999 -&gt; 404 Not Found (2.3399ms)
 [error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `CHECK constraint failed: length(title) BETWEEN 1 AND 80`
-POST /notes -&gt; 500 Internal Server Error (5.616ms)
-POST /notes/1/delete -&gt; 303 See Other (25.3509ms)
-GET /notes/1 -&gt; 404 Not Found (4.8401ms)
+POST /notes -&gt; 500 Internal Server Error (1.8746ms)
+POST /notes/1/delete -&gt; 303 See Other (5.4011ms)
+GET /notes/1 -&gt; 404 Not Found (2.8579ms)
 </code></pre></div></div>
 
 <ul>
@@ -8798,8 +8797,10 @@ GET /notes/1 -&gt; 404 Not Found (4.8401ms)
 </ul>
 <h3 id="_76">よくあるエラーと読み方</h3>
 <h4 id="1-href-id">エラー1: 一覧のリンクの <code>href!</code> に、ID を渡し忘れた（コンパイルは通る）</h4>
-<p>教材のコードのコピーで、一覧のリンクを <code>href!(id::show, id::Id(note.id))</code> から <code>href!(id::show)</code> に変えて、<code>cargo build</code> し、サーバーで試しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<p>教材のコードのコピーで、一覧のリンクを <code>href!(id::show, id: note.id)</code> から <code>href!(id::show)</code> に変えて、<code>cargo build --release</code> し、サーバーで試しました。</p>
+<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+    Finished `release` profile [optimized] target(s) in 8.71s
+exit=0
 </code></pre></div></div>
 
 <p><strong>▼ ノートが0件の一覧 → ノートを1件作る → もう一度、一覧</strong></p>
@@ -8832,10 +8833,10 @@ content-type: text/html; charset=utf-8
 HTTP/1.1 500 Internal Server Error
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>POST /signup -&gt; 303 See Other (68.1986ms)
-GET /notes -&gt; 200 OK (5.9997ms)
-POST /notes -&gt; 303 See Other (22.2928ms)
-thread &#39;tokio-rt-worker&#39; (206068) panicked at ...\href.rs:308:17:
+<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>POST /signup -&gt; 303 See Other (31.7653ms)
+GET /notes -&gt; 200 OK (2.5061ms)
+POST /notes -&gt; 303 See Other (5.7542ms)
+thread &#39;tokio-rt-worker&#39; (31488) panicked at ...\topcoat-router-0.12.1\src\href.rs:319:1:
 no value provided for path parameter &quot;id&quot; in `/notes/{id}`
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 </code></pre></div></div>
@@ -8846,59 +8847,55 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <li><strong>見つけ方:</strong> パニックした <code>GET /notes</code> は、アクセスログの行がありません（パニックで、<code>access_log</code> の続きが動かなかった）。HTTP のテストは、ノートを 22 件作ってから一覧を見るので、ここで止まりました。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
-list_searches_and_paginates --- FAILED
-thread &#39;list_searches_and_paginates&#39; (222680) panicked at ...\href.rs:308:17:
+test list_searches_and_paginates ... FAILED
+thread &#39;list_searches_and_paginates&#39; (29500) panicked at ...\topcoat-router-0.12.1\src\href.rs:319:1:
 no value provided for path parameter &quot;id&quot; in `/notes/{id}`
-thread &#39;list_searches_and_paginates&#39; (222680) panicked at tests\http.rs:317:5:
+thread &#39;list_searches_and_paginates&#39; (29500) panicked at tests\http.rs:317:5:
 assertion `left == right` failed
   left: 0
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.69s
+ right: 20
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 13 filtered out; finished in 0.15s
 </code></pre></div></div>
 
 <ul>
-<li><strong>直し方:</strong> <code>href!(id::show, id::Id(note.id))</code> のように、<code>{id}</code> の値を <code>Id</code> で包んで渡します。</li>
+<li><strong>直し方:</strong> <code>href!(id::show, id: note.id)</code> のように、<code>{id}</code> の値を <code>id: …</code> の形で渡します。</li>
 </ul>
-<h4 id="2-url-id-id-noteid-e0277">エラー2: URL の <code>{id}</code> を、<code>Id</code> ではなく <code>NoteId</code> の型で読もうとした（E0277）</h4>
-<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第13巻 UNIT 08 エラー2: URL の {id} を、Id ではなく NoteId の型で読もうとした。</span>
+<h4 id="2-url-id-e0308">エラー2: URL の <code>{id}</code> を読むとき、<code>*</code> を付け忘れた（E0308）</h4>
+<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第13巻 UNIT 08 エラー2: URL の {id} を読むとき、`*` を付け忘れた。</span>
 <span class="sd">//! 実行: cargo run -q --example e08_path</span>
 <span class="cp">#![allow(dead_code)]</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">domain</span><span class="p">::</span><span class="n">NoteId</span><span class="p">;</span>
-<span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span><span class="nb">Result</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">,</span><span class="w"> </span><span class="n">router</span><span class="p">::</span><span class="n">path_param</span><span class="p">};</span>
+<span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">routes</span><span class="p">::</span><span class="n">notes</span><span class="p">::</span><span class="n">id</span><span class="p">::</span><span class="n">id</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">topcoat</span><span class="p">::{</span><span class="nb">Result</span><span class="p">,</span><span class="w"> </span><span class="n">context</span><span class="p">::</span><span class="n">Cx</span><span class="p">};</span>
 
 <span class="k">fn</span><span class="w"> </span><span class="nf">current_note_id</span><span class="p">(</span><span class="n">cx</span><span class="p">:</span><span class="w"> </span><span class="kp">&amp;</span><span class="nc">Cx</span><span class="p">)</span><span class="w"> </span><span class="p">-&gt;</span><span class="w"> </span><span class="nb">Result</span><span class="o">&lt;</span><span class="n">NoteId</span><span class="o">&gt;</span><span class="w"> </span><span class="p">{</span>
-<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">id</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">*</span><span class="n">path_param</span><span class="p">::</span><span class="o">&lt;</span><span class="n">NoteId</span><span class="o">&gt;</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
-<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">id</span><span class="p">)</span>
+<span class="w">    </span><span class="kd">let</span><span class="w"> </span><span class="n">note_id</span><span class="p">:</span><span class="w"> </span><span class="nc">NoteId</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">id</span><span class="p">(</span><span class="n">cx</span><span class="p">)</span><span class="o">?</span><span class="p">;</span>
+<span class="w">    </span><span class="nb">Ok</span><span class="p">(</span><span class="n">note_id</span><span class="p">)</span>
 <span class="p">}</span>
 
 <span class="k">fn</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0277]: the trait bound `NoteId: PathParam` is not satisfied
-  --&gt; examples\e08_path.rs:9:28
+<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0308]: `?` operator has incompatible types
+  --&gt; examples\e08_path.rs:10:27
    |
- 9 |     let id = *path_param::&lt;NoteId&gt;(cx)?;
-   |                            ^^^^^^ the trait `PathParam` is not implemented for `NoteId`
+10 |     let note_id: NoteId = id(cx)?;
+   |                           ^^^^^^^ expected `NoteId`, found `&amp;NoteId`
    |
-help: the trait `PathParam` is implemented for `Id`
-  --&gt; src\routes\notes\id.rs:27:1
+   = note: `?` operator cannot convert from `&amp;NoteId` to `NoteId`
+help: consider dereferencing the borrow
    |
-27 | module_param!(pub id: NoteId, error = not_found);
-   | ^^^^^^^^^^^^^^^^^^^^
-note: required by a bound in `path_param`
-  --&gt; ...\path_param.rs:40:22
-   |
-40 | pub fn path_param&lt;T: PathParam + ?Sized&gt;(cx: &amp;Cx) -&gt; T::Output&lt;&#39;_&gt; {
-   |                      ^^^^^^^^^ required by this bound in `path_param`
-   = note: this error originates in the macro `module_param` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-  …（同じエラーが、もう1つ続く）…
-error: could not compile `rustnote` (example &quot;e08_path&quot;) due to 2 previous errors
+10 |     let note_id: NoteId = *id(cx)?;
+   |                           +
+For more information about this error, try `rustc --explain E0308`.
+error: could not compile `rustnote` (example &quot;e08_path&quot;) due to 1 previous error
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> 「<code>NoteId</code> は <code>PathParam</code>（URL の変数として読める型）ではありません」というエラーです。<code>help:</code> が「<code>PathParam</code> は <code>Id</code> に実装されています」と、<code>module_param!</code> の行を指しています。</li>
-<li><strong>直し方:</strong> <code>path_param::&lt;Id&gt;(cx)?</code> で読み、<code>*</code> で <code>NoteId</code> を取り出します。<code>Id</code> は、<code>module_param!</code> が作った「このモジュールの <code>{id}</code>」専用の型です。</li>
+<li><strong>何が起きたか:</strong> 「<code>?</code> の型が合いません。<code>NoteId</code> が来るはずなのに、<code>&amp;NoteId</code>（借り物）でした」というエラーです。<code>module_param!</code> が作った関数 <code>id(cx)</code> は、<code>?</code> のあとが <code>&amp;NoteId</code> になります。<code>help:</code> が、<code>*</code> を足す場所を <code>+</code> の印で示しています。</li>
+<li><strong>前の版との違い:</strong> Topcoat 0.11 までは、<code>path_param::&lt;Id&gt;(cx)</code> で読み、<code>NoteId</code> の型で読もうとすると E0277（<code>NoteId</code> は <code>PathParam</code> ではない）になりました。0.12 では、<code>module_param!</code> が <code>id</code> という関数を作るので、型を取り違えて読むことは、できなくなりました。</li>
+<li><strong>直し方:</strong> <code>*id(cx)?</code> と、<code>*</code> を付けて <code>NoteId</code> の値にします（<code>NoteId</code> は <code>Copy</code> なので、そのまま写せます）。直したものは、コンパイルが通りました。</li>
 </ul>
 <h4 id="3-derivedeserialize-e0277">エラー3: フォームを読む型に、<code>#[derive(Deserialize)]</code> を付け忘れた（E0277）</h4>
 <div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第13巻 UNIT 08 エラー3: フォームを読む型に、#[derive(Deserialize)] を付け忘れた。</span>
@@ -8984,9 +8981,9 @@ test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; fini
 <h3 id="_77">練習問題</h3>
 <p><strong>問1:</strong> 例8-4のノートが1件の状態で、<code>/notes?page=99</code> を開くと、何が出るでしょうか。どう直せばよいでしょうか。</p>
 <p><strong>問2:</strong> 例8-4の⑤⑥で、タブ B は、409 のあと、もう一度「保存する」を押しただけで、A の保存を上書きしました。これは良い作りでしょうか。</p>
-<p><strong>問3:</strong> 例8-4の①の詳細の「作成: 2026-10-30 21:08:30」は、何時でしょうか。このとき、PC の時計は次のとおりでした。</p>
-<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>このときの PC の時計（日本時間）: 2026-10-31 06:08:31
-このときの UTC: 2026-10-30 21:08:31
+<p><strong>問3:</strong> 例8-4の①の詳細の「作成: 2026-12-27 04:08:09」は、何時でしょうか。このとき、PC の時計は次のとおりでした。</p>
+<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>このときの PC の時計（日本時間）: 2026-12-27 13:08:09
+このときの UTC: 2026-12-27 04:08:09
 </code></pre></div></div>
 
 <h3 id="_78">解答と解説</h3>
@@ -9055,13 +9052,13 @@ test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 </ul>
 <p><strong>問3の解答:</strong></p>
 <ul>
-<li>「21:08:30」は UTC（世界の基準の時刻）です。同じときの PC の時計（日本時間）は 06:08:31 で、9 時間ずれています。DB の <code>datetime('now')</code> は UTC を返し、RustNote は、その文字列をそのまま表示しているからです（<code>Note</code> の <code>created_at</code> のコメントにも「UTC」とあります）。</li>
-<li>日本の利用者が見ると、夜の 9 時に書いたように見えてしまいます。表示するときに、利用者の時間帯に直す必要があります。日本の利用者だけなら 9 時間足す、いろいろな国の利用者がいるなら、ブラウザの時間帯で表示する、などの方法があります。</li>
+<li>「04:08:09」は UTC（世界の基準の時刻）です。同じときの PC の時計（日本時間）は 13:08:09 で、9 時間ずれています。DB の <code>datetime('now')</code> は UTC を返し、RustNote は、その文字列をそのまま表示しているからです（<code>Note</code> の <code>created_at</code> のコメントにも「UTC」とあります）。</li>
+<li>日本の利用者が見ると、昼の 1 時に書いたのに、朝の 4 時に書いたように見えてしまいます。表示するときに、利用者の時間帯に直す必要があります。日本の利用者だけなら 9 時間足す、いろいろな国の利用者がいるなら、ブラウザの時間帯で表示する、などの方法があります。</li>
 </ul>
 <h3 id="_79">まとめ</h3>
 <ul>
 <li><code>notes.rs</code> は、一覧（<code>?q=</code>・<code>?page=</code>。数でなければ 400）と作成（PRG の 303、だめなら <code>&lt;details&gt;</code> を開いて 400）。一覧の本体は、DB を検索する async の部品 <code>notes_index</code>。</li>
-<li><code>notes/id.rs</code> は、<code>module_param!</code> で <code>{id}</code> を <code>NoteId</code> にし（読むのは <code>path_param::&lt;Id&gt;</code>。<code>NoteId</code> では E0277）、数字でない・0・無い・他人のノートを、どれも 404 にする。</li>
+<li><code>notes/id.rs</code> は、<code>module_param!</code> で <code>{id}</code> を <code>NoteId</code> にし（読むのは <code>*id(cx)?</code>。<code>*</code> を忘れると E0308）、数字でない・0・無い・他人のノートを、どれも 404 にする。</li>
 <li><code>edit.rs</code> は 404 → 400 → 409 の順に見て、409 では最新のタイトルと <code>version</code> を知らせ、もう一度押せば上書き。<code>toggle.rs</code>・<code>delete.rs</code> は <code>Result&lt;()&gt;</code> で、必ず 303。</li>
 <li><code>href!</code> に <code>{id}</code> の値を渡し忘れても、コンパイルは通り、ノートがあるときだけ表示でパニックして 500 になる。アクセスログにも残らず、22 件のノートを作る HTTP のテストが止めた。</li>
 <li>改善点: 最後より大きいページで「まだノートがありません」、日時が UTC のまま、削除の確かめが無い、NUL のタイトルで 500。</li>
@@ -13117,8 +13114,8 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <td>そのモジュールの URL の区切りを <code>{id}</code> のような変数にし、文字列を決まった型に変える Topcoat のマクロ</td>
 </tr>
 <tr>
-<td><code>path_param::&lt;Id&gt;</code></td>
-<td>URL の変数を読む関数。<code>module_param!</code> が作った型（<code>Id</code>）で読む</td>
+<td><code>id(cx)</code></td>
+<td>URL の変数（<code>{id}</code>）を読む関数。<code>module_param!(pub id: …)</code> が、同じ名前の関数を作る（Topcoat 0.11 までは <code>path_param::&lt;Id&gt;(cx)</code>）</td>
 </tr>
 <tr>
 <td><code>#[query_params]</code></td>
@@ -14342,7 +14339,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 <tr>
 <td><code>error = not_found</code> / <code>error = bad_request</code></td>
-<td>読めなかったときに、404 / 400 の返事にする指定</td>
+<td>読めなかったときに、404 / 400 の返事にする指定。0.12 では、クエリ（<code>#[query_params(error = …)]</code>）で使い、パス（<code>module_param!</code>）は <code>else not_found</code> と書く</td>
 <td>第6巻 UNIT 04</td>
 </tr>
 <tr>
@@ -14732,6 +14729,11 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <td><code>IN</code></td>
 <td>列の値が、並べた値のどれかと一致するかを調べる条件。<code>?</code> は 32,766 個まで</td>
 <td>第7巻 UNIT 01・09</td>
+</tr>
+<tr>
+<td><code>id(cx)</code></td>
+<td><code>module_param!(pub id: NoteId else not_found)</code> が作る、URL の <code>{id}</code> を読む関数。<code>?</code> のあとは借り物（<code>&amp;NoteId</code>）なので、<code>*id(cx)?</code> で値にする</td>
+<td>第6巻 UNIT 04、第13巻 UNIT 08</td>
 </tr>
 <tr>
 <td><code>include_str!</code></td>
@@ -15264,12 +15266,12 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 <tr>
 <td><code>path_param::&lt;Id&gt;</code></td>
-<td>URL の変数を読む関数。<code>module_param!</code> が作った型（<code>Id</code>）で読む</td>
+<td>Topcoat 0.11 まで、URL の変数を読んだ関数。0.12 では、<code>module_param!</code> が作る <code>id(cx)</code> などを使う</td>
 <td>第13巻 UNIT 08</td>
 </tr>
 <tr>
 <td><code>path_param::&lt;Id&gt;(cx)</code></td>
-<td>パスパラメーターを読む関数。型を付けたときは <code>Result</code> を返す</td>
+<td>Topcoat 0.11 までの、パスパラメーターを読む関数（0.12 では <code>id(cx)</code> などに変わった）</td>
 <td>第6巻 UNIT 04</td>
 </tr>
 <tr>
