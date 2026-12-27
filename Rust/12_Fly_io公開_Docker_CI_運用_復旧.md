@@ -298,7 +298,7 @@ RustNote の公開の準備も、同じ形をしています。
 </div>
 
 - **① release ビルド**で、`target\release\rustnote.exe` ができます。`--locked` で、`Cargo.lock` のとおりの版を使います（第13巻 UNIT 01）。
-- **② アセットの束**は、`topcoat asset bundle --release` で作ります。topcoat CLI は、中で `cargo build --release` を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から `asset!("assets/style.css")` の印を探して、CSS を `style-ce2f1f09a578ef1e.css` のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の `assets\` に置きます。topcoat CLI の中の `cargo build` には `--locked` が付かないので、先に①で、`Cargo.lock` のとおりの版で作っておきます（くわしくは UNIT 03）。
+- **② アセットの束**は、`topcoat asset bundle --release` で作ります。topcoat CLI は、中で `cargo build --release` を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から `asset!("assets/style.css")` の印を探して、CSS を `style-ce2f1f09a578ef1e.css` のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の `assets\` に置きます。指紋は、ファイルの中身（改行の形も含む）から計算するので、同じ CSS でも、改行が CRLF の写し（Windows の Git が `core.autocrlf` で改行を変えたもの）では `ce2f1f09a578ef1e`、LF のままの写しでは `e9b983efabcfc6c3` になります（この巻の結果は、CRLF の写しで取りました。2026-12-27 に両方を確かめました）。topcoat CLI の中の `cargo build` には `--locked` が付かないので、先に①で、`Cargo.lock` のとおりの版で作っておきます（くわしくは UNIT 03）。
 - **③** 実行ファイルは、起動するとき「**自分の隣の** `assets\`」を読みます。片方だけをコピーすると、起動しません。
 
 ### まず動かす最小コード

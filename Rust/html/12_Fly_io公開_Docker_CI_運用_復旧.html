@@ -588,7 +588,7 @@ li, tr { page-break-inside: avoid; }
 
 <ul>
 <li><strong>① release ビルド</strong>で、<code>target\release\rustnote.exe</code> ができます。<code>--locked</code> で、<code>Cargo.lock</code> のとおりの版を使います（第13巻 UNIT 01）。</li>
-<li><strong>② アセットの束</strong>は、<code>topcoat asset bundle --release</code> で作ります。topcoat CLI は、中で <code>cargo build --release</code> を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から <code>asset!("assets/style.css")</code> の印を探して、CSS を <code>style-ce2f1f09a578ef1e.css</code> のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の <code>assets\</code> に置きます。topcoat CLI の中の <code>cargo build</code> には <code>--locked</code> が付かないので、先に①で、<code>Cargo.lock</code> のとおりの版で作っておきます（くわしくは UNIT 03）。</li>
+<li><strong>② アセットの束</strong>は、<code>topcoat asset bundle --release</code> で作ります。topcoat CLI は、中で <code>cargo build --release</code> を動かして実行ファイルを用意し（①で作ってあれば、そのまま使います）、その中から <code>asset!("assets/style.css")</code> の印を探して、CSS を <code>style-ce2f1f09a578ef1e.css</code> のような名前（中身から計算した指紋付き）にして、実行ファイルの隣の <code>assets\</code> に置きます。指紋は、ファイルの中身（改行の形も含む）から計算するので、同じ CSS でも、改行が CRLF の写し（Windows の Git が <code>core.autocrlf</code> で改行を変えたもの）では <code>ce2f1f09a578ef1e</code>、LF のままの写しでは <code>e9b983efabcfc6c3</code> になります（この巻の結果は、CRLF の写しで取りました。2026-12-27 に両方を確かめました）。topcoat CLI の中の <code>cargo build</code> には <code>--locked</code> が付かないので、先に①で、<code>Cargo.lock</code> のとおりの版で作っておきます（くわしくは UNIT 03）。</li>
 <li><strong>③</strong> 実行ファイルは、起動するとき「<strong>自分の隣の</strong> <code>assets\</code>」を読みます。片方だけをコピーすると、起動しません。</li>
 </ul>
 <h3 id="_11">まず動かす最小コード</h3>
