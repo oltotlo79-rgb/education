@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 02〜05・09 の実行結果は、まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のものです。コードは、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じ形にしてあります。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01・06・07・08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、UNIT 02〜05・09 の実行結果と、総合演習の解答（0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -13448,7 +13448,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 <tr>
 <td><code>app_context::&lt;T&gt;(cx)</code></td>
-<td>登録した値を借りる関数。登録していない型だと panic する</td>
+<td>Topcoat 0.11 までの名前。0.12 では <code>context::&lt;T&gt;(cx)</code>（登録した値を借りる関数。登録していない型だと panic する）</td>
 <td>第6巻 UNIT 07</td>
 </tr>
 <tr>
@@ -13964,6 +13964,11 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <td><code>Config</code></td>
 <td>環境変数から起動のときに1回だけ作る、RustNote の設定</td>
 <td>第9巻 UNIT 06、第13巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>context::&lt;T&gt;(cx)</code></td>
+<td>ルーターに <code>.with(値)</code> で登録した値を、型で借りる関数（0.11 までは <code>app_context</code>）。登録していない型だと panic する</td>
+<td>第6巻 UNIT 07、第13巻 UNIT 06</td>
 </tr>
 <tr>
 <td><code>content-encoding: gzip</code></td>
@@ -16156,7 +16161,12 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 <tr>
 <td><code>try_app_context::&lt;T&gt;(cx)</code></td>
-<td>登録した値を借りる関数。登録していなければ <code>None</code></td>
+<td>Topcoat 0.11 までの名前。0.12 では <code>try_context::&lt;T&gt;(cx)</code>（登録した値を借りる関数。登録していなければ <code>None</code>）</td>
+<td>第6巻 UNIT 07</td>
+</tr>
+<tr>
+<td><code>try_context::&lt;T&gt;(cx)</code></td>
+<td>登録した値を借りる関数。登録していなければ <code>None</code> で、panic しない（0.11 までは <code>try_app_context</code>）</td>
 <td>第6巻 UNIT 07</td>
 </tr>
 <tr>
@@ -16516,7 +16526,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </tr>
 <tr>
 <td>アプリのコンテキスト</td>
-<td>アプリ全体で共有する値の置き場。<code>.app_context(値)</code> で登録し、型で見分ける</td>
+<td>アプリ全体で共有する値の置き場。<code>.with(値)</code> で登録し（0.11 までは <code>.app_context(値)</code>）、型で見分ける</td>
 <td>第6巻 UNIT 07</td>
 </tr>
 <tr>
