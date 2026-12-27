@@ -7174,7 +7174,7 @@ C 形式の違うメール: 状態 401・中央値 45 ミリ秒（7 回: 38〜76
 <li><code>(式)</code> の所には、Rust の値を入れます。値は<strong>自動で HTML エスケープ</strong>されるので、利用者が入力した <code>&lt;b&gt;</code> や <code>&lt;script&gt;</code> は、<code>&amp;lt;b&amp;gt;</code> のように文字として表示されるだけで、タグとしては働きません（問3）。</li>
 <li><code>if let … { … } else { … }</code> も、<code>view!</code> の中にそのまま書けます。<code>site_header</code> は、ログイン中ならメールとログアウトのボタン、そうでなければログインと新規登録のリンクを出します。</li>
 <li><code>href!(crate::routes::login::login_page)</code> は、ページの関数から URL（<code>/login</code>）を作ります。URL を文字列で書かないので、ページを移したり名前を変えたりすると、コンパイルエラーで気づけます。ページでない関数を渡すと、エラーになります（エラー3）。</li>
-<li><code>STYLESHEET</code> は <code>asset!("assets/style.css")</code> です。配信される URL は <code>/_topcoat/assets/style-ce2f1f09a578ef1e.css</code> のように、中身から作った印（ハッシュ）が付きます（UNIT 09）。</li>
+<li><code>STYLESHEET</code> は <code>asset!("assets/style.css")</code> です。配信される URL は <code>/_topcoat/assets/style-ce2f1f09a578ef1e.css</code> のように、中身から作った印（ハッシュ）が付きます（UNIT 09）。印は、ファイルの中身（改行の形も含む）から計算するので、同じ CSS でも、改行が CRLF の写し（Windows の Git が <code>core.autocrlf</code> で改行を変えたもの）では <code>ce2f1f09a578ef1e</code>、LF のままの写しでは <code>e9b983efabcfc6c3</code> になります（この巻の UNIT 01・06〜10 の結果は、CRLF の写しで取りました。2026-12-27 に両方を確かめました）。</li>
 </ul>
 <h5 id="5-component">解説5: 部品（#[component]）</h5>
 <ul>
