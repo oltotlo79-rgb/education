@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習5 を 0.12.1 で取り直しました。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習のほかの解答（演習1〜4・6〜9。0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1 と演習5 を 0.12.1 で取り直しました（演習1 の差分は、前の版と同じでした。総合演習の差分は、演習1 から順に積み重ねて当てたものですが、演習5 の views.rs の差分の <code>index</code> の行だけは、演習3 を当てる前の views.rs から取っています。演習3 を取り直すときに、合わせて直します）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習のほかの解答（演習2〜4・6〜9。0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -11666,10 +11666,10 @@ RustNote を起動しました: http://127.0.0.1:8080
 <h4 id="1-400">演習1の解答: 制御文字を含むタイトルを 400 で断る</h4>
 <p>先に、<code>tests/http.rs</code> にテストを足して動かしました（直す前）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-288"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `CHECK constraint failed: length(title) BETWEEN 1 AND 80`
-thread &#39;control_characters_in_title_are_400&#39; (138736) panicked at tests\http.rs:200:5:
+thread &#39;control_characters_in_title_are_400&#39; (19104) panicked at tests\http.rs:200:5:
 assertion `left == right` failed
   left: 500
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.60s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.50s
 </code></pre></div></div>
 
 <ul>
@@ -11759,7 +11759,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out;
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-290"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.60s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.42s
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-291"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 4 tests
