@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜08・10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、UNIT 09 の例9-2 とエラー2・3（Chrome で測った所。UNIT 09 のエラー1 は取り直しました）と、総合演習の解答（0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習5 を 0.12.1 で取り直しました。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習のほかの解答（演習1〜4・6〜9。0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -592,6 +592,10 @@ li, tr { page-break-inside: avoid; }
 <tr>
 <td>topcoat-cli</td>
 <td>0.12.1（UNIT 09・10 で使います。UNIT 01 では使いません）</td>
+</tr>
+<tr>
+<td>Playwright</td>
+<td><code>@playwright/test</code> 1.66.1・<code>@axe-core/playwright</code> 4.14.1（UNIT 09 と総合演習で、画面を測るのに使います。Node.js v25.9.0。ブラウザは、パソコンに入っている Google Chrome 159.0.8154.113）</td>
 </tr>
 </tbody>
 </table>
@@ -9583,7 +9587,7 @@ content-length: 4659
 <li>HTML の <code>&lt;link&gt;</code> は、印（<code>e9b983efabcfc6c3</code>）付きの URL を指していました。応答は <code>text/css</code> で、<code>cache-control: public, max-age=31536000, immutable</code>（だれが持ってもよい・1年間・中身は変わらない）でした。</li>
 <li>中身は、書いたとおりの CSS（コメントも残る）で、縮めたり（minify）はしていません。印を変えた URL は 404 でした。</li>
 </ul>
-<p>次に、Playwright（第11巻 UNIT 05）で、インストール済みの Chrome を動かし、登録してノートを3つ作り（1つは長い URL の本文・1つは完了）、画面の幅を 1280px・375px・320px に変えながら、要素の幅・横のはみ出し・CSS が効いた結果（<code>getComputedStyle</code>）を測りました。最後に、axe でアクセシビリティを検査しました。</p>
+<p>次に、Playwright（第11巻 UNIT 05。<code>@playwright/test</code> 1.66.1・<code>@axe-core/playwright</code> 4.14.1・Node.js v25.9.0）で、インストール済みの Chrome（159.0.8154.113）を動かし、登録してノートを3つ作り（1つは長い URL の本文・1つは完了）、画面の幅を 1280px・375px・320px に変えながら、要素の幅・横のはみ出し・CSS が効いた結果（<code>getComputedStyle</code>）を測りました。最後に、axe でアクセシビリティを検査しました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-249"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第13巻 UNIT 09: 本物の Chrome で RustNote の画面を開き、CSS が効いた結果（寸法・はみ出し・色）を測る。</span>
 <span class="c1">// 使い方: node measure.mjs &lt;見るもの: all | broken | typo&gt;（サーバーは 127.0.0.1:3014 で動かしておく）</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">chromium</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s1">&#39;@playwright/test&#39;</span><span class="p">;</span>
@@ -9755,23 +9759,26 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <li><strong>直し方:</strong> 名前を、<code>assets/</code> の中の本当のファイルの名前に合わせます。</li>
 </ul>
 <h4 id="2-1">エラー2: 閉じ括弧を1つ書き忘れた（エラーが出ない）</h4>
-<p>コピーの <code>style.css</code> で、<code>.empty { … }</code> の閉じ括弧 <code>}</code> を消して、<code>cargo build</code> と束を作り直し、Chrome で測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<p>コピーの <code>style.css</code> で、<code>.empty { … }</code> の閉じ括弧 <code>}</code> を消して、<code>cargo build --release</code> と <code>topcoat asset bundle --release</code> をし直し、Chrome で測りました（<code>node measure.mjs broken</code>）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `release` profile [optimized] target(s) in 0.37s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-256"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ページ送り: display: block・justify-content: normal・margin-top: 0px
+<div class="codehilite"><div class="code-wrap" id="code-256"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>bundled assets into ...\rustnote\target\release\assets
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-257"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ページ送り: display: block・justify-content: normal・margin-top: 0px
 ノートの本文（詳細）: white-space: normal
 検索のフォーム（.empty より前の規則）: display: flex
 </code></pre></div></div>
 
 <ul>
-<li><strong>何が起きたか:</strong> ビルドも、束も、ブラウザも、エラーを出しませんでした。ところが、<code>.empty</code> より<strong>あと</strong>に書いた <code>.pagination</code> は <code>display: block</code>（横に並ばない）、<code>.note-body</code> は <code>white-space: normal</code>（改行が消える）になりました。<code>.empty</code> より<strong>前</strong>の <code>.search-form</code> は、<code>display: flex</code> のままでした。</li>
+<li><strong>何が起きたか:</strong> ビルドも、束も、ブラウザも、エラーを出しませんでした。<code>cargo build</code> は、Rust のファイルが変わっていないので、何も作り直さずに 0.37 秒で終わりました。束（<code>topcoat asset bundle</code>）だけが、新しい CSS で作り直されました。ところが、<code>.empty</code> より<strong>あと</strong>に書いた <code>.pagination</code> は <code>display: block</code>（横に並ばない）、<code>.note-body</code> は <code>white-space: normal</code>（改行が消える）になりました。<code>.empty</code> より<strong>前</strong>の <code>.search-form</code> は、<code>display: flex</code> のままでした。</li>
 <li><strong>読み方:</strong> 今のブラウザの CSS は、規則の中に規則を書ける（入れ子）ので、閉じ忘れた <code>.empty {</code> のあとの規則は、全部「<code>.empty</code> の中の <code>.pagination</code>」のように読まれ、どの要素にも当たらなくなります。</li>
 <li><strong>見つけ方:</strong> CSS は、まちがえても止まらないので、例9-2のように、ブラウザで「効いた結果」を測るか、CSS を検査する道具（stylelint など）を CI で動かします。</li>
 </ul>
 <h4 id="3-css">エラー3: CSS の変数の名前を書き間違えた（エラーが出ない）</h4>
-<p>コピーの <code>style.css</code> で、<code>a { color: var(--color-primary); }</code> を <code>var(--color-primay)</code>（r が1つ無い）にして、Chrome で測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-257"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>一覧のリンク: color: rgb(15, 23, 42)
+<p>コピーの <code>style.css</code> で、<code>a { color: var(--color-primary); }</code> を <code>var(--color-primay)</code>（r が1つ無い）にして、束を作り直し、Chrome で測りました（<code>node measure.mjs typo</code>）。</p>
+<div class="codehilite"><div class="code-wrap" id="code-258"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>一覧のリンク: color: rgb(15, 23, 42)
 本文の文字: color: rgb(15, 23, 42)
 </code></pre></div></div>
 
@@ -9796,7 +9803,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <h3 id="_87">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
 <p>教材のコードのコピーで、<code>.site-header</code> と <code>.site-header nav</code> に <code>flex-wrap: wrap;</code>（入りきらなければ折り返す）を足し、同じように測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-258"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w"> </span>.site-header {
+<div class="codehilite"><div class="code-wrap" id="code-259"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w"> </span>.site-header {
 <span class="w"> </span>  display: flex;
 <span class="w"> </span>  align-items: center;
 <span class="w"> </span>  justify-content: space-between;
@@ -9805,7 +9812,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <span class="w"> </span>  padding: 12px 24px;
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-259"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w"> </span>.site-header nav {
+<div class="codehilite"><div class="code-wrap" id="code-260"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w"> </span>.site-header nav {
 <span class="w"> </span>  display: flex;
 <span class="gi">+  flex-wrap: wrap;</span>
 <span class="w"> </span>  align-items: center;
@@ -9813,7 +9820,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <span class="w"> </span>}
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-260"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 画面の幅 1280px（一覧）
+<div class="codehilite"><div class="code-wrap" id="code-261"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 画面の幅 1280px（一覧）
 .container の幅 760px・横のはみ出し なし・ヘッダーの中身/枠 1280px / 1280px
 詳細（長い URL）: .note-body の幅 686px・横のはみ出し なし
 --- 画面の幅 375px（一覧）
@@ -9835,7 +9842,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 </ul>
 <p><strong>問3の解答:</strong></p>
 <p>教材のコードのコピーで、1行目のコメントに「。問3の実験」を足して、束を作り直しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-261"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>変える前の href: /_topcoat/assets/style-e9b983efabcfc6c3.css
+<div class="codehilite"><div class="code-wrap" id="code-262"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>変える前の href: /_topcoat/assets/style-e9b983efabcfc6c3.css
 変えたあとの href: /_topcoat/assets/style-d087c1d6e359e4b6.css
 変える前の URL を開くと: 404
 </code></pre></div></div>
@@ -9850,7 +9857,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <li><code>assets/style.css</code> は素の CSS。色は <code>:root</code> の変数にまとめ、<code>.container</code>（760px・真ん中・端から 16px）、flex で横に並べるヘッダー・一覧、カードの見た目、<code>pre-wrap</code> と <code>overflow-wrap: anywhere</code> の本文、と、<code>view!</code> のクラスの名前ごとに書く。</li>
 <li>本物の Chrome で測ると、1280px は問題なし。375px・320px では、ヘッダーの中身が 392px になって横にはみ出し、<code>flex-wrap: wrap</code> で直った。コントラスト比は 10 の組すべて AA（いちばん低いのは 4.55 : 1）。</li>
 <li><code>asset!</code> と <code>topcoat asset bundle</code> は、中身から作った印付きの URL で、1年間 <code>immutable</code> のキャッシュをさせる。CSS を変えれば URL が変わり、前の URL は 404。</li>
-<li>CSS のまちがいは止まらない。ファイルの名前の書き間違いは <code>cargo build</code> では通り、束を作るときに見つかる。閉じ括弧の書き忘れは、そのあとの規則を全部効かなくし、変数の名前の書き間違いは、親の色を引き継ぐ。</li>
+<li><code>asset!</code> のファイルの名前の書き間違いは、<code>cargo build</code> のときにコンパイルエラーになる（前の版の Topcoat 0.11 では、束を作るときに初めて見つかった）。CSS の中のまちがいは止まらない。閉じ括弧の書き忘れは、そのあとの規則を全部効かなくし、変数の名前の書き間違いは、親の色を引き継ぐ。</li>
 </ul>
 <h2 id="unit-10-dockerflyioci">UNIT 10: テスト・Docker・Fly.io・CI</h2>
 <h3 id="_89">この単元のゴール</h3>
@@ -9984,7 +9991,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <blockquote>
 <p><strong>▼ このファイルがやること（先に日本語で）:</strong> テストで共通に使う道具です。一時フォルダにマイグレーション済みの DB を作る <code>test_db</code>、本物の CSS の束の代わりの設定 <code>test_assets</code>、ルーターを組み立てる <code>test_app</code>、GET とフォームの POST を送る関数、登録してクッキーを受け取る <code>sign_up</code>、ノートを作る <code>create_note</code>、応答から本文・<code>Location</code>・セッションのクッキーを取り出す関数があります。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-262"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! テストで共通に使う道具。</span>
+<div class="codehilite"><div class="code-wrap" id="code-263"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! テストで共通に使う道具。</span>
 <span class="sd">//!</span>
 <span class="sd">//! - 一時フォルダに DB ファイルを作り、マイグレーションを適用する（テストごとに別の DB）</span>
 <span class="sd">//! - ルーターを組み立て、`Router::handle` でリクエストを直接処理する（ポートを開かない）</span>
@@ -10176,7 +10183,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <blockquote>
 <p><strong>▼ このファイルがやること（先に日本語で）:</strong> <code>repository.rs</code> は、リポジトリを一時フォルダの本物の DB で動かす結合テスト（8個）です。<code>http.rs</code> は、HTTP のリクエストをルーターに渡して、状態コード・リダイレクト先・画面の文字を確かめるテスト（14個）です。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-263"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! リポジトリの結合テスト: 一時フォルダの本物の libSQL ファイルに対して読み書きする。</span>
+<div class="codehilite"><div class="code-wrap" id="code-264"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! リポジトリの結合テスト: 一時フォルダの本物の libSQL ファイルに対して読み書きする。</span>
 <span class="sd">//! 実行: cargo test --test repository</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -10426,7 +10433,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-264"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! HTTP のテスト: ルーターに `Router::handle` でリクエストを直接渡し、返事を確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-265"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! HTTP のテスト: ルーターに `Router::handle` でリクエストを直接渡し、返事を確かめる。</span>
 <span class="sd">//! ポートを開かないので速く、並列に実行しても衝突しない。</span>
 <span class="sd">//! 実行: cargo test --test http</span>
 
@@ -10853,7 +10860,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <blockquote>
 <p><strong>▼ このファイルがやること（先に日本語で）:</strong> <code>Dockerfile</code> は、RustNote のコンテナのイメージを、2つの段で作る手順です。<code>.dockerignore</code> は、イメージを作るときに Docker へ送らないファイルの一覧です。<code>fly.toml</code> は、Fly.io で動かすときの設定（待ち受けのポート・HTTPS・ヘルスチェック・マシンの大きさ）です。<code>ci.yml</code> は、GitHub Actions で、テストと Docker のビルドを自動で動かす設定の例です。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-265"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のコンテナイメージ（Fly.io で動かす）</span>
+<div class="codehilite"><div class="code-wrap" id="code-266"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c"># RustNote のコンテナイメージ（Fly.io で動かす）</span>
 <span class="c">#</span>
 <span class="c"># 2 段階（multi-stage）ビルド:</span>
 <span class="c">#   1. builder … Rust と topcoat CLI でアプリをビルドし、CSS の束（assets/）を作る</span>
@@ -10906,7 +10913,7 @@ error: cannot find the file `...\rustnote\assets\styles.css`
 <span class="k">CMD</span><span class="w"> </span><span class="p">[</span><span class="s2">&quot;/app/rustnote&quot;</span><span class="p">]</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-266"><button type="button" class="copy-btn">コピー</button><pre><span></span><code># docker build のときにコンテナへ送らないもの
+<div class="codehilite"><div class="code-wrap" id="code-267"><button type="button" class="copy-btn">コピー</button><pre><span></span><code># docker build のときにコンテナへ送らないもの
 target/
 *.db
 *.db-shm
@@ -10915,7 +10922,7 @@ target/
 .git/
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-267"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Fly.io の設定ファイル</span>
+<div class="codehilite"><div class="code-wrap" id="code-268"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># Fly.io の設定ファイル</span>
 <span class="c1"># app の名前は世界で1つだけなので、自分用の名前に変えてから `fly launch --no-deploy` / `fly deploy` する。</span>
 <span class="c1"># DB（Turso）の URL とトークンは秘密の値なので、ここには書かず `fly secrets set` で渡す:</span>
 <span class="c1">#   fly secrets set DATABASE_URL=libsql://&lt;DB名&gt;-&lt;組織名&gt;.turso.io DATABASE_AUTH_TOKEN=&lt;トークン&gt;</span>
@@ -10955,7 +10962,7 @@ target/
 <span class="w">  </span><span class="n">cpus</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-268"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># GitHub Actions の CI 設定の例。</span>
+<div class="codehilite"><div class="code-wrap" id="code-269"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># GitHub Actions の CI 設定の例。</span>
 <span class="c1"># 使うときは、リポジトリの .github/workflows/ci.yml にコピーする。</span>
 <span class="c1"># RustNote のフォルダがリポジトリの一番上なら、working-directory と workspaces の行を消す。</span>
 
@@ -11006,7 +11013,7 @@ target/
 </code></pre></div></div>
 
 <p>最後に、RustNote の説明書 <code>README.md</code> です（中にコードのかこみがあるので、外側のかこみの記号を4つにしています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-269"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh"># RustNote</span>
+<div class="codehilite"><div class="code-wrap" id="code-270"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh"># RustNote</span>
 
 Rust の Web フレームワーク <span class="gs">**Topcoat 0.12**</span> と <span class="gs">**Turso / libSQL**</span> で作った、ログイン付きのメモアプリです。
 教材「Rust バックエンド」シリーズで、少しずつ作りながら学ぶサンプルの完成形です。
@@ -11217,19 +11224,19 @@ rustnote/
 </ul>
 <h4 id="10-4-ci-3">例10-4: CI と同じ3つの手順を、手元で動かす</h4>
 <p>教材のフォルダ（<code>Rust/rustnote</code> の <code>src</code>・<code>tests</code>・<code>migrations</code>・<code>assets</code> と設定ファイル）をコピーし、CI と同じコマンドを動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-270"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">fmt</span> <span class="p">-</span><span class="n">-check</span>
+<div class="codehilite"><div class="code-wrap" id="code-271"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">fmt</span> <span class="p">-</span><span class="n">-check</span>
 <span class="n">cargo</span> <span class="n">clippy</span> <span class="p">-</span><span class="n">-all-targets</span> <span class="p">-</span><span class="n">-locked</span> <span class="p">--</span> <span class="n">-D</span> <span class="n">warnings</span>
 <span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-locked</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-271"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<div class="codehilite"><div class="code-wrap" id="code-272"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-272"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking rustnote v0.1.0 (...\u10ci)
+<div class="codehilite"><div class="code-wrap" id="code-273"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking rustnote v0.1.0 (...\u10ci)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 25.05s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-273"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
+<div class="codehilite"><div class="code-wrap" id="code-274"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 running 19 tests
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
@@ -11251,7 +11258,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>HTTP のテストは 2.12 秒かかりました。登録とログインのたびに、Argon2id を debug のビルドで計算するからです（1回 0.4 秒ほど。第11巻 UNIT 08）。</li>
 </ul>
 <p>テストを1つずつ順に動かす（<code>--test-threads=1</code>）と、どれくらい変わるかも測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-274"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--test-threads=default: 2.79 秒
+<div class="codehilite"><div class="code-wrap" id="code-275"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--test-threads=default: 2.79 秒
 --test-threads=1: 8.52 秒
 </code></pre></div></div>
 
@@ -11261,7 +11268,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_93">もう一歩: 実務に近い形</h3>
 <h4 id="10-5-docker">例10-5: 本物の Docker で、イメージを作って起動する</h4>
 <p>RustNote の <code>Dockerfile</code> は、はじめ Debian 12（bookworm）のイメージを使っていました。Debian の今の版は 13（trixie）です。そこで、builder と実行用の <code>FROM</code> の2行を trixie に替えた版も作り、両方を、本物の Docker（Windows の Docker Desktop。中は linux/arm64）でビルドして起動しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-275"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Docker 29.3.1（linux/arm64）
+<div class="codehilite"><div class="code-wrap" id="code-276"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Docker 29.3.1（linux/arm64）
 </code></pre></div></div>
 
 <table>
@@ -11311,13 +11318,13 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>そこで、教材の <code>Dockerfile</code> を trixie に替えました（<code>FROM</code> の2行と、「builder と実行用を同じ Debian にそろえる」理由のコメント）。Rust の実行ファイルは、作った環境の glibc（C の基本のライブラリ）を使うので、builder と実行用の Debian の版は、そろえておきます。</li>
 </ul>
 <p>今の教材のフォルダ（Topcoat 0.12.1・<code>rust:1.100.1-trixie</code>）から、もう一度ビルドしました（2026-12-27）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-276"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="p">-</span><span class="n">-progress</span><span class="p">=</span><span class="n">plain</span> <span class="n">-t</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u13</span> <span class="p">.</span>
+<div class="codehilite"><div class="code-wrap" id="code-277"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">docker</span> <span class="n">build</span> <span class="p">-</span><span class="n">-progress</span><span class="p">=</span><span class="n">plain</span> <span class="n">-t</span> <span class="n">rustnote</span><span class="p">:</span><span class="n">u13</span> <span class="p">.</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-277"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<div class="codehilite"><div class="code-wrap" id="code-278"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-278"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#0 building with &quot;desktop-linux&quot; instance using docker driver
+<div class="codehilite"><div class="code-wrap" id="code-279"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#0 building with &quot;desktop-linux&quot; instance using docker driver
 #1 [internal] load build definition from Dockerfile
 #1 transferring dockerfile: 1.95kB 0.0s done
 #1 DONE 0.1s
@@ -11374,7 +11381,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>Docker に送った中身（<code>transferring context</code>）は 264.58kB でした。<code>.dockerignore</code> が <code>target/</code> などを除いているので、ソースと設定ファイルだけです（前の版の最初のビルドでは 258.90kB でした）。</li>
 </ul>
 <p>できたイメージを調べ、起動して <code>/health</code> を開きました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-279"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>利用者 app・待ち受け 8080/tcp・CMD [/app/rustnote]
+<div class="codehilite"><div class="code-wrap" id="code-280"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>利用者 app・待ち受け 8080/tcp・CMD [/app/rustnote]
 大きさ 170MB
 ldd (Debian GLIBC 2.41-12+deb13u6) 2.41
 uid=10001(app) gid=10001(app) groups=10001(app)
@@ -11398,7 +11405,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 <h3 id="_94">よくあるエラーと読み方</h3>
 <h4 id="1-cargotoml-locked">エラー1: <code>Cargo.toml</code> だけ変えて、<code>--locked</code> でビルドした</h4>
 <p>教材のコードのコピーで、<code>Cargo.toml</code> の <code>tempfile = "=3.27.0"</code> を <code>"=3.26.0"</code> にし、<code>Cargo.lock</code> は変えずに、<code>Dockerfile</code> と同じ <code>cargo build --release --locked</code> をしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-280"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
+<div class="codehilite"><div class="code-wrap" id="code-281"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
 error: cannot update the lock file ...\u10locked\Cargo.lock because --locked was passed to prevent this
 help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
 </code></pre></div></div>
@@ -11410,7 +11417,7 @@ help: to generate the lock file without accessing the network, remove the --lock
 </ul>
 <h4 id="2-assets">エラー2: 実行用の段に、<code>assets/</code> をコピーし忘れた</h4>
 <p><code>Dockerfile</code> から <code>COPY --from=builder /app/target/release/assets /app/assets</code> の1行を消してイメージを作り、起動しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-281"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
+<div class="codehilite"><div class="code-wrap" id="code-282"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 
 Caused by:
     no asset bundle at /app/assets
@@ -11423,7 +11430,7 @@ Caused by:
 </ul>
 <h4 id="3_4">エラー3: コンテナの中のポートと、ちがう番号につないだ</h4>
 <p>イメージを <code>docker run -p 18080:3000</code>（外の 18080 を、コンテナの 3000 へ）で起動し、<code>curl</code> で <code>/health</code> を開きました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-282"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>状態 000・curl の終了コード 52
+<div class="codehilite"><div class="code-wrap" id="code-283"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>状態 000・curl の終了コード 52
 --- コンテナのログ
 マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
@@ -11450,7 +11457,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 <h3 id="_96">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
 <p>教材のコードのコピーで、<code>TestDb</code> に、一時フォルダの場所を返す <code>db_dir</code> を足し（実験のためだけ）、次のテストを書きました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-283"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// tests/u10_tempdir.rs（実験のためのテスト）</span>
+<div class="codehilite"><div class="code-wrap" id="code-284"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// tests/u10_tempdir.rs（実験のためのテスト）</span>
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
 
 <span class="cp">#[tokio::test]</span>
@@ -11474,7 +11481,7 @@ RustNote を起動しました: http://0.0.0.0:8080
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-284"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
+<div class="codehilite"><div class="code-wrap" id="code-285"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
 一時フォルダの名前: .tmp
 DB のファイルがある: true
 drop のあと、フォルダがある: false
@@ -11487,7 +11494,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <p><strong>問2の解答:</strong></p>
 <p>例10-5のイメージを <code>-p 18080:8080 --rm</code> で起動して登録とログインをし、止めて（<code>--rm</code> なのでコンテナは消える）、もう一度起動してログインしました。次に、名前付きの volume（<code>rustnote-u13</code>）を <code>/data</code> に付けて、同じことをしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-285"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- volume なし
+<div class="codehilite"><div class="code-wrap" id="code-286"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- volume なし
 1回目のコンテナ: 登録 303・ログイン 303
 作り直したコンテナ: ログイン 401
   ログ: マイグレーションを適用しました: 0001_users
@@ -11508,7 +11515,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>Fly.io のマシンのディスクも、作り直すと消えます。RustNote は、本番では Turso（<code>DATABASE_URL=libsql://…</code>）を使います（第12巻）。<code>fly secrets set</code> を忘れると、<code>Dockerfile</code> の既定の <code>/data/rustnote.db</code> で動いてしまい、公開し直すたびにデータが消えます。</li>
 </ul>
 <p><strong>問3の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-286"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>状態 000・curl の終了コード 52
+<div class="codehilite"><div class="code-wrap" id="code-287"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>状態 000・curl の終了コード 52
 --- コンテナのログ
 マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
@@ -11658,7 +11665,7 @@ RustNote を起動しました: http://127.0.0.1:8080
 <h3 id="_102">解答と解説</h3>
 <h4 id="1-400">演習1の解答: 制御文字を含むタイトルを 400 で断る</h4>
 <p>先に、<code>tests/http.rs</code> にテストを足して動かしました（直す前）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-287"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `CHECK constraint failed: length(title) BETWEEN 1 AND 80`
+<div class="codehilite"><div class="code-wrap" id="code-288"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[error] サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `CHECK constraint failed: length(title) BETWEEN 1 AND 80`
 thread &#39;control_characters_in_title_are_400&#39; (138736) panicked at tests\http.rs:200:5:
 assertion `left == right` failed
   left: 500
@@ -11669,7 +11676,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out;
 <li>期待した 400 ではなく 500 でした。サーバーのログ（<code>[error]</code>）には、DB の <code>CHECK</code> で断られたことが出ています。</li>
 </ul>
 <p><code>NoteTitle::parse</code> で、trim のあとに制御文字（<code>char::is_control</code>）があれば、新しい種類 <code>TitleError::ControlChar</code> で断るようにしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-288"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/domain.rs b/src/domain.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-289"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/domain.rs b/src/domain.rs</span>
 <span class="gh">index d616270..bb3e7dd 100644</span>
 <span class="gd">--- a/src/domain.rs</span>
 <span class="gi">+++ b/src/domain.rs</span>
@@ -11751,11 +11758,11 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 14 filtered out;
 <span class="w"> </span>    let app = test_app().await;
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-289"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
+<div class="codehilite"><div class="code-wrap" id="code-290"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.60s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-290"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 4 tests
+<div class="codehilite"><div class="code-wrap" id="code-291"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 4 tests
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
 </code></pre></div></div>
 
@@ -11765,7 +11772,7 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; fin
 </ul>
 <h4 id="2-db_1">演習2の解答: 待ち受けの場所を DB より先に取る</h4>
 <p><code>main.rs</code> で、アセットの束を読んだすぐあと（DB を開く前）に、<code>TcpListener::bind</code> で待ち受けの場所を取り、最後に <code>topcoat::start</code> の代わりに <code>topcoat::serve(listener, router)</code> を呼ぶようにしました。<code>topcoat::start</code> は、中で <code>HOST</code>・<code>PORT</code> を読んで bind してから serve する関数なので（UNIT 03 の問3）、その前半を自分で先にするのです。<code>tokio::net</code> を使うので、<code>Cargo.toml</code> の tokio の features に <code>net</code> を足しました（自分が使う機能は、自分の <code>Cargo.toml</code> に書く。UNIT 01）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-291"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/Cargo.toml b/Cargo.toml</span>
+<div class="codehilite"><div class="code-wrap" id="code-292"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/Cargo.toml b/Cargo.toml</span>
 <span class="gh">index 5c9d1bb..5170661 100644</span>
 <span class="gd">--- a/Cargo.toml</span>
 <span class="gi">+++ b/Cargo.toml</span>
@@ -11861,7 +11868,7 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; fin
 
 <p>直す前（教材）と、直したあとの release の実行ファイルを、同じ条件で起動しました（UNIT 03 の例3-3と同じ確かめ方）。</p>
 <p><strong>▼ <code>PORT=abc</code>（直す前 → 直したあと）</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-292"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-293"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:abc
@@ -11872,14 +11879,14 @@ Caused by:
 （このあとのフォルダの中: port.db ）
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-293"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 127.0.0.1:abc で待ち受けられません（HOST / PORT を確認してください）
+<div class="codehilite"><div class="code-wrap" id="code-294"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 127.0.0.1:abc で待ち受けられません（HOST / PORT を確認してください）
 Caused by:
     invalid port value
 （このあとのフォルダの中: ）
 </code></pre></div></div>
 
 <p><strong>▼ 3014 番をほかのプログラム（python）が使っている（直す前 → 直したあと）</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-294"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-295"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3014
@@ -11891,7 +11898,7 @@ Caused by:
 （試したとき、3014 で待ち受けていたもの: 1 個）
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-295"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 127.0.0.1:3014 で待ち受けられません（HOST / PORT を確認してください）
+<div class="codehilite"><div class="code-wrap" id="code-296"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Error: 127.0.0.1:3014 で待ち受けられません（HOST / PORT を確認してください）
 Caused by:
     通常、各ソケット アドレスに対してプロトコル、ネットワーク アドレス、またはポートのどれか 1 つのみを使用できます。 (os error 10048)
 （このあとのフォルダの中: ）
@@ -11899,7 +11906,7 @@ Caused by:
 </code></pre></div></div>
 
 <p><strong>▼ ふつうに起動（直したあと）</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-296"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-297"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3014
@@ -11913,7 +11920,7 @@ RustNote を起動しました: http://127.0.0.1:3014
 </ul>
 <h4 id="3-notequery-private">演習3の解答: NoteQuery の項目を private にする</h4>
 <p>まず、項目の <code>pub</code> だけを消して、<code>cargo build</code> をしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-297"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\fixed)
+<div class="codehilite"><div class="code-wrap" id="code-298"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\fixed)
 error[E0616]: field `keyword` of struct `NoteQuery` is private
   --&gt; src\routes\notes.rs:51:25
    |
@@ -11946,7 +11953,7 @@ error: could not compile `rustnote` (lib) due to 4 previous errors
 <li>コンパイラが、項目を直接読んでいる4か所（一覧のルート・ページ送り・リポジトリの2か所）を、全部教えてくれました。項目を private にするときは、このように、まず消して、エラーの場所を直していきます。</li>
 </ul>
 <p>読むためのメソッド <code>keyword()</code>（<code>Option&lt;&amp;str&gt;</code>）と <code>page()</code> を足し、4か所とテストを、メソッドを呼ぶように直しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-298"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/domain.rs b/src/domain.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-299"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/domain.rs b/src/domain.rs</span>
 <span class="gh">index bb3e7dd..f45bb20 100644</span>
 <span class="gd">--- a/src/domain.rs</span>
 <span class="gi">+++ b/src/domain.rs</span>
@@ -12054,7 +12061,7 @@ error: could not compile `rustnote` (lib) due to 4 previous errors
 </code></pre></div></div>
 
 <p>項目を直接書いて作るテスト（<code>NoteQuery { keyword: None, page: 0 }</code>）を、<code>tests/</code> に置いてみました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-299"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\fixed)
+<div class="codehilite"><div class="code-wrap" id="code-300"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\fixed)
 error[E0451]: fields `keyword` and `page` of struct `NoteQuery` are private
  --&gt; tests\ex3_construct.rs:7:9
   |
@@ -12070,7 +12077,7 @@ error: could not compile `rustnote` (test &quot;ex3_construct&quot;) due to 1 pr
 warning: build failed, waiting for other jobs to finish...
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-300"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 20 tests
+<div class="codehilite"><div class="code-wrap" id="code-301"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 20 tests
 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -12087,7 +12094,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h4 id="4-1">演習4の解答: お知らせの種類の一覧を1か所にまとめる</h4>
 <p><code>from_code</code> の中にあった一覧を、<code>Flash::ALL</code> という定数1か所にまとめ、テストは <code>ALL</code> の全部の種類を確かめるようにしました。さらに、テストの中に、<code>_</code> の無い <code>match</code> で種類の数を返す関数 <code>kinds()</code> を置き、<code>ALL</code> の数と比べます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-301"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/flash.rs b/src/flash.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-302"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/flash.rs b/src/flash.rs</span>
 <span class="gh">index c4d7fa9..e7afb20 100644</span>
 <span class="gd">--- a/src/flash.rs</span>
 <span class="gi">+++ b/src/flash.rs</span>
@@ -12169,15 +12176,15 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="w"> </span>}
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-302"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 2 tests
+<div class="codehilite"><div class="code-wrap" id="code-303"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 2 tests
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
 </code></pre></div></div>
 
 <p>UNIT 06 の問1と同じく、<code>NoteArchived</code> を enum・<code>code</code>・<code>message</code> に足し、<code>ALL</code> には足し忘れた状態で、ビルドとテストをしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-303"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.29s
+<div class="codehilite"><div class="code-wrap" id="code-304"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 9.29s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-304"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0004]: non-exhaustive patterns: `Flash::NoteArchived` not covered
+<div class="codehilite"><div class="code-wrap" id="code-305"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0004]: non-exhaustive patterns: `Flash::NoteArchived` not covered
    --&gt; src\flash.rs:118:15
    --&gt; src\flash.rs:22:10
     = note: the matched value is of type `Flash`
@@ -12190,7 +12197,7 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 </ul>
 <h4 id="5-nav">演習5の解答: nav に名前を付け、ヘッダーを折り返す</h4>
 <p>ヘッダーの <code>nav</code> に <code>aria-label="メインメニュー"</code>、ページ送りの <code>nav</code> に <code>aria-label="ページ送り"</code> を付け、CSS は UNIT 09 の問1と同じく <code>flex-wrap: wrap</code> を足しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-305"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/assets/style.css b/assets/style.css</span>
+<div class="codehilite"><div class="code-wrap" id="code-306"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/assets/style.css b/assets/style.css</span>
 <span class="gh">index 0957487..72716f6 100644</span>
 <span class="gd">--- a/assets/style.css</span>
 <span class="gi">+++ b/assets/style.css</span>
@@ -12212,10 +12219,10 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 <span class="w"> </span>  gap: 16px;
 <span class="w"> </span>}
 <span class="gh">diff --git a/src/views.rs b/src/views.rs</span>
-<span class="gh">index e7e8eb1..db49194 100644</span>
+<span class="gh">index 5e338d6..e05b729 100644</span>
 <span class="gd">--- a/src/views.rs</span>
 <span class="gi">+++ b/src/views.rs</span>
-<span class="gu">@@ -33,7 +33,8 @@ pub async fn site_header(user: Option&lt;User&gt;) -&gt; Result&lt;impl View&gt; {</span>
+<span class="gu">@@ -33,7 +33,8 @@ pub async fn site_header(cx: &amp;Cx, user: Option&lt;User&gt;) -&gt; Result&lt;impl View&gt; {</span>
 <span class="w"> </span>    Ok(view! {
 <span class="w"> </span>        &lt;header class=&quot;site-header&quot;&gt;
 <span class="w"> </span>            &lt;a class=&quot;brand&quot; href=(href!(crate::routes::home))&gt;&quot;RustNote&quot;&lt;/a&gt;
@@ -12225,7 +12232,7 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 <span class="w"> </span>                if let Some(user) = user {
 <span class="w"> </span>                    &lt;a href=(href!(crate::routes::notes::index))&gt;&quot;ノート一覧&quot;&lt;/a&gt;
 <span class="w"> </span>                    &lt;span class=&quot;user-email&quot;&gt;(user.email.as_str())&lt;/span&gt;
-<span class="gu">@@ -167,7 +168,7 @@ pub async fn pagination(page: NotePage, query: NoteQuery) -&gt; Result&lt;impl View&gt; {</span>
+<span class="gu">@@ -168,7 +169,7 @@ pub async fn pagination(cx: &amp;Cx, page: NotePage, query: NoteQuery) -&gt; Result&lt;imp</span>
 <span class="w"> </span>    let next = page.has_next().then(|| link(page.page + 1));
 
 <span class="w"> </span>    Ok(view! {
@@ -12236,8 +12243,9 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 <span class="w"> </span>            }
 </code></pre></div></div>
 
+<p>差分の <code>@@ -168,7 +169,7 @@</code> の後ろは、変えた所を含む関数の始めの行です。git は長い行を途中まで（ここでは <code>Result&lt;imp</code> まで）しか表示しません。</p>
 <p>直したものの release を起動し、UNIT 09 の例9-2と同じ計測（<code>measure.mjs all</code>）をしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-306"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 画面の幅 1280px（一覧）
+<div class="codehilite"><div class="code-wrap" id="code-307"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- 画面の幅 1280px（一覧）
 .container の幅 760px・横のはみ出し なし・ヘッダーの中身/枠 1280px / 1280px
 詳細（長い URL）: .note-body の幅 686px・横のはみ出し なし
 --- 画面の幅 375px（一覧）
@@ -12262,13 +12270,13 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 </ul>
 <h4 id="6">演習6の解答: 最後より大きいページで、正しい文を出す</h4>
 <p>先にテストを書いて動かしました（直す前）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-307"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;page_after_the_last_says_so&#39; (142936) panicked at tests\http.rs:356:5:
+<div class="codehilite"><div class="code-wrap" id="code-308"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;page_after_the_last_says_so&#39; (142936) panicked at tests\http.rs:356:5:
 assertion failed: html.contains(&quot;このページにはノートがありません。&quot;)
 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.47s
 </code></pre></div></div>
 
 <p>UNIT 08 の問1と同じ直し方で、総数が 0 でなければ「このページにはノートがありません。」にしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-308"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/routes/notes.rs b/src/routes/notes.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-309"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/routes/notes.rs b/src/routes/notes.rs</span>
 <span class="gh">index 42406ec..0f339ed 100644</span>
 <span class="gd">--- a/src/routes/notes.rs</span>
 <span class="gi">+++ b/src/routes/notes.rs</span>
@@ -12309,13 +12317,13 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 15 filtered out;
 <span class="w"> </span>    let app = test_app().await;
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-309"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
+<div class="codehilite"><div class="code-wrap" id="code-310"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; finished in 0.44s
 </code></pre></div></div>
 
 <h4 id="7-argon2">演習7の解答: Argon2 を同時に計算する数に上限を付ける</h4>
 <p>第11巻 UNIT 09 で試した整理券（<code>tokio::sync::Semaphore</code>）を、<code>hash_password</code> と <code>verify_password</code> に足しました。券の数は CPU の数（<code>available_parallelism</code>。この PC では 12）です。<code>tokio::sync</code> を使うので、tokio の features に <code>sync</code> を足しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-310"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/Cargo.toml b/Cargo.toml</span>
+<div class="codehilite"><div class="code-wrap" id="code-311"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/Cargo.toml b/Cargo.toml</span>
 <span class="gh">index 5170661..96ee5f5 100644</span>
 <span class="gd">--- a/Cargo.toml</span>
 <span class="gi">+++ b/Cargo.toml</span>
@@ -12361,7 +12369,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; fin
 </code></pre></div></div>
 
 <p>直す前（教材）と直したあとの release を、それぞれ新しく起動し、登録してから、<code>oha</code> で同時 48・合わせて 480 回のログインを送り、メモリのピーク（<code>PeakWorkingSet64</code>）を比べました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-311"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動して登録したあと: 30 MiB
+<div class="codehilite"><div class="code-wrap" id="code-312"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動して登録したあと: 30 MiB
   Success rate: 100.00%
   Slowest:  1.6118 sec
   Fastest:  0.1022 sec
@@ -12371,7 +12379,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; fin
 同時 48 のログインのあと: 690 MiB
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-312"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動して登録したあと: 30 MiB
+<div class="codehilite"><div class="code-wrap" id="code-313"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動して登録したあと: 30 MiB
   Success rate: 100.00%
   Slowest:  1.4117 sec
   Fastest:  0.0690 sec
@@ -12386,13 +12394,13 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; fin
 </ul>
 <h4 id="8_2">演習8の解答: 守りのヘッダーを付ける</h4>
 <p>先にテストを書いて動かしました（直す前）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-313"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (99848) panicked at tests\http.rs:355:27:
+<div class="codehilite"><div class="code-wrap" id="code-314"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (99848) panicked at tests\http.rs:355:27:
 no entry found for key &quot;x-content-type-options&quot;
 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s
 </code></pre></div></div>
 
 <p>はじめ、<code>routes.rs</code> に、ヘッダーを付ける <code>#[layer]</code> をもう1つ足しました。すると、コンパイルは通りましたが、テストで、ルーターを組み立てるところでパニックしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-314"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (114608) panicked at ...\router.rs:341:14:
+<div class="codehilite"><div class="code-wrap" id="code-315"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (114608) panicked at ...\router.rs:341:14:
 multiple discovered layers registered for the same path &quot;&quot;
 test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s
 </code></pre></div></div>
@@ -12400,7 +12408,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out;
 <ul>
 <li>「同じ場所（<code>""</code>、つまり <code>/</code>）に、複数の layer が登録されました」というパニックです。Topcoat では、1つのモジュールに <code>#[layer]</code> は1つだけです。そこで、今ある <code>access_log</code> の中で、応答が <code>Ok</code> のときにヘッダーを付ける形にしました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-315"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/routes.rs b/src/routes.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-316"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/routes.rs b/src/routes.rs</span>
 <span class="gh">index bf4c16b..504174c 100644</span>
 <span class="gd">--- a/src/routes.rs</span>
 <span class="gi">+++ b/src/routes.rs</span>
@@ -12496,12 +12504,12 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out;
 <span class="w"> </span>    let app = test_app().await;
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-316"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
+<div class="codehilite"><div class="code-wrap" id="code-317"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.04s
 </code></pre></div></div>
 
 <p>直したものの release を起動して、<code>curl</code> でヘッダーを、Chrome で CSP の違反の知らせと axe を確かめました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-317"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- GET /login
+<div class="codehilite"><div class="code-wrap" id="code-318"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- GET /login
 HTTP/1.1 200 OK
 x-content-type-options: nosniff
 x-frame-options: DENY
@@ -12530,7 +12538,7 @@ HTTP/1.1 303 See Other
 location: /notes
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-318"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ヘッダーの display: display: flex（CSS が読めている）
+<div class="codehilite"><div class="code-wrap" id="code-319"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ヘッダーの display: display: flex（CSS が読めている）
 CSP の違反の知らせ: 0 件
 axe: 問題なし
 </code></pre></div></div>
@@ -12540,7 +12548,7 @@ axe: 問題なし
 <li>Chrome では、CSP の違反の知らせは 0 件で、CSS も効いており、axe も「問題なし」でした。RustNote は、外のサイトのスクリプトも、HTML の中に書いたスクリプトも使っていないので、<code>default-src 'self'</code> でも壊れません。</li>
 </ul>
 <p><code>topcoat dev</code> で動かしたときも確かめました（<code>&lt;script&gt;</code> の URL のポートは毎回変わるので、ここでは伏せています）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-319"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- topcoat dev で動かした RustNote の GET /login
+<div class="codehilite"><div class="code-wrap" id="code-320"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- topcoat dev で動かした RustNote の GET /login
 HTTP/1.1 200 OK
 x-content-type-options: nosniff
 x-frame-options: DENY
@@ -12554,7 +12562,7 @@ referrer-policy: same-origin
 </ul>
 <h4 id="9-1">演習9の解答: 分類の表を1か所にする</h4>
 <p><code>AppError::classify(&amp;RepoError)</code>（借りたまま分類する）に表を1つだけ置き、<code>From&lt;RepoError&gt;</code> はそれを使って、<code>Internal</code> のときだけ元の <code>RepoError</code> を原因として持つようにしました。<code>error_page</code> も <code>classify</code> を呼びます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-320"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/error.rs b/src/error.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-321"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/error.rs b/src/error.rs</span>
 <span class="gh">index 4e8f9c0..a635d15 100644</span>
 <span class="gd">--- a/src/error.rs</span>
 <span class="gi">+++ b/src/error.rs</span>
@@ -12638,7 +12646,7 @@ referrer-policy: same-origin
 <span class="w"> </span>    } else if error.downcast_ref::&lt;NotFoundError&gt;().is_some() {
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-321"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 3 tests
+<div class="codehilite"><div class="code-wrap" id="code-322"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 3 tests
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
 </code></pre></div></div>
 
@@ -12647,13 +12655,13 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; fin
 </ul>
 <h3 id="ci-3">仕上げ: CI と同じ3つの手順</h3>
 <p>9つの演習を終えたコピーで、UNIT 10 の例10-4と同じ3つの手順を動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-322"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<div class="codehilite"><div class="code-wrap" id="code-323"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-323"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
+<div class="codehilite"><div class="code-wrap" id="code-324"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-324"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\deps\rustnote-c39f4ee352b39312.exe)
+<div class="codehilite"><div class="code-wrap" id="code-325"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\deps\rustnote-c39f4ee352b39312.exe)
 running 22 tests
 test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running unittests src\main.rs (target\debug\deps\rustnote-009228cf007e52ec.exe)
@@ -12669,7 +12677,7 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-325"><button type="button" class="copy-btn">コピー</button><pre><span></span><code> 13 files changed, 231 insertions(+), 54 deletions(-)
+<div class="codehilite"><div class="code-wrap" id="code-326"><button type="button" class="copy-btn">コピー</button><pre><span></span><code> 13 files changed, 231 insertions(+), 54 deletions(-)
 </code></pre></div></div>
 
 <ul>
