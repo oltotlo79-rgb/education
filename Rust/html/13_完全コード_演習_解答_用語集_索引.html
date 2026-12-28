@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1 と演習5 を 0.12.1 で取り直しました（演習1 の差分は、前の版と同じでした。総合演習の差分は、演習1 から順に積み重ねて当てたものですが、演習5 の views.rs の差分の <code>index</code> の行だけは、演習3 を当てる前の views.rs から取っています。演習3 を取り直すときに、合わせて直します）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習のほかの解答（演習2〜4・6〜9。0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1・2・5 を 0.12.1 で取り直しました（演習1 の差分と、演習1・2 の結果は、前の版と同じでした。演習2 の差分は、<code>Cargo.toml</code> の版の番号だけが変わりました。総合演習の差分は、演習1 から順に積み重ねて当てたものですが、演習5 の views.rs の差分の <code>index</code> の行だけは、演習3 を当てる前の views.rs から取っています。演習3 を取り直すときに、合わせて直します）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習のほかの解答（演習3・4・6〜9。0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -11773,17 +11773,17 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; fin
 <h4 id="2-db_1">演習2の解答: 待ち受けの場所を DB より先に取る</h4>
 <p><code>main.rs</code> で、アセットの束を読んだすぐあと（DB を開く前）に、<code>TcpListener::bind</code> で待ち受けの場所を取り、最後に <code>topcoat::start</code> の代わりに <code>topcoat::serve(listener, router)</code> を呼ぶようにしました。<code>topcoat::start</code> は、中で <code>HOST</code>・<code>PORT</code> を読んで bind してから serve する関数なので（UNIT 03 の問3）、その前半を自分で先にするのです。<code>tokio::net</code> を使うので、<code>Cargo.toml</code> の tokio の features に <code>net</code> を足しました（自分が使う機能は、自分の <code>Cargo.toml</code> に書く。UNIT 01）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-292"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/Cargo.toml b/Cargo.toml</span>
-<span class="gh">index 5c9d1bb..5170661 100644</span>
+<span class="gh">index 0f1f7cb..04765ca 100644</span>
 <span class="gd">--- a/Cargo.toml</span>
 <span class="gi">+++ b/Cargo.toml</span>
-<span class="gu">@@ -26,7 +26,7 @@ serde = { version = &quot;=1.0.229&quot;, features = [&quot;derive&quot;] }</span>
+<span class="gu">@@ -26,7 +26,7 @@ serde = { version = &quot;=1.0.230&quot;, features = [&quot;derive&quot;] }</span>
 <span class="w"> </span># エラー型を短く書く
 <span class="w"> </span>thiserror = &quot;=2.0.21&quot;
 <span class="w"> </span># 非同期ランタイム
-<span class="gd">-tokio = { version = &quot;=1.54.1&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;] }</span>
-<span class="gi">+tokio = { version = &quot;=1.54.1&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;net&quot;] }</span>
+<span class="gd">-tokio = { version = &quot;=1.54.2&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;] }</span>
+<span class="gi">+tokio = { version = &quot;=1.54.2&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;net&quot;] }</span>
 <span class="w"> </span># Web フレームワーク
-<span class="w"> </span>topcoat = &quot;=0.11.0&quot;
+<span class="w"> </span>topcoat = &quot;=0.12.1&quot;
 
 <span class="gh">diff --git a/src/config.rs b/src/config.rs</span>
 <span class="gh">index 5c67e03..cebcf04 100644</span>
