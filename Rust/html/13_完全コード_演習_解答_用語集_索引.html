@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1〜6 を 0.12.1 で取り直しました（総合演習の差分は、演習1 から順に積み重ねて当てたものです。結果は、どれも前の版と同じでした。差分は、演習1 は前の版と同じで、演習2〜6 は、<code>Cargo.toml</code> の版の番号・<code>cx: &amp;Cx</code> の引数・行の番号・<code>index</code> の行が変わりました）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習のほかの解答（演習7〜9。0.11.0 の RustNote に対する差分と、その実行結果。<code>cookie::RouterBuilderCookieExt</code> など、0.11 の書き方が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1〜6・8・9 を 0.12.1 で取り直しました（総合演習の差分は、演習1 から順に積み重ねて当てたものです。演習8・9 は、演習1〜7 のコードを当てた写しで取り直しました。演習8 と演習9 は同じファイルを変えないので、どちらを先に当てても差分は同じです。結果は、どれも前の版と同じでした。差分は、演習1 は前の版と同じで、演習2〜6・8・9 は、<code>Cargo.toml</code> の版の番号・<code>cx: &amp;Cx</code> の引数・<code>use</code> の1行・行の番号・<code>index</code> の行が変わりました）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習の演習7 と、最後の「仕上げ」（0.11.0 の RustNote に対する差分と、その実行結果。演習7 の差分には、<code>=1.54.1</code> などの前の版の番号が出てきます）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -12394,27 +12394,27 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; fin
 </ul>
 <h4 id="8_2">演習8の解答: 守りのヘッダーを付ける</h4>
 <p>先にテストを書いて動かしました（直す前）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-314"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (99848) panicked at tests\http.rs:355:27:
+<div class="codehilite"><div class="code-wrap" id="code-314"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (40448) panicked at tests\http.rs:355:27:
 no entry found for key &quot;x-content-type-options&quot;
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.25s
 </code></pre></div></div>
 
 <p>はじめ、<code>routes.rs</code> に、ヘッダーを付ける <code>#[layer]</code> をもう1つ足しました。すると、コンパイルは通りましたが、テストで、ルーターを組み立てるところでパニックしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-315"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (114608) panicked at ...\router.rs:341:14:
+<div class="codehilite"><div class="code-wrap" id="code-315"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;security_headers_are_set&#39; (22464) panicked at ...\topcoat-router-0.12.1\src\module\router.rs:341:14:
 multiple discovered layers registered for the same path &quot;&quot;
-test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.02s
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.23s
 </code></pre></div></div>
 
 <ul>
 <li>「同じ場所（<code>""</code>、つまり <code>/</code>）に、複数の layer が登録されました」というパニックです。Topcoat では、1つのモジュールに <code>#[layer]</code> は1つだけです。そこで、今ある <code>access_log</code> の中で、応答が <code>Ok</code> のときにヘッダーを付ける形にしました。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-316"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/src/routes.rs b/src/routes.rs</span>
-<span class="gh">index bf4c16b..504174c 100644</span>
+<span class="gh">index 3c49c56..67a7a8c 100644</span>
 <span class="gd">--- a/src/routes.rs</span>
 <span class="gi">+++ b/src/routes.rs</span>
 <span class="gu">@@ -28,9 +28,9 @@ use topcoat::{</span>
 <span class="w"> </span>    context::Cx,
-<span class="w"> </span>    cookie::RouterBuilderCookieExt,
+<span class="w"> </span>    cookie::CookieLayer,
 <span class="w"> </span>    router::{
 <span class="gd">-        Body, Next, Router, Slot,</span>
 <span class="gi">+        Body, HeaderMap, HeaderValue, Next, Router, Slot,</span>
@@ -12424,7 +12424,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out;
 <span class="w"> </span>        request::{method, uri},
 <span class="w"> </span>        response::Response,
 <span class="w"> </span>    },
-<span class="gu">@@ -64,11 +64,16 @@ pub fn build_router(state: AppState, assets: impl Into&lt;AssetConfig&gt;) -&gt; Router {</span>
+<span class="gu">@@ -62,11 +62,16 @@ pub fn build_router(state: AppState, assets: impl Into&lt;AssetConfig&gt;) -&gt; Router {</span>
 <span class="w"> </span>// error_boundary（404 の画面）まで届ける
 <span class="w"> </span>not_found!();
 
@@ -12443,7 +12443,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out;
 <span class="w"> </span>    // ヘルスチェックは数十秒ごとに来るので、ログに出さない
 <span class="w"> </span>    if uri(cx).path() != &quot;/health&quot; {
 <span class="w"> </span>        let status = match &amp;result {
-<span class="gu">@@ -88,6 +93,32 @@ async fn access_log(cx: &amp;Cx, body: Body, next: Next&lt;&#39;_&gt;) -&gt; Result&lt;Response&gt; {</span>
+<span class="gu">@@ -86,6 +91,32 @@ async fn access_log(cx: &amp;Cx, body: Body, next: Next&lt;&#39;_&gt;) -&gt; Result&lt;Response&gt; {</span>
 <span class="w"> </span>    result
 <span class="w"> </span>}
 
@@ -12505,7 +12505,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 16 filtered out;
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-317"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.13s
 </code></pre></div></div>
 
 <p>直したものの release を起動して、<code>curl</code> でヘッダーを、Chrome で CSP の違反の知らせと axe を確かめました。</p>
@@ -12626,10 +12626,10 @@ referrer-policy: same-origin
 <span class="w"> </span>    fn status_codes_and_public_messages() {
 <span class="w"> </span>        assert_eq!(
 <span class="gh">diff --git a/src/views.rs b/src/views.rs</span>
-<span class="gh">index db49194..6dc7b45 100644</span>
+<span class="gh">index 8d89769..8a7feb0 100644</span>
 <span class="gd">--- a/src/views.rs</span>
 <span class="gi">+++ b/src/views.rs</span>
-<span class="gu">@@ -203,12 +203,8 @@ pub fn error_page(cx: &amp;Cx, error: Error) -&gt; Result&lt;impl View + &#39;_&gt; {</span>
+<span class="gu">@@ -204,12 +204,8 @@ pub fn error_page(cx: &amp;Cx, error: Error) -&gt; Result&lt;impl View + &#39;_&gt; {</span>
 <span class="w"> </span>        log_if_internal(app_error.status_code(), &amp;error);
 <span class="w"> </span>        (app_error.status_code(), app_error.public_message())
 <span class="w"> </span>    } else if let Some(repo_error) = error.downcast_ref::&lt;RepoError&gt;() {
@@ -12647,7 +12647,7 @@ referrer-policy: same-origin
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-322"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 3 tests
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; finished in 0.21s
 </code></pre></div></div>
 
 <ul>
