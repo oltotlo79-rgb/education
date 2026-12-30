@@ -387,7 +387,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
 <blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 04 の property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）とエラー2（E0596）、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）と cargo-mutants の結果（例6-3・エラー2）は、0.12.1 で動かして取り直しました（表の道具の版も、oha のほかは、このとき確かめた最新の版です。UNIT 04 は、実行のたびに入力が変わるので、見つかった入力や回数が前の版と変わり、説明もそれに合わせました（E0596 は前の版と同じでした）。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました。例6-3 は、WSL の Ubuntu の中に Rust 1.100.1 を入れて動かし、変異の数も結果も前の版と同じで、変わったのは組み立てとテストの秒数だけでした。エラー2 も前の版と同じでした）。次の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。UNIT 04 の、例4-4と問の fuzz（cargo-fuzz）の結果。UNIT 09 の負荷の測定（oha）の結果（2026-12 の時点で、oha は 1.17.0 が出ています）。fuzz は、WSL の Ubuntu の中で nightly（試しの版の Rust）を使うので、まだ取り直していません。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 04 の property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）とエラー2（E0596）と fuzz の結果（例4-4）、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）と cargo-mutants の結果（例6-3・エラー2）は、0.12.1 で動かして取り直しました（表の道具の版も、oha のほかは、このとき確かめた最新の版です。UNIT 04 は、実行のたびに入力が変わるので、見つかった入力や回数が前の版と変わり、説明もそれに合わせました（E0596 は前の版と同じでした）。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました。例6-3 は、WSL の Ubuntu の中に Rust 1.100.1 を入れて動かし、変異の数も結果も前の版と同じで、変わったのは組み立てとテストの秒数だけでした。エラー2 も前の版と同じでした。例4-4 の fuzz は、WSL の Ubuntu の中に、そのときの最新の nightly（1.103.0-nightly）を入れて動かしました。fuzz も実行のたびに入力が変わるので、回数などは前の版と変わりましたが、見つかったパニックは前と同じ所でした）。次の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。UNIT 04 の例4-4 の最後の、proptest で <code>page = 0</code> を確かめた <code>tests/u04_query_prop.rs</code> の結果（この巻にコードを載せていないので、取り直せませんでした。256 回のでたらめで 0 に当たる見込みは、とても小さいので、「通ってしまう」という結果は変わりません）。UNIT 09 の負荷の測定（oha）の結果（2026-12 の時点で、oha は 1.17.0 が出ています）。</p>
 </blockquote>
 <table>
 <thead>
@@ -419,7 +419,7 @@ li, tr { page-break-inside: avoid; }
 </tr>
 <tr>
 <td>cargo-fuzz</td>
-<td>0.13.2（UNIT 04。WSL の Ubuntu 24.04（aarch64）で、rustc 1.101.0-nightly とともに使う）</td>
+<td>0.13.2（UNIT 04。WSL の Ubuntu 24.04（aarch64）で、rustc 1.103.0-nightly とともに使う）</td>
 </tr>
 <tr>
 <td>Playwright</td>
@@ -3678,7 +3678,7 @@ cargo<span class="w"> </span>install<span class="w"> </span>cargo-fuzz<span clas
 <div class="codehilite"><div class="code-wrap" id="code-110"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>$ cargo +nightly fuzz --version
 cargo-fuzz 0.13.2
 $ rustc +nightly --version
-rustc 1.101.0-nightly (92b5b8c87 2026-10-29)
+rustc 1.103.0-nightly (86e1353db 2026-12-29)
 aarch64
 </code></pre></div></div>
 
@@ -3795,21 +3795,21 @@ cargo<span class="w"> </span>+nightly<span class="w"> </span>fuzz<span class="w"
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-117"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>INFO: Seed: 1219589596
+<div class="codehilite"><div class="code-wrap" id="code-117"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>INFO: Seed: 20592083
 INFO: A corpus is not provided, starting from an empty corpus
 #2  INITED cov: 84 ft: 85 corp: 1/1b exec/s: 0 rss: 32Mb
-#32768  pulse  cov: 269 ft: 687 corp: 225/2567b lim: 53 exec/s: 16384 rss: 59Mb
-#65536  pulse  cov: 275 ft: 803 corp: 285/5825b lim: 135 exec/s: 13107 rss: 85Mb
-#131072 pulse  cov: 276 ft: 859 corp: 319/8994b lim: 341 exec/s: 16384 rss: 134Mb
-#262144 pulse  cov: 276 ft: 901 corp: 345/13534b lim: 958 exec/s: 18724 rss: 241Mb
-#524288 pulse  cov: 276 ft: 918 corp: 356/15894b lim: 2688 exec/s: 21845 rss: 462Mb
-#1048576    pulse  cov: 283 ft: 963 corp: 385/21Kb lim: 4096 exec/s: 27594 rss: 519Mb
-#1847970    DONE   cov: 289 ft: 1009 corp: 418/21Kb lim: 4096 exec/s: 30294 rss: 519Mb
-Done 1847970 runs in 61 second(s)
+#131072 pulse  cov: 262 ft: 821 corp: 297/8730b lim: 341 exec/s: 43690 rss: 131Mb
+#262144 pulse  cov: 276 ft: 881 corp: 329/12644b lim: 886 exec/s: 52428 rss: 233Mb
+#524288 pulse  cov: 276 ft: 916 corp: 346/13772b lim: 2512 exec/s: 58254 rss: 445Mb
+#1048576    pulse  cov: 276 ft: 923 corp: 352/16Kb lim: 4096 exec/s: 74898 rss: 521Mb
+#2097152    pulse  cov: 288 ft: 996 corp: 400/16Kb lim: 4096 exec/s: 80659 rss: 534Mb
+#4194304    pulse  cov: 292 ft: 1040 corp: 432/16Kb lim: 4096 exec/s: 91180 rss: 550Mb
+#5658661    DONE   cov: 292 ft: 1044 corp: 435/16Kb lim: 4096 exec/s: 92764 rss: 551Mb
+Done 5658661 runs in 61 second(s)
 </code></pre></div></div>
 
 <ul>
-<li>61 秒で、1,847,970 回試して、パニックは 0 回でした。<code>cov</code>（通ったコードの場所の数）は 289 まで増え、<code>corp</code>（「新しい場所を通った入力」として取っておいた入力）は 418 個になりました。fuzzer は、この取っておいた入力を少しずつ変えて、次の入力を作ります。</li>
+<li>61 秒で、5,658,661 回試して、パニックは 0 回でした。<code>cov</code>（通ったコードの場所の数）は 292 まで増え、<code>corp</code>（「新しい場所を通った入力」として取っておいた入力）は 435 個になりました。fuzzer は、この取っておいた入力を少しずつ変えて、次の入力を作ります。</li>
 <li>例4-3の NUL のバグは、この fuzz では見つかりません。<code>domain.rs</code> だけを取り込んだので、DB の CHECK は通らないからです。fuzz は、<strong>取り込んだ範囲の中</strong>だけを調べます。</li>
 </ul>
 <p><code>query_offset</code> を動かします（見つかったら、そこで止まります）。</p>
@@ -3817,21 +3817,21 @@ Done 1847970 runs in 61 second(s)
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-119"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#2  INITED exec/s: 0 rss: 31Mb
-thread &#39;&lt;unnamed&gt;&#39; (198) panicked at fuzz_lab/src/../../rustnote/src/domain.rs:370:19:
+thread &#39;&lt;unnamed&gt;&#39; (637) panicked at .../fuzz_lab/src/../../rustnote/src/domain.rs:370:19:
 attempt to subtract with overflow
 SUMMARY: libFuzzer: deadly signal
-MS: 2 ChangeByte-CMP- DE: &quot;\000\000\000\000&quot;-; base unit: 30a43079862afcbbee48b9c3416157b655454a44
+MS: 2 ShuffleBytes-CMP- DE: &quot;\000\000\000\000&quot;-; base unit: 837ffc9063884e06ec8bf5e97eb6c03a92900b7a
 Failing input:
-    fuzz/artifacts/query_offset/crash-87fc293da8f8dc8a90eb1c7141afe4533fc003dc
+    fuzz/artifacts/query_offset/crash-9069ca78e7450a285173431b3e52c5c25299e473
 Output of `std::fmt::Debug`:
     0
 Reproduce with:
-    cargo fuzz run query_offset fuzz/artifacts/query_offset/crash-87fc293da8f8dc8a90eb1c7141afe4533fc003dc
+    cargo fuzz run query_offset fuzz/artifacts/query_offset/crash-9069ca78e7450a285173431b3e52c5c25299e473
 </code></pre></div></div>
 
 <ul>
 <li><code>domain.rs:370:19</code> の <code>attempt to subtract with overflow</code>（引き算で、桁があふれた）で止まりました。370 行目は <code>u64::from(self.page - 1) * u64::from(PER_PAGE)</code> です。<code>Output of std::fmt::Debug: 0</code> のとおり、<code>page</code> が <strong>0</strong> のとき、<code>0 - 1</code> が <code>u32</code> で表せず、パニックします（fuzz の組み立ては、debug と同じく、あふれを確かめます）。</li>
-<li><code>MS: 2 ChangeByte-CMP- DE: "\000\000\000\000"</code> は、入力の変え方の記録です。<code>CMP</code> は、「コードの中で比べている値（ここでは 0）を、入力に入れてみた」という意味です。fuzzer は、コードの中を見ているので、<code>0</code> のような値を、すぐに試せます。</li>
+<li><code>MS: 2 ShuffleBytes-CMP- DE: "\000\000\000\000"</code> は、入力の変え方の記録です。<code>CMP</code> は、「コードの中で比べている値（ここでは 0）を、入力に入れてみた」という意味です。fuzzer は、コードの中を見ているので、<code>0</code> のような値を、すぐに試せます。</li>
 <li>同じことを、proptest の <code>any::&lt;u32&gt;()</code>（256 回）でも確かめていました（<code>tests/u04_query_prop.rs</code>）。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-120"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test offset_from_fields ... ok
