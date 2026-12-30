@@ -462,7 +462,7 @@ table { page-break-inside: auto; }
 </tr>
 <tr>
 <td><code>rustc --version</code></td>
-<td><code>rustc --version</code> は、入っている Rust のコンパイラーの版（<code>rustc 1.99.1 …</code>）を表示します。入れた直後に、ちゃんと入ったかを確かめる時に使います。</td>
+<td><code>rustc --version</code> は、入っている Rust のコンパイラーの版（<code>rustc 1.100.1 …</code>）を表示します。入れた直後に、ちゃんと入ったかを確かめる時に使います。</td>
 <td>第0巻 はじめに: 手を動かす準備</td>
 </tr>
 <tr>
@@ -1629,6 +1629,11 @@ table { page-break-inside: auto; }
 <td>第0巻 UNIT 06</td>
 </tr>
 <tr>
+<td><code>&#124;</code></td>
+<td><code>&#124;</code>（パイプ）は、左のコマンドの結果を、右のコマンドに流して渡す記号です。<code>Get-Service &#124; Where-Object { … } &#124; Select-Object Name</code> のように、「取り出す → しぼる → 選ぶ」をつないで書けます。キーボードでは <code>Shift</code> ＋ <code>¥</code> で打ちます。</td>
+<td>第0巻 UNIT 06</td>
+</tr>
+<tr>
 <td><code>$PSVersionTable</code></td>
 <td><code>$PSVersionTable</code> は、PowerShell の版などが入った、特別な変数です。<code>$PSVersionTable.PSVersion</code> で版（5.1 や 7.6 など）が分かります。</td>
 <td>第1巻 UNIT 01</td>
@@ -2190,7 +2195,7 @@ table { page-break-inside: auto; }
 </tr>
 <tr>
 <td><code>[version]</code></td>
-<td><code>[version]"1.99.1"</code> は、文字を「版」の値に変えます。版どうしは <code>-ge</code>（以上）などで、正しく大きさを比べられます（文字のままだと <code>"1.10"</code> が <code>"1.9"</code> より小さいことになります）。</td>
+<td><code>[version]"1.100.1"</code> は、文字を「版」の値に変えます。版どうしは <code>-ge</code>（以上）などで、正しく大きさを比べられます（文字のままだと <code>"1.10"</code> が <code>"1.9"</code> より小さいことになります）。</td>
 <td>第1巻 UNIT 10</td>
 </tr>
 <tr>
@@ -2202,6 +2207,16 @@ table { page-break-inside: auto; }
 <td><code>Copy-Item -Recurse</code></td>
 <td><code>-Recurse</code> で、フォルダを中身ごと（中のフォルダも全部）コピーします。付けないと、フォルダの中身はコピーされません。</td>
 <td>第8巻 この巻で身に付けること</td>
+</tr>
+<tr>
+<td><code>$env:USERPROFILE</code></td>
+<td>今の利用者のフォルダ（<code>C:\Users\ユーザー名</code>）が入った環境変数です。<code>.cargo</code> のフォルダは、この中にあります。</td>
+<td>第9巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>(…).Line</code></td>
+<td><code>Select-String</code> の結果から、見つかった行の文字だけを取り出します（ファイルの名前や行の番号は付けません）。</td>
+<td>第9巻 UNIT 05</td>
 </tr>
 <tr>
 <td><code>.\target\debug\rustnote.exe</code></td>
@@ -2379,6 +2394,11 @@ table { page-break-inside: auto; }
 <td><code>code --show-versions</code></td>
 <td><code>--show-versions</code> を <code>--list-extensions</code> と一緒に付けると、拡張機能の版も表示します。</td>
 <td>第1巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>netsh interface ipv4 show excludedportrange protocol=tcp</code></td>
+<td><code>netsh</code> は、Windows のネットワークの設定を見たり変えたりするコマンドです。この形は、「TCP のポートのうち、Windows が予約していて、ほかのプログラムが使えない範囲」（除外範囲）を表示します。</td>
+<td>第6巻 UNIT 08</td>
 </tr>
 </tbody>
 </table>
@@ -2848,7 +2868,7 @@ table { page-break-inside: auto; }
 </tr>
 <tr>
 <td><code>toolchain:</code></td>
-<td>Rust を入れるアクションの <code>toolchain: 1.99.1</code> は、入れる Rust の版です。</td>
+<td>Rust を入れるアクションの <code>toolchain: 1.100.1</code> は、入れる Rust の版です。</td>
 <td>第11巻 UNIT 10</td>
 </tr>
 <tr>
@@ -4581,6 +4601,11 @@ table { page-break-inside: auto; }
 <td>第0巻 UNIT 06</td>
 </tr>
 <tr>
+<td><code>&#124;&#124;</code></td>
+<td><code>a &#124;&#124; b</code> は「a か b の、どちらかが true なら true」（または）です。<code>if n == 0 &#124;&#124; line == "\r\n"</code> は「0 か、空の行なら」。左が true なら、右は調べません。</td>
+<td>第0巻 UNIT 06</td>
+</tr>
+<tr>
 <td><code>&amp;&amp;</code></td>
 <td><code>a &amp;&amp; b</code> は「a と b の両方が true なら true」（かつ）です。左が false なら、右は調べません。</td>
 <td>第0巻 UNIT 08</td>
@@ -4697,6 +4722,11 @@ table { page-break-inside: auto; }
 <tr>
 <td><code>_</code></td>
 <td><code>(0, _)</code> や <code>Err(_)</code> の <code>_</code> は、「ここの値は何でもよい・使わない」という印です。名前を付けないので、「使っていない」という警告も出ません。</td>
+<td>第2巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>A &#124; B =&gt;</code></td>
+<td><code>match</code> の腕の <code>A &#124; B =&gt;</code> は、「A か B のどちらかの形なら」という意味で、同じ処理をまとめて書けます。<code>1 &#124; 2 &#124; 3 =&gt; "小さい"</code> のように使います。</td>
 <td>第2巻 UNIT 04</td>
 </tr>
 <tr>
@@ -6186,6 +6216,11 @@ table { page-break-inside: auto; }
 <td>第7巻 UNIT 04</td>
 </tr>
 <tr>
+<td><code>Duration::from_hours(時間)</code></td>
+<td>決めた時間の長さ（<code>Duration</code>）を作ります。<code>24 * 14</code> 時間で 14 日です。</td>
+<td>第8巻 UNIT 05</td>
+</tr>
+<tr>
 <td><code>Duration::minutes()</code></td>
 <td>分から、時間の長さを作る関数（<code>time</code> の部品の <code>Duration</code>）。<code>Duration::minutes(5)</code> は 5 分。</td>
 <td>第10巻 UNIT 09</td>
@@ -7170,9 +7205,14 @@ table { page-break-inside: auto; }
 <td>第6巻 UNIT 10</td>
 </tr>
 <tr>
-<td><code>cookie!</code></td>
-<td>Topcoat のマクロ。クッキーを、名前・値・決まり（<code>HttpOnly</code>・<code>SameSite</code>・<code>MaxAge</code> など）を並べて作ります（第10巻 UNIT 09）。</td>
-<td>第10巻 UNIT 09</td>
+<td><code>.same_site()</code></td>
+<td><code>Cookie::build(…)</code> に続けて書き、クッキーの <code>SameSite</code>（ほかのサイトから来た頼みに、このクッキーを付けるか）の決まりを選ぶメソッド。<code>.same_site(SameSite::Lax)</code> のように、種類を1つ渡します（クッキーの作り方の全体は第10巻 UNIT 09）。</td>
+<td>第8巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>SameSite::Lax</code></td>
+<td><code>SameSite</code> の3つの種類（<code>Strict</code>・<code>Lax</code>・<code>None</code>）の1つ。ほかのサイトからのリンクでの移動にはクッキーを付け、ほかのサイトからのフォームの送信（POST）には付けません。</td>
+<td>第8巻 UNIT 06</td>
 </tr>
 <tr>
 <td><code>HttpOnly</code></td>
@@ -7190,8 +7230,23 @@ table { page-break-inside: auto; }
 <td>第10巻 UNIT 09</td>
 </tr>
 <tr>
-<td><code>MaxAge</code></td>
-<td>クッキーを、ブラウザーが覚えておく長さを決める決まり。過ぎると消えます。</td>
+<td><code>.path("/")</code></td>
+<td><code>Cookie::build(…)</code> に続けて書き、ブラウザがクッキーを送る範囲（URL の道）を決めるメソッド。<code>"/"</code> は、サイトのすべてのページです。</td>
+<td>第10巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>.http_only(true)</code></td>
+<td>クッキーに、<code>HttpOnly</code> の決まり（下）を付けるメソッド。</td>
+<td>第10巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>.max_age()</code></td>
+<td>クッキーを、ブラウザが覚えておく長さ（<code>Max-Age</code>）を決めるメソッド。<code>.max_age(Duration::minutes(5))</code> で 5 分です。</td>
+<td>第10巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>Max-Age</code></td>
+<td>クッキーを、ブラウザーが覚えておく長さを決める決まり（秒で書きます。5 分なら <code>Max-Age=300</code>）。過ぎると消えます。</td>
 <td>第10巻 UNIT 09</td>
 </tr>
 </tbody>
@@ -8681,6 +8736,16 @@ table { page-break-inside: auto; }
 <td>第6巻 UNIT 02</td>
 </tr>
 <tr>
+<td><code>cx: &amp;Cx</code></td>
+<td>ページの関数の最初の引数。<code>Cx</code>（コンテキスト：今の要求の中身と、アプリで共有する値をまとめて持っている入れ物）を借りて受け取ります。Topcoat 0.12 では、<code>#[page]</code> などの付いた関数は、中で使わないときも、最初の引数を必ず <code>cx: &amp;Cx</code> にする決まりです。関数を呼ぶのは Topcoat なので、自分で渡す必要はありません（中身の読み方は UNIT 04）。</td>
+<td>第6巻 UNIT 02</td>
+</tr>
+<tr>
+<td><code>context::Cx</code></td>
+<td><code>use topcoat::{ context::Cx, … }</code> の形で、<code>Cx</code> という型の名前を使えるようにする書き方です。<code>context</code> は、Topcoat の中の「文脈」をまとめた場所（モジュール）の名前です。</td>
+<td>第6巻 UNIT 02</td>
+</tr>
+<tr>
 <td><code>class!</code></td>
 <td>Topcoat のマクロ。HTML の <code>class</code> の値を、条件つきで組み立てます。<code>class!("nav", "active" if on_about)</code> は、<code>on_about</code> が <code>true</code> の時だけ <code>active</code> を足して <code>"nav active"</code> にします。</td>
 <td>第6巻 UNIT 03</td>
@@ -8696,33 +8761,23 @@ table { page-break-inside: auto; }
 <td>第6巻 UNIT 03</td>
 </tr>
 <tr>
-<td><code>.cookies()</code></td>
-<td>ルーターに、クッキーを使う仕組みを登録するメソッド（<code>module_router!().cookies()</code>）。セッションを使う時も、先にこれを登録します。</td>
-<td>第6巻 UNIT 03</td>
-</tr>
-<tr>
-<td><code>.sessions()</code></td>
-<td>ルーターに、セッション（ログインの状態を覚える仕組み）を登録するメソッド。<code>.sessions(SessionConfig::default())</code>。先に <code>.cookies()</code> も登録します（第8巻）。</td>
-<td>第6巻 UNIT 03</td>
-</tr>
-<tr>
-<td><code>.app_context()</code></td>
-<td>アプリ全体で共有する物（データベースの接続など）をルーターに登録するメソッド。ページの関数からは、<code>cx</code> を通して取り出せます（第6巻 UNIT 07）。</td>
-<td>第6巻 UNIT 03</td>
-</tr>
-<tr>
-<td><code>SessionConfig::default()</code></td>
-<td>Topcoat のセッション（ログインの状態などを覚える仕組み）を、おすすめの設定で用意する書き方。<code>.sessions(SessionConfig::default())</code> でルーターに登録します（第6巻 UNIT 10）。</td>
-<td>第6巻 UNIT 03</td>
-</tr>
-<tr>
 <td><code>AssetConfig</code></td>
 <td>Topcoat のアセット（CSS・画像など）の配り方の設定の型。本番は束（<code>AssetBundle</code>）から、テストは <code>AssetConfig::hosted_at(…)</code> のように、場面に合わせて渡します。</td>
 <td>第6巻 UNIT 03</td>
 </tr>
 <tr>
-<td><code>SessionConfig</code></td>
-<td>Topcoat のセッションの設定（クッキーの名前・期限など）の型。</td>
+<td><code>.layer(…)</code></td>
+<td>ルーターに「層」（レイヤー：すべての要求の前と後ろで動く処理）を足すメソッド。<code>.layer(CookieLayer::new())</code> のように、足したい層を渡します。</td>
+<td>第6巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>CookieLayer::new()</code></td>
+<td>クッキー（ブラウザに覚えてもらう小さな値）を読み書きできるようにする層を作る書き方。セッション（ログインの状態を覚える仕組み）も、トークンをクッキーで運ぶので、これが要ります（第6巻 UNIT 10）。セッションそのものは、登録しなくても使えます（既定は 30 日・<code>__Host-session</code> という名前のクッキー）。</td>
+<td>第6巻 UNIT 03</td>
+</tr>
+<tr>
+<td><code>.with(値)</code></td>
+<td>アプリ全体で共有する物（データベースの接続など）をルーターに登録するメソッド。ページの関数からは、<code>context::&lt;型&gt;(cx)</code> で取り出せます（第6巻 UNIT 07）。</td>
 <td>第6巻 UNIT 03</td>
 </tr>
 <tr>
@@ -8743,6 +8798,16 @@ table { page-break-inside: auto; }
 <tr>
 <td><code>#[query_params(error)]</code></td>
 <td><code>#[query_params(error = bad_request)]</code> の <code>error = …</code> は、クエリ（URL の <code>?page=abc</code> など）を読めなかった時に返す答えを決める指定です。<code>bad_request</code> なら 400、<code>not_found</code> なら 404 を返します。</td>
+<td>第6巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>else not_found</code></td>
+<td><code>module_param!</code> の型の後ろに書く、「読めなかった時の返事」の指定です。<code>else not_found</code> なら 404、<code>else bad_request</code> なら 400 を返します（Topcoat 0.11 では <code>error = not_found</code> と書いていました）。</td>
+<td>第6巻 UNIT 04</td>
+</tr>
+<tr>
+<td><code>name(cx)</code></td>
+<td><code>module_param!(name)</code> で作られる、URL の部品を読む関数（<code>module_param!</code> に書いた名前が、そのまま関数の名前になります）。<code>name(cx)</code> で、その部品の値を読みます（Topcoat 0.11 では <code>path_param::&lt;Name&gt;(cx)</code> と書いていました）。</td>
 <td>第6巻 UNIT 04</td>
 </tr>
 <tr>
@@ -8826,11 +8891,6 @@ table { page-break-inside: auto; }
 <td>第6巻 UNIT 09</td>
 </tr>
 <tr>
-<td><code>RouterBuilderRuntimeExt</code></td>
-<td>ルーターに <code>.runtime()</code>（ブラウザーの中で画面を変える仕組み）を登録できるようにする機能（トレイト）。</td>
-<td>第6巻 UNIT 09</td>
-</tr>
-<tr>
 <td><code>@click=</code></td>
 <td><code>view!</code> の中の <code>@click=$(&#124;_e&#124; …)</code> は、「押された時に、ブラウザーの中で動かす処理」を付ける書き方です。サーバーには送らずに、ブラウザーの中だけで動きます（<code>$( )</code> の中は JavaScript になります）。</td>
 <td>第6巻 UNIT 09</td>
@@ -8843,6 +8903,16 @@ table { page-break-inside: auto; }
 <tr>
 <td><code>$( … )</code></td>
 <td><code>view!</code> の中の <code>$( … )</code> は、「ブラウザの中でも動く式」です。サーバーが最初の画面を作る時に計算し、さらに同じ式を JavaScript にしてページに入れます。signal の値が変わるたびに、ブラウザがその式を計算し直して、画面を書きかえます。ふつうの <code>( … )</code> は、サーバーで 1 回計算するだけです。</td>
+<td>第6巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>.layer(RuntimeLayer::new())</code></td>
+<td>ルーターに、ブラウザーの中で画面を変える仕組み（runtime）の層を足す書き方（第6巻 UNIT 09）。Topcoat 0.11 では <code>.runtime()</code> と書いていました。</td>
+<td>第6巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>RuntimeLayer</code></td>
+<td>runtime（ブラウザーの中で画面を変える仕組み）の層の型。<code>RuntimeLayer::new()</code> で作り、<code>.layer(…)</code> でルーターに足します。</td>
 <td>第6巻 UNIT 09</td>
 </tr>
 <tr>
@@ -8886,19 +8956,29 @@ table { page-break-inside: auto; }
 <td>第6巻 UNIT 10</td>
 </tr>
 <tr>
-<td><code>RouterBuilderCookieExt</code></td>
-<td>ルーターに <code>.cookies()</code>（クッキーを使う仕組み）を登録できるようにする機能（トレイト）。</td>
-<td>第6巻 UNIT 10</td>
-</tr>
-<tr>
-<td><code>RouterBuilderSessionExt</code></td>
-<td>ルーターに <code>.sessions(…)</code>（セッションの仕組み）を登録できるようにする機能（トレイト）。セッションはクッキーを使うので、先に <code>.cookies()</code> も登録します。</td>
-<td>第6巻 UNIT 10</td>
-</tr>
-<tr>
 <td><code>TokenHash</code></td>
 <td>セッションの印（トークン）のハッシュの型。トークンそのものではなくハッシュを保存しておくと、データベースが盗まれても、そのままではログインに使えません。</td>
 <td>第6巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>CookieLayer</code></td>
+<td>クッキーを読み書きする層の型。<code>.layer(CookieLayer::new())</code> でルーターに足します。セッションもクッキーでトークンを運ぶので、これが要ります。セッションの仕組みそのものは、登録しなくても使えます（既定は 30 日・<code>__Host-session</code> という名前のクッキー）。</td>
+<td>第6巻 UNIT 10</td>
+</tr>
+<tr>
+<td><code>SessionLifetime(期間)</code></td>
+<td>セッションの期限を決める値。<code>.with(…)</code> でルーターに足すと、その期限になります。足さないときは <code>SessionLifetime::DEFAULT</code>（30 日）です。</td>
+<td>第8巻 UNIT 05</td>
+</tr>
+<tr>
+<td><code>OriginPolicy::dangerous_disable()</code></td>
+<td>Origin の確かめを外す設定を作ります。<code>.with(…)</code> でルーターに足すと、アプリ全体で外れます。名前のとおり危ないので、ふつうは使いません。</td>
+<td>第8巻 UNIT 06</td>
+</tr>
+<tr>
+<td><code>OriginPolicy::trust_origins([…])</code></td>
+<td>Origin の確かめはしたまま、<code>[…]</code> に書いた送り元からの「変える」リクエストだけは通す設定を作ります。これも <code>.with(…)</code> でルーターに足します。Topcoat 0.11 までは <code>OriginPolicy::new().trust_origins(…)</code> を <code>.origin_policy(…)</code> で足す書き方でしたが、0.12 で変わりました。</td>
+<td>第8巻 UNIT 06</td>
 </tr>
 <tr>
 <td><code>RemoteAddr</code></td>
@@ -9175,6 +9255,11 @@ table { page-break-inside: auto; }
 <tr>
 <td><code>.message()</code></td>
 <td><code>Flash</code> の値から、画面に出す文（「ノートを作りました」など）を返すメソッド。全体のコードは第13巻に載っています。</td>
+<td>第10巻 UNIT 09</td>
+</tr>
+<tr>
+<td><code>COOKIE_NAME</code></td>
+<td>お知らせのクッキーの名前（<code>"flash"</code>）を入れた定数。<code>set</code> と <code>take</code> で同じ名前を使うように、1か所に書いています。</td>
 <td>第10巻 UNIT 09</td>
 </tr>
 <tr>
