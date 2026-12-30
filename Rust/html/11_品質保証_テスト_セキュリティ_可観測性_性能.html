@@ -387,7 +387,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
 <blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）は、0.12.1 で動かして取り直しました（表の道具の版も、oha のほかは、このとき確かめた最新の版です。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました）。次の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。UNIT 04 の、実行のたびに入力が変わる property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）と、エラー2（E0596）、例4-4と問の fuzz（cargo-fuzz）の結果。UNIT 06 の、cargo-mutants の結果。UNIT 09 の負荷の測定（oha）の結果（2026-12 の時点で、oha は 1.17.0 が出ています）。fuzz と cargo-mutants は WSL の Ubuntu の中で動かすので、取り直していません。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 04 の property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）とエラー2（E0596）、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）は、0.12.1 で動かして取り直しました（表の道具の版も、oha のほかは、このとき確かめた最新の版です。UNIT 04 は、実行のたびに入力が変わるので、見つかった入力や回数が前の版と変わり、説明もそれに合わせました（E0596 は前の版と同じでした）。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました）。次の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。UNIT 04 の、例4-4と問の fuzz（cargo-fuzz）の結果。UNIT 06 の、cargo-mutants の結果。UNIT 09 の負荷の測定（oha）の結果（2026-12 の時点で、oha は 1.17.0 が出ています）。fuzz と cargo-mutants は WSL の Ubuntu の中で動かすので、取り直していません。</p>
 </blockquote>
 <table>
 <thead>
@@ -3378,21 +3378,24 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <p><strong>▼ 実行結果（1回目）</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-98"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test a_forgot_trim ... ok
 test b_counted_bytes ... FAILED
+proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
 proptest: Saving this and future failures in ...\rustnote\tests\u04_shrink.proptest-regressions
-cc 640bbddc2c5ae147af9f417d90f563ee4180e8dd3ecc56ad94c7d51b4b0d4999
-thread &#39;b_counted_bytes&#39; (213640) panicked at tests\u04_shrink.rs:23:1:
+proptest: If this test was run on a CI system, you may wish to add the following line to your copy of the file. (You may need to create it.)
+cc 8c13bd8c27221ca0c28eb8b548eaed2b9850f93d9f667031b952e6a5faf88604
+thread &#39;b_counted_bytes&#39; (28076) panicked at tests\u04_shrink.rs:23:1:
 Test failed: assertion failed: `(left == right)` 
   left: `false`,
  right: `true` at tests\u04_shrink.rs:31.
-minimal failing input: input = &quot;טּ A0ￊ0a  aA¡AA౦ 🀀Aa𝒞Σa𑿿a฿அ 0®ꭰA𐀼𐊠A  ០  ໆ\u{cc6}𐀿&quot;
-    successes: 1
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+minimal failing input: input = &quot;®\u{1cf30}a0🠀®A0ເ\u{11d3a} ꥟ଡ଼   ઓ 𛅐Aa🫰A  A 𞊐A𑌏 aa꯰ꢀ0®a ࡞a a&quot;
+    successes: 0
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 </code></pre></div></div>
 
 <ul>
-<li><code>counted_bytes</code> の版が失敗し、proptest は <code>minimal failing input</code>（縮めた、失敗する入力）を表示しました。まだ長く見えますが、この間違いは「80 バイトを超え、80 文字以下」の文字列でしか表に出ないので、21 文字より短くは縮められません（1文字は多くても 4 バイトなので、20 文字では 80 バイトを超えません）。<code>successes: 1</code> は、1つ通ったあとの、2つ目の入力で、もう失敗したという意味です。</li>
+<li><code>counted_bytes</code> の版が失敗し、proptest は <code>minimal failing input</code>（縮めた、失敗する入力）を表示しました。まだ長く見えますが、この間違いは「80 バイトを超え、80 文字以下」の文字列でしか表に出ないので、21 文字より短くは縮められません（1文字は多くても 4 バイトなので、20 文字では 80 バイトを超えません）。<code>successes: 0</code> は、最初の入力で、もう失敗したという意味です。</li>
 <li><code>forgot_trim</code> の版は、<strong>通ってしまいました</strong>。これは、エラー3でくわしく見ます。</li>
-<li><code>Saving this and future failures in …\tests\u04_shrink.proptest-regressions</code> のとおり、失敗の種が保存されました。中身です。</li>
+<li><code>Saving this and future failures in …\tests\u04_shrink.proptest-regressions</code> のとおり、失敗の種が保存されました。その前の <code>failed to find lib.rs or main.rs</code> は、種のファイルを置く場所を探したときの知らせです。proptest は、テストのファイルから上のフォルダへ、<code>lib.rs</code> か <code>main.rs</code> がある所を探します。<code>tests</code> の上の <code>rustnote</code> フォルダには無い（<code>src</code> の中にある）ので見つからず、代わりに、テストのファイルの隣（<code>tests</code> の中）に置きました。<code>If this test was run on a CI system, …</code> は、「CI で動かしたときは、すぐ下の <code>cc …</code> の行を、そのファイルに足すとよい」という案内です。中身です。</li>
 </ul>
 <div class="codehilite"><div class="code-wrap" id="code-99"><button type="button" class="copy-btn">コピー</button><pre><span></span><code># Seeds for failure cases proptest has generated in the past. It is
 # automatically read and these particular cases re-run before any
@@ -3400,20 +3403,21 @@ test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 #
 # It is recommended to check this file in to source control so that
 # everyone who runs the test benefits from these saved cases.
-cc 640bbddc2c5ae147af9f417d90f563ee4180e8dd3ecc56ad94c7d51b4b0d4999 # shrinks to input = &quot;טּ A0ￊ0a  aA¡AA౦ 🀀Aa𝒞Σa𑿿a฿அ 0®ꭰA𐀼𐊠A  ០  ໆ\u{cc6}𐀿&quot;
+cc 8c13bd8c27221ca0c28eb8b548eaed2b9850f93d9f667031b952e6a5faf88604 # shrinks to input = &quot;®\u{1cf30}a0🠀®A0ເ\u{11d3a} ꥟ଡ଼   ઓ 𛅐Aa🫰A  A 𞊐A𑌏 aa꯰ꢀ0®a ࡞a a&quot;
 </code></pre></div></div>
 
 <p>同じコマンドを、もう一度動かします。</p>
 <p><strong>▼ 実行結果（2回目）</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-100"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test a_forgot_trim ... ok
 test b_counted_bytes ... FAILED
-minimal failing input: input = &quot;טּ A0ￊ0a  aA¡AA౦ 🀀Aa𝒞Σa𑿿a฿அ 0®ꭰA𐀼𐊠A  ០  ໆ\u{cc6}𐀿&quot;
+proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+minimal failing input: input = &quot;®\u{1cf30}a0🠀®A0ເ\u{11d3a} ꥟ଡ଼   ઓ 𛅐Aa🫰A  A 𞊐A𑌏 aa꯰ꢀ0®a ࡞a a&quot;
     successes: 0
-test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 </code></pre></div></div>
 
 <ul>
-<li>2回目は、<code>successes: 0</code> のとおり、保存された種から、<strong>同じ入力</strong>が最初に試されて、同じように失敗しました。ファイルの先頭のコメントのとおり、このファイルを Git に入れておくと、ほかの人のパソコンや CI でも、同じ失敗を最初に試します。</li>
+<li>2回目は、1回目と同じ <code>minimal failing input</code> のとおり、保存された種から、<strong>同じ入力</strong>が最初に試されて、同じように失敗しました（今回は1回目も <code>successes: 0</code> でした。1回目は、たまたま最初の入力で失敗したからです）。ファイルの先頭のコメントのとおり、このファイルを Git に入れておくと、ほかの人のパソコンや CI でも、同じ失敗を最初に試します。</li>
 </ul>
 <h4 id="4-3-http">例4-3: でたらめな入力を、HTTP の入口に送る</h4>
 <p>今度は、関数1つではなく、RustNote の<strong>入口</strong>（検索・ページ番号・作成のフォーム）に、でたらめな入力を送ります。決まりは「どんな入力でも、500 にならない」です。500 は「サーバーの故障」で、利用者の入力のまちがいなら、400 で返すのが約束です。</p>
@@ -3636,32 +3640,32 @@ test random_inputs_never_give_500 ... FAILED
 題 &quot;a\0&quot;: chars().count()=2・parse の合格=false・SQLite の length()=1 → 400 Bad Request
 題 &quot;a\0b&quot;: chars().count()=3・parse の合格=false・SQLite の length()=1 → 400 Bad Request
 題 %FFa%E3%81 → 303 See Other・DB には &quot;�a�&quot;（16 進数で EFBFBD61EFBFBD）
-GET /notes → 200 OK: 73 回
-GET /notes → 400 Bad Request: 227 回
-POST /notes → 303 See Other: 45 回
-POST /notes → 400 Bad Request: 255 回
+GET /notes → 200 OK: 55 回
+GET /notes → 400 Bad Request: 245 回
+POST /notes → 303 See Other: 68 回
+POST /notes → 400 Bad Request: 232 回
 test random_inputs_never_give_500 ... ok
 </code></pre></div></div>
 
 <ul>
 <li>NUL を含む題は、4つとも 400（入力のまちがい）になり、でたらめな入力 300 回で、500 は 0 回でした。直した版でも、<code>cargo test --lib</code>（19 個）と <code>cargo test --test http</code>（14 個）は全部通りました。</li>
-<li>直した版では、<code>POST /notes → 400</code> が 255 回に増えました。でたらめなバイトの多くに、制御文字（0〜31 番など）が入っているからです。</li>
+<li>直した版では、<code>POST /notes → 400</code> が 232 回に増えました。でたらめなバイトの多くに、制御文字（0〜31 番など）が入っているからです。</li>
 </ul>
 <p><strong>運しだい、ということ。</strong> 直す前の版で、同じテスト（300 回）を 10 回くり返しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-108"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1 回目: 500 は見つからなかった
+<div class="codehilite"><div class="code-wrap" id="code-108"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>1 回目: title=%00&amp;body= → 500 Internal Server Error
 2 回目: title=%00&amp;body= → 500 Internal Server Error
 3 回目: 500 は見つからなかった
-4 回目: 500 は見つからなかった
+4 回目: title=%00&amp;body= → 500 Internal Server Error
 5 回目: 500 は見つからなかった
-6 回目: title=%00&amp;body= → 500 Internal Server Error
-7 回目: title=%00&amp;body= → 500 Internal Server Error
-8 回目: 500 は見つからなかった
-9 回目: 500 は見つからなかった
-10 回目: 500 は見つからなかった
+6 回目: 500 は見つからなかった
+7 回目: 500 は見つからなかった
+8 回目: title=%00&amp;body= → 500 Internal Server Error
+9 回目: title=%00&amp;body= → 500 Internal Server Error
+10 回目: title=%00&amp;body= → 500 Internal Server Error
 </code></pre></div></div>
 
 <ul>
-<li>500 が見つかったのは、10 回のうち 3 回だけでした。題の最初のバイトが 0 になる入力は、1 回の試しで 256 分の 1 くらいしか作られないからです。見つからなかった7回は、<code>test random_inputs_never_give_500 ... ok</code> と、通ってしまいました。</li>
+<li>500 が見つかったのは、10 回のうち 6 回でした（前に同じことをしたときは、3 回でした）。題の最初のバイトが 0 になる入力は、1 回の試しで 256 分の 1 くらいしか作られないからです。見つからなかった4回は、<code>test random_inputs_never_give_500 ... ok</code> と、通ってしまいました。</li>
 <li>しかも、<code>TestRunner</code> を自分で動かしたこのテストでは、<code>proptest: FileFailurePersistence::SourceParallel set, but no source file known</code> と表示され、<strong>失敗の種は保存されませんでした</strong>（<code>proptest!</code> で書いたテストとは違います）。だから、見つかった入力は、<code>tests/u04_nul.rs</code> のような<strong>ふつうのテスト</strong>として残します。次からは、毎回、必ず確かめられます。</li>
 </ul>
 <h4 id="4-4-fuzzcargo-fuzz">例4-4: fuzz（cargo-fuzz）で、もっとたくさん試す</h4>
@@ -3941,13 +3945,13 @@ error: could not compile `rustnote` (test &quot;e04_fnmut&quot;) due to 1 previo
 </code></pre></div></div>
 
 <p>3回動かしました（毎回、保存された種を消してから）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>minimal failing input: input = &quot;a  \t\u{3000}\t\u{3000}aa\t\t\u{3000}\t\u{3000}\u{3000} \u{3000}\t\t\u{3000}a\t  a\u{3000}\u{3000}\t\t\u{3000}a\ta\u{3000}\u{3000}\u{3000}\t\u{3000}\t\u{3000}\t a \taaa\u{3000}\t a a\t\u{3000}\t\u{3000} \u{3000} a\u{3000}\u{3000}\ta\u{3000}  a  \ta \u{3000}\t a\u{3000}\t&quot;
-    successes: 9
+<div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>minimal failing input: input = &quot; &quot;
+    successes: 8
 </code></pre></div></div>
 
 <ul>
-<li>3回とも見つかりました。<code>successes</code> は 9・0・37 で、10 個目・1 個目・38 個目の入力で失敗しました（上は1回目）。3回とも、81 文字（前後の空白を除くと 78〜80 文字）の文字列まで縮みました。<code>forgot_trim</code> は 81 文字なので不合格、<code>rule</code> は前後の空白を除くと 80 文字以下なので合格、という「80 文字の境目」での食い違いです。</li>
-<li>この作り方で試した別の回には、空白1つの <code>" "</code> や、タブ1つの <code>"\t"</code>（空白だけの食い違い）まで縮んだこともありました。どちらの食い違いを先に見つけたかで、縮み方が変わります。</li>
+<li>3回とも見つかりました。<code>successes</code> は 8・2・7 で、9 個目・3 個目・8 個目の入力で失敗しました（上は1回目）。1回目は半角の空白1つ <code>" "</code>、3回目は全角の空白1つ <code>"\u{3000}"</code> まで縮みました。<code>forgot_trim</code> は 1 文字なので合格、<code>rule</code> は前後の空白を除くと 0 文字なので不合格、という「空白だけ」での食い違いです。</li>
+<li>2回目は、81 文字（前後の空白を除くと 74 文字）の文字列まで縮みました。<code>forgot_trim</code> は 81 文字なので不合格、<code>rule</code> は前後の空白を除くと 80 文字以下なので合格、という「80 文字の境目」での食い違いです。どちらの食い違いを先に見つけたかで、縮み方が変わります。</li>
 <li><strong>学べること:</strong> property test は、作り方の<strong>外</strong>の入力は試しません。「どんな入力で間違いが出るか」を考えて、作り方を決めます。そして、UNIT 01 の表（空白だけ・80 と 81）も、残しておきます。表は、毎回、必ず同じ所を試すからです。</li>
 </ul>
 <h3 id="rustnote_3">RustNote ではここで使う</h3>
