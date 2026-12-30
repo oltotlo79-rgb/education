@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1〜6・8・9 を 0.12.1 で取り直しました（総合演習の差分は、演習1 から順に積み重ねて当てたものです。演習8・9 は、演習1〜7 のコードを当てた写しで取り直しました。演習8 と演習9 は同じファイルを変えないので、どちらを先に当てても差分は同じです。結果は、どれも前の版と同じでした。差分は、演習1 は前の版と同じで、演習2〜6・8・9 は、<code>Cargo.toml</code> の版の番号・<code>cx: &amp;Cx</code> の引数・<code>use</code> の1行・行の番号・<code>index</code> の行が変わりました）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習の演習7 と、最後の「仕上げ」（0.11.0 の RustNote に対する差分と、その実行結果。演習7 の差分には、<code>=1.54.1</code> などの前の版の番号が出てきます）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1〜6・8・9 と、最後の「仕上げ」を 0.12.1 で取り直しました（総合演習の差分は、演習1 から順に積み重ねて当てたものです。演習8・9 は、演習1〜7 のコードを当てた写しで取り直しました。演習8 と演習9 は同じファイルを変えないので、どちらを先に当てても差分は同じです。「仕上げ」は、9つの演習のコードを全部当てた写しで動かしました。結果は、どれも前の版と同じでした。差分は、演習1 は前の版と同じで、演習2〜6・8・9 は、<code>Cargo.toml</code> の版の番号・<code>cx: &amp;Cx</code> の引数・<code>use</code> の1行・行の番号・<code>index</code> の行が変わりました）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習の演習7 の解答（0.11.0 の RustNote に対する差分と、その実行結果。差分には、<code>=1.54.1</code> などの前の版の番号が出てきます）と、総合演習の「まとめ」の中の、演習7 の数（690 → 199 MiB）です。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -12658,21 +12658,22 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 19 filtered out; fin
 <div class="codehilite"><div class="code-wrap" id="code-323"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-324"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.77s
+<div class="codehilite"><div class="code-wrap" id="code-324"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.41s
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-325"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\deps\rustnote-c39f4ee352b39312.exe)
+<div class="codehilite"><div class="code-wrap" id="code-325"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 running 22 tests
 test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running unittests src\main.rs (target\debug\deps\rustnote-009228cf007e52ec.exe)
+     Running unittests src\main.rs (target\debug\build\rustnote/a4965c9cddd7573a\out\rustnote-a4965c9cddd7573a.exe)
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\http.rs (target\debug\deps\http-afc265ac134dcb62.exe)
+     Running tests\http.rs (target\debug\build\rustnote/1806b2eb7c6e36d0\out\http-1806b2eb7c6e36d0.exe)
 running 17 tests
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.05s
-     Running tests\repository.rs (target\debug\deps\repository-74d08b56e783b6bc.exe)
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+     Running tests\repository.rs (target\debug\build\rustnote/8e9b3dc68a4b24b4\out\repository-8e9b3dc68a4b24b4.exe)
 running 8 tests
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+   Doc-tests rustnote
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
@@ -12681,7 +12682,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </code></pre></div></div>
 
 <ul>
-<li>整形の確認と Clippy は通り、テストは 41 個から 47 個（ユニット 22・HTTP 17・リポジトリ 8）に増えて、全部通りました。直す前の教材と比べて、13 のファイルで 231 行を足し、54 行を消しました。</li>
+<li>整形の確認と Clippy は通り（Clippy の枠は、2回目に動かしたときの物です。1回目は、使う部品も調べるので 39.45 秒かかりました）、テストは 41 個から 47 個（ユニット 22・HTTP 17・リポジトリ 8）に増えて、全部通りました。直す前の教材と比べて、13 のファイルで 231 行を足し、54 行を消しました。</li>
 <li>教材のフォルダ（<code>Rust/rustnote</code>）は、この巻の説明と合わせるため、直さずにそのまま置いています。自分の RustNote を作るときは、この9つの直し方を取り入れてください。</li>
 </ul>
 <h3 id="_103">まとめ</h3>
