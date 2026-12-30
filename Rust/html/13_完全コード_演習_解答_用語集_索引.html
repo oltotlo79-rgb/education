@@ -557,7 +557,7 @@ li, tr { page-break-inside: avoid; }
 <p>この3つは、RustNote の <code>ci.yml</code>（GitHub Actions の設定の例）で、コードを送るたびに自動で実行されるのと同じコマンドです（UNIT 10）。</p>
 <blockquote>
 <p><strong>ヒント:</strong> 元に戻すのがいちばん確実なのは、教材のフォルダから、そのファイルだけをもう一度コピーすることです。練習用のフォルダを Git で管理しておく（<code>git init</code> して最初に全部をコミットしておく）と、<code>git diff</code> で変えた所を確かめ、<code>git checkout -- ファイル名</code> で元に戻せます（UNIT 01 の問3）。</p>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答は、演習1〜6・8・9 と、最後の「仕上げ」を 0.12.1 で取り直しました（総合演習の差分は、演習1 から順に積み重ねて当てたものです。演習8・9 は、演習1〜7 のコードを当てた写しで取り直しました。演習8 と演習9 は同じファイルを変えないので、どちらを先に当てても差分は同じです。「仕上げ」は、9つの演習のコードを全部当てた写しで動かしました。結果は、どれも前の版と同じでした。差分は、演習1 は前の版と同じで、演習2〜6・8・9 は、<code>Cargo.toml</code> の版の番号・<code>cx: &amp;Cx</code> の引数・<code>use</code> の1行・行の番号・<code>index</code> の行が変わりました）。まだ前の版（Topcoat 0.11.0・Rust 1.99.1・topcoat-cli 0.11.0）のままなのは、総合演習の演習7 の解答（0.11.0 の RustNote に対する差分と、その実行結果。差分には、<code>=1.54.1</code> などの前の版の番号が出てきます）と、総合演習の「まとめ」の中の、演習7 の数（690 → 199 MiB）です。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直しました。巻の始めの表と UNIT 01〜10 は、0.12.1 の RustNote で動かして取り直しました（UNIT 02〜05 と、UNIT 09 の Chrome で測った所は、結果が前の版と同じでした。UNIT 10 の bookworm と trixie を比べた表だけは、前の版のときに測ったものです）。UNIT 01〜10 に載せたファイルの全文は、どれも教材の <code>Rust/rustnote/</code>（0.12.1）と同じです。総合演習の解答と、最後の「仕上げ」も、すべて 0.12.1 で取り直しました（総合演習の差分は、演習1 から順に積み重ねて当てたものです。演習8・9 は、演習1〜7 のコードを当てた写しで取り直しました。演習8 と演習9 は同じファイルを変えないので、どちらを先に当てても差分は同じです。「仕上げ」は、9つの演習のコードを全部当てた写しで動かしました。差分は、演習1 は前の版と同じで、演習2〜9 は、<code>Cargo.toml</code> の版の番号・<code>cx: &amp;Cx</code> の引数・<code>use</code> の1行・行の番号・<code>index</code> の行が変わりました）。結果は、演習7 のほかは前の版と同じでした。演習7 は、整理券が無いときのメモリのピークが、前の版の 690 MiB から 300 MiB ほどに変わったので、説明を今の結果に合わせて書き直しました。</p>
 </blockquote>
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にビルド・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
@@ -12324,17 +12324,17 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; fin
 <h4 id="7-argon2">演習7の解答: Argon2 を同時に計算する数に上限を付ける</h4>
 <p>第11巻 UNIT 09 で試した整理券（<code>tokio::sync::Semaphore</code>）を、<code>hash_password</code> と <code>verify_password</code> に足しました。券の数は CPU の数（<code>available_parallelism</code>。この PC では 12）です。<code>tokio::sync</code> を使うので、tokio の features に <code>sync</code> を足しました。</p>
 <div class="codehilite"><div class="code-wrap" id="code-311"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gh">diff --git a/Cargo.toml b/Cargo.toml</span>
-<span class="gh">index 5170661..96ee5f5 100644</span>
+<span class="gh">index 04765ca..15c7933 100644</span>
 <span class="gd">--- a/Cargo.toml</span>
 <span class="gi">+++ b/Cargo.toml</span>
-<span class="gu">@@ -26,7 +26,7 @@ serde = { version = &quot;=1.0.229&quot;, features = [&quot;derive&quot;] }</span>
+<span class="gu">@@ -26,7 +26,7 @@ serde = { version = &quot;=1.0.230&quot;, features = [&quot;derive&quot;] }</span>
 <span class="w"> </span># エラー型を短く書く
 <span class="w"> </span>thiserror = &quot;=2.0.21&quot;
 <span class="w"> </span># 非同期ランタイム
-<span class="gd">-tokio = { version = &quot;=1.54.1&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;net&quot;] }</span>
-<span class="gi">+tokio = { version = &quot;=1.54.1&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;net&quot;, &quot;sync&quot;] }</span>
+<span class="gd">-tokio = { version = &quot;=1.54.2&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;net&quot;] }</span>
+<span class="gi">+tokio = { version = &quot;=1.54.2&quot;, features = [&quot;rt-multi-thread&quot;, &quot;macros&quot;, &quot;net&quot;, &quot;sync&quot;] }</span>
 <span class="w"> </span># Web フレームワーク
-<span class="w"> </span>topcoat = &quot;=0.11.0&quot;
+<span class="w"> </span>topcoat = &quot;=0.12.1&quot;
 
 <span class="gh">diff --git a/src/auth.rs b/src/auth.rs</span>
 <span class="gh">index ca5d45a..e5c66a0 100644</span>
@@ -12368,29 +12368,62 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 15 filtered out; fin
 <span class="w"> </span>        let parsed = PasswordHash::new(&amp;phc)?;
 </code></pre></div></div>
 
-<p>直す前（教材）と直したあとの release を、それぞれ新しく起動し、登録してから、<code>oha</code> で同時 48・合わせて 480 回のログインを送り、メモリのピーク（<code>PeakWorkingSet64</code>）を比べました。</p>
+<p>直す前（教材）と直したあとの release を、それぞれ新しく起動し、登録してから、<code>oha</code> で同時 48・合わせて 480 回のログインを送り、メモリのピーク（<code>PeakWorkingSet64</code>）を比べました。直す前と直したあとを交互に3組測り、枠は1組目の結果です。</p>
 <div class="codehilite"><div class="code-wrap" id="code-312"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動して登録したあと: 30 MiB
   Success rate: 100.00%
-  Slowest:  1.6118 sec
-  Fastest:  0.1022 sec
-  Average:  0.5895 sec
-  Requests/sec: 78.5358
+  Slowest:  995.1252 ms
+  Fastest:  87.2195 ms
+  Average:  395.9706 ms
+  Requests/sec: 111.2662
   [303] 480 responses
-同時 48 のログインのあと: 690 MiB
+同時 48 のログインのあと: 315 MiB
 </code></pre></div></div>
 
 <div class="codehilite"><div class="code-wrap" id="code-313"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>起動して登録したあと: 30 MiB
   Success rate: 100.00%
-  Slowest:  1.4117 sec
-  Fastest:  0.0690 sec
-  Average:  0.3877 sec
-  Requests/sec: 116.6845
+  Slowest:  1.7443 sec
+  Fastest:  0.0720 sec
+  Average:  0.3303 sec
+  Requests/sec: 137.7507
   [303] 480 responses
-同時 48 のログインのあと: 199 MiB
+同時 48 のログインのあと: 153 MiB
 </code></pre></div></div>
 
 <ul>
-<li>メモリのピークは 690 MiB → <strong>199 MiB</strong> になり、1秒あたりのログインは 78.5 回 → <strong>116.7 回</strong>に増えました（480 回とも 303）。第11巻 UNIT 09 の結果（654 → 218 MiB）と同じ傾向です。券を待つ間は <code>await</code> で止まっているだけなので、メモリも CPU もほとんど使いません。</li>
+<li>1組目では、メモリのピークは 315 MiB → <strong>153 MiB</strong> になり、1秒あたりのログインは 111.3 回 → <strong>137.8 回</strong>に増えました（480 回とも 303）。</li>
+</ul>
+<p>3組の結果です（「1秒の回数」は <code>Requests/sec</code>、「スレッド」は、ログインを送り終えたあとのスレッドの数（<code>Get-Process</code> の <code>Threads.Count</code>）です。起動したときは、どれも 16〜17 本でした）。</p>
+<table>
+<thead>
+<tr>
+<th>組</th>
+<th>直す前（整理券なし）: ピーク・1秒の回数・スレッド</th>
+<th>直したあと（整理券あり）: ピーク・1秒の回数・スレッド</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>315 MiB・111.3 回・64 本</td>
+<td>153 MiB・137.8 回・27 本</td>
+</tr>
+<tr>
+<td>2</td>
+<td>287 MiB・124.1 回・63 本</td>
+<td>170 MiB・147.8 回・27 本</td>
+</tr>
+<tr>
+<td>3</td>
+<td>297 MiB・132.9 回・68 本</td>
+<td>158 MiB・147.8 回・27 本</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>直す前は、スレッドが 63〜68 本まで増えました。同時に来た 48 個のログインが、それぞれ <code>spawn_blocking</code> で別のスレッドを使い、Argon2 を同時に計算しようとするからです。直したあとは 27 本ほどで、同時に計算するのは整理券の数（12）までになりました。</li>
+<li>整理券があると、Argon2 が同時に使うメモリは、12 × 19 MiB ＝ 約 228 MiB までと決まります。3組とも、ピークは 153〜170 MiB にそろいました。</li>
+<li>整理券が無いと、上限は決まらず、いくつの計算が同時に重なるかでピークが変わります。この教材を前に作ったとき（2026-10、Topcoat 0.11.0・Rust 1.99.1）に同じ測り方をしたときは、690 MiB でした。そのときと同じコード・同じ Rust の版で作り直し、今の PC で測ると 245〜325 MiB で、690 MiB にはなりませんでした（なぜそのとき大きかったのかは、確かめられていません）。このように、上限が無いと、どこまで増えるかを前もって言えません。整理券は、これを決めるためのものです。</li>
+<li>券を待つ間は <code>await</code> で止まっているだけなので、メモリも CPU もほとんど使いません。1秒あたりの回数も、直したあとのほうが多くなりました。</li>
 </ul>
 <h4 id="8_2">演習8の解答: 守りのヘッダーを付ける</h4>
 <p>先にテストを書いて動かしました（直す前）。</p>
@@ -12689,7 +12722,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <ul>
 <li>改善点は、「今は失敗するテスト（か実験）を書く → 直す → 通る → 1つのコミット」の順で、1つずつ直す。項目を private にするときは、まず消して、コンパイラが教える場所を直す。</li>
 <li>起動は、待ち受けの場所を DB より先に取る（<code>TcpListener::bind</code> と <code>topcoat::serve</code>）。型は、制御文字のタイトルを断り、<code>NoteQuery</code> を <code>new</code> でしか作れなくする。お知らせの一覧は1か所にし、足し忘れをテストのコンパイルで止める。</li>
-<li>画面は、<code>nav</code> に名前を付けてヘッダーを折り返し（axe「問題なし」）、最後より大きいページで正しい文を出す。Argon2 には整理券で上限を付け（690 → 199 MiB）、守りのヘッダーは <code>access_log</code> の中で付ける（1つのモジュールに <code>#[layer]</code> は1つ。dev のときは CSP を付けない）。分類の表は <code>classify</code> の1か所にする。</li>
+<li>画面は、<code>nav</code> に名前を付けてヘッダーを折り返し（axe「問題なし」）、最後より大きいページで正しい文を出す。Argon2 には整理券で上限を付け（同時に計算するのは 12 個まで。ピーク 315 → 153 MiB）、守りのヘッダーは <code>access_log</code> の中で付ける（1つのモジュールに <code>#[layer]</code> は1つ。dev のときは CSP を付けない）。分類の表は <code>classify</code> の1か所にする。</li>
 </ul>
 <h2 id="_104">この巻のまとめ</h2>
 <p>この巻の UNIT 01〜10 と総合演習で、次のことができるようになったかを確かめましょう。できたものに印を付けてください。</p>
