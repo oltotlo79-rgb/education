@@ -387,7 +387,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
 <blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03・05・07・08・10 の実行結果は、0.12.1 で動かして取り直しました（表の道具の版も、oha のほかは、このとき確かめた最新の版です）。次の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。UNIT 04 の、実行のたびに入力が変わる property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）と、エラー2（E0596）、例4-4と問の fuzz（cargo-fuzz）の結果。UNIT 06 の、守りを1つずつ外した表（例6-2・エラー3）と、cargo-mutants の結果。UNIT 09 の負荷の測定（oha）の結果（2026-12 の時点で、oha は 1.17.0 が出ています）。fuzz と cargo-mutants は WSL の Ubuntu の中で動かすので、取り直していません。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直している途中です。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）は、0.12.1 で動かして取り直しました（表の道具の版も、oha のほかは、このとき確かめた最新の版です。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました）。次の実行結果は、まだ前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったものです。UNIT 04 の、実行のたびに入力が変わる property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）と、エラー2（E0596）、例4-4と問の fuzz（cargo-fuzz）の結果。UNIT 06 の、cargo-mutants の結果。UNIT 09 の負荷の測定（oha）の結果（2026-12 の時点で、oha は 1.17.0 が出ています）。fuzz と cargo-mutants は WSL の Ubuntu の中で動かすので、取り直していません。</p>
 </blockquote>
 <table>
 <thead>
@@ -5135,11 +5135,11 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <li>RustNote の <code>tests/http.rs</code> は、検索のかっこを外した版だけ、<strong>全部通って</strong>しまいました（エラー3）。</li>
 <li>失敗のメッセージも比べます。切り替えの持ち主の条件を外した版です。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;idor_every_entrance&#39; (22452) panicked at tests\u06_attacks.rs:59:9:
+<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;idor_every_entrance&#39; (34148) panicked at tests\u06_attacks.rs:59:9:
 assertion `left == right` failed: IDOR: POST /notes/1/toggle
   left: 303
  right: 404
-thread &#39;other_users_notes_are_404&#39; (215072) panicked at tests\http.rs:218:5:
+thread &#39;other_users_notes_are_404&#39; (6264) panicked at tests\http.rs:218:5:
 assertion `left == right` failed
   left: 303
  right: 404
@@ -5357,7 +5357,7 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <span class="w"> </span>        assert!(
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-176"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;search_cannot_cross_owners&#39; (220036) panicked at tests\u06_attacks.rs:137:9:
+<div class="codehilite"><div class="code-wrap" id="code-176"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;search_cannot_cross_owners&#39; (21028) panicked at tests\u06_attacks.rs:137:9:
 検索: &quot;金庫&quot; で alice のノートが見えた
 </code></pre></div></div>
 
