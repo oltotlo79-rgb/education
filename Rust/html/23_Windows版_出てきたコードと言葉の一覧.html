@@ -477,7 +477,7 @@ table { page-break-inside: auto; }
 <td>第18巻 UNIT 01</td>
 </tr>
 <tr>
-<td><code>\| Out-Null</code></td>
+<td><code>&#124; Out-Null</code></td>
 <td>コマンドの結果の表示を捨てる指定です。<code>New-Item</code> が作ったフォルダの情報を、画面に出さないために使います。</td>
 <td>第18巻 UNIT 02</td>
 </tr>
@@ -557,7 +557,7 @@ table { page-break-inside: auto; }
 <td>第18巻 UNIT 07</td>
 </tr>
 <tr>
-<td><code>'^\s*(#\|$)'</code></td>
+<td><code>'^\s*(#&#124;$)'</code></td>
 <td>「行の始め（<code>^</code>）に空白（<code>\s*</code>）があってもよく、その後が <code>#</code> か、行の終わり（<code>$</code>）」という形。説明の行と空の行に合います。<code>-NotMatch</code> と組み合わせて、それ以外（設定の行）を取り出しています。</td>
 <td>第18巻 UNIT 07</td>
 </tr>
@@ -1865,7 +1865,7 @@ table { page-break-inside: auto; }
 <td>第19巻 UNIT 03</td>
 </tr>
 <tr>
-<td><code>map_or(初めの値, \|…\| …)</code></td>
+<td><code>map_or(初めの値, &#124;…&#124; …)</code></td>
 <td><code>Option</code> が <code>Some</code> なら中身を関数で変え、<code>None</code> なら初めの値を使います。</td>
 <td>第19巻 UNIT 03</td>
 </tr>
@@ -1895,7 +1895,7 @@ table { page-break-inside: auto; }
 <td>第19巻 UNIT 07</td>
 </tr>
 <tr>
-<td><code>std::thread::spawn(move \|\| …).join()</code></td>
+<td><code>std::thread::spawn(move &#124;&#124; …).join()</code></td>
 <td>新しいスレッドで仕事をさせ、<code>join()</code> でその終わりを待ちます。</td>
 <td>第19巻 UNIT 07</td>
 </tr>
@@ -1915,8 +1915,8 @@ table { page-break-inside: auto; }
 <td>第20巻 UNIT 03</td>
 </tr>
 <tr>
-<td><code>ImageFormat::Jpeg \| ImageFormat::Png \| …</code></td>
-<td><code>match</code> の中の <code>\|</code> は「どれかに当てはまれば」という意味です。</td>
+<td><code>ImageFormat::Jpeg &#124; ImageFormat::Png &#124; …</code></td>
+<td><code>match</code> の中の <code>&#124;</code> は「どれかに当てはまれば」という意味です。</td>
 <td>第20巻 UNIT 03</td>
 </tr>
 <tr>
@@ -1970,7 +1970,7 @@ table { page-break-inside: auto; }
 <td>第21巻 UNIT 04</td>
 </tr>
 <tr>
-<td><code>error @ (A \| B \| C)</code></td>
+<td><code>error @ (A &#124; B &#124; C)</code></td>
 <td>「A・B・C のどれかに当たったら、その値全体を <code>error</code> という名前で使う」という書き方。<code>@</code> の左が名前、右が形です。</td>
 <td>第21巻 UNIT 05</td>
 </tr>
