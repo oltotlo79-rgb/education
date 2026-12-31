@@ -5305,7 +5305,7 @@ vary: Accept
 topcoat dev
 ```
 
-> **注意:** 例8-4の3つの表示（`topcoat dev` の窓・書き換える前・書き換えた後）は、Topcoat 0.11 のときに、この PC で取った物です。0.12.1 に上げた 2026年12月には、この PC で `topcoat dev` が動かなかったため（下の「エラー3」）、取り直せていません。
+> **お知らせ:** 例8-4の3つの表示（`topcoat dev` の窓・書き換える前・書き換えた後）は、2027年1月に、Topcoat 0.12.1 で取り直しました。2026年12月には、この PC で `topcoat dev` が動かなかった（下の「エラー3」）ので、前の版（Topcoat 0.11）の表示のままでした。3つとも、前の版と同じでした。
 
 **▼ 実行結果**（`topcoat dev` の窓）
 
@@ -5338,6 +5338,7 @@ curl.exe -s http://127.0.0.1:3000/
 ```
 
 - `topcoat dev` は、ファイルの変化を見張り（`watching for file changes...`）、保存されると、ビルド・束・起動をやり直します。`ready on http://127.0.0.1:3000` が2回出ているのは、最初の起動と、保存のあとの起動です。
+- 端末の窓で動かすと、`watching for file changes...` の下に、`press r to reload`（r キーを押すと、作り直して読み直す）という行も出ます。上の表示は、プログラムから動かして取ったので、その行がありません（topcoat CLI 0.12.1 のコードで、キーボードを読めるときだけ出すことを確かめました）。
 - `src\app.rs` の `<head>` の中の `topcoat::dev::script()` は、`topcoat dev` で動いているときだけ、小さなスクリプトを入れます。Topcoat 0.12 のソースの説明によると、作り直しが成功すると、ページを自動で新しくします（入力欄に打った文字などは、なるべくそのまま残します）。作り直しの様子を知らせる、小さな表示も出ます。`topcoat dev` で動いていないときは、何も入れません。
 
 ### よくあるエラーと読み方
@@ -5408,7 +5409,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 ```
 
 - **何が起きたか:** 「開発サーバーのポート（59039〜59139 番）を押さえられませんでした」という panic です。`topcoat dev` は、ブラウザに「読み直して」と知らせるための小さなサーバーを、この範囲の空いている番号で立てます。この PC では、その番号が全部、Windows に予約されていました（WSL や Docker Desktop などの仕組みが、自動で予約します）。
-- **直し方:** パソコンを再起動すると、予約の範囲が決め直されて、動くことがあります。確かめ方（`netsh interface ipv4 show excludedportrange protocol=tcp`）と、くわしい読み方は、第6巻 UNIT 08 の「エラー4」で説明します。`topcoat dev` が使えない間も、例8-3のように `topcoat asset bundle` と `cargo run` を順に動かせば、ページを確かめられます。
+- **直し方:** パソコンを再起動すると、予約の範囲が決め直されて、動くことがあります。この PC でも、2027年1月に見ると、予約の範囲が変わっていて、`topcoat dev` が動くようになりました（例8-4）。確かめ方（`netsh interface ipv4 show excludedportrange protocol=tcp`）と、くわしい読み方は、第6巻 UNIT 08 の「エラー4」で説明します。`topcoat dev` が使えない間も、例8-3のように `topcoat asset bundle` と `cargo run` を順に動かせば、ページを確かめられます。
 
 ### RustNote ではここで使う
 
