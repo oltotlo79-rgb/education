@@ -387,7 +387,7 @@ li, tr { page-break-inside: avoid; }
 <h3 id="_6">使うツールと版</h3>
 <p>この巻のコードは、すべて次の環境で実際にコンパイル・実行し、実行結果とエラーメッセージは実際の出力をそのまま載せています（パソコンのユーザー名などを含む部分は <code>...</code> に置き換えています）。</p>
 <blockquote>
-<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直しました。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 04 の property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）とエラー2（E0596）と fuzz の結果（例4-4）、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）と cargo-mutants の結果（例6-3・エラー2）、UNIT 09 の負荷の測定（oha 1.17.0）の結果は、0.12.1 で動かして取り直しました（表の道具の版も、このとき確かめた最新の版です。UNIT 04 は、実行のたびに入力が変わるので、見つかった入力や回数が前の版と変わり、説明もそれに合わせました（E0596 は前の版と同じでした）。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました。例6-3 は、WSL の Ubuntu の中に Rust 1.100.1 を入れて動かし、変異の数も結果も前の版と同じで、変わったのは組み立てとテストの秒数だけでした。エラー2 も前の版と同じでした。例4-4 の fuzz は、WSL の Ubuntu の中に、そのときの最新の nightly（1.103.0-nightly）を入れて動かしました。fuzz も実行のたびに入力が変わるので、回数などは前の版と変わりましたが、見つかったパニックは前と同じ所でした。UNIT 09 は、同時 48 のログインのメモリのピークが、前の版の 654 MiB から 292 MiB になり、1秒の回数も変わったので、説明と図を今の結果に合わせ、ばらつきを見る3組のくり返しを足しました）。ただし、次の1つだけは、前の環境（Topcoat 0.11.0・Rust 1.99.1）で取ったままです。UNIT 04 の例4-4 の最後の、proptest で <code>page = 0</code> を確かめた <code>tests/u04_query_prop.rs</code> の結果（この巻にコードを載せていないので、取り直せませんでした。256 回のでたらめで 0 に当たる見込みは、とても小さいので、「通ってしまう」という結果は変わりません）。</p>
+<p><strong>お知らせ（2026-12）:</strong> この巻は、Topcoat 0.12.1・Rust 1.100.1 に合わせて書き直しました。UNIT 01〜03・05・07・08・10 の実行結果と、UNIT 04 の property test の結果（例4-2・例4-3の直した版と 10 回のくり返し・エラー3）とエラー2（E0596）と fuzz の結果（例4-4）、UNIT 06 の守りを1つずつ外した表（例6-2・エラー3）と cargo-mutants の結果（例6-3・エラー2）、UNIT 09 の負荷の測定（oha 1.17.0）の結果は、0.12.1 で動かして取り直しました（表の道具の版も、このとき確かめた最新の版です。UNIT 04 は、実行のたびに入力が変わるので、見つかった入力や回数が前の版と変わり、説明もそれに合わせました（E0596 は前の版と同じでした）。例6-2・エラー3 は、表もメッセージも前の版と同じで、変わったのはスレッドの番号だけでした。Origin の検査は、<code>OriginPolicy::dangerous_disable()</code> で外しました。例6-3 は、WSL の Ubuntu の中に Rust 1.100.1 を入れて動かし、変異の数も結果も前の版と同じで、変わったのは組み立てとテストの秒数だけでした。エラー2 も前の版と同じでした。例4-4 の fuzz は、WSL の Ubuntu の中に、そのときの最新の nightly（1.103.0-nightly）を入れて動かしました。fuzz も実行のたびに入力が変わるので、回数などは前の版と変わりましたが、見つかったパニックは前と同じ所でした。UNIT 09 は、同時 48 のログインのメモリのピークが、前の版の 654 MiB から 292 MiB になり、1秒の回数も変わったので、説明と図を今の結果に合わせ、ばらつきを見る3組のくり返しを足しました）。例4-4 の最後の <code>tests/u04_query_prop.rs</code> は、前の版ではコードを載せていなかったので、今回コードを載せて、そのコードで取り直しました（結果は前の版と同じでした）。</p>
 </blockquote>
 <table>
 <thead>
@@ -3329,7 +3329,7 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h5 id="3_2">解説3: 失敗の種を保存する場所</h5>
 <ul>
-<li>出力から省いた <code>FileFailurePersistence … failed to find lib.rs or main.rs</code> は、「失敗したときに、その入力の種（seed）を保存するファイルの場所を、<code>src/lib.rs</code> の隣で探したが、見つからなかった」という知らせです。<code>tests/</code> の中のテストでは、テストのファイルの隣（<code>tests/u04_title_prop.proptest-regressions</code>）に保存されます（例4-2）。失敗しなければ、ファイルは作られません。</li>
+<li>出力から省いた <code>FileFailurePersistence … failed to find lib.rs or main.rs</code> は、「失敗したときに、その入力の種（seed）を保存するファイルの置き場所を決めるため、テストのファイルから上のフォルダへ、<code>lib.rs</code> か <code>main.rs</code> がある所を探したが、見つからなかった」という知らせです（<code>lib.rs</code> は <code>src</code> の中にあるので、上のフォルダには無い）。<code>tests/</code> の中のテストでは、テストのファイルの隣（<code>tests/u04_title_prop.proptest-regressions</code>）に保存されます（例4-2）。失敗しなければ、ファイルは作られません。</li>
 </ul>
 <h3 id="_39">もう一歩: 実務に近い形</h3>
 <h4 id="4-2-shrink">例4-2: 失敗した入力を、小さく縮める（shrink）</h4>
@@ -3831,21 +3831,52 @@ Reproduce with:
 
 <ul>
 <li><code>domain.rs:370:19</code> の <code>attempt to subtract with overflow</code>（引き算で、桁があふれた）で止まりました。370 行目は <code>u64::from(self.page - 1) * u64::from(PER_PAGE)</code> です。<code>Output of std::fmt::Debug: 0</code> のとおり、<code>page</code> が <strong>0</strong> のとき、<code>0 - 1</code> が <code>u32</code> で表せず、パニックします（fuzz の組み立ては、debug と同じく、あふれを確かめます）。</li>
-<li><code>MS: 2 ShuffleBytes-CMP- DE: "\000\000\000\000"</code> は、入力の変え方の記録です。<code>CMP</code> は、「コードの中で比べている値（ここでは 0）を、入力に入れてみた」という意味です。fuzzer は、コードの中を見ているので、<code>0</code> のような値を、すぐに試せます。</li>
-<li>同じことを、proptest の <code>any::&lt;u32&gt;()</code>（256 回）でも確かめていました（<code>tests/u04_query_prop.rs</code>）。</li>
+<li><code>MS: 2 ShuffleBytes-CMP- DE: "\000\000\000\000"</code> は、入力の変え方の記録です。<code>CMP</code> は、「コードの中で比べている値（ここでは 0）を、入力に入れてみた」という意味です。fuzzer は、コードの中を見ているので、<code>0</code> のような値を、すぐに試せます。
+同じことを、proptest の <code>any::&lt;u32&gt;()</code>（256 回）でも確かめます（<code>tests/u04_query_prop.rs</code>）。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-120"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test offset_from_fields ... ok
+<blockquote>
+<p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>offset_from_fields</code> は、<code>any::&lt;u32&gt;()</code> が作るでたらめな数を <code>page</code> に入れて、<code>NoteQuery</code> を項目から直接作ります。<code>offset_from_new</code> は、同じ数を <code>NoteQuery::new</code> に渡して作ります。どちらも、<code>offset()</code> がパニックしないかを、256 回ずつ確かめます。</p>
+</blockquote>
+<div class="codehilite"><div class="code-wrap" id="code-120"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04: NoteQuery の offset を、proptest の any::&lt;u32&gt;()（256 回）で確かめる。</span>
+<span class="sd">//! fuzz（例4-4の query_offset）が見つけた page = 0 を、proptest は見つけられるか。</span>
+<span class="sd">//!</span>
+<span class="sd">//! 実行: cargo test --test u04_query_prop</span>
+
+<span class="k">use</span><span class="w"> </span><span class="n">proptest</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
+<span class="k">use</span><span class="w"> </span><span class="n">rustnote</span><span class="p">::</span><span class="n">domain</span><span class="p">::</span><span class="n">NoteQuery</span><span class="p">;</span>
+
+<span class="n">proptest</span><span class="o">!</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="sd">/// 項目を直接書いて作る（page は pub なので、0 も入れられる）</span>
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">offset_from_fields</span><span class="p">(</span><span class="n">page</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">any</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NoteQuery</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">keyword</span><span class="p">:</span><span class="w"> </span><span class="nb">None</span><span class="p">,</span><span class="w"> </span><span class="n">page</span><span class="w"> </span><span class="p">};</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">query</span><span class="p">.</span><span class="n">offset</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+
+<span class="w">    </span><span class="sd">/// NoteQuery::new で作る（page は 1 以上にそろえられる）</span>
+<span class="w">    </span><span class="cp">#[test]</span>
+<span class="w">    </span><span class="k">fn</span><span class="w"> </span><span class="nf">offset_from_new</span><span class="p">(</span><span class="n">page</span><span class="w"> </span><span class="k">in</span><span class="w"> </span><span class="n">any</span><span class="p">::</span><span class="o">&lt;</span><span class="kt">u32</span><span class="o">&gt;</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">query</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">NoteQuery</span><span class="p">::</span><span class="n">new</span><span class="p">(</span><span class="nb">None</span><span class="p">,</span><span class="w"> </span><span class="nb">Some</span><span class="p">(</span><span class="n">page</span><span class="p">));</span>
+<span class="w">        </span><span class="kd">let</span><span class="w"> </span><span class="n">_</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">query</span><span class="p">.</span><span class="n">offset</span><span class="p">();</span>
+<span class="w">    </span><span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-121"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u04_query_prop</span>
+</code></pre></div></div>
+
+<div class="codehilite"><div class="code-wrap" id="code-122"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test offset_from_fields ... ok
 test offset_from_new ... ok
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 </code></pre></div></div>
 
 <ul>
-<li>proptest は、<code>page = 0</code> を見つけられず、<strong>通って</strong>しまいました。<code>u32</code> は 42 億通りあるので、256 回のでたらめでは、0 にまず当たりません。</li>
+<li>3回動かして、3回とも、proptest は <code>page = 0</code> を見つけられず、<strong>通って</strong>しまいました（上は1回目。2つのテストは同時に動くので、表示の順は回によって入れ替わります）。<code>u32</code> は 42 億通りあるので、256 回のでたらめでは、0 にまず当たりません。</li>
 <li>今の RustNote は、<code>NoteQuery</code> を、<code>page</code> を 1 以上にそろえる <code>NoteQuery::new</code> でしか作っていないので、このパニックは起きません（問3）。ただし、項目が <code>pub</code> なので、だれかが <code>NoteQuery { page: 0, .. }</code> と書けば起きます。<strong>型が、約束（page は 1 以上）を守っていない</strong>ことを、fuzz が見つけました（改善点）。</li>
 </ul>
 <h3 id="_40">よくあるエラーと読み方</h3>
 <h4 id="1-1_2">エラー1: 正規表現の <code>\</code> を、1つだけ書いた</h4>
-<div class="codehilite"><div class="code-wrap" id="code-121"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04 エラー1: 正規表現の \ を、Rust の文字列の中で1つだけ書いた。</span>
+<div class="codehilite"><div class="code-wrap" id="code-123"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04 エラー1: 正規表現の \ を、Rust の文字列の中で1つだけ書いた。</span>
 <span class="sd">//! 実行: cargo test --test e04_escape</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">proptest</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
@@ -3859,7 +3890,7 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-122"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+<div class="codehilite"><div class="code-wrap" id="code-124"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
 error: unknown character escape: `P`
  --&gt; tests\e04_escape.rs:9:38
   |
@@ -3882,7 +3913,7 @@ error: could not compile `rustnote` (test &quot;e04_escape&quot;) due to 3 previ
 </ul>
 <h4 id="2-run-e0596">エラー2: <code>run</code> に渡す関数の中で、外の変数を書き換えた（E0596）</h4>
 <p>例4-3の数えるための <code>seen</code> を、<code>RefCell</code> に入れずに <code>let mut seen = BTreeMap::new();</code> と書いた場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-123"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
+<div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>   Compiling rustnote v0.1.0 (...\rustnote)
 error[E0596]: cannot borrow `seen` as mutable, as it is a captured variable in a `Fn` closure
   --&gt; tests\e04_fnmut.rs:43:26
    |
@@ -3919,7 +3950,7 @@ error: could not compile `rustnote` (test &quot;e04_fnmut&quot;) due to 1 previo
 <li><strong>なぜか:</strong> <code>forgot_trim</code> が <code>rule</code> と違う答えを出すのは、「空白だけの文字列」か、「前後に空白があって、ちょうど 80 文字の境目をまたぐ文字列」のときだけです。<code>"\\PC{0,100}"</code> は、いろいろな国の文字を、まんべんなく作るので、空白だけの文字列は、ほとんど作られません。</li>
 <li><strong>直し方:</strong> 間違いが出やすい形に、作り方を<strong>寄せます</strong>。空白（半角・全角・タブ）と <code>a</code> だけで、0〜85 文字の文字列を作ります（<code>tests/u04_spaces.rs</code>）。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-124"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04: 入力の作り方を、間違いが出やすい形に寄せる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-126"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04: 入力の作り方を、間違いが出やすい形に寄せる。</span>
 <span class="sd">//! 空白（半角・全角・タブ）と「a」だけで、0〜85 文字の文字列を作る。</span>
 <span class="sd">//!</span>
 <span class="sd">//! 実行: cargo test --test u04_spaces</span>
@@ -3945,7 +3976,7 @@ error: could not compile `rustnote` (test &quot;e04_fnmut&quot;) due to 1 previo
 </code></pre></div></div>
 
 <p>3回動かしました（毎回、保存された種を消してから）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-125"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>minimal failing input: input = &quot; &quot;
+<div class="codehilite"><div class="code-wrap" id="code-127"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>minimal failing input: input = &quot; &quot;
     successes: 8
 </code></pre></div></div>
 
@@ -3967,7 +3998,7 @@ error: could not compile `rustnote` (test &quot;e04_fnmut&quot;) due to 1 previo
 <p><strong>問3:</strong> 例4-4の <code>query_offset</code> を、URL から作るときと同じ <code>NoteQuery::new(None, page)</code>（<code>page</code> は <code>Option&lt;u32&gt;</code>）で作る版にして、30 秒動かすと、どうなるでしょうか。</p>
 <h3 id="_42">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-126"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04 問1: Email::parse の決まりを、property test で確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-128"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04 問1: Email::parse の決まりを、property test で確かめる。</span>
 <span class="sd">//! 実行: cargo test --test u04_q1 -- --nocapture</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">proptest</span><span class="p">::</span><span class="n">prelude</span><span class="p">::</span><span class="o">*</span><span class="p">;</span>
@@ -4017,7 +4048,7 @@ error: could not compile `rustnote` (test &quot;e04_fnmut&quot;) due to 1 previo
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-127"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test accepted_addresses_are_tidy ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
+<div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test accepted_addresses_are_tidy ... proptest: FileFailurePersistence::SourceParallel set, but failed to find lib.rs or main.rs
 ok
 test how_many_are_accepted ... 1000 個のうち、合格は 179 個
 ok
@@ -4036,7 +4067,7 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li>全部を合わせると、だいたい 4 分の 3 くらいが 400 になり、300 回中 227 回と合います。ページ番号のまちがいは、500 ではなく 400 になる、ということも、同時に確かめられました。</li>
 </ul>
 <p><strong>問3の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-128"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04 問3: NoteQuery を、URL から作るときと同じ NoteQuery::new で作り、offset を試す。</span>
+<div class="codehilite"><div class="code-wrap" id="code-130"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 04 問3: NoteQuery を、URL から作るときと同じ NoteQuery::new で作り、offset を試す。</span>
 <span class="cp">#![no_main]</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">domain_lab</span><span class="p">::</span><span class="n">domain</span><span class="p">::</span><span class="n">NoteQuery</span><span class="p">;</span>
@@ -4048,10 +4079,10 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="p">});</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-129"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>cargo<span class="w"> </span>+nightly<span class="w"> </span>fuzz<span class="w"> </span>run<span class="w"> </span>query_new<span class="w"> </span>--<span class="w"> </span>-max_total_time<span class="o">=</span><span class="m">30</span>
+<div class="codehilite"><div class="code-wrap" id="code-131"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>cargo<span class="w"> </span>+nightly<span class="w"> </span>fuzz<span class="w"> </span>run<span class="w"> </span>query_new<span class="w"> </span>--<span class="w"> </span>-max_total_time<span class="o">=</span><span class="m">30</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-130"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#10639929   DONE   cov: 45 ft: 47 corp: 4/8b lim: 4096 exec/s: 343223 rss: 605Mb
+<div class="codehilite"><div class="code-wrap" id="code-132"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>#10639929   DONE   cov: 45 ft: 47 corp: 4/8b lim: 4096 exec/s: 343223 rss: 605Mb
 Done 10639929 runs in 31 second(s)
 </code></pre></div></div>
 
@@ -4191,7 +4222,7 @@ Done 10639929 runs in 31 second(s)
 <h3 id="_47">まず動かす最小コード</h3>
 <h4 id="5-1">例5-1: いちばん大事な流れを、本物のブラウザで確かめる</h4>
 <p>E2E のテストは、Node.js の道具の Playwright で書きます。RustNote のフォルダとは別に、<code>e2e</code> という練習用のフォルダを作り、Playwright と、例5-3で使う axe を入れます。ブラウザは、パソコンに入っている Google Chrome を使うので、<code>PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1</code> で、ブラウザのダウンロードを止めておきます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-131"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">mkdir</span> <span class="n">e2e</span>
+<div class="codehilite"><div class="code-wrap" id="code-133"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">mkdir</span> <span class="n">e2e</span>
 <span class="nb">cd </span><span class="n">e2e</span>
 <span class="n">npm</span> <span class="n">init</span> <span class="n">-y</span>
 <span class="nv">$env:PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD</span> <span class="p">=</span> <span class="s2">&quot;1&quot;</span>
@@ -4215,24 +4246,24 @@ Done 10639929 runs in 31 second(s)
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-132"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>added 5 packages, and audited 6 packages in 7s
+<div class="codehilite"><div class="code-wrap" id="code-134"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>added 5 packages, and audited 6 packages in 7s
 found 0 vulnerabilities
 Version 1.66.1
 </code></pre></div></div>
 
 <p>Playwright が実際に使った Chrome の版です（<code>chrome_version.mjs</code>）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-133"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Chrome 158.0.8127.109
+<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Chrome 158.0.8127.109
 </code></pre></div></div>
 
 <p>RustNote のほうは、先に CSS の束と実行ファイルを作っておきます（<code>Rust/rustnote</code> のコピーで）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-134"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span>
+<div class="codehilite"><div class="code-wrap" id="code-136"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span>
 <span class="n">cargo</span> <span class="n">build</span>
 </code></pre></div></div>
 
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>playwright.config.ts</code> は、テストの前に、RustNote の実行ファイルを <code>127.0.0.1:3011</code> で起動します。DB は、実行のたびに一時フォルダの新しいファイルにします。<code>/health</code> が答えるまで待ってから、パソコンの Chrome でテストを始めます。<code>flow.spec.ts</code> は、登録 → ノートを作る → 一覧に出る → ログアウト → 一覧がログインを求める、を1本で確かめます。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-135"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05: Playwright の設定。</span>
+<div class="codehilite"><div class="code-wrap" id="code-137"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05: Playwright の設定。</span>
 <span class="c1">// - テストの前に、RustNote のサーバーを、新しい DB ファイルで起動する（webServer）</span>
 <span class="c1">// - ブラウザは、パソコンに入っている Google Chrome を使う（channel: &quot;chrome&quot;。ブラウザをダウンロードしない）</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">defineConfig</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
@@ -4276,7 +4307,7 @@ Version 1.66.1
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-136"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 例5-1: いちばん大事な流れを、本物のブラウザで1本だけ確かめる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-138"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 例5-1: いちばん大事な流れを、本物のブラウザで1本だけ確かめる。</span>
 <span class="c1">// 登録 → ノートを作る → 一覧に出る → ログアウト → 一覧はログインを求める</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">expect</span><span class="p">,</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
@@ -4335,12 +4366,12 @@ Version 1.66.1
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-137"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUSTNOTE_EXE</span> <span class="p">=</span> <span class="s2">&quot;…\target\debug\rustnote.exe&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-139"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUSTNOTE_EXE</span> <span class="p">=</span> <span class="s2">&quot;…\target\debug\rustnote.exe&quot;</span>
 <span class="n">npx</span> <span class="n">playwright</span> <span class="n">test</span> <span class="n">tests</span><span class="p">/</span><span class="n">flow</span><span class="p">.</span><span class="n">spec</span><span class="p">.</span><span class="n">ts</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-138"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[WebServer] マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[WebServer] マイグレーションを適用しました: 0001_users
 [WebServer] マイグレーションを適用しました: 0002_notes
 [WebServer] マイグレーションを適用しました: 0003_sessions
 [WebServer] RustNote を起動しました: http://127.0.0.1:3011
@@ -4355,7 +4386,7 @@ Running 1 test using 1 worker
 <li><code>[WebServer]</code> の行は、Playwright が起動した RustNote が書いた行です。3つのマイグレーションを当てているので、DB が<strong>新しいファイル</strong>だと分かります。前の実行で登録した alice は残っていません（UNIT 02 のエラー2と同じ考え方）。</li>
 <li>出力からは省きましたが、<code>[WebServer]</code> には、アクセスログも出ていました。その中に、次の2行がありました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-139"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[WebServer] GET /_topcoat/assets/style-ce2f1f09a578ef1e.css -&gt; 200 OK (708.9µs)
+<div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[WebServer] GET /_topcoat/assets/style-ce2f1f09a578ef1e.css -&gt; 200 OK (708.9µs)
 [WebServer] GET /favicon.ico -&gt; 404 Not Found (296.5µs)
 </code></pre></div></div>
 
@@ -4379,7 +4410,7 @@ Running 1 test using 1 worker
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> 登録して「新しいノートを書く」を開いたあと、題の入力欄に、半角の <code>a</code>・ひらがなの <code>あ</code>・絵文字の <code>😀</code> を、それぞれ 100 個、キーボードで1文字ずつ打ちます（<code>pressSequentially</code>）。入った文字数と、UTF-16 の数（JavaScript の <code>length</code>）を表示し、そのまま作成して、詳細の画面の題が同じかを確かめます。最後に、<code>fill</code>（まとめて入れる）でも試します。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-140"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 例5-2: 題の入力欄（maxlength=&quot;80&quot;）に、ブラウザでは何文字まで入るか。</span>
+<div class="codehilite"><div class="code-wrap" id="code-142"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 例5-2: 題の入力欄（maxlength=&quot;80&quot;）に、ブラウザでは何文字まで入るか。</span>
 <span class="c1">// UNIT 01 で「HTML の決まりでは、maxlength は UTF-16 の単位で数える」と書いたことを、本物の Chrome で確かめる。</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">expect</span><span class="p">,</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
@@ -4423,7 +4454,7 @@ Running 1 test using 1 worker
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-141"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Running 4 tests using 1 worker
+<div class="codehilite"><div class="code-wrap" id="code-143"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Running 4 tests using 1 worker
 半角の a: 入った文字数 80・UTF-16 の数 80
 半角の a: 作成した → /notes/1
   ✓  1 tests\maxlength.spec.ts:20:3 › 半角の a を 100 個打つ (1.1s)
@@ -4462,7 +4493,7 @@ fill: 入った文字数 80
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> 登録してノートを1つ作り、一覧・詳細・編集の画面と、ログアウトしたあとのログインの画面を、axe で調べます。違反（守れていない点検の項目）と合格の数を表示し、違反があれば、どの要素か（<code>target</code>）と、直し方の要約を表示します。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-142"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 例5-3: axe（アクセシビリティの自動の検査）で、RustNote の画面を調べる。</span>
+<div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 例5-3: axe（アクセシビリティの自動の検査）で、RustNote の画面を調べる。</span>
 <span class="k">import</span><span class="w"> </span><span class="nx">AxeBuilder</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@axe-core/playwright&quot;</span><span class="p">;</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
@@ -4500,7 +4531,7 @@ fill: 入った文字数 80
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-143"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Running 1 test using 1 worker
+<div class="codehilite"><div class="code-wrap" id="code-145"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Running 1 test using 1 worker
 --- /notes: 違反 1 種類・合格 28 種類
 landmark-unique（moderate）: 1 か所
   header &gt; nav: The landmark must have a unique aria-label, aria-labelledby, or title to make landmarks distinguishable
@@ -4532,7 +4563,7 @@ landmark-unique（moderate）: 1 か所
 </ul>
 <h3 id="_49">よくあるエラーと読み方</h3>
 <h4 id="1-2strict-mode-violation">エラー1: ラベルの一部だけで探して、2つ見つかった（strict mode violation）</h4>
-<div class="codehilite"><div class="code-wrap" id="code-144"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 エラー1: ラベルの一部だけで、入力欄を探した。</span>
+<div class="codehilite"><div class="code-wrap" id="code-146"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 エラー1: ラベルの一部だけで、入力欄を探した。</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
 <span class="nx">test</span><span class="p">(</span><span class="s2">&quot;パスワードを入れる&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4541,7 +4572,7 @@ landmark-unique（moderate）: 1 か所
 <span class="p">});</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-145"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  ✘  1 tests\e05_strict.spec.ts:4:1 › パスワードを入れる (234ms)
+<div class="codehilite"><div class="code-wrap" id="code-147"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  ✘  1 tests\e05_strict.spec.ts:4:1 › パスワードを入れる (234ms)
     Error: locator.fill: Error: strict mode violation: getByLabel(&#39;パスワード&#39;) resolved to 2 elements:
         1) &lt;input required=&quot;&quot; id=&quot;password&quot; name=&quot;password&quot; type=&quot;password&quot; autocomplete=&quot;new-password&quot;/&gt; aka getByRole(&#39;textbox&#39;, { name: &#39;パスワード（8文字以上）&#39; })
         2) &lt;input required=&quot;&quot; type=&quot;password&quot; id=&quot;password_confirm&quot; name=&quot;password_confirm&quot; autocomplete=&quot;new-password&quot;/&gt; aka getByRole(&#39;textbox&#39;, { name: &#39;パスワード（確認）&#39; })
@@ -4556,7 +4587,7 @@ landmark-unique（moderate）: 1 か所
 <li><strong>直し方:</strong> ラベルを全部書きます（例5-1のように <code>getByLabel("パスワード（8文字以上）")</code>）。「ちょうど同じ」にしたいときは、<code>getByLabel("パスワード", { exact: true })</code> と書きます。</li>
 </ul>
 <h4 id="2_2">エラー2: 画面に無いラベルで探して、時間切れになった</h4>
-<div class="codehilite"><div class="code-wrap" id="code-146"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 エラー2: 画面に無いラベルで、入力欄を探した（「メールアドレス」を「Eメール」と書いた）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-148"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 エラー2: 画面に無いラベルで、入力欄を探した（「メールアドレス」を「Eメール」と書いた）。</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
 <span class="nx">test</span><span class="p">(</span><span class="s2">&quot;メールアドレスを入れる&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4577,7 +4608,7 @@ landmark-unique（moderate）: 1 か所
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-147"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  ✘  1 tests\e05_missing.spec.ts:4:1 › メールアドレスを入れる (5.1s)
+<div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  ✘  1 tests\e05_missing.spec.ts:4:1 › メールアドレスを入れる (5.1s)
     Test timeout of 5000ms exceeded.
     Error: locator.fill: Test timeout of 5000ms exceeded.
     Call log:
@@ -4591,7 +4622,7 @@ landmark-unique（moderate）: 1 か所
 </ul>
 <h4 id="3-css">エラー3: CSS の束が無い実行ファイルで、サーバーを起動した</h4>
 <p><code>topcoat asset bundle</code> をせずに、実行ファイルだけを別のフォルダに置いた場合です（<code>RUSTNOTE_EXE</code> を、そのフォルダの実行ファイルにしました）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-148"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[WebServer] Error: [WebServer] アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
+<div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>[WebServer] Error: [WebServer] アセットの束（assets/）がありません。先に `topcoat asset bundle` を実行するか、`topcoat dev` で起動してください
 [WebServer]
 [WebServer] Caused by:
 [WebServer]     no asset bundle at ...\e2e_noassets\assets
@@ -4615,7 +4646,7 @@ Error: Process from config.webServer was not able to start. Exit code: 1
 <p><strong>問3:</strong> 一覧の画面で Tab を押していき、フォーカスが移る順番を、Playwright で記録してください。</p>
 <h3 id="_51">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-149"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/views.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/views.rs</span>
 <span class="gi">+++ b/src/views.rs</span>
 <span class="gu">@@ -33,7 +33,7 @@</span>
 <span class="w"> </span>    Ok(view! {
@@ -4637,7 +4668,7 @@ Error: Process from config.webServer was not able to start. Exit code: 1
 <span class="w"> </span>            }
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-150"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- /notes: 違反 0 種類・合格 33 種類
+<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- /notes: 違反 0 種類・合格 33 種類
 --- /notes/1: 違反 0 種類・合格 26 種類
 --- /notes/1/edit: 違反 0 種類・合格 30 種類
 --- /login: 違反 0 種類・合格 36 種類
@@ -4649,7 +4680,7 @@ Error: Process from config.webServer was not able to start. Exit code: 1
 <li>画面の読み上げのランドマークの一覧でも、「メニュー ナビゲーション」「ページ送り ナビゲーション」と、見分けられるようになります。名前は、短く、何の区切りかが分かる言葉にします。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-151"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 問2: 入力欄を通らずに、絵文字 80 個の題を、フォームの形で直接送る。</span>
+<div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 問2: 入力欄を通らずに、絵文字 80 個の題を、フォームの形で直接送る。</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">expect</span><span class="p">,</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
 <span class="nx">test</span><span class="p">(</span><span class="s2">&quot;絵文字 80 個の題を、直接送る&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4686,7 +4717,7 @@ Error: Process from config.webServer was not able to start. Exit code: 1
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-152"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>状態コード: 303・移動先: /notes/1
+<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>状態コード: 303・移動先: /notes/1
 詳細の題: 80 文字（UTF-16 で 160）
   ✓  1 tests\q2_direct.spec.ts:4:1 › 絵文字 80 個の題を、直接送る (823ms)
 </code></pre></div></div>
@@ -4696,7 +4727,7 @@ Error: Process from config.webServer was not able to start. Exit code: 1
 <li><code>maxlength</code> は、利用者の打ちまちがいを防ぐための<strong>手助け</strong>で、守りではありません。入力欄を通らない送り方は、いつでもできます。だから、決まりは、必ずサーバーの <code>parse</code> で確かめます（第9巻 UNIT 03）。そのうえで、ブラウザの手助けは、サーバーの決まりと<strong>同じ数え方</strong>にそろえるのが理想です（たとえば、<code>maxlength</code> をやめて、JavaScript で <code>[...value].length</code> を数えて知らせる、など）。</li>
 </ul>
 <p><strong>問3の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-153"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 問3: 一覧の画面で Tab を押していき、フォーカスが移る順番を記録する。</span>
+<div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1">// 第11巻 UNIT 05 問3: 一覧の画面で Tab を押していき、フォーカスが移る順番を記録する。</span>
 <span class="k">import</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nx">test</span><span class="w"> </span><span class="p">}</span><span class="w"> </span><span class="kr">from</span><span class="w"> </span><span class="s2">&quot;@playwright/test&quot;</span><span class="p">;</span>
 
 <span class="nx">test</span><span class="p">(</span><span class="s2">&quot;Tab の順番&quot;</span><span class="p">,</span><span class="w"> </span><span class="k">async</span><span class="w"> </span><span class="p">({</span><span class="w"> </span><span class="nx">page</span><span class="w"> </span><span class="p">})</span><span class="w"> </span><span class="p">=&gt;</span><span class="w"> </span><span class="p">{</span>
@@ -4743,7 +4774,7 @@ Error: Process from config.webServer was not able to start. Exit code: 1
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-154"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Tab 1 回目: a「RustNote」
+<div class="codehilite"><div class="code-wrap" id="code-156"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Tab 1 回目: a「RustNote」
 Tab 2 回目: a「ノート一覧」
 Tab 3 回目: button「ログアウト」
 Tab 4 回目: input「キーワードで検索」
@@ -4888,7 +4919,7 @@ Tab 8 回目: （ページ全体）
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> alice と bob を登録し、alice のノートを1つ作ります（本文にも、秘密の言葉を入れます）。そのうえで、①bob から、alice のノートの5つの入口を試して 404、②ほかのサイトから、状態を変える7つの入口に POST して 403、③HTML の入った題と本文が、3つの画面で、ただの文字になっていること、④bob が、いろいろな検索の言葉で、alice のノートを見られないこと、⑤ログインし直したときと、ログアウトしたときの、前のクッキーが使えないこと、を確かめます。①②では、止まったあとで、alice のノートが<strong>変わっていない</strong>ことも確かめます。⑥守りのヘッダーのテストは、<code>#[ignore]</code> で置いておきます。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u06_attacks.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u06_attacks</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-155"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 06: 守りの回帰テスト。攻撃の種類ごとにテスト関数を分け、</span>
+<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 06: 守りの回帰テスト。攻撃の種類ごとにテスト関数を分け、</span>
 <span class="sd">//! 攻撃の入口を表に並べて、全部の入口で止まることを確かめる。</span>
 <span class="sd">//!</span>
 <span class="sd">//! 実行: cargo test --test u06_attacks</span>
@@ -5087,11 +5118,11 @@ Tab 8 回目: （ページ全体）
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-156"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u06_attacks</span>
+<div class="codehilite"><div class="code-wrap" id="code-158"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u06_attacks</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-157"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 6 tests
+<div class="codehilite"><div class="code-wrap" id="code-159"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 6 tests
 test security_headers ... ignored, 改善点: 守りのヘッダーを、まだ返していない（UNIT 03 の問2）
 test stored_xss_is_text ... ok
 test session_guards ... ok
@@ -5122,12 +5153,12 @@ test result: ok. 5 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_57">もう一歩: 実務に近い形</h3>
 <h4 id="6-2-1">例6-2: 守りを1つずつ外して、どのテストが止まるかを表にする</h4>
 <p>守りのテストが本当に守っているかは、<strong>守りを外してみる</strong>と分かります。練習用のコピーで、守りを1つずつ外した5つの版を作り（第8巻・この巻の UNIT 02 で使った置き換え表）、それぞれで、<code>u06_attacks</code> と、RustNote の <code>tests/http.rs</code> を動かしました（<code>cap11_u06.sh</code> の繰り返し）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-158"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>toggle<span class="w"> </span>delete<span class="w"> </span>search<span class="w"> </span>origin<span class="w"> </span>logout<span class="p">;</span><span class="w"> </span><span class="k">do</span>
+<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">for</span><span class="w"> </span>name<span class="w"> </span><span class="k">in</span><span class="w"> </span>toggle<span class="w"> </span>delete<span class="w"> </span>search<span class="w"> </span>origin<span class="w"> </span>logout<span class="p">;</span><span class="w"> </span><span class="k">do</span>
 <span class="w">  </span><span class="c1"># 守りを1つ外す → 2つのテストを動かす → 失敗したテストを記録 → 元に戻す</span>
 <span class="k">done</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-159"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>toggle | u06_attacks: idor_every_entrance | http.rs: other_users_notes_are_404 
+<div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>toggle | u06_attacks: idor_every_entrance | http.rs: other_users_notes_are_404 
 delete | u06_attacks: idor_every_entrance | http.rs: other_users_notes_are_404 
 search | u06_attacks: search_cannot_cross_owners | http.rs: （全部通った）
 origin | u06_attacks: csrf_every_post | http.rs: cross_site_post_is_403 
@@ -5139,7 +5170,7 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <li>RustNote の <code>tests/http.rs</code> は、検索のかっこを外した版だけ、<strong>全部通って</strong>しまいました（エラー3）。</li>
 <li>失敗のメッセージも比べます。切り替えの持ち主の条件を外した版です。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-160"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;idor_every_entrance&#39; (34148) panicked at tests\u06_attacks.rs:59:9:
+<div class="codehilite"><div class="code-wrap" id="code-162"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;idor_every_entrance&#39; (34148) panicked at tests\u06_attacks.rs:59:9:
 assertion `left == right` failed: IDOR: POST /notes/1/toggle
   left: 303
  right: 404
@@ -5155,7 +5186,7 @@ assertion `left == right` failed
 <h4 id="6-3-cargo-mutants">例6-3: cargo-mutants で、自動でわざと壊す</h4>
 <p>例6-2では、壊し方を人が5つ考えました。cargo-mutants は、関数の中身を「いつも <code>Ok(true)</code> を返す」「何もしないで <code>Ok(())</code> を返す」のように、<strong>機械的に</strong>書き換えた版を作り、1つずつテストを動かします。テストが失敗すれば「倒した」（caught）、全部通れば「見逃した」（missed）です。</p>
 <p>cargo-mutants 27.1.0 は、Windows（ARM64）では組み立てられなかったので（エラー2）、WSL の Ubuntu（aarch64）に入れて動かしました。壊した版ごとにテストを組み立て直すので、比べたいテスト（<code>tests/http.rs</code> と <code>tests/u06_attacks.rs</code>、あとで <code>tests/repository.rs</code>）だけを入れたコピーで動かしました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-161"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># WSL（Ubuntu）の中で</span>
+<div class="codehilite"><div class="code-wrap" id="code-163"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># WSL（Ubuntu）の中で</span>
 cargo<span class="w"> </span>install<span class="w"> </span>cargo-mutants<span class="w"> </span>--version<span class="w"> </span><span class="m">27</span>.1.0<span class="w"> </span>--locked
 cargo<span class="w"> </span>mutants<span class="w"> </span>--list<span class="w"> </span>--file<span class="w"> </span>src/auth.rs
 </code></pre></div></div>
@@ -5172,7 +5203,7 @@ cargo<span class="w"> </span>mutants<span class="w"> </span>--list<span class="w
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-162"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>$ cargo mutants --version
+<div class="codehilite"><div class="code-wrap" id="code-164"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>$ cargo mutants --version
 cargo-mutants 27.1.0
 $ cargo mutants --list --file src/auth.rs
 src/auth.rs:38:5: replace hash_password -&gt; Result&lt;String, AppError&gt; with Ok(String::new())
@@ -5194,7 +5225,7 @@ src/auth.rs:171:5: replace require_user -&gt; Result&lt;&amp;User&gt; with Ok(Bo
 <li><code>src/auth.rs</code> の関数を、1つずつ「いつも決まった値を返すだけ」に書き換えた、13 個の版が作られます。たとえば <code>verify_password</code> を <code>Ok(true)</code>（どんなパスワードでも合っていることにする）にした版や、<code>log_out</code> を <code>Ok(())</code>（何もしないでログアウトしたことにする）にした版です。</li>
 </ul>
 <p>RustNote の <code>tests/http.rs</code> だけで、13 個を確かめます（<code>--</code> のうしろは、<code>cargo test</code> に渡す引数です）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-163"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>cargo<span class="w"> </span>mutants<span class="w"> </span>--file<span class="w"> </span>src/auth.rs<span class="w"> </span>--timeout<span class="w"> </span><span class="m">300</span><span class="w"> </span>--<span class="w"> </span>--test<span class="w"> </span>http
+<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>cargo<span class="w"> </span>mutants<span class="w"> </span>--file<span class="w"> </span>src/auth.rs<span class="w"> </span>--timeout<span class="w"> </span><span class="m">300</span><span class="w"> </span>--<span class="w"> </span>--test<span class="w"> </span>http
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5209,12 +5240,12 @@ src/auth.rs:171:5: replace require_user -&gt; Result&lt;&amp;User&gt; with Ok(Bo
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-164"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 13 mutants to test
+<div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 13 mutants to test
 ok       Unmutated baseline in 53s build + 2s test
 13 mutants tested in 3m: 9 caught, 4 unviable
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-165"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>src/auth.rs:91:5: replace authenticate -&gt; Result&lt;Option&lt;User&gt;, AppError&gt; with Ok(Some(Default::default()))
+<div class="codehilite"><div class="code-wrap" id="code-167"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>src/auth.rs:91:5: replace authenticate -&gt; Result&lt;Option&lt;User&gt;, AppError&gt; with Ok(Some(Default::default()))
 src/auth.rs:149:5: replace load_current_user -&gt; Result&lt;Option&lt;User&gt;, AppError&gt; with Ok(Some(Default::default()))
 src/auth.rs:161:5: replace current_user -&gt; Result&lt;Option&lt;&amp;User&gt;, AppError&gt; with Ok(Some(Box::leak(Box::new(Default::default()))))
 src/auth.rs:171:5: replace require_user -&gt; Result&lt;&amp;User&gt; with Ok(Box::leak(Box::new(Default::default())))
@@ -5224,21 +5255,21 @@ src/auth.rs:171:5: replace require_user -&gt; Result&lt;&amp;User&gt; with Ok(Bo
 <li>9 個は倒し（caught）、4 個は <strong>unviable</strong>（組み立てられない版）でした。4 個とも「<code>Default::default()</code> の <code>User</code> を返す」版で、RustNote の <code>User</code> に <code>Default</code>（決まった初めの値）が無いので、コンパイルできません。組み立てられない版は、テストを動かすまでもなく、ありえない壊し方です。</li>
 <li><strong>見逃し（missed）は 0 個</strong>でした。<code>tests/http.rs</code> は、<code>auth.rs</code> の関数を丸ごと何もしない版にすると、どれでも気づきます。<code>u06_attacks</code> を足しても同じでした。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-166"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 13 mutants to test
+<div class="codehilite"><div class="code-wrap" id="code-168"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 13 mutants to test
 ok       Unmutated baseline in 34s build + 9s test
 13 mutants tested in 3m: 9 caught, 4 unviable
 </code></pre></div></div>
 
 <p>検索や削除の SQL がある <code>src/repository/notes.rs</code> でも、HTTP のテスト（<code>tests/http.rs</code> と <code>u06_attacks</code>）で試しました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-167"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>cargo<span class="w"> </span>mutants<span class="w"> </span>--file<span class="w"> </span>src/repository/notes.rs<span class="w"> </span>--timeout<span class="w"> </span><span class="m">300</span><span class="w"> </span>--<span class="w"> </span>--test<span class="w"> </span>http<span class="w"> </span>--test<span class="w"> </span>u06_attacks
+<div class="codehilite"><div class="code-wrap" id="code-169"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>cargo<span class="w"> </span>mutants<span class="w"> </span>--file<span class="w"> </span>src/repository/notes.rs<span class="w"> </span>--timeout<span class="w"> </span><span class="m">300</span><span class="w"> </span>--<span class="w"> </span>--test<span class="w"> </span>http<span class="w"> </span>--test<span class="w"> </span>u06_attacks
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-168"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 12 mutants to test
+<div class="codehilite"><div class="code-wrap" id="code-170"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 12 mutants to test
 ok       Unmutated baseline in 36s build + 5s test
 12 mutants tested in 2m: 6 caught, 6 unviable
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-169"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>src/repository/notes.rs:78:9: replace &lt;impl NoteRepository for LibsqlNoteRepository&gt;::find -&gt; Result&lt;Option&lt;Note&gt;, RepoError&gt; with Ok(None)
+<div class="codehilite"><div class="code-wrap" id="code-171"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>src/repository/notes.rs:78:9: replace &lt;impl NoteRepository for LibsqlNoteRepository&gt;::find -&gt; Result&lt;Option&lt;Note&gt;, RepoError&gt; with Ok(None)
 src/repository/notes.rs:190:9: replace &lt;impl NoteRepository for LibsqlNoteRepository&gt;::delete -&gt; Result&lt;(), RepoError&gt; with Ok(())
 src/repository/notes.rs:197:20: replace == with != in &lt;impl NoteRepository for LibsqlNoteRepository&gt;::delete
 src/repository/notes.rs:213:34: replace != with == in row_to_note
@@ -5250,7 +5281,7 @@ src/repository/notes.rs:222:5: replace escape_like -&gt; String with &quot;xyzzy
 <li>12 個のうち、組み立てられる 6 個を全部倒しました（ほかの 6 個は、<code>Note</code> や <code>NotePage</code> に <code>Default</code> が無いので unviable）。削除で「消えた行の数が 0 か」を確かめる <code>==</code> を <code>!=</code> にした版や、<code>escape_like</code> を空の文字列を返す版も、倒せました。</li>
 <li>リポジトリの結合テストとユニットテスト（<code>--lib --test repository</code>）も足して動かすと、次のとおりでした。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-170"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 12 mutants to test
+<div class="codehilite"><div class="code-wrap" id="code-172"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Found 12 mutants to test
 ok       Unmutated baseline in 38s build + 6s test
 12 mutants tested in 2m: 6 caught, 6 unviable
 </code></pre></div></div>
@@ -5260,7 +5291,7 @@ ok       Unmutated baseline in 38s build + 6s test
 </ul>
 <h3 id="_58">よくあるエラーと読み方</h3>
 <h4 id="1-ignored">エラー1: まだ無い守りのテストを、<code>--ignored</code> で動かした</h4>
-<div class="codehilite"><div class="code-wrap" id="code-171"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u06_attacks</span> <span class="p">--</span> <span class="p">-</span><span class="n">-ignored</span>
+<div class="codehilite"><div class="code-wrap" id="code-173"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u06_attacks</span> <span class="p">--</span> <span class="p">-</span><span class="n">-ignored</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5273,7 +5304,7 @@ ok       Unmutated baseline in 38s build + 6s test
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-172"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
+<div class="codehilite"><div class="code-wrap" id="code-174"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
 test security_headers ... FAILED
 thread &#39;security_headers&#39; (36092) panicked at tests\u06_attacks.rs:182:9:
 ヘッダー: x-content-type-options が無い
@@ -5286,7 +5317,7 @@ test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 5 filtered out; 
 </ul>
 <h4 id="2-windowsarm64cargo-mutants">エラー2: Windows（ARM64）で、cargo-mutants の組み立てに失敗した</h4>
 <p>例6-3の cargo-mutants 27.1.0 を、Windows（ARM64）に <code>cargo install cargo-mutants --version 27.1.0 --locked</code> で入れようとした結果です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-173"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Installing cargo-mutants v27.1.0
+<div class="codehilite"><div class="code-wrap" id="code-175"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Installing cargo-mutants v27.1.0
    Compiling winapi v0.2.8
 ...
 error[E0425]: cannot find type `ULONG_PTR` in this scope
@@ -5314,7 +5345,7 @@ error: failed to compile `cargo-mutants v27.1.0`, intermediate artifacts can be 
 </ul>
 <h4 id="3_4">エラー3（通ってしまう）: 検索のかっこを外したのに、守りのテストが通った</h4>
 <p>例6-2の表を、最初に作ったときの結果です。そのときの <code>u06_attacks</code> は、alice のノートの本文が空でした。</p>
-<div class="codehilite"><div class="code-wrap" id="code-174"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>toggle | u06_attacks: idor_every_entrance | http.rs: other_users_notes_are_404 
+<div class="codehilite"><div class="code-wrap" id="code-176"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>toggle | u06_attacks: idor_every_entrance | http.rs: other_users_notes_are_404 
 delete | u06_attacks: idor_every_entrance | http.rs: other_users_notes_are_404 
 search | u06_attacks: （全部通った）| http.rs: （全部通った）
 origin | u06_attacks: csrf_every_post | http.rs: cross_site_post_is_403 
@@ -5325,7 +5356,7 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <li><strong>何が起きたか:</strong> 検索の条件 <code>user_id = ?1 AND (title LIKE ?2 … OR body LIKE ?2 …)</code> のかっこを外すと、<code>user_id = ?1 AND title LIKE ?2 … OR body LIKE ?2 …</code> になり、<code>OR</code> のうしろの「本文が合う」だけで、<strong>だれのノートでも</strong>見つかります（第8巻 UNIT 07）。ところが、テストの alice のノートは本文が<strong>空</strong>だったので、本文から漏れる道すじを、一度も試していませんでした。<code>u06_attacks</code> も <code>tests/http.rs</code> も、通ってしまいました。</li>
 <li><strong>直し方:</strong> テストのデータに、攻撃が通る道すじを用意します。alice のノートの本文に秘密の言葉（「金庫の番号は 1234」）を入れ、bob がその言葉で検索する行を足しました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-175"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- before</span>
+<div class="codehilite"><div class="code-wrap" id="code-177"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- before</span>
 <span class="gi">+++ after</span>
 <span class="gu">@@ -11,12 +11,13 @@</span>
 
@@ -5361,7 +5392,7 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <span class="w"> </span>        assert!(
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-176"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;search_cannot_cross_owners&#39; (21028) panicked at tests\u06_attacks.rs:137:9:
+<div class="codehilite"><div class="code-wrap" id="code-178"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>thread &#39;search_cannot_cross_owners&#39; (21028) panicked at tests\u06_attacks.rs:137:9:
 検索: &quot;金庫&quot; で alice のノートが見えた
 </code></pre></div></div>
 
@@ -5381,7 +5412,7 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <p><strong>問3:</strong> 例6-2で人が作った5つの壊し方のうち、cargo-mutants が作る壊し方の一覧（例6-3）に入っているのは、どれでしょうか。</p>
 <h3 id="_60">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-177"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 06 問1: 状態を変える入口を、ほかのサイトのリンクから GET で開かせたら、どうなるか。</span>
+<div class="codehilite"><div class="code-wrap" id="code-179"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 06 問1: 状態を変える入口を、ほかのサイトのリンクから GET で開かせたら、どうなるか。</span>
 <span class="sd">//! 実行: cargo test --test u06_q1 -- --nocapture</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -5427,7 +5458,7 @@ logout | u06_attacks: session_guards | http.rs: login_and_logout
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-178"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ほかのサイトから GET /notes/1/toggle → 405 Method Not Allowed（Allow: Some(&quot;POST&quot;)）
+<div class="codehilite"><div class="code-wrap" id="code-180"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>ほかのサイトから GET /notes/1/toggle → 405 Method Not Allowed（Allow: Some(&quot;POST&quot;)）
 ほかのサイトから GET /notes/1/delete → 405 Method Not Allowed（Allow: Some(&quot;POST&quot;)）
 ほかのサイトから GET /logout → 405 Method Not Allowed（Allow: Some(&quot;POST&quot;)）
 alice のノートは残っている: true・完了になっていない: true
@@ -5439,7 +5470,7 @@ alice はログインしたまま: 200 OK
 <li>Origin の検査は、GET を止めません（ほかのサイトのリンクから開くのは、ふつうのことだから）。だから、<strong>状態を変える入口を POST だけにする</strong>こと自体が、守りの1つです（第10巻 UNIT 06 で、削除を GET にした版が、ほかのサイトのリンクで消えたことを確かめました）。この表も、守りのテストに足せます。</li>
 </ul>
 <p><strong>問2の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-179"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u06_attacks</span> <span class="p">--</span> <span class="p">-</span><span class="n">-include-ignored</span>
+<div class="codehilite"><div class="code-wrap" id="code-181"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u06_attacks</span> <span class="p">--</span> <span class="p">-</span><span class="n">-include-ignored</span>
 </code></pre></div></div>
 
 <!-- first-use -->
@@ -5452,7 +5483,7 @@ alice はログインしたまま: 200 OK
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-180"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test security_headers ... FAILED
+<div class="codehilite"><div class="code-wrap" id="code-182"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test security_headers ... FAILED
 test stored_xss_is_text ... ok
 test session_guards ... ok
 test csrf_every_post ... ok
@@ -5600,11 +5631,11 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <h3 id="_65">まず動かす最小コード</h3>
 <h4 id="7-1-tracing">例7-1: アクセスログを、tracing の構造化ログにする</h4>
 <p>RustNote のアクセスログは、<code>eprintln!</code> で「<code>POST /login -&gt; 401 Unauthorized (398ms)</code>」という文を書いています。人が読むには十分ですが、「500 だけ」「<code>/login</code> だけ」と絞り込むには、文を切り分ける必要があります。これを、<code>tracing</code> の構造化ログにします。練習用のコピーに、2つのクレートを足します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-181"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">add</span> <span class="n">tracing</span><span class="p">@=</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">45</span>
+<div class="codehilite"><div class="code-wrap" id="code-183"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">add</span> <span class="n">tracing</span><span class="p">@=</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">.</span><span class="n">45</span>
 <span class="n">cargo</span> <span class="n">add</span> <span class="n">tracing-subscriber</span><span class="p">@=</span><span class="n">0</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">24</span> <span class="p">-</span><span class="n">-features</span> <span class="n">json</span><span class="p">,</span><span class="n">env-filter</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-182"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      Adding tracing =0.1.45 to dependencies
+<div class="codehilite"><div class="code-wrap" id="code-184"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>      Adding tracing =0.1.45 to dependencies
       Adding tracing-subscriber =0.3.24 to dependencies
       Adding matchers v0.2.0
       Adding nu-ansi-term v0.50.3
@@ -5617,7 +5648,7 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 </code></pre></div></div>
 
 <p>アクセスログの層（<code>src/routes.rs</code>）と、500 の原因を書く所（<code>src/views.rs</code>）を、<code>tracing</code> の書き方に替えます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-183"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/routes.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-185"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/routes.rs</span>
 <span class="gi">+++ b/src/routes.rs</span>
 <span class="gu">@@ -19,6 +19,7 @@</span>
 <span class="w"> </span>pub mod health;
@@ -5670,7 +5701,7 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <span class="w"> </span>}
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-184"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/views.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-186"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/views.rs</span>
 <span class="gi">+++ b/src/views.rs</span>
 <span class="gu">@@ -244,6 +244,6 @@</span>
 <span class="w"> </span>fn log_if_internal(status: StatusCode, error: &amp;Error) {
@@ -5686,7 +5717,7 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>tracing::info!(method = %method(cx), path = …, status, elapsed_ms = …, "request")</code> は、「<code>request</code> という出来事を、<code>method</code>・<code>path</code>・<code>status</code>・<code>elapsed_ms</code> の4つの項目つきで記録する」という意味です。<code>%</code> は「Display（ふだんの表示）で書く」印です。記録を、どこに・どんな形で書くかは、<strong>subscriber</strong>（受け取る人）が決めます。下のテストは、subscriber に「標準出力へ、JSON で」を入れてから、いくつかのリクエストを送ります。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u07_logs.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u07_logs -- --nocapture</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-185"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07: tracing の構造化ログ。リクエストを送り、JSON の1行ずつの記録を見る。</span>
+<div class="codehilite"><div class="code-wrap" id="code-187"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07: tracing の構造化ログ。リクエストを送り、JSON の1行ずつの記録を見る。</span>
 <span class="sd">//! （RustNote のコピーに、tracing と /metrics を足した版で動かす）</span>
 <span class="sd">//!</span>
 <span class="sd">//! 実行: cargo test --test u07_logs -- --nocapture</span>
@@ -5722,11 +5753,11 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-186"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u07_logs</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
+<div class="codehilite"><div class="code-wrap" id="code-188"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u07_logs</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-187"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{&quot;timestamp&quot;:&quot;2026-12-24T15:14:59.937753Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;POST&quot;,&quot;path&quot;:&quot;/signup&quot;,&quot;status&quot;:303,&quot;elapsed_ms&quot;:420.97990000000004},&quot;target&quot;:&quot;rustnote::routes&quot;}
+<div class="codehilite"><div class="code-wrap" id="code-189"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{&quot;timestamp&quot;:&quot;2026-12-24T15:14:59.937753Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;POST&quot;,&quot;path&quot;:&quot;/signup&quot;,&quot;status&quot;:303,&quot;elapsed_ms&quot;:420.97990000000004},&quot;target&quot;:&quot;rustnote::routes&quot;}
 {&quot;timestamp&quot;:&quot;2026-12-24T15:15:00.348249Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;POST&quot;,&quot;path&quot;:&quot;/login&quot;,&quot;status&quot;:401,&quot;elapsed_ms&quot;:409.2394},&quot;target&quot;:&quot;rustnote::routes&quot;}
 {&quot;timestamp&quot;:&quot;2026-12-24T15:15:00.351564Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/notes/99&quot;,&quot;status&quot;:404,&quot;elapsed_ms&quot;:3.0863},&quot;target&quot;:&quot;rustnote::routes&quot;}
 {&quot;timestamp&quot;:&quot;2026-12-24T15:15:00.353522Z&quot;,&quot;level&quot;:&quot;ERROR&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;internal error&quot;,&quot;causes&quot;:&quot;サーバーの中でエラーが起きました &lt;- DB の操作に失敗しました &lt;- SQLite failure: `CHECK constraint failed: length(title) BETWEEN 1 AND 80`&quot;},&quot;target&quot;:&quot;rustnote::views&quot;}
@@ -5745,7 +5776,7 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>METRICS</code> は、アプリ全体で1つの数の入れ物です。<code>AtomicU64</code>（いくつのスレッドから同時に足しても、数がこわれない整数）で、状態コードの種類（1xx〜5xx）ごとの数と、応答時間が「5 ms 以下・10 ms 以下・…・1 秒以下」だった数（ヒストグラム）を数えます。例7-1のアクセスログの層が、リクエストのたびに <code>METRICS.record(status, elapsed)</code> を呼びます。<code>GET /metrics</code> は、<code>render()</code> で、その数を文字にして返します。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-188"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /metrics : 動いている様子を数で返す（第11巻 UNIT 07 で、RustNote のコピーに足して試す）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-190"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! GET /metrics : 動いている様子を数で返す（第11巻 UNIT 07 で、RustNote のコピーに足して試す）。</span>
 <span class="sd">//!</span>
 <span class="sd">//! Prometheus（数を集めて保存する道具）が読める、文字の形（text exposition format）で返す。</span>
 <span class="sd">//! - rustnote_requests_total{class=&quot;2xx&quot;} … 状態コードの種類ごとの、リクエストの数</span>
@@ -5832,7 +5863,7 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <!-- /first-use -->
 
 <p>本物のサーバーでも確かめます。<code>main.rs</code> で、起動のときに subscriber を入れます（<code>RUST_LOG</code> で量を変えられるようにします）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-189"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/main.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-191"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/main.rs</span>
 <span class="gi">+++ b/src/main.rs</span>
 <span class="gu">@@ -22,6 +22,14 @@</span>
 <span class="w"> </span>async fn main() -&gt; anyhow::Result&lt;()&gt; {
@@ -5851,10 +5882,10 @@ test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 </code></pre></div></div>
 
 <p><code>topcoat asset bundle</code> と <code>cargo build</code> のあと、サーバーを <code>127.0.0.1:3012</code> で起動し、<code>GET /login</code>・<code>GET /notes</code>（ログインしていないので 303）・<code>GET /nothing-here</code>（404）を送ってから、<code>/metrics</code> を読みました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-190"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-i</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3012</span><span class="p">/</span><span class="n">metrics</span>
+<div class="codehilite"><div class="code-wrap" id="code-192"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">curl</span><span class="p">.</span><span class="n">exe</span> <span class="n">-i</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3012</span><span class="p">/</span><span class="n">metrics</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-191"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
+<div class="codehilite"><div class="code-wrap" id="code-193"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>HTTP/1.1 200 OK
 content-type: text/plain; charset=utf-8
 vary: accept-encoding
 content-length: 748
@@ -5881,7 +5912,7 @@ rustnote_request_duration_seconds_count 3
 <li><code>/health</code> と <code>/metrics</code> 自身は、数えていません。見張りの道具が数十秒ごとに読みに来るので、数えると、利用者のリクエストの数が分からなくなるからです。</li>
 </ul>
 <p>サーバーの標準出力と、標準エラー出力です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-192"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{&quot;timestamp&quot;:&quot;2026-12-24T15:15:14.956162Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/login&quot;,&quot;status&quot;:200,&quot;elapsed_ms&quot;:1.9832999999999998},&quot;target&quot;:&quot;rustnote::routes&quot;}
+<div class="codehilite"><div class="code-wrap" id="code-194"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>{&quot;timestamp&quot;:&quot;2026-12-24T15:15:14.956162Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/login&quot;,&quot;status&quot;:200,&quot;elapsed_ms&quot;:1.9832999999999998},&quot;target&quot;:&quot;rustnote::routes&quot;}
 {&quot;timestamp&quot;:&quot;2026-12-24T15:15:15.042824Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/notes&quot;,&quot;status&quot;:303,&quot;elapsed_ms&quot;:0.5402},&quot;target&quot;:&quot;rustnote::routes&quot;}
 {&quot;timestamp&quot;:&quot;2026-12-24T15:15:15.066142Z&quot;,&quot;level&quot;:&quot;INFO&quot;,&quot;fields&quot;:{&quot;message&quot;:&quot;request&quot;,&quot;method&quot;:&quot;GET&quot;,&quot;path&quot;:&quot;/nothing-here&quot;,&quot;status&quot;:404,&quot;elapsed_ms&quot;:0.5731999999999999},&quot;target&quot;:&quot;rustnote::routes&quot;}
 マイグレーションを適用しました: 0001_users
@@ -5920,7 +5951,7 @@ RustNote を起動しました: http://127.0.0.1:3012
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> alice を登録してから、1000 回のリクエストを送ります。900 回は一覧を見る、97 回はノートを作る、3 回は NUL で始まる題（UNIT 04 で見つけたバグ）です。そのあと <code>/metrics</code> を読み、全部の数・5xx の数・50 ms 以内の数から、成功の割合・速さ・エラーの予算を計算して表示します。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u07_slo.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u07_slo -- --nocapture</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-193"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07: 1日分のつもりのリクエスト（1000 回）を送り、/metrics の数から、</span>
+<div class="codehilite"><div class="code-wrap" id="code-195"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07: 1日分のつもりのリクエスト（1000 回）を送り、/metrics の数から、</span>
 <span class="sd">//! SLO（守ると決めた目標）を守れたかと、エラーの予算（あと何回まで失敗してよいか）を計算する。</span>
 <span class="sd">//! （RustNote のコピーに、tracing と /metrics を足した版で動かす）</span>
 <span class="sd">//!</span>
@@ -5984,11 +6015,11 @@ RustNote を起動しました: http://127.0.0.1:3012
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-194"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u07_slo</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
+<div class="codehilite"><div class="code-wrap" id="code-196"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u07_slo</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-195"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote_requests_total{class=&quot;2xx&quot;} 900
+<div class="codehilite"><div class="code-wrap" id="code-197"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote_requests_total{class=&quot;2xx&quot;} 900
 rustnote_requests_total{class=&quot;3xx&quot;} 98
 rustnote_requests_total{class=&quot;4xx&quot;} 0
 rustnote_requests_total{class=&quot;5xx&quot;} 3
@@ -6006,7 +6037,7 @@ rustnote_request_duration_seconds_bucket{le=&quot;0.05&quot;} 1000
 <li><strong>エラーの予算:</strong> 1001 回の 0.1% は約 1 回です。3 回の 500 で、予算の 300% を使いました。予算を使い切ったら、新しい機能を足すより先に、5xx の原因を直す、と<strong>前もって決めておく</strong>のが、エラーの予算の使い方です（図の2つ目）。</li>
 <li>UNIT 04 の直し方（題の制御文字を断る）も当てて、もう一度動かしました。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-196"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote_requests_total{class=&quot;4xx&quot;} 3
+<div class="codehilite"><div class="code-wrap" id="code-198"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustnote_requests_total{class=&quot;4xx&quot;} 3
 rustnote_requests_total{class=&quot;5xx&quot;} 0
 成功の割合: 100.00%（目標 99.9% 以上）
 50 ms 以内の割合: 99.9%（目標 95% 以上）
@@ -6020,7 +6051,7 @@ rustnote_requests_total{class=&quot;5xx&quot;} 0
 <p><strong>health について:</strong> RustNote の <code>/health</code> は、DB に <code>SELECT 1</code> を送り、届けば <code>200 {"status":"ok"}</code>、届かなければ <code>503</code> を返します（第9巻 UNIT 10）。Fly.io は、これを見て、そのマシンにリクエストを送るかを決めます。ただし、<code>/health</code> は、<strong>遅い・500 が多い</strong>ことは知らせません。上の SLO の計算では、5xx が 3 回ありましたが、<code>/health</code> の作り（DB に <code>SELECT 1</code> を送るだけ）からすると、その間も 200 を返し続けます。「動いているか」は health、「良く動いているか」はメトリクスと SLO で見ます。</p>
 <h3 id="_67">よくあるエラーと読み方</h3>
 <h4 id="1-subscriber">エラー1（エラーが出ない間違い）: subscriber を入れずに、ログが出ると思った</h4>
-<div class="codehilite"><div class="code-wrap" id="code-197"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07 エラー1: subscriber を入れずに、リクエストを送った。</span>
+<div class="codehilite"><div class="code-wrap" id="code-199"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07 エラー1: subscriber を入れずに、リクエストを送った。</span>
 <span class="sd">//! 実行: cargo test --test e07_no_subscriber -- --nocapture</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -6036,7 +6067,7 @@ rustnote_requests_total{class=&quot;5xx&quot;} 0
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-198"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
+<div class="codehilite"><div class="code-wrap" id="code-200"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>running 1 test
 2つのリクエストを送りました
 test logs_without_subscriber ... ok
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
@@ -6047,7 +6078,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <li><strong>直し方:</strong> プログラムの最初（<code>main</code> や、テストの最初）で、<code>tracing_subscriber::fmt()…init()</code> を1回だけ呼びます。本番で「ログが出ない」ときは、まず subscriber を入れたか、<code>RUST_LOG</code> で絞りすぎていないか（問1）を確かめます。</li>
 </ul>
 <h4 id="2-subscriber-2-init-panic">エラー2: テストごとに subscriber を入れた（2回目の init で panic）</h4>
-<div class="codehilite"><div class="code-wrap" id="code-199"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07 エラー2: テストごとに subscriber を入れた（同じテストのファイルに2つ）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-201"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07 エラー2: テストごとに subscriber を入れた（同じテストのファイルに2つ）。</span>
 <span class="sd">//! 実行: cargo test --test e07_init_twice</span>
 
 <span class="k">mod</span><span class="w"> </span><span class="nn">common</span><span class="p">;</span>
@@ -6071,7 +6102,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-200"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test second ... FAILED
+<div class="codehilite"><div class="code-wrap" id="code-202"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>test second ... FAILED
 test first ... ok
 thread &#39;second&#39; (34496) panicked at ...\mod.rs:520:14:
 Unable to install global subscriber: SetGlobalDefaultError(&quot;a global default trace dispatcher has already been set&quot;)
@@ -6083,7 +6114,7 @@ test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <li><strong>直し方:</strong> テストでは <code>init()</code> の代わりに <code>try_init()</code> を使い、2回目の失敗を無視します（<code>let _ = tracing_subscriber::fmt().json().try_init();</code>）。または、例7-1のように、1つのテストのファイルには、subscriber を入れるテストを1つだけにします。</li>
 </ul>
 <h4 id="3-hashmap-static-e0015">エラー3: 数える入れ物を、<code>HashMap</code> の <code>static</code> で作ろうとした（E0015）</h4>
-<div class="codehilite"><div class="code-wrap" id="code-201"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07 エラー3: 数える入れ物を、HashMap の static で作ろうとした。</span>
+<div class="codehilite"><div class="code-wrap" id="code-203"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 07 エラー3: 数える入れ物を、HashMap の static で作ろうとした。</span>
 <span class="sd">//! 実行: cargo test --test e07_static</span>
 
 <span class="k">use</span><span class="w"> </span><span class="n">std</span><span class="p">::</span><span class="n">collections</span><span class="p">::</span><span class="n">HashMap</span><span class="p">;</span>
@@ -6101,7 +6132,7 @@ test result: FAILED. 1 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; 
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-202"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0015]: cannot call non-const associated function `HashMap::&lt;u16, u64&gt;::new` in statics
+<div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error[E0015]: cannot call non-const associated function `HashMap::&lt;u16, u64&gt;::new` in statics
   |
 8 | static COUNTS: Mutex&lt;HashMap&lt;u16, u64&gt;&gt; = Mutex::new(HashMap::new());
   |                                                      ^^^^^^^^^^^^^^
@@ -6130,7 +6161,7 @@ error: could not compile `rustnote` (test &quot;e07_static&quot;) due to 1 previ
 <p><strong>問3:</strong> 1日に 10 万回のリクエストがあるサービスで、成功の割合の SLO を 99.9%（1 か月 30 日）にすると、1 か月のエラーの予算は何回でしょうか。例7-3の NUL の題の 500 が、1日に 3 回ずつ起きると、何日で予算を使い切るでしょうか。</p>
 <h3 id="_69">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-203"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUST_LOG</span> <span class="p">=</span> <span class="s2">&quot;warn&quot;</span>
+<div class="codehilite"><div class="code-wrap" id="code-205"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nv">$env:RUST_LOG</span> <span class="p">=</span> <span class="s2">&quot;warn&quot;</span>
 <span class="p">.\</span><span class="n">target</span><span class="p">\</span><span class="n">debug</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">exe</span>
 </code></pre></div></div>
 
@@ -6145,11 +6176,11 @@ error: could not compile `rustnote` (test &quot;e07_static&quot;) due to 1 previ
 <!-- /first-use -->
 
 <p>標準出力（<code>GET /login</code> と <code>GET /nothing-here</code> を送ったあと）:</p>
-<div class="codehilite"><div class="code-wrap" id="code-204"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
+<div class="codehilite"><div class="code-wrap" id="code-206"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>
 </code></pre></div></div>
 
 <p>標準エラー出力:</p>
-<div class="codehilite"><div class="code-wrap" id="code-205"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
+<div class="codehilite"><div class="code-wrap" id="code-207"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>マイグレーションを適用しました: 0001_users
 マイグレーションを適用しました: 0002_notes
 マイグレーションを適用しました: 0003_sessions
 RustNote を起動しました: http://127.0.0.1:3012
@@ -6267,10 +6298,10 @@ RustNote を起動しました: http://127.0.0.1:3012
 <h3 id="_74">まず動かす最小コード</h3>
 <h4 id="8-1-criterion-parse">例8-1: criterion で、parse の速さを測る</h4>
 <p>1回だけ <code>Instant</code> で測ると、ほかの仕事の影響や、たまたまの遅れで、数がぶれます。criterion は、決まった時間の中で何百万回もくり返し、統計を使って「1回あたり何秒か」と、そのばらつきを出します。練習用のコピーの dev-dependency に足します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-206"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">add</span> <span class="p">-</span><span class="n">-dev</span> <span class="n">criterion</span><span class="p">@=</span><span class="n">0</span><span class="p">.</span><span class="n">8</span><span class="p">.</span><span class="n">2</span>
+<div class="codehilite"><div class="code-wrap" id="code-208"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">add</span> <span class="p">-</span><span class="n">-dev</span> <span class="n">criterion</span><span class="p">@=</span><span class="n">0</span><span class="p">.</span><span class="n">8</span><span class="p">.</span><span class="n">2</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-207"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
+<div class="codehilite"><div class="code-wrap" id="code-209"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Updating crates.io index
       Adding criterion =0.8.2 to dev-dependencies
     Updating crates.io index
      Locking 33 packages to highest Rust 1.99 compatible versions
@@ -6278,7 +6309,7 @@ RustNote を起動しました: http://127.0.0.1:3012
 
 <p>（<code>criterion</code> 自身を含めて、33 個のクレートが足されました。）</p>
 <p>ベンチマークは <code>benches/</code> に置き、<code>Cargo.toml</code> に、次の3行を足します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-208"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[[bench]]</span>
+<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="k">[[bench]]</span>
 <span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">&quot;parse&quot;</span>
 <span class="n">harness</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div></div>
@@ -6297,7 +6328,7 @@ RustNote を起動しました: http://127.0.0.1:3012
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>NoteTitle::parse</code> に、半角の <code>a</code>・ひらがなの <code>あ</code>・絵文字の <code>😀</code> を、それぞれ 80 個並べた題を渡す速さと、<code>Email::parse</code> に、前後に空白のある大文字まじりのアドレスを渡す速さを測ります。<code>black_box</code> は、「この値を、組み立てのときに計算し終えてしまわないで」とコンパイラーに伝える印です（解説2）。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-209"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08: 検査済みの型の parse の速さを、criterion で測る。</span>
+<div class="codehilite"><div class="code-wrap" id="code-211"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08: 検査済みの型の parse の速さを、criterion で測る。</span>
 <span class="sd">//! 置き場所: benches/parse.rs（Cargo.toml に [[bench]] name = &quot;parse&quot;・harness = false）</span>
 <span class="sd">//! 実行: cargo bench --bench parse</span>
 
@@ -6341,11 +6372,11 @@ RustNote を起動しました: http://127.0.0.1:3012
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-210"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">bench</span> <span class="p">-</span><span class="n">-bench</span> <span class="n">parse</span>
+<div class="codehilite"><div class="code-wrap" id="code-212"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">bench</span> <span class="p">-</span><span class="n">-bench</span> <span class="n">parse</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（抜き出しています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-211"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `bench` profile [optimized] target(s) in 2.74s
+<div class="codehilite"><div class="code-wrap" id="code-213"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `bench` profile [optimized] target(s) in 2.74s
 Gnuplot not found, using plotters backend
 Benchmarking NoteTitle::parse/ascii80
 Benchmarking NoteTitle::parse/ascii80: Warming up for 3.0000 s
@@ -6395,7 +6426,7 @@ Found 7 outliers among 100 measurements (7.00%)
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> alice を登録してから、①DB でユーザーを探す（<code>find_by_email</code>）、②パスワードの照合（<code>verify_password</code>）、③<code>POST /login</code> 全体、の3つを、それぞれ 5 回ずつ測り、いちばん短い時間（ほかの仕事の影響がいちばん少ない回）を表示します。照合が全体のどのくらいかも計算します。同じテストを、debug と release で動かします。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u08_login_parts.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --test u08_login_parts -- --nocapture</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-212"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08: ログインの1回を、部分ごとに測る（どこが遅いかを、直す前に確かめる）。</span>
+<div class="codehilite"><div class="code-wrap" id="code-214"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08: ログインの1回を、部分ごとに測る（どこが遅いかを、直す前に確かめる）。</span>
 <span class="sd">//! 実行: cargo test --test u08_login_parts -- --nocapture</span>
 <span class="sd">//!       cargo test --release --test u08_login_parts -- --nocapture</span>
 
@@ -6454,12 +6485,12 @@ Found 7 outliers among 100 measurements (7.00%)
 <span class="p">}</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-213"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_login_parts</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
+<div class="codehilite"><div class="code-wrap" id="code-215"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_login_parts</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 <span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_login_parts</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果（debug）</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-214"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- debug ビルド（5回のうち、いちばん短い時間）
+<div class="codehilite"><div class="code-wrap" id="code-216"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- debug ビルド（5回のうち、いちばん短い時間）
 DB でユーザーを探す :   638.70µs
 パスワードの照合   :   365.98ms
 POST /login 全体   :   380.54ms
@@ -6477,7 +6508,7 @@ POST /login 全体   :   380.54ms
 <!-- /first-use -->
 
 <p><strong>▼ 実行結果（release）</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-215"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- release ビルド（5回のうち、いちばん短い時間）
+<div class="codehilite"><div class="code-wrap" id="code-217"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>--- release ビルド（5回のうち、いちばん短い時間）
 DB でユーザーを探す :   778.30µs
 パスワードの照合   :    21.62ms
 POST /login 全体   :    30.48ms
@@ -6495,7 +6526,7 @@ POST /login 全体   :    30.48ms
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>Counting</code> は、借りる（<code>alloc</code>）たびに回数と量を足し、返す（<code>dealloc</code>）たびに量を引き、「同時に借りていた量」のいちばん多い所（ピーク）を覚えます。この係を、このテストのプログラムだけの global allocator にします。そのうえで、①20 件のノートの一覧（<code>GET /notes</code>）、②パスワードのハッシュ、③パスワードの照合、のそれぞれで、借りた回数と、始めより何 MiB 多く借りていたか（ピーク）を表示します。速さではなくメモリを見るので、release で動かします。</p>
 </blockquote>
 <p><strong>▶ 書く所と動かし方:</strong> コピーした <code>rustnote</code> フォルダの <code>tests</code> フォルダに、<code>u08_memory.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>rustnote</code> のフォルダで <code>cargo test --release --test u08_memory -- --nocapture --test-threads=1</code> を実行します。</p>
-<div class="codehilite"><div class="code-wrap" id="code-216"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08: メモリの使い方を測る。</span>
+<div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08: メモリの使い方を測る。</span>
 <span class="sd">//! このテストのプログラムだけ、メモリを借りる係（global allocator）を「数える係」に替え、</span>
 <span class="sd">//! 借りた回数・量と、同時に借りていた量のいちばん多い所（ピーク）を数える。</span>
 <span class="sd">//!</span>
@@ -6592,11 +6623,11 @@ POST /login 全体   :    30.48ms
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-217"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_memory</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span> <span class="p">-</span><span class="n">-test-threads</span><span class="p">=</span><span class="n">1</span>
+<div class="codehilite"><div class="code-wrap" id="code-219"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-release</span> <span class="p">-</span><span class="n">-test</span> <span class="n">u08_memory</span> <span class="p">--</span> <span class="p">-</span><span class="n">-nocapture</span> <span class="p">-</span><span class="n">-test-threads</span><span class="p">=</span><span class="n">1</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-218"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /notes（20 件・本文 3537 バイト）: 借りた回数 523 回・ピーク +0.07 MiB
+<div class="codehilite"><div class="code-wrap" id="code-220"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>GET /notes（20 件・本文 3537 バイト）: 借りた回数 523 回・ピーク +0.07 MiB
 パスワードのハッシュ（Argon2id）: 借りた回数 8 回・ピーク +19.00 MiB
 パスワードの照合（Argon2id）: 借りた回数 4 回・ピーク +19.00 MiB
 </code></pre></div></div>
@@ -6609,7 +6640,7 @@ POST /login 全体   :    30.48ms
 <h3 id="_76">よくあるエラーと読み方</h3>
 <h4 id="1-debug">エラー1（エラーが出ない間違い）: 速さを debug ビルドで測った</h4>
 <p>同じ計算（<code>あ</code> を 80 個並べた題の <code>parse</code> を 10 万回）を、debug と release で測りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-219"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08 エラー1: 速さを debug ビルドで測ってしまう。</span>
+<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第11巻 UNIT 08 エラー1: 速さを debug ビルドで測ってしまう。</span>
 <span class="sd">//! 同じ計算（題 80 文字の parse を 10 万回）を、debug と release で測って比べる。</span>
 <span class="sd">//!</span>
 <span class="sd">//! 実行: cargo test --test u08_debug_vs_release -- --nocapture</span>
@@ -6646,7 +6677,7 @@ POST /login 全体   :    30.48ms
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-220"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>debug: 10 万回で 41.46ms（1回あたり 415 ns）
+<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>debug: 10 万回で 41.46ms（1回あたり 415 ns）
 release: 10 万回で 5.81ms（1回あたり 58 ns）
 </code></pre></div></div>
 
@@ -6657,7 +6688,7 @@ release: 10 万回で 5.81ms（1回あたり 58 ns）
 </ul>
 <h4 id="2-harness-false">エラー2（エラーが出ない間違い）: <code>harness = false</code> を書き忘れた</h4>
 <p><code>benches/parse_noharness.rs</code>（中身は例8-1と同じ）を、<code>Cargo.toml</code> に <code>[[bench]] name = "parse_noharness"</code> だけ書いて（<code>harness = false</code> なし）動かした場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-221"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running benches\parse_noharness.rs (target\release\build\rustnote/5b1d298242acdd85\out\parse_noharness-5b1d298242acdd85.exe)
+<div class="codehilite"><div class="code-wrap" id="code-223"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>     Running benches\parse_noharness.rs (target\release\build\rustnote/5b1d298242acdd85\out\parse_noharness-5b1d298242acdd85.exe)
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 </code></pre></div></div>
@@ -6669,7 +6700,7 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 </ul>
 <h4 id="3-1">エラー3（エラーが出ない間違い）: 1回だけ測った</h4>
 <p>例8-2の release の出力から、アクセスログの行（<code>POST /login</code> 1回ずつの時間）を見ます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-222"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>POST /login -&gt; 303 See Other (32.8449ms)
+<div class="codehilite"><div class="code-wrap" id="code-224"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>POST /login -&gt; 303 See Other (32.8449ms)
 POST /login -&gt; 303 See Other (30.3666ms)
 POST /login -&gt; 303 See Other (31.0481ms)
 POST /login -&gt; 303 See Other (30.9243ms)
@@ -6853,15 +6884,15 @@ POST /login 全体   :    30.48ms
 <h3 id="_83">まず動かす最小コード</h3>
 <h4 id="9-1-oha">例9-1: oha で、ふつうのページに負荷をかける</h4>
 <p>oha は、Rust で作られた、負荷をかける道具です。<code>cargo install</code> で入れます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-223"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">oha</span> <span class="p">-</span><span class="n">-version</span> <span class="n">1</span><span class="p">.</span><span class="n">17</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
+<div class="codehilite"><div class="code-wrap" id="code-225"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">oha</span> <span class="p">-</span><span class="n">-version</span> <span class="n">1</span><span class="p">.</span><span class="n">17</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-224"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CPU: 12 論理プロセッサ
+<div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>CPU: 12 論理プロセッサ
 oha 1.17.0
 </code></pre></div></div>
 
 <p>RustNote は、本番と同じ release で組み立てて、<code>127.0.0.1:3013</code> で起動します（新しい DB。UNIT 08 のエラー1のとおり、debug で測っても意味がありません）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-225"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-release</span>
+<div class="codehilite"><div class="code-wrap" id="code-227"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-release</span>
 <span class="n">topcoat</span> <span class="n">asset</span> <span class="n">bundle</span> <span class="p">-</span><span class="n">-release</span>
 <span class="nv">$env:PORT</span> <span class="p">=</span> <span class="s2">&quot;3013&quot;</span>
 <span class="p">.\</span><span class="n">target</span><span class="p">\</span><span class="n">release</span><span class="p">\</span><span class="n">rustnote</span><span class="p">.</span><span class="n">exe</span>
@@ -6881,11 +6912,11 @@ oha 1.17.0
 <blockquote>
 <p><strong>▼ このコマンドがやること（先に日本語で）:</strong> 別の画面から、<code>GET /login</code> を 5000 回、同時に 10 本ずつ送ります。<code>--no-tui</code> は、動いている間のグラフの画面を出さずに、終わってから結果だけを表示する指定です。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-226"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">5000</span> <span class="n">-c</span> <span class="n">10</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3013</span><span class="p">/</span><span class="n">login</span>
+<div class="codehilite"><div class="code-wrap" id="code-228"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">5000</span> <span class="n">-c</span> <span class="n">10</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3013</span><span class="p">/</span><span class="n">login</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-227"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Summary:
+<div class="codehilite"><div class="code-wrap" id="code-229"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Summary:
   Success rate: 100.00%
   Total:    258.4500 ms
   Slowest:  15.8009 ms
@@ -6932,7 +6963,7 @@ Status code distribution:
 </ul>
 <h5 id="3_5">解説3: ログインした人のページ</h5>
 <p>ログインした人の一覧（<code>GET /notes</code>、ノート 20 件）でも測りました。セッションのクッキーは <code>-H "Cookie: __Host-session=…"</code> で付けました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-228"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
+<div class="codehilite"><div class="code-wrap" id="code-230"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
   Average:  6.6300 ms
   Requests/sec: 1493.6105
   50.00% in 1.6949 ms
@@ -6947,12 +6978,12 @@ Status code distribution:
 <h3 id="_84">もう一歩: 実務に近い形</h3>
 <h4 id="9-2">例9-2: ログインを、同時の数を変えて送る</h4>
 <p>ログイン（<code>POST /login</code>）は、Argon2 の照合があるので重い操作です（UNIT 08）。同時の数を 1・4・12・48 と変えて、それぞれ送りました（12 はこのパソコンの CPU の数です）。回数は、同時の数の 10 倍（少なくとも 60 回）にしました。1回ごとに、サーバーのメモリのピーク（<code>PeakWorkingSet64</code>）も読みました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-229"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">480</span> <span class="n">-c</span> <span class="n">48</span> <span class="n">-m</span> <span class="n">POST</span> <span class="n">-T</span> <span class="n">application</span><span class="p">/</span><span class="n">x-www-form-urlencoded</span> <span class="p">`</span>
+<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">480</span> <span class="n">-c</span> <span class="n">48</span> <span class="n">-m</span> <span class="n">POST</span> <span class="n">-T</span> <span class="n">application</span><span class="p">/</span><span class="n">x-www-form-urlencoded</span> <span class="p">`</span>
   <span class="n">-d</span> <span class="s2">&quot;email=alice%40example.com&amp;password=correct+horse+battery&quot;</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3013</span><span class="p">/</span><span class="n">login</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果（同時 48）</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-230"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
+<div class="codehilite"><div class="code-wrap" id="code-232"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
   Total:    3.6494 sec
   Slowest:  1.1562 sec
   Fastest:  0.0733 sec
@@ -7018,7 +7049,7 @@ Status code distribution:
 </tr>
 </tbody>
 </table>
-<div class="codehilite"><div class="code-wrap" id="code-231"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>start: 11 MiB
+<div class="codehilite"><div class="code-wrap" id="code-233"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>start: 11 MiB
 after signup: 30 MiB
 after GET: 43 MiB
 c=1: 50 MiB
@@ -7035,7 +7066,7 @@ c=48: 292 MiB
 </ul>
 <h4 id="9-3">例9-3: 背圧で、同時に計算する数をそろえる</h4>
 <p>Argon2 を同時に計算する数に、CPU の数までという上限を付けます。練習用のコピーの <code>src/auth.rs</code> に、整理券（<code>tokio::sync::Semaphore</code>）を足しました（教材の <code>Rust/rustnote</code> は変えていません）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-232"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/auth.rs</span>
+<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/src/auth.rs</span>
 <span class="gi">+++ b/src/auth.rs</span>
 <span class="gu">@@ -32,10 +32,17 @@</span>
 <span class="w"> </span>// パスワード（Argon2id）
@@ -7069,7 +7100,7 @@ c=48: 292 MiB
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>ARGON2_SLOTS</code> は、CPU の数（<code>available_parallelism</code>。このパソコンでは 12）の整理券です。<code>hash_password</code> と <code>verify_password</code> は、計算を始める前に <code>acquire().await</code> で券を1枚もらい、無ければ、券が返ってくるまで待ちます。<code>_slot</code> は、関数の終わりで片付けられる（drop される）ときに、券を返します。</p>
 </blockquote>
 <p>同じ負荷（同時 12 と 48）を、組み立て直したサーバーに送りました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-233"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
+<div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
   Average:  302.5737 ms
   Requests/sec: 151.2043
   50.00% in 283.7424 ms
@@ -7141,7 +7172,7 @@ c=48: 156 MiB
 <h3 id="_85">よくあるエラーと読み方</h3>
 <h4 id="1_11">エラー1（エラーが出ない間違い）: 全部が断られていたのに、速いと思った</h4>
 <p>ログインの負荷を、ほかのサイトのページから送られた形（<code>Sec-Fetch-Site: cross-site</code>）で送った場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-234"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">2000</span> <span class="n">-c</span> <span class="n">10</span> <span class="n">-m</span> <span class="n">POST</span> <span class="n">-T</span> <span class="n">application</span><span class="p">/</span><span class="n">x-www-form-urlencoded</span> <span class="p">`</span>
+<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">2000</span> <span class="n">-c</span> <span class="n">10</span> <span class="n">-m</span> <span class="n">POST</span> <span class="n">-T</span> <span class="n">application</span><span class="p">/</span><span class="n">x-www-form-urlencoded</span> <span class="p">`</span>
   <span class="n">-H</span> <span class="s2">&quot;Sec-Fetch-Site: cross-site&quot;</span> <span class="n">-d</span> <span class="s2">&quot;email=…&amp;password=…&quot;</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3013</span><span class="p">/</span><span class="n">login</span>
 </code></pre></div></div>
 
@@ -7155,7 +7186,7 @@ c=48: 156 MiB
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-235"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
+<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 100.00%
   Average:  0.1268 ms
   Requests/sec: 75381.8089
 Status code distribution:
@@ -7166,17 +7197,17 @@ Status code distribution:
 <li><strong>何が起きたか:</strong> <code>Success rate: 100.00%</code>・1秒に <strong>75,382 回</strong>と、ログインがとても速く見えます。ところが、<code>Status code distribution</code> は <code>[403] 2000 responses</code> で、<strong>全部が断られて</strong>いました。Topcoat の Origin の検査が、Argon2 を計算する前に 403 を返したからです（第8巻 UNIT 06）。</li>
 <li>サーバーのアクセスログを数えると、<code>POST /login</code> の行は、例9-2の 720 回分だけで、この 2000 回は1行もありませんでした（UNIT 07 と第8巻 UNIT 10 のとおり、403 はアクセスログの層より前で返る）。</li>
 </ul>
-<div class="codehilite"><div class="code-wrap" id="code-236"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>720
+<div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>720
 </code></pre></div></div>
 
 <ul>
 <li><strong>直し方:</strong> 負荷試験の結果は、必ず <code>Status code distribution</code> を見て、思った状態コード（ここでは 303）だけが返っているかを確かめます。断る返事（403・429・503）は、計算をしないので、とても速く見えます。</li>
 </ul>
 <h4 id="2_5">エラー2（エラーが出ない間違い）: サーバーを起動し忘れた</h4>
-<div class="codehilite"><div class="code-wrap" id="code-237"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">20</span> <span class="n">-c</span> <span class="n">2</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3013</span><span class="p">/</span><span class="n">login</span>
+<div class="codehilite"><div class="code-wrap" id="code-239"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">oha</span> <span class="p">-</span><span class="n">-no-tui</span> <span class="n">-n</span> <span class="n">20</span> <span class="n">-c</span> <span class="n">2</span> <span class="n">http</span><span class="p">://</span><span class="n">127</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">0</span><span class="p">.</span><span class="n">1</span><span class="p">:</span><span class="n">3013</span><span class="p">/</span><span class="n">login</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-238"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 0.00%
+<div class="codehilite"><div class="code-wrap" id="code-240"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  Success rate: 0.00%
   Total:    20347779100.0000 ns
   Average:  NaN ns
   Requests/sec: 0.9829
@@ -7190,7 +7221,7 @@ Error distribution:
 </ul>
 <h4 id="3-secure-http">エラー3（思い込み）: Secure のクッキーは、http では送られないと思った</h4>
 <p>例9-1の <code>GET /notes</code> では、セッションのクッキーを、登録の返事の <code>Set-Cookie</code> から取り出して <code>-H "Cookie: …"</code> で付けました。「<code>__Host-session</code> は <code>Secure</code> なので、http の curl のクッキーの入れ物（jar）では送られないだろう」と考えたからです。確かめると、違いました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-239"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>$ curl.exe -s -o NUL -w &quot;%{http_code}&quot; -c jar.txt -X POST --data &quot;email=…&amp;password=…&amp;password_confirm=…&quot; http://127.0.0.1:3013/signup
+<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>$ curl.exe -s -o NUL -w &quot;%{http_code}&quot; -c jar.txt -X POST --data &quot;email=…&amp;password=…&amp;password_confirm=…&quot; http://127.0.0.1:3013/signup
 303
 $ curl.exe -s -o NUL -w &quot;%{http_code}&quot; -b jar.txt http://127.0.0.1:3013/notes
 200
@@ -7392,7 +7423,7 @@ domain=#HttpOnly_127.0.0.1 secure=TRUE name=__Host-session value=P6PZKj…
 <h3 id="_92">まず動かす最小コード</h3>
 <h4 id="10-1-ci">例10-1: CI の手順を、手元で動かす</h4>
 <p>RustNote には、GitHub Actions の設定の見本 <code>ci.yml</code> があります（リポジトリの <code>.github/workflows/</code> にコピーすると動きます）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-240"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># GitHub Actions の CI 設定の例。</span>
+<div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># GitHub Actions の CI 設定の例。</span>
 <span class="c1"># 使うときは、リポジトリの .github/workflows/ci.yml にコピーする。</span>
 <span class="c1"># RustNote のフォルダがリポジトリの一番上なら、working-directory と workspaces の行を消す。</span>
 
@@ -7476,13 +7507,13 @@ domain=#HttpOnly_127.0.0.1 secure=TRUE name=__Host-session value=P6PZKj…
 <blockquote>
 <p><strong>▼ このコマンドがやること（先に日本語で）:</strong> CI の <code>test</code> の仕事と同じ3つの手順を、教材と同じ RustNote のコピーで、同じ順に動かします。①<code>cargo fmt --check</code>（整形が決まりどおりか。直さずに、違いがあれば失敗）、②<code>cargo clippy --all-targets --locked -- -D warnings</code>（テストも含めて Clippy にかけ、警告も失敗にする）、③<code>cargo test --locked</code>（<code>Cargo.lock</code> の版のまま、全部のテスト）。</p>
 </blockquote>
-<div class="codehilite"><div class="code-wrap" id="code-241"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">fmt</span> <span class="p">-</span><span class="n">-check</span>
+<div class="codehilite"><div class="code-wrap" id="code-243"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">fmt</span> <span class="p">-</span><span class="n">-check</span>
 <span class="n">cargo</span> <span class="n">clippy</span> <span class="p">-</span><span class="n">-all-targets</span> <span class="p">-</span><span class="n">-locked</span> <span class="p">--</span> <span class="n">-D</span> <span class="n">warnings</span>
 <span class="n">cargo</span> <span class="n">test</span> <span class="p">-</span><span class="n">-locked</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（①は何も表示せず、<code>exit=0</code> で終わります）</p>
-<div class="codehilite"><div class="code-wrap" id="code-242"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking rustnote v0.1.0 (...\rustnote)
+<div class="codehilite"><div class="code-wrap" id="code-244"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Checking rustnote v0.1.0 (...\rustnote)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 24.02s
      Running unittests src\lib.rs (target\debug\build\rustnote/6546fd6d30916eb0\out\rustnote-6546fd6d30916eb0.exe)
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -7503,12 +7534,12 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 <h3 id="_93">もう一歩: 実務に近い形</h3>
 <h4 id="10-2-cargo-audit">例10-2: cargo-audit で、部品の弱点を調べる</h4>
 <p>cargo-audit は、<code>Cargo.lock</code> に書かれた全部の部品と版を、RustSec のデータベースと照らし合わせます。</p>
-<div class="codehilite"><div class="code-wrap" id="code-243"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">cargo-audit</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">23</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
+<div class="codehilite"><div class="code-wrap" id="code-245"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">install</span> <span class="n">cargo-audit</span> <span class="p">-</span><span class="n">-version</span> <span class="n">0</span><span class="p">.</span><span class="n">23</span><span class="p">.</span><span class="n">0</span> <span class="p">-</span><span class="n">-locked</span>
 <span class="n">cargo</span> <span class="n">audit</span>
 </code></pre></div></div>
 
 <p><strong>▼ 実行結果</strong>（抜き出しています）</p>
-<div class="codehilite"><div class="code-wrap" id="code-244"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
+<div class="codehilite"><div class="code-wrap" id="code-246"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Fetching advisory database from `https://github.com/RustSec/advisory-db.git`
       Loaded 1691 security advisories (from ...\advisory-db)
     Updating crates.io index
     Scanning Cargo.lock for vulnerabilities (355 crate dependencies)
@@ -7602,7 +7633,7 @@ warning: 3 allowed warnings found
 <li>弱点（vulnerability）が <strong>8 件</strong>、手入れが止まった（unmaintained）という知らせが 3 件（<code>bincode</code>・<code>chrono</code>・<code>rustls-pemfile</code>）ありました。<code>h2</code>（HTTP/2）・<code>rustls</code>（TLS）・<code>rustls-webpki</code>（証明書の確かめ）です。<code>Solution</code> は、どれも「<code>0.4.16</code> 以上」「<code>0.23.46</code> 以上」「<code>0.103.16</code> 以上」のように、<strong>次の大きな版</strong>でした。</li>
 </ul>
 <p>どの部品が、これを使っているかをたどります。</p>
-<div class="codehilite"><div class="code-wrap" id="code-245"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">tree</span> <span class="n">-i</span> <span class="n">rustls-webpki</span><span class="nv">@0</span><span class="p">.</span><span class="n">102</span><span class="p">.</span><span class="n">8</span>
+<div class="codehilite"><div class="code-wrap" id="code-247"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">tree</span> <span class="n">-i</span> <span class="n">rustls-webpki</span><span class="nv">@0</span><span class="p">.</span><span class="n">102</span><span class="p">.</span><span class="n">8</span>
 <span class="n">cargo</span> <span class="n">tree</span> <span class="n">-i</span> <span class="n">h2</span><span class="nv">@0</span><span class="p">.</span><span class="n">3</span><span class="p">.</span><span class="n">27</span> <span class="p">-</span><span class="n">-depth</span> <span class="n">4</span>
 </code></pre></div></div>
 
@@ -7616,7 +7647,7 @@ warning: 3 allowed warnings found
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-246"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustls-webpki v0.102.8
+<div class="codehilite"><div class="code-wrap" id="code-248"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>rustls-webpki v0.102.8
 └── rustls v0.22.4
     ├── hyper-rustls v0.25.0
     │   └── libsql v0.10.0
@@ -7646,7 +7677,7 @@ h2 v0.3.27
 </ul>
 <h4 id="10-3">例10-3: 使わない機能を外す・受け入れて記録する</h4>
 <p>RustNote は、libsql の <code>Builder::new_local</code>（ローカルのファイル）と <code>Builder::new_remote</code>（Turso）しか使っていません。既定で入っている <code>replication</code>（埋め込みの複製）と <code>sync</code> は使わないので、外してみます（練習用のコピーで）。</p>
-<div class="codehilite"><div class="code-wrap" id="code-247"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/Cargo.toml</span>
+<div class="codehilite"><div class="code-wrap" id="code-249"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="gd">--- a/Cargo.toml</span>
 <span class="gi">+++ b/Cargo.toml</span>
 <span class="gu">@@ -20,7 +20,7 @@</span>
 <span class="w"> </span># .env ファイルを環境変数として読み込む（開発用）
@@ -7659,18 +7690,18 @@ h2 v0.3.27
 <span class="w"> </span># エラー型を短く書く
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-248"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.61s
+<div class="codehilite"><div class="code-wrap" id="code-250"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>    Finished `test` profile [unoptimized + debuginfo] target(s) in 20.61s
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.32s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
 </code></pre></div></div>
 
 <p>部品の数（<code>Cargo.lock</code> の <code>name =</code> の行の数）は、次のように変わりました。</p>
-<div class="codehilite"><div class="code-wrap" id="code-249"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>外す前: 355
+<div class="codehilite"><div class="code-wrap" id="code-251"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>外す前: 355
 外した後: 317
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-250"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: 8 vulnerabilities found!
+<div class="codehilite"><div class="code-wrap" id="code-252"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: 8 vulnerabilities found!
 warning: 1 allowed warning found
 </code></pre></div></div>
 
@@ -7679,7 +7710,7 @@ warning: 1 allowed warning found
 <li>使わない機能を外すのは、<strong>部品を減らす</strong>（供給網を短くする）良い手です。弱点が全部消えなくても、これから見つかる弱点の当たる場所が減ります（改善点。教材の <code>Cargo.toml</code> は、まだ既定のままです）。</li>
 </ul>
 <p>直せない弱点は、<strong>理由と見直す日を書いて</strong>、受け入れると決めます。cargo-audit は、<code>.cargo/audit.toml</code> の <code>ignore</code> に書いた番号を、失敗に数えません。</p>
-<div class="codehilite"><div class="code-wrap" id="code-251"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># cargo audit の設定。直せない弱点を、理由と見直す日を書いて、受け入れる</span>
+<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="c1"># cargo audit の設定。直せない弱点を、理由と見直す日を書いて、受け入れる</span>
 <span class="k">[advisories]</span>
 <span class="n">ignore</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
 <span class="w">    </span><span class="c1"># libsql 0.10.0（最新）の Turso への接続の部品。libsql の更新を待つ（2027-01-31 に見直す）</span>
@@ -7705,7 +7736,7 @@ warning: 1 allowed warning found
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-252"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Crate:     bincode
+<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Crate:     bincode
 Warning:   unmaintained
 Crate:     chrono
 Warning:   unmaintained
@@ -7721,10 +7752,10 @@ warning: 3 allowed warnings found
 <h3 id="_94">よくあるエラーと読み方</h3>
 <h4 id="1-cargotoml-locked">エラー1: <code>Cargo.toml</code> に部品を足したのに、<code>--locked</code> で組み立てた</h4>
 <p><code>Cargo.toml</code> に <code>itoa = "1"</code> を足し、<code>Cargo.lock</code> を更新しないまま、CI と同じ <code>--locked</code> で組み立てた場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-253"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-locked</span>
+<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="n">cargo</span> <span class="n">build</span> <span class="p">-</span><span class="n">-locked</span>
 </code></pre></div></div>
 
-<div class="codehilite"><div class="code-wrap" id="code-254"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: cannot update the lock file ...\rustnote\Cargo.lock because --locked was passed to prevent this
+<div class="codehilite"><div class="code-wrap" id="code-256"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>error: cannot update the lock file ...\rustnote\Cargo.lock because --locked was passed to prevent this
 help: to generate the lock file without accessing the network, remove the --locked flag and use --offline instead.
 </code></pre></div></div>
 
@@ -7735,7 +7766,7 @@ help: to generate the lock file without accessing the network, remove the --lock
 </ul>
 <h4 id="2-ci-d-warnings">エラー2: 手元では警告だけだったのに、CI で止まった（<code>-D warnings</code>）</h4>
 <p><code>src/routes/health.rs</code> に、使わない変数（<code>let started = std::time::Instant::now();</code>）を残した場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-255"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>warning: unused variable: `started`
+<div class="codehilite"><div class="code-wrap" id="code-257"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>warning: unused variable: `started`
   --&gt; src\routes\health.rs:22:9
 warning: `rustnote` (lib) generated 1 warning (run `cargo fix --lib -p rustnote` to apply 1 suggestion)
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.72s
@@ -7752,7 +7783,7 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 </ul>
 <h4 id="3-fmt-check">エラー3: 字下げを崩したまま、<code>fmt --check</code> を通そうとした</h4>
 <p><code>src/routes/health.rs</code> の1行で、<code>,</code> の前に空白を入れた場合です。</p>
-<div class="codehilite"><div class="code-wrap" id="code-256"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Diff in \\?\...\rustnote\src\routes\health.rs:20:
+<div class="codehilite"><div class="code-wrap" id="code-258"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>Diff in \\?\...\rustnote\src\routes\health.rs:20:
 -        Ok(()) =&gt; Ok((StatusCode::OK, Json(Health { status: &quot;ok&quot; })))   ,
 +        Ok(()) =&gt; Ok((StatusCode::OK, Json(Health { status: &quot;ok&quot; }))),
 </code></pre></div></div>
@@ -7776,7 +7807,7 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 <p><strong>問3:</strong> ある朝、<code>cargo audit</code> が、RustNote の部品に、新しい弱点（直った版がある）を見つけました。第8巻 UNIT 10 の事故の対応の順番に当てはめて、することを並べてください。</p>
 <h3 id="_96">解答と解説</h3>
 <p><strong>問1の解答:</strong></p>
-<div class="codehilite"><div class="code-wrap" id="code-257"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nt">on</span><span class="p">:</span>
+<div class="codehilite"><div class="code-wrap" id="code-259"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="nt">on</span><span class="p">:</span>
 <span class="w">  </span><span class="nt">push</span><span class="p">:</span>
 <span class="w">    </span><span class="nt">branches</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="nv">main</span><span class="p p-Indicator">]</span>
 <span class="w">  </span><span class="nt">pull_request</span><span class="p">:</span>
@@ -7796,7 +7827,7 @@ error: could not compile `rustnote` (lib test) due to 1 previous error
 </blockquote>
 <!-- /first-use -->
 
-<div class="codehilite"><div class="code-wrap" id="code-258"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">部品の弱点の確かめ</span>
+<div class="codehilite"><div class="code-wrap" id="code-260"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="w">      </span><span class="p p-Indicator">-</span><span class="w"> </span><span class="nt">name</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">部品の弱点の確かめ</span>
 <span class="w">        </span><span class="nt">run</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">|</span>
 <span class="w">          </span><span class="no">cargo install cargo-audit --version 0.23.0 --locked</span>
 <span class="w">          </span><span class="no">cargo audit</span>
