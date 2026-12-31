@@ -5464,7 +5464,7 @@ content-length: 0
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> <code>asset!("assets/site.css")</code> で CSS を宣言し、ページの <code>&lt;link rel="stylesheet"&gt;</code> の <code>href</code> に入れます。<code>main</code> では、<code>AssetBundle::load()</code> で、実行ファイルの隣の束を読み込み、<code>.assets(…)</code> でルーターに渡します。</p>
 </blockquote>
-<p><strong>▶ 書く所と動かし方:</strong> 練習用のプロジェクト <code>web_lab</code>の <code>src\bin</code> フォルダに、<code>u08_assets.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>web_lab</code> のフォルダで <code>topcoat asset bundle --bin u08_assets のあとで cargo run --bin u08_assets</code> を実行します。</p>
+<p><strong>▶ 書く所と動かし方:</strong> 練習用のプロジェクト <code>web_lab</code>の <code>src\bin</code> フォルダに、<code>u08_assets.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。<code>web_lab</code> のフォルダで、<code>topcoat asset bundle --bin u08_assets</code> を実行したあとで、<code>cargo run --bin u08_assets</code> を実行します。</p>
 <div class="codehilite"><div class="code-wrap" id="code-174"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第6巻 UNIT 08: CSS を asset! で宣言し、topcoat asset bundle で束にして配る。</span>
 <span class="sd">//! 実行: topcoat asset bundle --bin u08_assets のあとで cargo run --bin u08_assets</span>
 
@@ -5613,7 +5613,7 @@ h1 {
 <blockquote>
 <p><strong>▼ このコードがやること（先に日本語で）:</strong> 例8-1と同じページに、<code>topcoat::dev::script()</code> を足します。<code>topcoat dev</code> で動かしているときだけ、ブラウザに「作り直したら読み直す」ためのスクリプトが入ります。</p>
 </blockquote>
-<p><strong>▶ 書く所と動かし方:</strong> 練習用のプロジェクト <code>web_lab</code>の <code>src\main.rs</code> を開き、中身を<strong>全部消して</strong>から下のコードを貼り付けて保存します。PowerShell で <code>web_lab</code> のフォルダにいることを確かめて、<code>cargo run</code> を実行します。</p>
+<p><strong>▶ 書く所と動かし方:</strong> 練習用のプロジェクト <code>web_lab</code>の <code>src\bin</code> フォルダに、<code>u08_dev.rs</code> という名前の<strong>新しいファイル</strong>を作り、下のコードを貼り付けて保存します。PowerShell で <code>web_lab</code> のフォルダにいることを確かめて、<code>topcoat dev --bin u08_dev</code> を実行します（止めるときは Ctrl+C）。</p>
 <div class="codehilite"><div class="code-wrap" id="code-182"><button type="button" class="copy-btn">コピー</button><pre><span></span><code><span class="sd">//! 第6巻 UNIT 08 の例8-2: topcoat dev で動かすと、保存するたびに作り直し、ブラウザも読み直す。</span>
 <span class="sd">//! 実行: topcoat dev --bin u08_dev</span>
 
@@ -5660,7 +5660,7 @@ h1 {
 </code></pre></div></div>
 
 <blockquote>
-<p><strong>注意:</strong> 例8-2の3つの表示（topcoat dev の窓・ページ・色を変えたあと）は、Topcoat 0.11 のときに、この PC で取った物です。0.12.1 に上げた 2026年12月には、この PC で <code>topcoat dev</code> が動かなかったため（下の「エラー4」）、取り直せていません。</p>
+<p><strong>お知らせ:</strong> 例8-2の3つの表示（topcoat dev の窓・ページ・色を変えたあと）は、2027年1月に、Topcoat 0.12.1 で取り直しました。2026年12月には、この PC で <code>topcoat dev</code> が動かなかった（下の「エラー4」）ので、前の版（Topcoat 0.11）の表示のままでした。ページと CSS の名前は、前の版と同じでした。</p>
 </blockquote>
 <p><strong>▼ topcoat dev の窓の表示（最後に止めるまで）</strong></p>
 <div class="codehilite"><div class="code-wrap" id="code-184"><button type="button" class="copy-btn">コピー</button><pre><span></span><code>  topcoat dev server
@@ -5669,8 +5669,14 @@ h1 {
   ready on http://127.0.0.1:3000
 
   ready on http://127.0.0.1:3000
+
+  ready on http://127.0.0.1:3000
 </code></pre></div></div>
 
+<ul>
+<li><code>ready on</code> は、起動したときと、保存して作り直すたびに出ます。ここでは、下の「色を変えて保存」と「色を戻して保存」の2回があるので、全部で3回です。</li>
+<li>端末の窓で動かすと、<code>watching for file changes...</code> の下に、<code>press r to reload</code>（r キーを押すと、作り直して読み直す）という行も出ます。この表示は、プログラムから動かして取ったので、その行がありません（topcoat CLI 0.12.1 のコードで、キーボードを読めるときだけ出すことを確かめました）。</li>
+</ul>
 <!-- first-use -->
 
 <blockquote>
@@ -5809,7 +5815,7 @@ note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 <p><strong>用語:</strong> Hyper-V（ハイパーブイ：Windows の中で、別のパソコン（仮想マシン）を動かす仕組み。WSL や Docker Desktop も、中でこれを使う）</p>
 </blockquote>
 <ul>
-<li><strong>直し方:</strong> パソコンを再起動すると、予約の範囲が決め直されるので、使えるようになることがあります。それでも直らないときは、管理者に相談します（予約を作り直すコマンドもありますが、管理者の権限が要り、ほかのアプリに影響することがあるので、この本では扱いません）。<code>topcoat dev</code> が使えない間も、<code>topcoat asset bundle --bin …</code> と <code>cargo run --bin …</code> を順に動かせば、同じページを確かめられます（例8-1の流れ）。</li>
+<li><strong>直し方:</strong> パソコンを再起動すると、予約の範囲が決め直されるので、使えるようになることがあります。この PC でも、2027年1月に見ると、予約の範囲が 53137〜53807 番などに変わっていて、<code>topcoat dev</code> が動くようになりました（例8-2）。それでも直らないときは、管理者に相談します（予約を作り直すコマンドもありますが、管理者の権限が要り、ほかのアプリに影響することがあるので、この本では扱いません）。<code>topcoat dev</code> が使えない間も、<code>topcoat asset bundle --bin …</code> と <code>cargo run --bin …</code> を順に動かせば、同じページを確かめられます（例8-1の流れ）。</li>
 </ul>
 <h3 id="rustnote_7">RustNote ではここで使う</h3>
 <p>RustNote の CSS は、<code>src/views.rs</code> で宣言しています（抜き出しています）。</p>
