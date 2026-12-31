@@ -6517,7 +6517,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 18 filtered out; fin
 <li><strong>改善点（この単元で見つかったこと）:</strong></li>
 <li><code>Flash::from_code</code> の <code>all</code> は、enum の種類の一覧を、もう一度書いています。種類を足して <code>all</code> に足し忘れても、コンパイルも今のテストも通ります（問1）。</li>
 <li>（前の版の <code>cookie!</code> の書き方では、<code>set</code> の中に、クッキーの名前 <code>"flash"</code> を <code>COOKIE_NAME</code> とは別に書いていました。今の <code>Cookie::build((COOKIE_NAME, …))</code> では、<code>set</code> も <code>take</code> も <code>COOKIE_NAME</code> を使うので、名前は1か所にまとまりました。）</li>
-<li>Argon2id の計算を同時にいくつまでするかの上限がありません。第11巻 UNIT 09 では、48 のログインを同時に送ると、メモリが 654 MiB まで増えました。</li>
+<li>Argon2id の計算を同時にいくつまでするかの上限がありません。第11巻 UNIT 09 では、48 のログインを同時に送ると、メモリが 292〜324 MiB まで増えました。</li>
 </ul>
 <h3 id="_59">練習問題</h3>
 <p><strong>問1:</strong> <code>Flash</code> に新しい種類 <code>NoteArchived</code> を足し、<code>code</code> と <code>message</code> の腕も足しましたが、<code>from_code</code> の <code>all</code> には足し忘れました。コンパイルと、今のテストは、どうなるでしょうか。何が困るでしょうか。</p>
